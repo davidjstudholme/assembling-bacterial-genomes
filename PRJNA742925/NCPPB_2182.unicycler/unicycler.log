@@ -1,0 +1,426 @@
+
+Starting Unicycler (2026-12-02 22:22:46)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided only short reads, Unicycler will essentially function as a SPAdes-optimiser. It will try many k-mer sizes, choose the best based on contig length and graph connectivity, and scaffold the graph using SPAdes repeat resolution.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/miniconda3/envs/unicycler_env/bin/unicycler -1 SRR29823101_1_val_1.fq.gz -2 SRR29823101_2_val_2.fq.gz -o NCPPB_2182.unicycler
+
+Unicycler version: v0.5.1
+Using 8 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler
+
+Dependencies:
+  Program       Version   Status  
+  spades.py     4.0.0     good    
+  racon                   not used
+  makeblastdb   2.16.0+   good    
+  tblastn       2.16.0+   good    
+
+
+Choosing k-mer range for assembly (2026-12-02 22:22:55)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 151
+K-mer range: 27, 53, 71, 87, 99, 111, 119, 127
+
+
+SPAdes assemblies (2026-12-02 22:23:02)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27 --threads 8 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/SRR29823101_1_val_1.fq.gz -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/SRR29823101_2_val_2.fq.gz -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53 --threads 8 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71 --threads 8 --gfa11 --restart-from k53 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71,87 --threads 8 --gfa11 --restart-from k71 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71,87,99 --threads 8 --gfa11 --restart-from k87 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71,87,99,111 --threads 8 --gfa11 --restart-from k99 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71,87,99,111,119 --threads 8 --gfa11 --restart-from k111 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly -k 27,53,71,87,99,111,119,127 --threads 8 --gfa11 --restart-from k119 -m 1024
+
+K-mer   Contigs   Dead ends   Score      
+   27                         too complex
+   53     4,352         514      4.45e-07
+   71     2,425         545      7.54e-07
+   87     1,834         560      9.70e-07
+   99     1,608         574      1.08e-06
+  111     1,456         601      1.14e-06
+  119     1,355         612      1.20e-06
+  127       814         633      1.93e-06 <-best
+
+Read depth filter: removed 25 contigs totalling 12284 bp
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/spades_assembly/
+
+
+Determining graph multiplicity (2026-12-02 22:43:22)
+----------------------------------------------------
+    Multiplicity is the number of times a sequence occurs in the underlying sequence. Single-copy contigs (those with a multiplicity of one, occurring only once in the underlying sequence) are particularly useful.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/002_depth_filter.gfa
+
+
+Cleaning graph (2026-12-02 22:43:22)
+------------------------------------
+    Unicycler now performs various cleaning procedures on the graph to remove overlaps and simplify the graph structure. The end result is a graph ready for bridging.
+
+Graph overlaps removed
+
+Removed zero-length segments:
+    627, 642, 643, 644, 645, 646, 648, 650, 652, 653, 658, 659, 666, 669, 682, 684, 687, 689, 691, 694, 697, 709, 715, 723, 727, 732, 751, 752, 769
+
+Removed zero-length segments:
+    685, 695, 704
+
+Merged small segments:
+    688, 692, 698, 699, 701, 702, 705, 706, 707, 708, 710, 711, 716, 717, 718, 719, 720, 722, 724, 725, 726, 728, 729, 730, 731, 733, 734, 735, 736, 737, 741, 742, 743, 744, 745, 746, 753, 755, 756, 757, 758, 759, 761, 762, 763, 764, 765, 766, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/003_overlaps_removed.gfa
+
+    Unicycler now selects a set of anchor contigs from the single-copy contigs. These are the contigs which will be connected via bridges to form the final assembly.
+
+475 anchor segments (9,386,819 bp) out of 695 total segments (9,531,649 bp)
+
+
+Creating SPAdes contig bridges (2026-12-02 22:43:23)
+----------------------------------------------------
+    SPAdes uses paired-end information to perform repeat resolution (RR) and produce contigs from the assembly graph. SPAdes saves the graph paths corresponding to these contigs in the contigs.paths file. When one of these paths contains two or more anchor contigs, Unicycler can create a bridge from the path.
+
+                                       Bridge
+Start           Path          End     quality
+ -310           -571          460        62.0
+ -256                         468        61.4
+ -191           602           427        61.9
+ -144                         346        58.5
+    3                         161        57.5
+   14           -519          143        34.4
+   29           621           283        61.9
+   43           519           -143       33.7
+   56                         -447       63.0
+   72           550           435        50.2
+  140           -602          -427       62.9
+  151           -618          21         63.2
+  171           -616          -466       62.8
+  194   -593 -> 592 -> -644   437        12.9
+  197           -571          -310       59.3
+  211                         482        63.2
+  226                         306        57.5
+  237           -565          449        58.9
+  258       592 -> -614       111        35.3
+  281                         73         62.4
+  282                         248        59.1
+  331                         -344       60.0
+  358                         -381       59.6
+  406           570           -409       61.3
+  414           -550          265        47.8
+  417                         466        62.4
+  429           -618          59         42.5
+  468           -570          409        62.8
+  475           615           234        63.1
+
+
+Creating loop unrolling bridges (2026-12-02 22:43:23)
+-----------------------------------------------------
+    When a SPAdes contig path connects an anchor contig with the middle contig of a simple loop, Unicycler concludes that the sequences are contiguous (i.e. the loop is not a separate piece of DNA). It then uses the read depth of the middle and repeat contigs to guess the number of times to traverse the loop and makes a bridge.
+
+                                  Loop count   Loop count    Loop    Bridge
+Start   Repeat   Middle     End    by repeat    by middle   count   quality
+ -191      602      427    -140         1.20         0.99       1      42.4
+ -460      571      310    -197         1.05         1.10       1      34.4
+  468     -570      409    -406         0.95         0.93       1      42.9
+
+
+Applying bridges (2026-12-02 22:43:23)
+--------------------------------------
+    Unicycler now applies to the graph in decreasing order of quality. This ensures that when multiple, contradictory bridges exist, the most supported option is used.
+
+Bridge type   Start -> end   Path              Quality
+SPAdes         151 -> 21     -618               63.230
+SPAdes         211 -> 482                       63.225
+SPAdes         475 -> 234    615                63.118
+SPAdes          56 -> -447                      63.034
+SPAdes         140 -> -427   -602               62.915
+SPAdes         171 -> -466   -616               62.785
+SPAdes         468 -> 409    -570               62.770
+SPAdes         281 -> 73                        62.396
+SPAdes         417 -> 466                       62.371
+SPAdes        -310 -> 460    -571               61.992
+SPAdes          29 -> 283    621                61.924
+SPAdes        -191 -> 427    602                61.910
+SPAdes        -256 -> 468                       61.403
+SPAdes         406 -> -409   570                61.262
+SPAdes         331 -> -344                      60.035
+SPAdes         358 -> -381                      59.572
+SPAdes         197 -> -310   -571               59.307
+SPAdes         282 -> 248                       59.096
+SPAdes         237 -> 449    -565               58.946
+SPAdes        -144 -> 346                       58.487
+SPAdes         226 -> 306                       57.535
+SPAdes           3 -> 161                       57.507
+SPAdes          72 -> 435    550                50.157
+SPAdes         414 -> 265    -550               47.769
+SPAdes         429 -> 59     -618               42.468
+SPAdes         258 -> 111    592, -614          35.291
+SPAdes          14 -> 143    -519               34.396
+SPAdes          43 -> -143   519                33.740
+SPAdes         194 -> 437    -593, 592, -644    12.919
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/004_bridges_applied.gfa
+
+
+Bridged assembly graph (2026-12-02 22:43:23)
+--------------------------------------------
+    The assembly is now mostly finished and no more structural changes will be made. Ideally the assembly graph should now have one contig per replicon and no erroneous contigs (i.e. a complete assembly). If there are more contigs, then the assembly is not complete.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/005_final_clean.gfa
+
+Component   Segments   Links   Length      N50       Longest segment   Status    
+    total        598     459   9,480,940    42,630           284,117             
+        1        119     163   4,654,990   119,527           284,117   incomplete
+        2          1       0      93,000    93,000            93,000   incomplete
+        3          1       0      76,121    76,121            76,121   incomplete
+        4        240     275   1,719,474    18,853            73,990   incomplete
+        5          1       0      57,268    57,268            57,268   incomplete
+        6          1       0      56,988    56,988            56,988   incomplete
+        7          1       0      53,095    53,095            53,095   incomplete
+        8          1       0      50,506    50,506            50,506   incomplete
+        9          1       0      47,789    47,789            47,789   incomplete
+       10          1       0      42,630    42,630            42,630   incomplete
+       11          1       0      41,839    41,839            41,839   incomplete
+       12          1       0      37,286    37,286            37,286   incomplete
+       13          1       0      36,965    36,965            36,965   incomplete
+       14          1       0      36,110    36,110            36,110   incomplete
+       15          1       0      34,984    34,984            34,984   incomplete
+       16          1       0      34,180    34,180            34,180   incomplete
+       17          1       0      33,495    33,495            33,495   incomplete
+       18          1       0      33,010    33,010            33,010   incomplete
+       19          1       0      32,770    32,770            32,770   incomplete
+       20          1       0      32,702    32,702            32,702   incomplete
+       21          1       0      31,882    31,882            31,882   incomplete
+       22          1       0      31,621    31,621            31,621   incomplete
+       23          1       0      30,661    30,661            30,661   incomplete
+       24          1       0      29,227    29,227            29,227   incomplete
+       25          1       0      29,167    29,167            29,167   incomplete
+       26          1       0      27,725    27,725            27,725   incomplete
+       27         14      13      99,322    16,114            27,625   incomplete
+       28          1       0      27,333    27,333            27,333   incomplete
+       29          1       0      26,887    26,887            26,887   incomplete
+       30          1       0      26,611    26,611            26,611   incomplete
+       31          1       0      26,578    26,578            26,578   incomplete
+       32          1       0      26,527    26,527            26,527   incomplete
+       33          1       0      26,335    26,335            26,335   incomplete
+       34          1       0      26,193    26,193            26,193   incomplete
+       35          1       0      26,008    26,008            26,008   incomplete
+       36          3       2      29,388    25,544            25,544   incomplete
+       37          1       0      25,091    25,091            25,091   incomplete
+       38          1       0      24,684    24,684            24,684   incomplete
+       39          1       0      24,527    24,527            24,527   incomplete
+       40          1       0      24,427    24,427            24,427   incomplete
+       41          1       0      23,788    23,788            23,788   incomplete
+       42          1       0      23,442    23,442            23,442   incomplete
+       43          1       0      22,710    22,710            22,710   incomplete
+       44          1       1      22,244    22,244            22,244     complete
+       45          1       0      22,149    22,149            22,149   incomplete
+       46          1       0      22,111    22,111            22,111   incomplete
+       47          1       0      22,045    22,045            22,045   incomplete
+       48          1       0      21,810    21,810            21,810   incomplete
+       49          1       0      20,896    20,896            20,896   incomplete
+       50          1       0      20,889    20,889            20,889   incomplete
+       51          1       0      20,868    20,868            20,868   incomplete
+       52          1       0      20,742    20,742            20,742   incomplete
+       53          1       0      20,675    20,675            20,675   incomplete
+       54          1       0      20,276    20,276            20,276   incomplete
+       55          1       0      19,859    19,859            19,859   incomplete
+       56          1       0      19,799    19,799            19,799   incomplete
+       57          1       0      19,398    19,398            19,398   incomplete
+       58          1       0      17,559    17,559            17,559   incomplete
+       59          1       0      17,286    17,286            17,286   incomplete
+       60          1       0      17,219    17,219            17,219   incomplete
+       61          1       0      16,806    16,806            16,806   incomplete
+       62          1       0      16,804    16,804            16,804   incomplete
+       63          1       0      16,288    16,288            16,288   incomplete
+       64          1       0      16,210    16,210            16,210   incomplete
+       65          1       0      16,173    16,173            16,173   incomplete
+       66          1       0      15,819    15,819            15,819   incomplete
+       67          1       0      15,805    15,805            15,805   incomplete
+       68          1       0      15,665    15,665            15,665   incomplete
+       69          1       0      15,600    15,600            15,600   incomplete
+       70          1       0      15,582    15,582            15,582   incomplete
+       71          1       0      15,336    15,336            15,336   incomplete
+       72          1       0      15,139    15,139            15,139   incomplete
+       73          1       0      15,031    15,031            15,031   incomplete
+       74          1       0      14,808    14,808            14,808   incomplete
+       75          1       0      14,677    14,677            14,677   incomplete
+       76          1       0      14,593    14,593            14,593   incomplete
+       77          1       0      14,382    14,382            14,382   incomplete
+       78          1       0      14,240    14,240            14,240   incomplete
+       79          1       0      14,178    14,178            14,178   incomplete
+       80          1       0      14,013    14,013            14,013   incomplete
+       81          1       0      13,992    13,992            13,992   incomplete
+       82          1       0      13,972    13,972            13,972   incomplete
+       83          1       0      13,923    13,923            13,923   incomplete
+       84          1       0      13,794    13,794            13,794   incomplete
+       85          1       0      13,472    13,472            13,472   incomplete
+       86          1       0      13,341    13,341            13,341   incomplete
+       87          1       0      13,282    13,282            13,282   incomplete
+       88          1       0      13,211    13,211            13,211   incomplete
+       89          1       0      12,936    12,936            12,936   incomplete
+       90          1       0      12,449    12,449            12,449   incomplete
+       91          1       0      12,369    12,369            12,369   incomplete
+       92          1       0      11,916    11,916            11,916   incomplete
+       93          5       4      28,883     6,627            11,836   incomplete
+       94          1       0      11,834    11,834            11,834   incomplete
+       95          1       0      11,761    11,761            11,761   incomplete
+       96          1       0      11,557    11,557            11,557   incomplete
+       97          1       0      11,439    11,439            11,439   incomplete
+       98          1       0      11,296    11,296            11,296   incomplete
+       99          1       0      11,226    11,226            11,226   incomplete
+      100          1       0      11,000    11,000            11,000   incomplete
+      101          1       0      10,445    10,445            10,445   incomplete
+      102          1       0      10,335    10,335            10,335   incomplete
+      103          1       0      10,142    10,142            10,142   incomplete
+      104          1       0       9,983     9,983             9,983   incomplete
+      105          1       0       9,878     9,878             9,878   incomplete
+      106          1       0       9,870     9,870             9,870   incomplete
+      107          1       0       9,721     9,721             9,721   incomplete
+      108          1       0       9,693     9,693             9,693   incomplete
+      109          1       1       9,613     9,613             9,613     complete
+      110          1       0       9,534     9,534             9,534   incomplete
+      111          1       0       9,111     9,111             9,111   incomplete
+      112          1       0       8,967     8,967             8,967   incomplete
+      113          1       0       8,920     8,920             8,920   incomplete
+      114          1       0       8,875     8,875             8,875   incomplete
+      115          1       0       8,822     8,822             8,822   incomplete
+      116          1       0       8,819     8,819             8,819   incomplete
+      117          1       0       8,623     8,623             8,623   incomplete
+      118          1       0       8,607     8,607             8,607   incomplete
+      119          1       0       8,489     8,489             8,489   incomplete
+      120          1       0       8,335     8,335             8,335   incomplete
+      121          1       0       8,278     8,278             8,278   incomplete
+      122          1       0       8,183     8,183             8,183   incomplete
+      123          1       0       8,171     8,171             8,171   incomplete
+      124          1       0       8,168     8,168             8,168   incomplete
+      125          1       0       8,145     8,145             8,145   incomplete
+      126          1       0       7,987     7,987             7,987   incomplete
+      127          1       0       7,949     7,949             7,949   incomplete
+      128          1       0       7,943     7,943             7,943   incomplete
+      129          1       0       7,890     7,890             7,890   incomplete
+      130          1       0       7,815     7,815             7,815   incomplete
+      131          1       0       7,684     7,684             7,684   incomplete
+      132          1       0       7,661     7,661             7,661   incomplete
+      133          1       0       7,639     7,639             7,639   incomplete
+      134          1       0       7,622     7,622             7,622   incomplete
+      135          1       0       7,547     7,547             7,547   incomplete
+      136          1       0       7,242     7,242             7,242   incomplete
+      137          1       0       7,240     7,240             7,240   incomplete
+      138          1       0       7,084     7,084             7,084   incomplete
+      139          1       0       7,038     7,038             7,038   incomplete
+      140          1       0       6,985     6,985             6,985   incomplete
+      141          1       0       6,938     6,938             6,938   incomplete
+      142          1       0       6,712     6,712             6,712   incomplete
+      143          1       0       6,653     6,653             6,653   incomplete
+      144          1       0       6,634     6,634             6,634   incomplete
+      145          1       0       6,578     6,578             6,578   incomplete
+      146          1       0       6,576     6,576             6,576   incomplete
+      147          1       0       6,560     6,560             6,560   incomplete
+      148          1       0       6,454     6,454             6,454   incomplete
+      149          1       0       6,234     6,234             6,234   incomplete
+      150          1       0       6,140     6,140             6,140   incomplete
+      151          1       0       5,918     5,918             5,918   incomplete
+      152          1       0       5,894     5,894             5,894   incomplete
+      153          1       0       5,850     5,850             5,850   incomplete
+      154          1       0       5,757     5,757             5,757   incomplete
+      155          1       0       5,698     5,698             5,698   incomplete
+      156          1       0       5,651     5,651             5,651   incomplete
+      157          1       0       5,604     5,604             5,604   incomplete
+      158          1       0       5,541     5,541             5,541   incomplete
+      159          1       0       5,399     5,399             5,399   incomplete
+      160          1       0       5,282     5,282             5,282   incomplete
+      161          1       0       5,225     5,225             5,225   incomplete
+      162          1       0       5,196     5,196             5,196   incomplete
+      163          1       0       5,195     5,195             5,195   incomplete
+      164          1       0       5,026     5,026             5,026   incomplete
+      165          1       0       5,009     5,009             5,009   incomplete
+      166          1       0       4,953     4,953             4,953   incomplete
+      167          1       0       4,909     4,909             4,909   incomplete
+      168          1       0       4,886     4,886             4,886   incomplete
+      169          1       0       4,807     4,807             4,807   incomplete
+      170          1       0       4,591     4,591             4,591   incomplete
+      171          1       0       4,568     4,568             4,568   incomplete
+      172          1       0       4,345     4,345             4,345   incomplete
+      173          1       0       4,308     4,308             4,308   incomplete
+      174          1       0       4,288     4,288             4,288   incomplete
+      175          1       0       4,263     4,263             4,263   incomplete
+      176          1       0       4,257     4,257             4,257   incomplete
+      177          1       0       4,178     4,178             4,178   incomplete
+      178          1       0       4,177     4,177             4,177   incomplete
+      179          1       0       3,908     3,908             3,908   incomplete
+      180          1       0       3,877     3,877             3,877   incomplete
+      181          1       0       3,830     3,830             3,830   incomplete
+      182          1       0       3,742     3,742             3,742   incomplete
+      183          1       0       3,671     3,671             3,671   incomplete
+      184          1       0       3,648     3,648             3,648   incomplete
+      185          1       0       3,632     3,632             3,632   incomplete
+      186          1       0       3,537     3,537             3,537   incomplete
+      187          1       0       3,512     3,512             3,512   incomplete
+      188          1       0       3,351     3,351             3,351   incomplete
+      189          1       0       3,342     3,342             3,342   incomplete
+      190          1       0       3,268     3,268             3,268   incomplete
+      191          1       0       3,195     3,195             3,195   incomplete
+      192          1       0       3,150     3,150             3,150   incomplete
+      193          1       0       2,960     2,960             2,960   incomplete
+      194          1       0       2,946     2,946             2,946   incomplete
+      195          1       0       2,900     2,900             2,900   incomplete
+      196          1       0       2,873     2,873             2,873   incomplete
+      197          1       0       2,846     2,846             2,846   incomplete
+      198          1       0       2,721     2,721             2,721   incomplete
+      199          1       0       2,575     2,575             2,575   incomplete
+      200          1       0       2,518     2,518             2,518   incomplete
+      201          1       0       2,499     2,499             2,499   incomplete
+      202          1       0       2,489     2,489             2,489   incomplete
+      203          1       0       2,475     2,475             2,475   incomplete
+      204          1       0       2,474     2,474             2,474   incomplete
+      205          1       0       2,431     2,431             2,431   incomplete
+      206          1       0       2,343     2,343             2,343   incomplete
+      207          1       0       2,304     2,304             2,304   incomplete
+      208          1       0       2,264     2,264             2,264   incomplete
+      209          1       0       2,203     2,203             2,203   incomplete
+      210          1       0       2,197     2,197             2,197   incomplete
+      211          1       0       2,044     2,044             2,044   incomplete
+      212          1       0       2,032     2,032             2,032   incomplete
+      213          1       0       2,000     2,000             2,000   incomplete
+      214          1       0       1,968     1,968             1,968   incomplete
+      215          1       0       1,957     1,957             1,957   incomplete
+      216          1       0       1,908     1,908             1,908   incomplete
+      217          1       0       1,824     1,824             1,824   incomplete
+      218          1       0       1,816     1,816             1,816   incomplete
+      219          1       0       1,800     1,800             1,800   incomplete
+      220          1       0       1,636     1,636             1,636   incomplete
+      221          1       0       1,527     1,527             1,527   incomplete
+      222          1       0       1,477     1,477             1,477   incomplete
+
+
+Rotating completed replicons (2026-12-02 22:43:23)
+--------------------------------------------------
+    Any completed circular contigs (i.e. single contigs which have one link connecting end to start) can have their start position changed without altering the sequence. For consistency, Unicycler now searches for a starting gene (dnaA or repA) in each such contig, and if one is found, the contig is rotated to start with that gene on the forward strand.
+
+Segment   Length   Depth   Starting gene   Position   Strand   Identity   Coverage
+    104   22,244   5.55x   none found                                             
+    233    9,613   1.00x   none found                                             
+
+
+Assembly complete (2026-12-02 22:44:00)
+---------------------------------------
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/assembly.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2182.unicycler/assembly.fasta
+

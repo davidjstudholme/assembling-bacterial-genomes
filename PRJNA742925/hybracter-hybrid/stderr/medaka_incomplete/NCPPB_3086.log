@@ -1,0 +1,123 @@
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[21:03:02 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpxh4mappp.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[21:03:04 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpt_7ek7ue.
+Creating fai index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/incomp_pre_polish/NCPPB_3086.fasta.fai
+Creating mmi index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/incomp_pre_polish/NCPPB_3086.fasta.map-ont.mmi
+[M::mm_idx_gen::0.196*1.02] collected minimizers
+[M::mm_idx_gen::0.266*1.47] sorted minimizers
+[M::main::0.330*1.38] loaded/built the index for 7 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 7
+[M::mm_idx_stat::0.346*1.36] distinct minimizers: 886987 (94.20% are singletons); average occurrences: 1.096; average spacing: 5.351; total length: 5201832
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/incomp_pre_polish/NCPPB_3086.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/incomp_pre_polish/NCPPB_3086.fasta
+[M::main] Real time: 0.355 sec; CPU: 0.480 sec; Peak RSS: 0.051 GB
+[M::main::0.083*1.03] loaded/built the index for 7 target sequence(s)
+[M::mm_mapopt_update::0.103*1.03] mid_occ = 54
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 7
+[M::mm_idx_stat::0.117*1.02] distinct minimizers: 886987 (94.20% are singletons); average occurrences: 1.096; average spacing: 5.351; total length: 5201832
+[M::worker_pipeline::5.147*7.66] mapped 10702 sequences
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 12 -a /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/incomp_pre_polish/NCPPB_3086.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/hybracter-hybrid/processing/qc/NCPPB_3086_filt_trim.fastq.gz
+[M::main] Real time: 5.160 sec; CPU: 39.443 sec; Peak RSS: 1.425 GB
+[bam_sort_core] merging from 0 files and 12 in-memory blocks...
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[21:03:13 - Predict] Processing region(s): contig_1:0-49298 contig_11:0-18007 contig_3:0-64722 contig_4:0-39706 contig_5:0-15284 contig_6:0-21079 contig_9:0-4993736
+[21:03:13 - Predict] Using model: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/data/r1041_e82_400bps_sup_v5.0.0_model_pt.tar.gz.
+[21:03:13 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[21:03:13 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[21:03:13 - MdlStrTGZ] loading weights from /data/djs217/tmp/tmp5z3i9of2/model/weights.pt
+[21:03:13 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmp5z3i9of2.
+[21:03:13 - Predict] Model device: cpu
+[21:03:13 - Predict] Running prediction at full precision
+[21:03:13 - BAMFile] Creating pool of 16 BAM file sets.
+[21:03:13 - Predict] Processing 11 long region(s) with batching.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_1:0-49298.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_11:0-18007.
+[21:03:13 - PWorker] Running inference for 5.2M draft bases.
+[21:03:13 - Feature] Pileup counts do not span requested region, requested contig_11:0-18007, received 1195-2051.
+[21:03:13 - Feature] Processed contig_11:1195.0-2051.0 (median depth 1.0)
+[21:03:13 - Feature] Pileup counts do not span requested region, requested contig_11:0-18007, received 2350-4267.
+[21:03:13 - Feature] Processed contig_11:2350.0-4267.0 (median depth 1.0)
+[21:03:13 - Feature] Pileup counts do not span requested region, requested contig_11:0-18007, received 5717-16340.
+[21:03:13 - Feature] Processed contig_1:0.0-49297.0 (median depth 17.0)
+[21:03:13 - Sampler] Took 0.28s to make features.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_3:0-64722.
+[21:03:13 - Feature] Processed contig_11:5717.0-16340.0 (median depth 2.0)
+[21:03:13 - Sampler] Took 0.31s to make features.
+[21:03:13 - Sampler] Region contig_11:1195.0-2051.0 (868 positions) is smaller than inference chunk length 10000, quarantining.
+[21:03:13 - Sampler] Region contig_11:2350.0-4267.0 (1925 positions) is smaller than inference chunk length 10000, quarantining.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_4:0-39706.
+[21:03:13 - Feature] Processed contig_4:0.0-39705.0 (median depth 5.0)
+[21:03:13 - Sampler] Took 0.33s to make features.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_5:0-15284.
+[21:03:13 - Feature] Processed contig_3:0.0-64721.0 (median depth 12.0)
+[21:03:13 - Sampler] Took 0.40s to make features.
+[21:03:13 - Sampler] Initializing sampler for consensus of region contig_6:0-21079.
+[21:03:14 - Feature] Processed contig_5:0.0-15283.0 (median depth 23.0)
+[21:03:14 - Sampler] Took 0.32s to make features.
+[21:03:14 - Sampler] Initializing sampler for consensus of region contig_9:0-1000000.
+[21:03:14 - Feature] Processed contig_6:0.0-21078.0 (median depth 4.0)
+[21:03:14 - Sampler] Took 0.33s to make features.
+[21:03:14 - Sampler] Initializing sampler for consensus of region contig_9:999000-1999000.
+[21:03:15 - Feature] Processed contig_9:0.0-999999.0 (median depth 10.0)
+[21:03:15 - Sampler] Took 1.60s to make features.
+[21:03:15 - Sampler] Initializing sampler for consensus of region contig_9:1998000-2998000.
+[21:03:15 - Feature] Processed contig_9:999000.0-1998999.0 (median depth 13.0)
+[21:03:15 - Sampler] Took 1.66s to make features.
+[21:03:15 - Sampler] Initializing sampler for consensus of region contig_9:2997000-3997000.
+[21:03:16 - Feature] Processed contig_9:1998000.0-2997999.0 (median depth 14.0)
+[21:03:16 - Sampler] Took 1.14s to make features.
+[21:03:16 - Sampler] Initializing sampler for consensus of region contig_9:3996000-4993736.
+[21:03:17 - Feature] Processed contig_9:2997000.0-3996999.0 (median depth 13.0)
+[21:03:17 - Sampler] Took 1.15s to make features.
+[21:03:18 - Feature] Processed contig_9:3996000.0-4993735.0 (median depth 12.0)
+[21:03:18 - Sampler] Took 1.08s to make features.
+[21:03:26 - PWorker] Batches in cache: 7.
+[21:03:26 - PWorker] 16.2% Done (0.8/5.2 Mbases) in 13.1s
+[21:03:34 - PWorker] Batches in cache: 6.
+[21:03:41 - PWorker] Batches in cache: 5.
+[21:03:41 - PWorker] 47.9% Done (2.5/5.2 Mbases) in 28.3s
+[21:03:48 - PWorker] Batches in cache: 4.
+[21:03:55 - PWorker] Batches in cache: 3.
+[21:03:55 - PWorker] 79.3% Done (4.1/5.2 Mbases) in 42.3s
+[21:04:02 - PWorker] Batches in cache: 2.
+[21:04:05 - PWorker] Processed 7 batches
+[21:04:05 - PWorker] All done, 2 remainder regions.
+[21:04:05 - Predict] Processing 2 short region(s).
+[21:04:05 - Sampler] Initializing sampler for consensus of region contig_11:1195-2052.
+[21:04:05 - Sampler] Initializing sampler for consensus of region contig_11:2350-4268.
+[21:04:05 - PWorker] Running inference for 0.0M draft bases.
+[21:04:05 - Feature] Processed contig_11:1195.0-2051.0 (median depth 1.0)
+[21:04:05 - Sampler] Took 0.26s to make features.
+[21:04:05 - Feature] Processed contig_11:2350.0-4267.0 (median depth 1.0)
+[21:04:05 - Sampler] Took 0.29s to make features.
+[21:04:05 - PWorker] Processed 2 batches
+[21:04:05 - PWorker] All done, 0 remainder regions.
+[21:04:05 - Predict] Finished processing all regions.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[21:04:08 - TrimOlap] contig_11:1195.0-2051.0 and contig_11:2350.0-4267.0 cannot be concatenated as there is no overlap and they do not abut.
+[21:04:08 - TrimOlap] contig_11:2350.0-4267.0 and contig_11:5717.0-15605.0 cannot be concatenated as there is no overlap and they do not abut.

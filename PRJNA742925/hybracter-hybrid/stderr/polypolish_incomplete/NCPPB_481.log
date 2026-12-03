@@ -1,0 +1,90 @@
+
+[1;4;93mStarting Polypolish polish[0m [2m(2026-12-02 21:43:09)[0m
+[2m    Polypolish is a tool for polishing genome assemblies with short reads.
+Unlike other tools in this category, Polypolish uses SAM files where each read
+has been aligned to all possible locations (not just a single best location).
+This allows it to repair errors in repeat regions that other alignment-based
+polishers cannot fix.[0m
+
+Polypolish version: 0.6.1
+
+Input assembly:
+  hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_481/consensus.fasta
+
+Input short-read alignments:
+  hybracter-hybrid/processing/incomplete/bwa_incomplete/NCPPB_481_1.sam
+  hybracter-hybrid/processing/incomplete/bwa_incomplete/NCPPB_481_2.sam
+
+Settings:
+  --fraction_invalid 0.2
+  --fraction_valid 0.5
+  --max_errors 10
+  --min_depth 5
+  --careful
+  not logging debugging information
+
+
+[1;4;93mLoading assembly[0m [2m(2026-12-02 21:43:09)[0m
+contig_8 (21,203 bp)
+contig_6 (1,883 bp)
+contig_3 (4,941,355 bp)
+contig_5 (4,509 bp)
+contig_1 (7,857 bp)
+
+
+[1;4;93mLoading alignments[0m [2m(2026-12-02 21:43:09)[0m
+hybracter-hybrid/processing/incomplete/bwa_incomplete/NCPPB_481_1.sam: 3,161,755 alignments from 2,214,136 reads
+hybracter-hybrid/processing/incomplete/bwa_incomplete/NCPPB_481_2.sam: 3,259,128 alignments from 2,213,223 reads
+
+Filtering for high-quality end-to-end alignments from reads with only one alignment:
+  2,826,842 alignments kept
+  3,594,041 alignments discarded
+
+
+[1;4;93mPolishing assembly sequences[0m [2m(2026-12-02 21:43:29)[0m
+[2m    For each position in the assembly, Polypolish determines the read depth
+at that position and collects all aligned bases. It then polishes the assembly
+by looking for positions where the pileup unambiguously supports a different
+sequence than the assembly.[0m
+
+Polishing contig_8 (21,203 bp):
+  mean read depth: 296.1x
+  1,405 bp have a depth of zero (93.3736% coverage)
+  0 positions changed (0.0000% of total positions)
+  estimated pre-polishing sequence accuracy: 100.0000% (Q∞)
+
+Polishing contig_6 (1,883 bp):
+  mean read depth: 88.0x
+  71 bp have a depth of zero (96.2294% coverage)
+  2 positions changed (0.1062% of total positions)
+  estimated pre-polishing sequence accuracy: 99.8938% (Q29.74)
+
+Polishing contig_3 (4,941,355 bp):
+  mean read depth: 127.2x
+  72,289 bp have a depth of zero (98.5371% coverage)
+  46 positions changed (0.0009% of total positions)
+  estimated pre-polishing sequence accuracy: 99.9991% (Q50.31)
+
+Polishing contig_5 (4,509 bp):
+  mean read depth: 135.2x
+  10 bp have a depth of zero (99.7782% coverage)
+  0 positions changed (0.0000% of total positions)
+  estimated pre-polishing sequence accuracy: 100.0000% (Q∞)
+
+Polishing contig_1 (7,857 bp):
+  mean read depth: 110.2x
+  12 bp have a depth of zero (99.8473% coverage)
+  23 positions changed (0.2927% of total positions)
+  estimated pre-polishing sequence accuracy: 99.7073% (Q25.34)
+
+
+[1;4;93mFinished![0m [2m(2026-12-02 21:43:29)[0m
+Polished sequence (to stdout):
+  contig_8_polypolish (21,203 bp)
+  contig_6_polypolish (1,881 bp)
+  contig_3_polypolish (4,941,358 bp)
+  contig_5_polypolish (4,509 bp)
+  contig_1_polypolish (7,860 bp)
+
+Time to run: 0:00:20.480013
+

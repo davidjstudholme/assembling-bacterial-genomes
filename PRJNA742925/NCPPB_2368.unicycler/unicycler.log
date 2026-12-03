@@ -1,0 +1,162 @@
+
+Starting Unicycler (2026-12-02 23:50:38)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided only short reads, Unicycler will essentially function as a SPAdes-optimiser. It will try many k-mer sizes, choose the best based on contig length and graph connectivity, and scaffold the graph using SPAdes repeat resolution.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/miniconda3/envs/unicycler_env/bin/unicycler -1 SRR29694607_1_val_1.fq.gz -2 SRR29694607_2_val_2.fq.gz -o NCPPB_2368.unicycler
+
+Unicycler version: v0.5.1
+Using 8 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler
+
+Dependencies:
+  Program       Version   Status  
+  spades.py     4.0.0     good    
+  racon                   not used
+  makeblastdb   2.16.0+   good    
+  tblastn       2.16.0+   good    
+
+
+Choosing k-mer range for assembly (2026-12-02 23:51:05)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 249
+K-mer range: 27, 53, 71, 87, 99, 111, 119, 127
+
+
+SPAdes assemblies (2026-12-02 23:51:21)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27 --threads 8 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/SRR29694607_1_val_1.fq.gz -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/SRR29694607_2_val_2.fq.gz -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53 --threads 8 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71 --threads 8 --gfa11 --restart-from k53 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71,87 --threads 8 --gfa11 --restart-from k71 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71,87,99 --threads 8 --gfa11 --restart-from k87 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71,87,99,111 --threads 8 --gfa11 --restart-from k99 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71,87,99,111,119 --threads 8 --gfa11 --restart-from k111 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly -k 27,53,71,87,99,111,119,127 --threads 8 --gfa11 --restart-from k119 -m 1024
+
+K-mer   Contigs   Dead ends   Score      
+   27                         too complex
+   53       426           2      5.87e-04
+   71       295           2      8.47e-04
+   87       246           2      1.02e-03
+   99       210           2      1.19e-03
+  111       184           1      1.81e-03 <-best
+  119       165           2      1.52e-03
+  127       144           2      1.74e-03
+
+Read depth filter: removed 102 contigs totalling 40883 bp
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/spades_assembly/
+
+
+Determining graph multiplicity (2026-12-03 00:58:22)
+----------------------------------------------------
+    Multiplicity is the number of times a sequence occurs in the underlying sequence. Single-copy contigs (those with a multiplicity of one, occurring only once in the underlying sequence) are particularly useful.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/002_depth_filter.gfa
+
+
+Cleaning graph (2026-12-03 00:58:22)
+------------------------------------
+    Unicycler now performs various cleaning procedures on the graph to remove overlaps and simplify the graph structure. The end result is a graph ready for bridging.
+
+Graph overlaps removed
+
+Removed zero-length segments:
+    113, 114, 123, 127, 130, 131, 135, 143, 145, 149, 150, 159, 163, 164, 165, 169, 171, 172, 178, 183
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/003_overlaps_removed.gfa
+
+    Unicycler now selects a set of anchor contigs from the single-copy contigs. These are the contigs which will be connected via bridges to form the final assembly.
+
+30 anchor segments (4,150,436 bp) out of 164 total segments (5,109,716 bp)
+
+
+Creating SPAdes contig bridges (2026-12-03 00:58:22)
+----------------------------------------------------
+    SPAdes uses paired-end information to perform repeat resolution (RR) and produce contigs from the assembly graph. SPAdes saves the graph paths corresponding to these contigs in the contigs.paths file. When one of these paths contains two or more anchor contigs, Unicycler can create a bridge from the path.
+
+                                                                                                Bridge
+Start                                       Path                                       End     quality
+    3   71 -> -159 -> 65 -> 158 -> -85 -> -122 -> -81 -> 7 -> -11 -> -98 -> 88 -> 72   21          1.0
+    5                                       -59                                        28         36.8
+    8                                -70 -> -50 -> -70                                 -22        12.7
+    9                               -106 -> -42 -> -106                                -13         9.9
+   12                 -102 -> 113 -> -105 -> 44 -> -102 -> 115 -> -105                 2           4.7
+   14                 -104 -> -63 -> 107 -> -68 -> 110 -> -83 -> -108                  22         21.7
+   16                                        46                                        27         22.4
+   17                   103 -> 154 -> 109 -> 54 -> 103 -> 157 -> 109                   4           8.4
+   19                  108 -> -82 -> -110 -> 66 -> -107 -> -64 -> 104                  9          21.4
+   21                                       -46                                        -27        20.9
+   24                              84 -> 132 -> 143 -> 79                              -35        46.1
+   29                                     45 -> 45                                     19          9.8
+
+
+Creating loop unrolling bridges (2026-12-03 00:58:22)
+-----------------------------------------------------
+    When a SPAdes contig path connects an anchor contig with the middle contig of a simple loop, Unicycler concludes that the sequences are contiguous (i.e. the loop is not a separate piece of DNA). It then uses the read depth of the middle and repeat contigs to guess the number of times to traverse the loop and makes a bridge.
+
+                                  Loop count   Loop count    Loop    Bridge
+Start   Repeat   Middle     End    by repeat    by middle   count   quality
+   22       70       50      -8         1.80         1.08       1      31.5
+   13      106       42      -9         1.01         0.91       1      42.7
+
+
+Applying bridges (2026-12-03 00:58:22)
+--------------------------------------
+    Unicycler now applies to the graph in decreasing order of quality. This ensures that when multiple, contradictory bridges exist, the most supported option is used.
+
+Bridge type   Start -> end   Path                                  Quality
+SPAdes          24 -> -35    84, 132, 143, 79                       46.136
+SPAdes           5 -> 28     -59                                    36.779
+SPAdes          16 -> 27     46                                     22.370
+SPAdes          14 -> 22     -104, -63, 107, -68, 110, -83, -108    21.714
+SPAdes          19 -> 9      108, -82, -110, 66, -107, -64, 104     21.437
+SPAdes          21 -> -27    -46                                    20.881
+SPAdes           8 -> -22    -70, -50, -70                          12.687
+loop            13 -> -9     106, 42, 106                           42.655
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/004_bridges_applied.gfa
+
+
+Bridged assembly graph (2026-12-03 00:58:22)
+--------------------------------------------
+    The assembly is now mostly finished and no more structural changes will be made. Ideally the assembly graph should now have one contig per replicon and no erroneous contigs (i.e. a complete assembly). If there are more contigs, then the assembly is not complete.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/005_final_clean.gfa
+
+Component   Segments   Links   Length      N50       Longest segment   Status    
+    total        137     186   4,970,651   391,445           747,905             
+        1        135     184   4,931,503   391,445           747,905   incomplete
+        2          1       1      38,001    38,001            38,001     complete
+        3          1       1       1,147     1,147             1,147     complete
+
+
+Rotating completed replicons (2026-12-03 00:58:22)
+--------------------------------------------------
+    Any completed circular contigs (i.e. single contigs which have one link connecting end to start) can have their start position changed without altering the sequence. For consistency, Unicycler now searches for a starting gene (dnaA or repA) in each such contig, and if one is found, the contig is rotated to start with that gene on the forward strand.
+
+Segment   Length   Depth    Starting gene   Position   Strand   Identity   Coverage
+     18   38,001    3.58x   none found                                             
+     36    1,147   24.23x   none found                                             
+
+
+Assembly complete (2026-12-03 00:58:50)
+---------------------------------------
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/assembly.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/NCPPB_2368.unicycler/assembly.fasta
+

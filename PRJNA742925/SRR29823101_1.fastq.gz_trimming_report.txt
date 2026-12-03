@@ -1,0 +1,202 @@
+
+SUMMARISING RUN PARAMETERS
+==========================
+Input filename: SRR29823101_1.fastq.gz
+Trimming mode: paired-end
+Trim Galore version: 0.6.10
+Cutadapt version: 4.4
+Number of cores used for trimming: 1
+Quality Phred score cutoff: 30
+Quality encoding type selected: ASCII+33
+Using Illumina adapter for trimming (count: 3526). Second best hit was smallRNA (count: 7)
+Adapter sequence: 'AGATCGGAAGAGC' (Illumina TruSeq, Sanger iPCR; auto-detected)
+Maximum trimming error rate: 0.1 (default)
+Minimum required adapter overlap (stringency): 1 bp
+Minimum required sequence length for both reads before a sequence pair gets removed: 20 bp
+Output file will be GZIP compressed
+
+
+This is cutadapt 4.4 with Python 3.12.3
+Command line parameters: -j 1 -e 0.1 -q 30 -O 1 -a AGATCGGAAGAGC SRR29823101_1.fastq.gz
+Processing single-end reads on 1 core ...
+Finished in 47.374 s (39.064 µs/read; 1.54 M reads/minute).
+
+=== Summary ===
+
+Total reads processed:               1,212,706
+Reads with adapters:                   250,319 (20.6%)
+Reads written (passing filters):     1,212,706 (100.0%)
+
+Total basepairs processed:   183,118,606 bp
+Quality-trimmed:               2,935,066 bp (1.6%)
+Total written (filtered):    179,558,278 bp (98.1%)
+
+=== Adapter 1 ===
+
+Sequence: AGATCGGAAGAGC; Type: regular 3'; Length: 13; Trimmed: 250319 times
+
+Minimum overlap: 1
+No. of allowed errors:
+1-9 bp: 0; 10-13 bp: 1
+
+Bases preceding removed adapters:
+  A: 18.3%
+  C: 44.0%
+  G: 29.3%
+  T: 8.4%
+  none/other: 0.0%
+
+Overview of removed sequences
+length	count	expect	max.err	error counts
+1	171104	303176.5	0	171104
+2	61845	75794.1	0	61845
+3	7804	18948.5	0	7804
+4	2459	4737.1	0	2459
+5	1537	1184.3	0	1537
+6	788	296.1	0	788
+7	223	74.0	0	223
+8	67	18.5	0	67
+9	61	4.6	0	40 21
+10	80	1.2	1	43 37
+11	54	0.3	1	33 21
+12	41	0.1	1	33 8
+13	46	0.0	1	36 10
+14	50	0.0	1	42 8
+15	68	0.0	1	58 10
+16	47	0.0	1	40 7
+17	56	0.0	1	42 14
+18	77	0.0	1	62 15
+19	28	0.0	1	22 6
+20	48	0.0	1	37 11
+21	42	0.0	1	30 12
+22	50	0.0	1	36 14
+23	63	0.0	1	50 13
+24	47	0.0	1	41 6
+25	57	0.0	1	46 11
+26	46	0.0	1	36 10
+27	78	0.0	1	60 18
+28	41	0.0	1	33 8
+29	37	0.0	1	29 8
+30	66	0.0	1	45 21
+31	28	0.0	1	22 6
+32	58	0.0	1	46 12
+33	47	0.0	1	36 11
+34	61	0.0	1	49 12
+35	68	0.0	1	54 14
+36	50	0.0	1	40 10
+37	64	0.0	1	57 7
+38	21	0.0	1	18 3
+39	37	0.0	1	31 6
+40	26	0.0	1	24 2
+41	66	0.0	1	59 7
+42	73	0.0	1	63 10
+43	47	0.0	1	42 5
+44	35	0.0	1	28 7
+45	81	0.0	1	71 10
+46	8	0.0	1	7 1
+47	22	0.0	1	19 3
+48	37	0.0	1	32 5
+49	22	0.0	1	20 2
+50	13	0.0	1	12 1
+51	31	0.0	1	23 8
+52	36	0.0	1	26 10
+53	27	0.0	1	22 5
+54	31	0.0	1	25 6
+55	47	0.0	1	36 11
+56	19	0.0	1	16 3
+57	22	0.0	1	19 3
+58	26	0.0	1	21 5
+59	18	0.0	1	16 2
+60	10	0.0	1	8 2
+61	14	0.0	1	11 3
+62	37	0.0	1	31 6
+63	16	0.0	1	13 3
+64	16	0.0	1	14 2
+65	14	0.0	1	12 2
+66	38	0.0	1	32 6
+67	12	0.0	1	11 1
+68	17	0.0	1	14 3
+69	10	0.0	1	7 3
+70	7	0.0	1	6 1
+71	10	0.0	1	6 4
+72	11	0.0	1	5 6
+73	18	0.0	1	16 2
+74	31	0.0	1	21 10
+75	34	0.0	1	29 5
+76	22	0.0	1	14 8
+77	43	0.0	1	34 9
+78	37	0.0	1	29 8
+79	35	0.0	1	24 11
+80	39	0.0	1	25 14
+81	45	0.0	1	33 12
+82	39	0.0	1	24 15
+83	38	0.0	1	33 5
+84	40	0.0	1	31 9
+85	31	0.0	1	22 9
+86	53	0.0	1	39 14
+87	44	0.0	1	37 7
+88	46	0.0	1	30 16
+89	37	0.0	1	31 6
+90	44	0.0	1	34 10
+91	57	0.0	1	41 16
+92	30	0.0	1	22 8
+93	45	0.0	1	34 11
+94	32	0.0	1	25 7
+95	35	0.0	1	25 10
+96	29	0.0	1	26 3
+97	32	0.0	1	23 9
+98	35	0.0	1	28 7
+99	42	0.0	1	30 12
+100	45	0.0	1	38 7
+101	33	0.0	1	29 4
+102	35	0.0	1	22 13
+103	32	0.0	1	21 11
+104	35	0.0	1	25 10
+105	42	0.0	1	35 7
+106	37	0.0	1	30 7
+107	30	0.0	1	24 6
+108	34	0.0	1	31 3
+109	44	0.0	1	31 13
+110	35	0.0	1	27 8
+111	26	0.0	1	22 4
+112	31	0.0	1	22 9
+113	27	0.0	1	20 7
+114	45	0.0	1	35 10
+115	24	0.0	1	16 8
+116	34	0.0	1	28 6
+117	26	0.0	1	18 8
+118	21	0.0	1	18 3
+119	26	0.0	1	21 5
+120	25	0.0	1	18 7
+121	23	0.0	1	18 5
+122	25	0.0	1	18 7
+123	21	0.0	1	19 2
+124	23	0.0	1	15 8
+125	18	0.0	1	14 4
+126	16	0.0	1	13 3
+127	20	0.0	1	12 8
+128	25	0.0	1	19 6
+129	15	0.0	1	11 4
+130	14	0.0	1	12 2
+131	14	0.0	1	12 2
+132	2	0.0	1	1 1
+133	17	0.0	1	9 8
+134	7	0.0	1	5 2
+135	3	0.0	1	3
+136	4	0.0	1	3 1
+137	4	0.0	1	4
+138	7	0.0	1	6 1
+139	6	0.0	1	4 2
+140	1	0.0	1	1
+141	3	0.0	1	1 2
+144	1	0.0	1	0 1
+145	2	0.0	1	0 2
+147	1	0.0	1	0 1
+148	1	0.0	1	0 1
+150	1	0.0	1	0 1
+151	2	0.0	1	0 2
+
+RUN STATISTICS FOR INPUT FILE: SRR29823101_1.fastq.gz
+=============================================
+1212706 sequences processed in total
+
