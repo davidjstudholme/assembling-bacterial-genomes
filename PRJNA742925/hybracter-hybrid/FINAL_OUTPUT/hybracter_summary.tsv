@@ -1,8 +1,8 @@
 Sample	Complete	Total_assembly_length	Number_of_contigs	Most_accurate_polishing_round	Longest_contig_length	Longest_contig_coverage	Number_circular_plasmids
-NCPPB_2368	False	5103372	26	pypolca	900105	7	Unknown
-NCPPB_3086	False	5200770	7	pypolca	4992713	13	Unknown
-NCPPB_577	False	5023994	11	pypolca	4949419	86	Unknown
-NCPPB_885	False	5082835	12	pypolca	4961357	80	Unknown
-NCPPB_840	False	5068489	3	pypolca	4961386	46	Unknown
-NCPPB_481	False	4976811	5	pypolca	4941358	19	Unknown
-NCPPB_2228	False	5037597	4	pypolca	4950254	17	Unknown
+NCPPB_3086	True	5209496	29	pypolca	4991678	13	2
+NCPPB_577	True	5005003	2	pypolca	4949414	86	1
+NCPPB_885	True	5065347	5	pypolca	4961357	76	1
+NCPPB_840	True	5068492	3	pypolca	4961387	45	2
+NCPPB_481	True	4972896	4	pypolca	4941137	19	1
+NCPPB_2228	True	5033642	3	pypolca	4950232	17	2
+NCPPB_2368	False	5102197	26	pypolca	900062	7	Unknown

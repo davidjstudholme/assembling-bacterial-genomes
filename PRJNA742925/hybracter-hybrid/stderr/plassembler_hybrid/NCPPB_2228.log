@@ -1,0 +1,111 @@
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/lib/python3.12/site-packages/click/core.py:1223: UserWarning: The parameter --flye_directory is used more than once. Remove its duplicate as parameters should be unique.
+  parser = self.make_parser(ctx)
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/lib/python3.12/site-packages/click/core.py:1216: UserWarning: The parameter --flye_directory is used more than once. Remove its duplicate as parameters should be unique.
+  self.parse_args(ctx, args)
+2026-12-03 17:01:35.033 | INFO     | plassembler:begin_plassembler:101 - You are using Plassembler version 1.8.2
+
+2026-12-03 17:01:35.033 | INFO     | plassembler:begin_plassembler:102 - Repository homepage is https://github.com/gbouras13/plassembler
+2026-12-03 17:01:35.033 | INFO     | plassembler:begin_plassembler:103 - Written by George Bouras: george.bouras@adelaide.edu.au
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:412 - Database directory is /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:413 - Longreads file is hybracter-hybrid/processing/qc/NCPPB_2228_filt_trim.fastq.gz
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:414 - R1 fasta file is hybracter-hybrid/processing/qc/fastp/NCPPB_2228_1.fastq.gz
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:415 - R2 fasta file is hybracter-hybrid/processing/qc/fastp/NCPPB_2228_2.fastq.gz
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:416 - Chromosome length threshold is 4800000
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:417 - Output directory is hybracter-hybrid/processing/plassembler/NCPPB_2228
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:418 - Min long read length is 500
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:419 - Min long read quality is 9
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:420 - Thread count is 12
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:421 - --force is True
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:422 - --skip_qc is True
+2026-12-03 17:01:35.033 | INFO     | plassembler:run:423 - --raw_flag is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:424 - --pacbio_model is nothing
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:425 - --keep_fastqs is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:426 - --keep_chromosome is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:427 - --flye_directory is hybracter-hybrid/processing/assemblies/NCPPB_2228
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:428 - --flye_assembly is nothing
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:429 - --flye_info is nothing
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:430 - --no_chromosome is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:431 - --use_raven is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:432 - --depth_filter is 0.25
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:433 - --unicycler_options is None
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:434 - --spades_options is None
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:435 - --skip_mash is False
+2026-12-03 17:01:35.034 | INFO     | plassembler:run:439 - Checking dependencies
+2026-12-03 17:01:35.132 | INFO     | plassembler.utils.input_commands:check_dependencies:199 - Flye version found is v2.9.6-b1802.
+2026-12-03 17:01:35.132 | INFO     | plassembler.utils.input_commands:check_dependencies:209 - Flye version is ok.
+2026-12-03 17:01:35.138 | INFO     | plassembler.utils.input_commands:check_dependencies:218 - Raven v1.8.3 found.
+2026-12-03 17:01:35.139 | INFO     | plassembler.utils.input_commands:check_dependencies:220 - Raven version is ok.
+2026-12-03 17:01:35.240 | INFO     | plassembler.utils.input_commands:check_dependencies:242 - Unicycler version found is v0.5.1.
+2026-12-03 17:01:35.240 | INFO     | plassembler.utils.input_commands:check_dependencies:255 - Unicycler version is ok.
+2026-12-03 17:01:35.352 | INFO     | plassembler.utils.input_commands:check_dependencies:265 - SPAdes v4.2.0 found.
+2026-12-03 17:01:35.361 | INFO     | plassembler.utils.input_commands:check_dependencies:278 - Samtools v1.23 found.
+2026-12-03 17:01:35.365 | INFO     | plassembler.utils.input_commands:check_dependencies:289 - minimap2 v2.30-r1287 found.
+2026-12-03 17:01:35.372 | INFO     | plassembler.utils.input_commands:check_dependencies:300 - fastp v1.1.0 found.
+2026-12-03 17:01:35.377 | INFO     | plassembler.utils.input_commands:check_dependencies:311 - chopper v0.11.0 found.
+2026-12-03 17:01:35.398 | INFO     | plassembler.utils.input_commands:check_dependencies:326 - mash v2.3 found.
+2026-12-03 17:01:35.522 | INFO     | plassembler.utils.input_commands:check_dependencies:337 - canu v2.2 found.
+2026-12-03 17:01:36.239 | INFO     | plassembler.utils.input_commands:check_dependencies:348 - dnaapler v1.3.0 found.
+2026-12-03 17:01:36.366 | INFO     | plassembler.utils.input_commands:check_dependencies:365 - BLAST version found is v2.17.0.
+2026-12-03 17:01:36.366 | INFO     | plassembler.utils.input_commands:check_dependencies:371 - All dependencies found.
+2026-12-03 17:01:36.366 | INFO     | plassembler:run:448 - Checking database installation.
+2026-12-03 17:01:36.367 | INFO     | plassembler.utils.db:check_db_installation:53 - PLSDB Database mash sketch at /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases/plsdb_2023_11_03_v2.msh exists.
+2026-12-03 17:01:36.367 | INFO     | plassembler.utils.db:check_db_installation:54 - PLSDB Database tsv metadata file at /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases/plsdb_2023_11_03_v2.tsv exists.
+2026-12-03 17:01:36.367 | INFO     | plassembler.utils.db:check_db_installation:55 - PLSDB Database at /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases has already been downloaded
+2026-12-03 17:01:36.367 | INFO     | plassembler:run:456 - Database successfully checked.
+2026-12-03 17:01:36.367 | INFO     | plassembler:run:459 - Checking input fastqs.
+2026-12-03 17:01:36.369 | INFO     | plassembler.utils.input_commands:validate_fastq:24 - FASTQ hybracter-hybrid/processing/qc/NCPPB_2228_filt_trim.fastq.gz checked
+2026-12-03 17:01:36.370 | INFO     | plassembler.utils.input_commands:validate_fastq:24 - FASTQ hybracter-hybrid/processing/qc/fastp/NCPPB_2228_1.fastq.gz checked
+2026-12-03 17:01:36.370 | INFO     | plassembler.utils.input_commands:validate_fastq:24 - FASTQ hybracter-hybrid/processing/qc/fastp/NCPPB_2228_2.fastq.gz checked
+2026-12-03 17:01:36.371 | INFO     | plassembler:run:467 - FASTQ file hybracter-hybrid/processing/qc/NCPPB_2228_filt_trim.fastq.gz compression is True
+2026-12-03 17:01:36.371 | INFO     | plassembler:run:468 - FASTQ file hybracter-hybrid/processing/qc/fastp/NCPPB_2228_1.fastq.gz compression is True
+2026-12-03 17:01:36.371 | INFO     | plassembler:run:469 - FASTQ file hybracter-hybrid/processing/qc/fastp/NCPPB_2228_2.fastq.gz compression is True
+2026-12-03 17:01:36.457 | INFO     | plassembler:run:518 - You have specified a hybracter-hybrid/processing/assemblies/NCPPB_2228 with an existing flye assembly.
+2026-12-03 17:01:36.457 | INFO     | plassembler:run:521 - Copying files.
+2026-12-03 17:01:36.463 | INFO     | plassembler:run:562 - Counting Contigs.
+2026-12-03 17:01:36.498 | INFO     | plassembler.utils.plass_class:get_contig_count:87 - Assembled 4 contigs.
+2026-12-03 17:01:36.499 | INFO     | plassembler:run:773 - More than one contig was assembled with Flye.
+2026-12-03 17:01:36.499 | INFO     | plassembler:run:774 - Extracting Chromosome.
+2026-12-03 17:01:36.572 | INFO     | plassembler:run:809 - Chromosome Identified. Plassembler will now use long and short reads to assemble plasmids accurately.
+2026-12-03 17:01:36.572 | INFO     | plassembler:run:811 - Mapping long reads.
+2026-12-03 17:01:36.573 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/flye_renamed.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/chopper_long_reads.fastq.gz ...
+2026-12-03 17:01:42.934 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/flye_renamed.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/chopper_long_reads.fastq.gz
+2026-12-03 17:01:42.934 | INFO     | plassembler:run:820 - Skipping short read trimming as --skip_qc is True
+2026-12-03 17:01:55.847 | INFO     | plassembler:run:830 - Mapping short reads.
+2026-12-03 17:01:55.848 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/flye_renamed.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R2.fastq ...
+2026-12-03 17:02:19.003 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/flye_renamed.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R2.fastq
+2026-12-03 17:02:19.004 | INFO     | plassembler:run:837 - Processing Sam/Bam Files and extracting Fastqs.
+2026-12-03 17:02:19.217 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running samtools view -h -@ 12 -b hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.sam ...
+2026-12-03 17:02:37.209 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running samtools view -h -@ 12 -b hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.sam
+2026-12-03 17:02:37.213 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running samtools view -b -h -@ 12 -L hybracter-hybrid/processing/plassembler/NCPPB_2228/non_chromosome.bed hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam ...
+2026-12-03 17:02:39.516 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running samtools view -b -h -@ 12 -L hybracter-hybrid/processing/plassembler/NCPPB_2228/non_chromosome.bed hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam
+2026-12-03 17:02:39.518 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running samtools view -b -h -f 4 -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam ...
+2026-12-03 17:02:40.448 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running samtools view -b -h -f 4 -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam
+2026-12-03 17:02:40.450 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running samtools view -b -h -@ 12 -L hybracter-hybrid/processing/plassembler/NCPPB_2228/chromosome.bed hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam ...
+2026-12-03 17:02:52.935 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running samtools view -b -h -@ 12 -L hybracter-hybrid/processing/plassembler/NCPPB_2228/chromosome.bed hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read.bam
+2026-12-03 17:02:52.937 | INFO     | plassembler.utils.external_tools:run:58 - Started running samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_bam_file.bam -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_R2.fastq -0 /dev/null -s /dev/null -n ...
+2026-12-03 17:02:53.142 | INFO     | plassembler.utils.external_tools:run:60 - Done running samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_bam_file.bam -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/unmapped_R2.fastq -0 /dev/null -s /dev/null -n
+2026-12-03 17:02:53.144 | INFO     | plassembler.utils.external_tools:run:58 - Started running samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/non_chromosome.bam -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/mapped_non_chromosome_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/mapped_non_chromosome_R2.fastq -0 /dev/null -s /dev/null -n ...
+2026-12-03 17:02:53.976 | INFO     | plassembler.utils.external_tools:run:60 - Done running samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/non_chromosome.bam -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/mapped_non_chromosome_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/mapped_non_chromosome_R2.fastq -0 /dev/null -s /dev/null -n
+2026-12-03 17:02:59.062 | INFO     | plassembler:run:854 - Running Unicycler.
+2026-12-03 17:02:59.063 | INFO     | plassembler.utils.external_tools:run:58 - Started running unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_2228/unicycler_output ...
+2026-12-03 17:08:57.053 | INFO     | plassembler.utils.external_tools:run:60 - Done running unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2228/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_2228/unicycler_output
+2026-12-03 17:08:57.054 | INFO     | plassembler:run:879 - Unicycler identified plasmids. Calculating Plasmid Copy Numbers.
+2026-12-03 17:08:57.117 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/chopper_long_reads.fastq.gz ...
+2026-12-03 17:09:02.844 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/chopper_long_reads.fastq.gz
+2026-12-03 17:09:02.846 | INFO     | plassembler.utils.external_tools:run:58 - Started running samtools sort -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_long.sam -o hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_sorted_long.bam ...
+2026-12-03 17:09:04.152 | INFO     | plassembler.utils.external_tools:run:60 - Done running samtools sort -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_long.sam -o hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_sorted_long.bam
+2026-12-03 17:09:04.154 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R2.fastq ...
+2026-12-03 17:09:27.085 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2228/trimmed_R2.fastq
+2026-12-03 17:09:27.087 | INFO     | plassembler.utils.external_tools:run:58 - Started running samtools sort -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_short.sam -o hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_sorted_short.bam ...
+2026-12-03 17:09:45.994 | INFO     | plassembler.utils.external_tools:run:60 - Done running samtools sort -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_short.sam -o hybracter-hybrid/processing/plassembler/NCPPB_2228/combined_sorted_short.bam
+2026-12-03 17:10:00.051 | INFO     | plassembler:run:887 - Calculating mash distances to PLSDB.
+2026-12-03 17:10:00.051 | INFO     | plassembler:run:895 - Calculating mash distances to PLSDB.
+2026-12-03 17:10:00.052 | INFO     | plassembler.utils.external_tools:run:58 - Started running mash sketch hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmids.fasta -i ...
+2026-12-03 17:10:00.087 | INFO     | plassembler.utils.external_tools:run:60 - Done running mash sketch hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmids.fasta -i
+2026-12-03 17:10:00.088 | INFO     | plassembler.utils.external_tools:run_to_stdout:67 - Started running mash dist hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmids.fasta.msh /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases/plsdb_2023_11_03_v2.msh -v 0.1 -d 0.1 -i ...
+2026-12-03 17:10:02.331 | INFO     | plassembler.utils.external_tools:run_to_stdout:69 - Done running mash dist hybracter-hybrid/processing/plassembler/NCPPB_2228/plasmids.fasta.msh /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/../databases/plsdb_2023_11_03_v2.msh -v 0.1 -d 0.1 -i
+2026-12-03 17:10:02.981 | INFO     | plassembler.utils.plass_class:combine_depth_mash_tsvs:754 - Filtering contigs below depth filter: 0.25.
+2026-12-03 17:10:02.981 | INFO     | plassembler.utils.plass_class:combine_depth_mash_tsvs:756 - All plasmids whose short and long read copy numbers are both below 0.25 will be removed.
+2026-12-03 17:10:02.981 | INFO     | plassembler.utils.plass_class:combine_depth_mash_tsvs:772 - No plasmids were filtered due to low depth.
+2026-12-03 17:10:04.148 | INFO     | plassembler:end_plassembler:118 - Plassembler has finished
+2026-12-03 17:10:04.148 | INFO     | plassembler:end_plassembler:119 - Elapsed time: 509.12 seconds

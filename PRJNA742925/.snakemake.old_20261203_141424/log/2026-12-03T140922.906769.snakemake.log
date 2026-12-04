@@ -1,0 +1,319 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: bio-xanthomonas
+Building DAG of jobs...
+Updating checkpoint dependencies.
+Using shell: /usr/bin/bash
+Provided cores: 12
+Rules claiming more threads will be scaled down.
+Job stats:
+job                                                   count
+--------------------------------------------------  -------
+add_sample_plassembler                                    1
+aggr_ale_flag                                             1
+aggr_assemble                                             1
+aggr_combine_plassembler_info                             1
+aggr_final_flag                                           1
+aggr_long_qc                                              1
+aggr_long_read_polish_flag                                1
+aggr_lrge                                                 1
+aggr_plassembler_flag                                     1
+aggr_polca_flag                                           1
+aggr_seqkit_long                                          1
+aggr_short_read_polish_flag                               1
+aggregate_ale_input_files                                 7
+aggregate_finalised_assemblies_rule                       7
+aggregate_long_read_polish_input_rule                     7
+aggregate_plassembler_input_rule                          2
+aggregate_polca_polish_input                              7
+aggregate_short_read_polish_input                         7
+all                                                       1
+assemble                                                  1
+assess_chrom_pre_polish                                   1
+assess_medaka_incomplete                                  1
+assess_medaka_rd_1                                        1
+assess_medaka_rd_2                                        5
+assess_polca_incomplete                                   1
+assess_polypolish                                         5
+assess_polypolish_incomplete                              1
+assess_pypolca                                            5
+bwa_index                                                 5
+bwa_index_incomplete                                      1
+bwa_mem                                                   5
+bwa_mem_incomplete                                        1
+check_completeness                                        1
+combine_plassembler_info                                  1
+compare_assemblies_medaka_round_1                         5
+compare_assemblies_medaka_round_2                         5
+compare_assemblies_polypolish_vs_medaka_round_2           5
+compare_assemblies_pypolca_vs_polypolish                  5
+concatenate_chrom_plassembler                             1
+concatenate_intermediate_dnaapler_with_plassembler        5
+create_final_summary                                      1
+dnaapler                                                  5
+dnaapler_pre_chrom                                        3
+estimate_lr_coverage                                      1
+filtlong                                                  1
+lrge                                                      1
+medaka_incomplete                                         1
+medaka_round_1                                            1
+medaka_round_1_extract_intermediate_assembly              1
+medaka_round_2                                            5
+medaka_round_2_extract_intermediate_assembly              5
+polypolish                                                5
+polypolish_extract_intermediate_assembly                  5
+polypolish_incomplete                                     1
+porechop_abi                                              1
+pypolca                                                   5
+pypolca_extract_intermediate_assembly                     5
+pypolca_incomplete                                        1
+run_seqkit_long                                           1
+select_best_chromosome_assembly_complete                  5
+select_best_chromosome_assembly_incomplete                1
+total                                                   166
+
+Select jobs to execute...
+Execute 1 jobs...
+[Thu Dec  3 14:09:25 2026]
+localrule medaka_incomplete:
+    input: hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta, hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz
+    output: hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta, hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version, hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+    log: hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+    jobid: 187
+    benchmark: hybracter-hybrid/benchmarks/medaka_incomplete/NCPPB_2368.txt
+    reason: Missing output files: hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta; Updated input files: hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz, hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta
+    wildcards: sample=NCPPB_2368
+    threads: 12
+    resources: tmpdir=/data/djs217/tmp, mem_mb=32000, mem_mib=30518, mem=32000MB, time=08:00:00
+Shell command: 
+        export CUDA_VISIBLE_DEVICES=""
+        if [ "True" = "True" ]; then
+           # from v 0.10.0, hybracter supports --bacteria
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 --bacteria  -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        else
+           
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 -m r1041_e82_400bps_sup_v5.0.0 -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        fi
+        cp hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+        
+Activating conda environment: ../../../miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_
+Select jobs to execute...
+RuleException:
+CalledProcessError in file "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/rules/polishing/long_read_polish_incomplete.smk", line 35:
+Command 'source /data/djs217/miniconda3/bin/activate '/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_'; set -euo pipefail;  
+        export CUDA_VISIBLE_DEVICES=""
+        if [ "True" = "True" ]; then
+           # from v 0.10.0, hybracter supports --bacteria
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 --bacteria  -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        else
+           
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 -m r1041_e82_400bps_sup_v5.0.0 -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        fi
+        cp hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta' returned non-zero exit status 1.
+[Thu Dec  3 14:09:44 2026]
+Error in rule medaka_incomplete:
+    message: None
+    jobid: 187
+    input: hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta, hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz
+    output: hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta, hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version, hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+    log: hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log (check log file(s) for error details)
+    conda-env: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_
+    shell:
+        
+        export CUDA_VISIBLE_DEVICES=""
+        if [ "True" = "True" ]; then
+           # from v 0.10.0, hybracter supports --bacteria
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 --bacteria  -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        else
+           
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 -m r1041_e82_400bps_sup_v5.0.0 -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        fi
+        cp hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+        
+        (command exited with non-zero exit code)
+Logfile hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log:
+================================================================================
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:36 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpqtuzcygl.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:39 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpspci3v8v.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - TrimOlap] contig_28:655.0-1551.0 and contig_28:1752.0-5447.0 cannot be concatenated as there is no overlap and they do not abut.
+[14:09:42 - TrimOlap] contig_4:4345.0-14229.0 and contig_4:14810.0-15517.0 cannot be concatenated as there is no overlap and they do not abut.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[E::fai_retrieve] Failed to retrieve block: error reading file
+Traceback (most recent call last):
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/bin/medaka", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/medaka.py", line 836, in main
+    args.func(args)
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/stitch.py", line 265, in stitch
+    contigs, gt = fill_gaps(contigs, args.draft, args.fill_char)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/stitch.py", line 146, in fill_gaps
+    draft_seq = draft.fetch(ref_name)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "pysam/libcfaidx.pyx", line 320, in pysam.libcfaidx.FastaFile.fetch
+BlockingIOError: [Errno 11] b'Resource temporarily unavailable'
+================================================================================
+Removing output files of failed job medaka_incomplete since they might be corrupted:
+hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Thu Dec  3 14:09:44 2026]
+Error in rule medaka_incomplete:
+    message: None
+    jobid: 187
+    input: hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta, hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz
+    output: hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta, hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version, hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+    log: hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log (check log file(s) for error details)
+    conda-env: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_
+    shell:
+        
+        export CUDA_VISIBLE_DEVICES=""
+        if [ "True" = "True" ]; then
+           # from v 0.10.0, hybracter supports --bacteria
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 --bacteria  -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        else
+           
+            medaka_consensus -i hybracter-hybrid/processing/qc/NCPPB_2368_filt_trim.fastq.gz -d hybracter-hybrid/processing/incomp_pre_polish/NCPPB_2368.fasta -o hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368 -m r1041_e82_400bps_sup_v5.0.0 -t 12 2> hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log
+            medaka --version > hybracter-hybrid/versions/NCPPB_2368/medaka_incomplete.version
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/calls_to_draft.bam
+            touch hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+            rm hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus_probs.hdf
+        fi
+        cp hybracter-hybrid/processing/incomplete/medaka_incomplete/NCPPB_2368/consensus.fasta hybracter-hybrid/supplementary_results/intermediate_incomplete_assemblies/NCPPB_2368/NCPPB_2368_medaka.fasta
+        
+        (command exited with non-zero exit code)
+Logfile hybracter-hybrid/stderr/medaka_incomplete/NCPPB_2368.log:
+================================================================================
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:36 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpqtuzcygl.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:39 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpspci3v8v.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - TrimOlap] contig_28:655.0-1551.0 and contig_28:1752.0-5447.0 cannot be concatenated as there is no overlap and they do not abut.
+[14:09:42 - TrimOlap] contig_4:4345.0-14229.0 and contig_4:14810.0-15517.0 cannot be concatenated as there is no overlap and they do not abut.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[14:09:42 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[E::fai_retrieve] Failed to retrieve block: error reading file
+Traceback (most recent call last):
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/bin/medaka", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/medaka.py", line 836, in main
+    args.func(args)
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/stitch.py", line 265, in stitch
+    contigs, gt = fill_gaps(contigs, args.draft, args.fill_char)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/stitch.py", line 146, in fill_gaps
+    draft_seq = draft.fetch(ref_name)
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "pysam/libcfaidx.pyx", line 320, in pysam.libcfaidx.FastaFile.fetch
+BlockingIOError: [Errno 11] b'Resource temporarily unavailable'
+================================================================================
+Complete log(s): /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA742925/.snakemake/log/2026-12-03T140922.906769.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

@@ -43,4 +43,4 @@ JSON report: hybracter-hybrid/processing/qc/fastp/NCPPB_481.json
 HTML report: hybracter-hybrid/processing/qc/fastp/NCPPB_481.html
 
 fastp --in1 SRR29692761_1.fastq.gz --in2 SRR29692761_2.fastq.gz --out1 hybracter-hybrid/processing/qc/fastp/NCPPB_481_1.fastq.gz --out2 hybracter-hybrid/processing/qc/fastp/NCPPB_481_2.fastq.gz --html hybracter-hybrid/processing/qc/fastp/NCPPB_481.html --json hybracter-hybrid/processing/qc/fastp/NCPPB_481.json --thread 1 
-fastp v1.1.0, time used: 39 seconds
+fastp v1.1.0, time used: 40 seconds
