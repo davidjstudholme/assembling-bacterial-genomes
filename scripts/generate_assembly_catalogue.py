@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Generate a run-level catalogue from tracked Hybracter summaries."""
+import argparse
+import csv
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+FIELDS = {
+    "Sample": "sample_id",
+    "Complete": "hybracter_complete",
+    "Total_assembly_length": "assembly_length_bp",
+    "Number_of_contigs": "contig_count",
+    "Most_accurate_polishing_round": "polishing_round",
+    "Longest_contig_length": "longest_contig_bp",
+    "Longest_contig_coverage": "longest_contig_coverage",
+    "Number_circular_plasmids": "circular_plasmids",
+}
+COLUMNS = ["project_directory", "bioproject", "run_directory",
+           "historical_name_flag", *FIELDS.values(), "source_summary"]
+
+
+def discover(root):
+    # Restrict discovery to tracked files so local scratch runs do not
+    # silently change the published catalogue.
+    result = subprocess.check_output(
+        ["git", "-C", str(root), "ls-files", "-z"], text=True
+    )
+    return sorted({p for p in result.split("\0")
+                   if p.endswith("/FINAL_OUTPUT/hybracter_summary.tsv")})
+
+
+def collect(root, paths):
+    records = []
+    seen = set()
+    for relative in paths:
+        path = Path(relative)
+        project = path.parts[0]
+        match = re.match(r"^(PRJNA\d+)(?:-|$)", project)
+        run = path.parent.parent
+        historical = any(re.search(r"(?:^|[._-])(?:old|backup|archive)(?:$|[._-])",
+                                   part, re.I) for part in run.parts)
+        with (root / path).open(encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle, delimiter="\t")
+            missing = set(FIELDS) - set(reader.fieldnames or [])
+            if missing:
+                raise ValueError(f"{relative}: missing columns {sorted(missing)}")
+            if len(reader.fieldnames) != len(set(reader.fieldnames)):
+                raise ValueError(f"{relative}: duplicate column headings")
+            for row in reader:
+                where = f"{relative}:{reader.line_num}"
+                if None in row or any(row[k] is None for k in FIELDS):
+                    raise ValueError(f"{where}: malformed row")
+                values = {v: row[k].strip() for k, v in FIELDS.items()}
+                sample = values["sample_id"]
+                if not sample or values["hybracter_complete"] not in {"True", "False"}:
+                    raise ValueError(f"{where}: invalid sample or Complete value")
+                key = (relative, sample)
+                if key in seen:
+                    raise ValueError(f"{where}: duplicate sample within run: {sample}")
+                seen.add(key)
+                for field in ("assembly_length_bp", "contig_count", "longest_contig_bp"):
+                    if not values[field].isdigit() or int(values[field]) <= 0:
+                        raise ValueError(f"{where}: invalid {field}")
+                if int(values["longest_contig_bp"]) > int(values["assembly_length_bp"]):
+                    raise ValueError(f"{where}: longest contig exceeds assembly length")
+                plasmids = values["circular_plasmids"]
+                if plasmids != "Unknown" and not plasmids.isdigit():
+                    raise ValueError(f"{where}: invalid circular plasmid count")
+                records.append({
+                    "project_directory": project,
+                    "bioproject": match.group(1) if match else "",
+                    "run_directory": run.as_posix(),
+                    "historical_name_flag": "yes" if historical else "no",
+                    **values,
+                    "source_summary": relative,
+                })
+    return sorted(records, key=lambda r: (r["project_directory"],
+                                         r["run_directory"], r["sample_id"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path,
+                        default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, default=Path("assembly_runs.tsv"),
+                        help="Output path relative to repository root, or absolute path")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    output = (root / args.output).resolve()
+    try:
+        paths = discover(root)
+        if not paths:
+            raise ValueError("No tracked Hybracter summaries found")
+        if output != root / "assembly_runs.tsv":
+            raise ValueError("Output must be the root assembly_runs.tsv")
+        records = collect(root, paths)
+        if not records:
+            raise ValueError("No assembly records found")
+        # Validate everything before replacing the previous catalogue.
+        temporary = output.with_suffix(".tsv.tmp")
+        with temporary.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=COLUMNS,
+                                    delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(records)
+        temporary.replace(output)
+    except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"Wrote {len(records)} assembly records from {len(paths)} summaries: {output}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
