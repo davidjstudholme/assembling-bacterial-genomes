@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generate a run-level catalogue from tracked Hybracter summaries."""
+"""Generate a run-level catalogue from tracked Hybracter summaries and Unicycler FASTA files."""
 import argparse
 import csv
 import re
 import subprocess
 import sys
 from pathlib import Path
+from collections import Counter
 
 FIELDS = {
     "Sample": "sample_id",
@@ -18,7 +19,10 @@ FIELDS = {
     "Number_circular_plasmids": "circular_plasmids",
 }
 COLUMNS = ["project_directory", "bioproject", "run_directory",
-           "historical_name_flag", *FIELDS.values(), "source_summary"]
+           "historical_name_flag", *FIELDS.values(), "source_summary",
+           "assembly_method", "assembly_fasta", "assembly_variant",
+           "n50_bp", "l50", "gc_percent", "ambiguous_bases", "n_bases",
+           "circular_contigs", "source_log"]
 
 
 def discover(root):
@@ -27,8 +31,7 @@ def discover(root):
     result = subprocess.check_output(
         ["git", "-C", str(root), "ls-files", "-z"], text=True
     )
-    return sorted({p for p in result.split("\0")
-                   if p.endswith("/FINAL_OUTPUT/hybracter_summary.tsv")})
+    return sorted({p for p in result.split("\0") if p})
 
 
 def collect(root, paths):
@@ -80,6 +83,125 @@ def collect(root, paths):
                                          r["run_directory"], r["sample_id"]))
 
 
+def fasta_stats(path):
+    """Compute contig metrics from DNA FASTA; GC uses A+C+G+T denominator."""
+    lengths = []
+    counts = Counter()
+    length = None
+    circular = 0
+    marked = 0
+    with path.open(encoding="ascii") as handle:
+        for number, raw in enumerate(handle, 1):
+            line = raw.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                if length is not None:
+                    if not length:
+                        raise ValueError(f"{path}:{number}: empty contig")
+                    lengths.append(length)
+                if not line[1:].strip():
+                    raise ValueError(f"{path}:{number}: empty FASTA header")
+                length = 0
+                flag = re.search(r"\bcircular\s*=\s*(true|false)\b", line, re.I)
+                if flag:
+                    marked += 1
+                    circular += flag.group(1).lower() == "true"
+            else:
+                if length is None:
+                    raise ValueError(f"{path}:{number}: sequence before header")
+                seq = line.upper()
+                if re.search(r"[^ACGTRYSWKMBDHVN]", seq):
+                    raise ValueError(f"{path}:{number}: invalid DNA characters")
+                counts.update(seq)
+                length += len(seq)
+    if not length:
+        raise ValueError(f"{path}: missing sequence or empty final contig")
+    lengths.append(length)
+    total = sum(lengths)
+    acgt = sum(counts[b] for b in "ACGT")
+    cumulative = 0
+    for l50, n50 in enumerate(sorted(lengths, reverse=True), 1):
+        cumulative += n50
+        if cumulative * 2 >= total:
+            break
+    return {
+        "assembly_length_bp": total, "contig_count": len(lengths),
+        "longest_contig_bp": max(lengths), "n50_bp": n50, "l50": l50,
+        "gc_percent": f"{100 * (counts['G'] + counts['C']) / acgt:.4f}" if acgt else "",
+        "ambiguous_bases": total - acgt, "n_bases": counts["N"],
+        # Unicycler marks circular contigs explicitly. No marked headers
+        # means circularity is unknown unless we know this is Unicycler.
+        "circular_contigs": circular if marked == len(lengths) else "",
+        "_marked": marked, "_circular": circular,
+    }
+
+
+def enrich_hybracter(root, records, tracked):
+    for row in records:
+        row["assembly_method"] = "Hybracter"
+        status = "complete" if row["hybracter_complete"] == "True" else "incomplete"
+        relative = (Path(row["run_directory"]) / "FINAL_OUTPUT" / status /
+                    (row["sample_id"] + "_final.fasta")).as_posix()
+        if relative not in tracked:
+            print(f"WARNING: no tracked final FASTA for {row['source_summary']}: "
+                  f"{row['sample_id']}", file=sys.stderr)
+            continue
+        path = root / relative
+        if path.is_symlink():
+            raise ValueError(f"{relative}: expected original FASTA, not symlink")
+        stats = fasta_stats(path)
+        # Retain summary-derived values; report discrepancies rather than
+        # silently replacing them.
+        for field in ("assembly_length_bp", "contig_count", "longest_contig_bp"):
+            if int(row[field]) != stats[field]:
+                print(f"WARNING: {relative}: {field}: summary={row[field]}, "
+                      f"FASTA={stats[field]}", file=sys.stderr)
+        row["assembly_fasta"] = relative
+        for field in ("n50_bp", "l50", "gc_percent", "ambiguous_bases", "n_bases",
+                      "circular_contigs"):
+            row[field] = stats[field]
+
+
+def collect_unicycler(root, paths, tracked):
+    records = []
+    for relative in paths:
+        path = Path(relative)
+        run = path.parent
+        project = path.parts[0]
+        match = re.match(r"^(PRJNA\d+)(?:-|$)", project)
+        sample = run.name[:-len(".unicycler")]
+        variant = ""
+        if sample.endswith(".unfiltered"):
+            sample = sample[:-len(".unfiltered")]
+            variant = "unfiltered"
+        if not sample:
+            raise ValueError(f"{relative}: empty sample name")
+        if (root / path).is_symlink():
+            raise ValueError(f"{relative}: expected original FASTA, not symlink")
+        stats = fasta_stats(root / path)
+        # Unicycler uses circular=true on circular contigs; absence of the
+        # tag is not proof of linearity. Count explicit positive tags only.
+        stats["circular_contigs"] = stats.pop("_circular")
+        stats.pop("_marked")
+        log = (run / "unicycler.log").as_posix()
+        historical = any(re.search(r"(?:^|[._-])(?:old|backup|archive)(?:$|[._-])",
+                                   part, re.I) for part in run.parts)
+        records.append({
+            "project_directory": project,
+            "bioproject": match.group(1) if match else "",
+            "run_directory": run.as_posix(),
+            "historical_name_flag": "yes" if historical else "no",
+            "sample_id": sample,
+            "assembly_method": "Unicycler",
+            "assembly_fasta": relative,
+            "assembly_variant": variant,
+            "source_log": log if log in tracked else "",
+            **stats,
+        })
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path,
@@ -90,12 +212,19 @@ def main():
     root = args.root.resolve()
     output = (root / args.output).resolve()
     try:
-        paths = discover(root)
-        if not paths:
-            raise ValueError("No tracked Hybracter summaries found")
+        tracked = set(discover(root))
+        paths = sorted(p for p in tracked if p.endswith('/FINAL_OUTPUT/hybracter_summary.tsv'))
+        unicycler = sorted(p for p in tracked if p.endswith('.unicycler/assembly.fasta')
+                           and not p.startswith('for-submission/'))
+        if not paths and not unicycler:
+            raise ValueError('No tracked assembly sources found')
         if output != root / "assembly_runs.tsv":
             raise ValueError("Output must be the root assembly_runs.tsv")
         records = collect(root, paths)
+        enrich_hybracter(root, records, tracked)
+        hybrid_count = len(records)
+        records.extend(collect_unicycler(root, unicycler, tracked))
+        records.sort(key=lambda r: (r['project_directory'], r['run_directory'], r['sample_id']))
         if not records:
             raise ValueError("No assembly records found")
         # Validate everything before replacing the previous catalogue.
@@ -109,7 +238,8 @@ def main():
     except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    print(f"Wrote {len(records)} assembly records from {len(paths)} summaries: {output}")
+    print(f"Wrote {len(records)} assembly records: {hybrid_count} Hybracter "
+          f"({len(paths)} summaries), {len(unicycler)} Unicycler: {output}")
     return 0
 
 
