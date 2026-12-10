@@ -1,12 +1,12 @@
 # Maintaining the assembly catalogue
 
-The assembly run catalogue is generated from tracked Hybracter run summaries and original Unicycler assembly FASTA files. It is not yet a comprehensive genome catalogue and does not select a preferred assembly for each isolate.
+The assembly run catalogue is generated from tracked Hybracter run summaries and original Unicycler and SPAdes assembly FASTA files. It is not yet a comprehensive genome catalogue and does not select a preferred assembly for each isolate.
 
 ## Adding a new assembly project
 
 1. Create or reuse a project directory, preferably named with the BioProject accession if known.
 2. Preserve the assembly commands, input manifest, software environment and run configuration.
-3. Retain the Hybracter `FINAL_OUTPUT/hybracter_summary.tsv`, per-sample statistics and selected assembly files. For Unicycler retain the original `<sample>.unicycler/assembly.fasta` and `unicycler.log`. Use `<sample>.unfiltered.unicycler/` for unfiltered runs. Keep alternative runs in distinct directories.
+3. Retain the Hybracter `FINAL_OUTPUT/hybracter_summary.tsv`, per-sample statistics and selected assembly files. For Unicycler retain the original `<sample>.unicycler/assembly.fasta` and `unicycler.log`. Use `<sample>.unfiltered.unicycler/` for unfiltered runs. For SPAdes retain `<sample>.spades/contigs.fasta`, `scaffolds.fasta`, `spades.log` and `params.txt` where available. Only the final contigs are catalogued as an assembly run; scaffolds and intermediate k-mer outputs are excluded. Keep alternative runs in distinct directories.
 4. Inspect and stage the intended records with Git. Raw reads and regenerable intermediates need not be committed.
 5. From the repository root, run:
 
@@ -31,7 +31,7 @@ The complete field reproduces Hybracter's classification, not NCBI assembly leve
 
 N50 and L50 use all contigs, without a length cutoff. GC percentage uses only A, C, G and T in the denominator; ambiguous_bases counts all other valid IUPAC DNA bases, including N. n_bases counts N alone. Unicycler circular_contigs counts explicit circular=true header tags, not independently verified circularity. For Hybracter the field is blank unless all contig headers explicitly mark circular status. Original Hybracter length, count and longest-contig summary values are retained; discrepancies with FASTA statistics produce warnings and require review. A missing untracked historical final FASTA is reported and sequence-derived metrics remain blank. Hybracter-only summary fields remain blank for Unicycler. An empty assembly_variant does not imply read filtering was performed.
 
-This version does not parse SPAdes results, query NCBI, or select preferred assemblies. Those are separate future steps.
+SPAdes circularity is left blank, and Hybracter-specific fields are not populated. This version does not query NCBI or select preferred assemblies. Those are separate future steps.
 
 ## First use
 

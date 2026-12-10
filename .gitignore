@@ -55,3 +55,7 @@ md5sum.txt
 wget-log
 
 checkm_out
+
+# Python bytecode and cache directories
+__pycache__/
+*.py[cod]
