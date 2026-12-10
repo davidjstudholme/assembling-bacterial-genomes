@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a run-level catalogue from tracked Hybracter summaries and Unicycler FASTA files."""
+"""Generate a run-level catalogue from tracked Hybracter summaries and Unicycler/SPAdes FASTA files."""
 import argparse
 import csv
 import re
@@ -202,6 +202,40 @@ def collect_unicycler(root, paths, tracked):
     return records
 
 
+def collect_spades(root, paths, tracked):
+    """Catalogue final contigs, not scaffolds or intermediate k-mer outputs."""
+    records = []
+    for relative in paths:
+        path = Path(relative)
+        run = path.parent
+        project = path.parts[0]
+        match = re.match(r"^(PRJNA\d+)(?:-|$)", project)
+        sample = run.name[:-len(".spades")]
+        if not sample:
+            raise ValueError(f"{relative}: empty sample name")
+        if (root / path).is_symlink():
+            raise ValueError(f"{relative}: expected original FASTA, not symlink")
+        stats = fasta_stats(root / path)
+        stats.pop("_marked")
+        stats.pop("_circular")
+        stats["circular_contigs"] = ""
+        log = (run / "spades.log").as_posix()
+        historical = any(re.search(r"(?:^|[._-])(?:old|backup|archive)(?:$|[._-])",
+                                   part, re.I) for part in run.parts)
+        records.append({
+            "project_directory": project,
+            "bioproject": match.group(1) if match else "",
+            "run_directory": run.as_posix(),
+            "historical_name_flag": "yes" if historical else "no",
+            "sample_id": sample,
+            "assembly_method": "SPAdes",
+            "assembly_fasta": relative,
+            "source_log": log if log in tracked else "",
+            **stats,
+        })
+    return records
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path,
@@ -216,7 +250,9 @@ def main():
         paths = sorted(p for p in tracked if p.endswith('/FINAL_OUTPUT/hybracter_summary.tsv'))
         unicycler = sorted(p for p in tracked if p.endswith('.unicycler/assembly.fasta')
                            and not p.startswith('for-submission/'))
-        if not paths and not unicycler:
+        spades = sorted(p for p in tracked if p.endswith('.spades/contigs.fasta')
+                        and not p.startswith('for-submission/'))
+        if not paths and not unicycler and not spades:
             raise ValueError('No tracked assembly sources found')
         if output != root / "assembly_runs.tsv":
             raise ValueError("Output must be the root assembly_runs.tsv")
@@ -224,6 +260,7 @@ def main():
         enrich_hybracter(root, records, tracked)
         hybrid_count = len(records)
         records.extend(collect_unicycler(root, unicycler, tracked))
+        records.extend(collect_spades(root, spades, tracked))
         records.sort(key=lambda r: (r['project_directory'], r['run_directory'], r['sample_id']))
         if not records:
             raise ValueError("No assembly records found")
@@ -239,7 +276,7 @@ def main():
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(f"Wrote {len(records)} assembly records: {hybrid_count} Hybracter "
-          f"({len(paths)} summaries), {len(unicycler)} Unicycler: {output}")
+          f"({len(paths)} summaries), {len(unicycler)} Unicycler, {len(spades)} SPAdes: {output}")
     return 0
 
 
