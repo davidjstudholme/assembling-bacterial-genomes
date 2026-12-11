@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Summarise committed assembly and submission evidence, without changing recommendations.
+
+One row per isolate in assembly_recommendations.tsv. Public accessions and portal
+observations are snapshots, not live searches. A sequence match does not prove
+sample identity or establish why sequence differences arose.
+"""
+import argparse
+import csv
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from reconcile_strain_identifiers import read_rows
+
+EXACT = "identical_sequence_multiset"
+SUBSET = "right_exact_subset"
+
+COLUMNS = [
+    "isolate_key", "identity_status", "recommendation_status", "preferred_fasta",
+    "public_accessions", "public_candidate_project_agreements",
+    "public_sequence_relationships", "exact_preferred_public_accessions",
+    "subset_preferred_public_accessions", "other_public_accessions",
+    "alternative_exact_or_subset_matches", "submission_ids", "portal_status",
+    "portal_observation_dates", "portal_genome_accessions", "portal_notes",
+    "recovered_submission_fasta", "submitted_sequence_relationship",
+    "submission_public_relationships", "assessment_category", "suggested_next_action",
+]
+
+
+def join(items):
+    return ";".join(sorted({item for item in items if item}))
+
+
+def group(rows):
+    result = defaultdict(list)
+    for row in rows:
+        result[row["isolate_key"]].append(row)
+    return result
+
+
+def assess(preferred, public, exact, subset, evidence):
+    if not preferred:
+        return ("preference_unresolved",
+                "Review assembly preference and any curated assembly evidence")
+    if exact:
+        return ("preferred_exact", "Retain matching deposit; review other accessions if applicable")
+    if subset:
+        return ("preferred_subset",
+                "Retain compatible deposit unless excluded sequences warrant review")
+    if public and evidence:
+        return ("public_discrepancy_submission_evidence",
+                "Check submission version and release status before further alignment or resubmission")
+    if public:
+        return ("public_discrepancy_review",
+                "Check submission history and candidate identity; align unresolved preferred/public pairs")
+    if evidence:
+        return ("submission_evidence_no_public",
+                "Check existing submission and assigned accession release status; avoid duplicate submission")
+    return ("no_public_or_submission_evidence",
+            "Check portal and broader public metadata before considering a new submission")
+
+
+def summarise(root):
+    recs = read_rows(root / "assembly_recommendations.tsv",
+                     ["isolate_key", "identity_status", "recommendation_status", "preferred_fasta"])
+    matches = group(read_rows(root / "ncbi_assembly_matches.tsv",
+                             ["isolate_key", "genbank_accession", "assembly_status",
+                              "assembly_fasta", "project_agreement"]))
+    comparisons = group(read_rows(root / "assembly_submission_comparisons.tsv",
+                                 ["isolate_key", "left_source", "right_source", "left_fasta",
+                                  "right_fasta", "genbank_accession", "relationship",
+                                  "left_is_preferred", "right_is_preferred"]))
+    portal = group(read_rows(root / "ncbi_submission_status.tsv",
+                            ["isolate_key", "submission_id", "portal_status", "date_observed",
+                             "portal_genome_acc", "note"]))
+    recovered = group(read_rows(root / "submitted-assemblies/submission_manifest.tsv",
+                               ["isolate_key", "original_filename"]))
+    keys = [r["isolate_key"] for r in recs]
+    if not keys or len(keys) != len(set(keys)) or not all(keys):
+        raise ValueError("Empty or duplicate isolate keys in recommendations")
+    for name, data in [("submission status", portal), ("recovered submissions", recovered),
+                       ("sequence comparisons", comparisons)]:
+        extra = set(data) - set(keys)
+        if extra:
+            print(f"WARNING: {name} outside recommendations: {join(extra)}", file=sys.stderr)
+
+    output = []
+    for r in sorted(recs, key=lambda x: x["isolate_key"]):
+        key, pref = r["isolate_key"], r["preferred_fasta"]
+        public_rows = [m for m in matches[key] if m["assembly_status"] == "current"]
+        public = {m["genbank_accession"] for m in public_rows if m["genbank_accession"]}
+        cp = comparisons[key]
+        p, s = portal[key], recovered[key]
+        for x in cp:
+            # Compare paths rather than blindly trusting flags from an older report.
+            for side in ("left", "right"):
+                expected = str(bool(pref) and x[f"{side}_fasta"] == pref).lower()
+                if x[f"{side}_is_preferred"] != expected:
+                    raise ValueError(f"{key}: stale comparison preference flags; regenerate comparisons")
+            if x["genbank_accession"] and x["genbank_accession"] not in public:
+                raise ValueError(f"{key}: comparison references non-current or missing accession")
+
+        preferred_public = [x for x in cp if pref and x["left_source"] == "assembler"
+                            and x["left_fasta"] == pref and x["right_source"] == "public_ncbi"]
+        exact = {x["genbank_accession"] for x in preferred_public if x["relationship"] == EXACT}
+        subset = {x["genbank_accession"] for x in preferred_public if x["relationship"] == SUBSET}
+        relations = defaultdict(set)
+        for x in preferred_public:
+            relations[x["genbank_accession"]].add(x["relationship"])
+        project = defaultdict(set)
+        for m in public_rows:
+            project[m["genbank_accession"]].add(m["project_agreement"] or "not_recorded")
+        alternatives = [x for x in cp if x["left_source"] == "assembler"
+                        and x["right_source"] == "public_ncbi" and x["left_fasta"] != pref
+                        and x["relationship"] in {EXACT, SUBSET}]
+        submitted = [x for x in cp if pref and x["left_source"] == "assembler"
+                     and x["left_fasta"] == pref and x["right_source"] == "portal_submission"]
+        submission_public = [x for x in cp if x["left_source"] == "portal_submission"
+                             and x["right_source"] == "public_ncbi"]
+        category, action = assess(pref, public, exact, subset, bool(p or s))
+        if (exact or subset) and public - exact - subset:
+            action += "; other public accession relationships remain unresolved"
+        if any(x["project_agreement"] == "no" for x in public_rows):
+            action += "; check BioProject disagreement"
+        if key == "NCPPB_2368" and not pref and (
+                root / "assembly_curation/NCPPB_2368/README.md").is_file():
+            action += "; sequence-verified curated submission documented in assembly_curation/NCPPB_2368/README.md"
+        output.append(dict(zip(COLUMNS, [
+            key, r["identity_status"], r["recommendation_status"], pref,
+            join(public),
+            join(f"{acc}={','.join(sorted(project[acc]))}" for acc in public),
+            join(f"{acc}={','.join(sorted(relations[acc])) if relations[acc] else ('not_compared' if pref else 'no_preferred_assembly')}" for acc in public),
+            join(exact), join(subset), join(public - exact - subset),
+            join(f"{x['genbank_accession']}={x['relationship']}:{x['left_fasta']}" for x in alternatives),
+            join(x["submission_id"] for x in p),
+            join(f"{x['submission_id']}={x['portal_status']}" for x in p),
+            join(f"{x['submission_id']}={x['date_observed']}" for x in p),
+            join(x["portal_genome_acc"] for x in p),
+            join(x["note"] for x in p),
+            join("submitted-assemblies/" + x["original_filename"] for x in s),
+            join(f"{x['right_fasta']}={x['relationship']}" for x in submitted)
+            or ("no_preferred_assembly" if s and not pref else "not_compared" if s else ""),
+            join(f"{x['genbank_accession']}:{x['left_fasta']}={x['relationship']}" for x in submission_public),
+            category, action,
+        ])))
+    return output
+
+
+def self_test():
+    cases = [
+        ("", {"A"}, set(), set(), True, "preference_unresolved"),
+        ("p", {"A"}, {"A"}, set(), True, "preferred_exact"),
+        ("p", {"A"}, set(), {"A"}, False, "preferred_subset"),
+        ("p", {"A"}, set(), set(), True, "public_discrepancy_submission_evidence"),
+        ("p", {"A"}, set(), set(), False, "public_discrepancy_review"),
+        ("p", set(), set(), set(), True, "submission_evidence_no_public"),
+        ("p", set(), set(), set(), False, "no_public_or_submission_evidence"),
+    ]
+    for *args, expected in cases:
+        assert assess(*args)[0] == expected
+    print("Assessment self-tests passed")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    root = args.root.resolve()
+    rows = summarise(root)
+    path = root / "assembly_submission_summary.tsv"
+    tmp = path.with_suffix(".tsv.tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    tmp.replace(path)
+    print(f"Wrote {len(rows)} isolate records to {path.name}")
+    for category, n in sorted(Counter(r["assessment_category"] for r in rows).items()):
+        print(f"{category}\t{n}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, csv.Error) as exc:
+        sys.exit("ERROR: " + str(exc))
