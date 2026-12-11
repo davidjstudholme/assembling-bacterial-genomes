@@ -9,6 +9,7 @@ from pathlib import Path
 from collections import Counter
 
 from assembly_read_mode import read_mode
+from assembly_exclusions import load_exclusions, annotate
 
 FIELDS = {
     "Sample": "sample_id",
@@ -24,7 +25,7 @@ COLUMNS = ["project_directory", "bioproject", "run_directory",
            "historical_name_flag", *FIELDS.values(), "source_summary",
            "assembly_method", "assembly_fasta", "assembly_variant",
            "n50_bp", "l50", "gc_percent", "ambiguous_bases", "n_bases",
-           "circular_contigs", "source_log", "read_mode"]
+           "circular_contigs", "source_log", "read_mode", "assembly_status", "exclusion_reason"]
 
 
 def discover(root):
@@ -268,6 +269,7 @@ def main():
         records.sort(key=lambda r: (r['project_directory'], r['run_directory'], r['sample_id']))
         if not records:
             raise ValueError("No assembly records found")
+        annotate(records, load_exclusions(root, records))
         # Validate everything before replacing the previous catalogue.
         temporary = output.with_suffix(".tsv.tmp")
         with temporary.open("w", encoding="utf-8", newline="") as handle:
