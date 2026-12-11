@@ -1,0 +1,6 @@
+genome_acc	status	messages	biosample_accession	assembly_date	assembly_name	assembly_methods	genome_coverage	sequencing_technologies	reference_genome	update_for	bacteria_available_from	filename
+JCHJDX000000000	Processed	p2g file, accessions list, PGAP file	SAMN64022153			"[[""Hybracter"",""0.12.0""]]"	82	"[[""Oxford Nanopore PromethION""],[""Illumina NovaSeq""]]"			NCPPB, York, United Kingdom	NCPPB_2924_chromosome.fasta
+JCFKXU000000000	Processed	p2g file, accessions list, PGAP file	SAMN64022150			"[[""Hybracter"",""0.12.0""]]"	81	"[[""Oxford Nanopore PromethION""],[""Illumina NovaSeq""]]"			NCPPB, York, United Kingdom	NCPPB_2477_chromosome.fasta
+JCFKXT000000000	Processing		SAMN64022154			"[[""Hybracter"",""0.12.0""]]"	85	"[[""Oxford Nanopore PromethION""],[""Illumina NovaSeq""]]"			NCPPB, York, United Kingdom	NCPPB_4430_chromosome.fasta
+JCFKXS000000000	Processing		SAMN64022152			"[[""Hybracter"",""0.12.0""]]"	83	"[[""Oxford Nanopore PromethION""],[""Illumina NovaSeq""]]"			NCPPB, York, United Kingdom	NCPPB_2915_chromosome.fasta
+JCHJDW000000000	Processed	p2g file, accessions list, PGAP file	SAMN64022151			"[[""Hybracter"",""0.12.0""]]"	77	"[[""Oxford Nanopore PromethION""],[""Illumina NovaSeq""]]"			NCPPB, York, United Kingdom	NCPPB_2511_chromosome.fasta

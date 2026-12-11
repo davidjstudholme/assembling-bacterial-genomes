@@ -1,0 +1,4 @@
+genome_acc	status	messages	biosample_accession	assembly_date	assembly_name	assembly_methods	genome_coverage	sequencing_technologies	reference_genome	update_for	bacteria_available_from	filename
+	Processing		SAMN42278565			"[[""Unicycler"",""0.5.1""]]"	220x	"[[""Illumina NovaSeq""]]"			National Collection of Plant Pathogenic Bacteria (NCPPB), York, United Kingdom.	NCPPB_2058.unicycler.fasta
+	Processing		SAMN42488056			"[[""Unicycler"",""0.5.1""]]"	135x	"[[""Illumina NovaSeq""]]"			National Collection of Plant Pathogenic Bacteria (NCPPB), York, United Kingdom.	NCPPB_4347.unicycler.fasta
+	Processing		SAMN42278571			"[[""Unicycler"",""0.5.1""]]"	220x	"[[""Illumina NovaSeq""]]"			National Collection of Plant Pathogenic Bacteria (NCPPB), York, United Kingdom.	NCPPB_993.unicycler.fasta
