@@ -6,3 +6,4 @@ NCPPB_3883	deferred_pending_comparison	2026-12-11	Earlier WGS deposit JAJFMX0000
 NCPPB_3884	deferred_pending_comparison	2026-12-11	Earlier WGS deposit JAJFMY000000000.1; newer local assembly not compared	Compare before considering additional deposit
 NCPPB_4416	existing_corrective_deposit	2026-12-11	July corrective sequencing of P765 confirmed; Xanthomonas WGS JCBPEU000000000.1 already deposited	Avoid duplicate submission; compare eligible July assembly with existing deposit if needed; retain April assembly as historical incorrect-organism record
 NCPPB_2217	deferred_mixed_reads	2026-12-11	Historical correspondence reports mixed Xylophilus and Streptococcus reads	Recover suitable material and assess quality before submission
+NCPPB_2182	deferred_pending_qc	2026-12-11	Local assembly 9478660 bp in 529 contigs; possible contamination or mixed culture; candidate BioSample not fully verified	Verify BioSample strain attribute and assess assembly purity before any submission
