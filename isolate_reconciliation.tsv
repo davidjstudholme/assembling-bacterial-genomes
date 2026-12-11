@@ -1,0 +1,178 @@
+isolate_key	identity_status	sample_ids	project_directories	bioprojects	assembly_count	assembly_methods	fasta_count	historical_count
+NCPPB_1059	approved_alias	NCPPB_1059_papavericola	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_1061	approved_alias;collection_identifier	NCPPB_1061;NCPPB_1061_plantaginis	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1062	collection_identifier	NCPPB_1062	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1063	collection_identifier	NCPPB_1063	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_1068	collection_identifier	NCPPB_1068	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_113	collection_identifier	NCPPB_113	PRJNA1129907-ricini;Project_12297	PRJNA1129907	4	Hybracter;Unicycler	4	1
+NCPPB_1131	collection_identifier	NCPPB_1131	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1132	collection_identifier	NCPPB_1132	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1144	collection_identifier	NCPPB-1144	Fera_sequencing_August_2024		1	Unicycler	1	0
+NCPPB_1155	approved_alias;collection_identifier	NCPPB_1155;NCPPB_1155_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1231	collection_identifier	NCPPB_1231	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_1236	collection_identifier	NCPPB_1236	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_1324	collection_identifier	NCPPB_1324	PRJNA1129907-ricini	PRJNA1129907	2	Unicycler	2	0
+NCPPB_1325	collection_identifier	NCPPB_1325	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1335	collection_identifier	NCPPB_1335	PRJNA1131443-bauhiniae	PRJNA1131443	1	Hybracter	1	0
+NCPPB_1337	approved_alias	NCPPB_1337_nakataecorchorii	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_1469	collection_identifier	NCPPB_1469	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_1473	collection_identifier	NCPPB_1473	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_1475	collection_identifier	NCPPB_1475	PRJNA1129911-cassiae	PRJNA1129911	1	Hybracter	1	0
+NCPPB_151	approved_alias	NCPPB_151_papavericola	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_1560	collection_identifier	NCPPB_1560	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1594	approved_alias;collection_identifier	NCPPB_1594;NCPPB_1594_nakataecorchorii	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1629	collection_identifier	NCPPB1629	PRJNA1131443-bauhiniae	PRJNA1131443	2	Unicycler	2	0
+NCPPB_1638	collection_identifier	NCPPB_1638	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1639	collection_identifier	NCPPB_1639	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_1684	collection_identifier	NCPPB_1684	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_1713	approved_alias;collection_identifier	NCPPB_1713;NCPPB_1713_lablab	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_1754	collection_identifier	NCPPB_1754	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1822	collection_identifier	NCPPB_1822	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_1826	collection_identifier	NCPPB_1826	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_1827	collection_identifier	NCPPB_1827	PRJNA1130015-rhynchosiae	PRJNA1130015	2	Hybracter;Unicycler	2	0
+NCPPB_1932	approved_alias	NCPPB_1932_guizotiae	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_1933	approved_alias	NCPPB_1933_guizotiae	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_2005	collection_identifier	NCPPB_2005	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
+NCPPB_2058	collection_identifier	NCPPB_2058	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+NCPPB_2060	collection_identifier	NCPPB_2060	PRJNA1130015-rhynchosiae	PRJNA1130015	2	Hybracter;Unicycler	2	0
+NCPPB_2063	collection_identifier	NCPPB_2063	PRJNA1131453-cajani	PRJNA1131453	3	Hybracter;Unicycler	3	0
+NCPPB_2064	approved_alias;collection_identifier	NCPPB_2064;NCPPB_2064_lablab	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_2182	collection_identifier	NCPPB_2182	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+NCPPB_2190	approved_alias	NCPPB_2190_esculenti	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_2217	collection_identifier	NCPPB_2217	PRJNA1085284-xylophilus	PRJNA1085284	1	Hybracter	1	0
+NCPPB_2228	collection_identifier	NCPPB_2228	PRJNA742925	PRJNA742925	2	Hybracter;Unicycler	2	0
+NCPPB_2250	collection_identifier	NCPPB_2250	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2251	collection_identifier	NCPPB_2251	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
+NCPPB_2338	approved_alias;collection_identifier	NCPPB_2338;NCPPB_2338_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_2349	collection_identifier	NCPPB_2349	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_2352	collection_identifier	NCPPB_2352	PRJNA1131460-maculifoliigardeniae	PRJNA1131460	1	Hybracter	1	0
+NCPPB_2368	collection_identifier	NCPPB_2368	PRJNA742925	PRJNA742925	2	Hybracter;Unicycler	2	0
+NCPPB_2369	collection_identifier	NCPPB_2369	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_2439	approved_alias	NCPPB_2439_zinniae	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_2473	collection_identifier	NCPPB_2473	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_2477	collection_identifier	NCPPB_2477	Project_12297		1	Hybracter	1	1
+NCPPB_2494	collection_identifier	NCPPB_2494	PRJNA1130018-cyamopsidis	PRJNA1130018	3	Hybracter;Unicycler	3	0
+NCPPB_2511	collection_identifier	NCPPB_2511	Project_12297		2	Hybracter	1	1
+NCPPB_2586	collection_identifier	NCPPB_2586	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2632	collection_identifier	NCPPB_2632	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2654	collection_identifier	NCPPB_2654	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2832	collection_identifier	NCPPB_2832	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+NCPPB_2856	collection_identifier	NCPPB2856	PRJNA1129555-Xsp	PRJNA1129555	1	Unicycler	1	0
+NCPPB_2864	collection_identifier	NCPPB2864	PRJNA1129555-Xsp	PRJNA1129555	1	Unicycler	1	0
+NCPPB_2865	collection_identifier	NCPPB_2865	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2866	collection_identifier	NCPPB_2866	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2914	collection_identifier	NCPPB_2914	PRJNA1130015-rhynchosiae	PRJNA1130015	2	Hybracter;Unicycler	2	0
+NCPPB_2915	collection_identifier	NCPPB_2915	Project_12297		2	Hybracter	1	1
+NCPPB_2918	collection_identifier	NCPPB_2918	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_2922	collection_identifier	NCPPB-2922	Fera_sequencing_August_2024		1	Unicycler	1	0
+NCPPB_2924	collection_identifier	NCPPB_2924	Project_12297		2	Hybracter	1	1
+NCPPB_2933	collection_identifier	NCPPB_2933	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_2949	collection_identifier	NCPPB_2949	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_2972	collection_identifier	NCPPB_2972	PRJNA1131447-betlicola	PRJNA1131447	1	Hybracter	1	0
+NCPPB_2973	collection_identifier	NCPPB_2973	PRJNA1129911-cassiae	PRJNA1129911	1	Hybracter	1	0
+NCPPB_2997	collection_identifier	NCPPB_2997	PRJNA1130018-cyamopsidis	PRJNA1130018	3	Hybracter;Unicycler	3	0
+NCPPB_2998	collection_identifier	NCPPB_2998	PRJNA1130018-cyamopsidis	PRJNA1130018	3	Hybracter;Unicycler	3	0
+NCPPB_3028	collection_identifier	NCPPB_3028	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_3063	collection_identifier	NCPPB_3063	PRJNA1437286-pseudomonas	PRJNA1437286	1	Hybracter	1	0
+NCPPB_3074	collection_identifier	NCPPB_3074	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_3086	collection_identifier	NCPPB_3086	PRJNA742925	PRJNA742925	1	Hybracter	1	0
+NCPPB_3174	collection_identifier	NCPPB_3174	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3200	collection_identifier	NCPPB3200	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3204	collection_identifier	NCPPB_3204	PRJNA1130018-cyamopsidis	PRJNA1130018	3	Hybracter;Unicycler	3	0
+NCPPB_3218	collection_identifier	NCPPB_3218	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3219	collection_identifier	NCPPB_3219	PRJNA1130007-ralstonia	PRJNA1130007	1	Hybracter	1	0
+NCPPB_3441	collection_identifier	NCPPB_3441	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3442	collection_identifier	NCPPB_3442	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3443	collection_identifier	NCPPB_3443	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3445	collection_identifier	NCPPB_3445	PRJNA1130007-ralstonia	PRJNA1130007	1	Hybracter	1	0
+NCPPB_355	collection_identifier	NCPPB_355	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_3569	collection_identifier	NCPPB_3569	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3570	collection_identifier	NCPPB_3570	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3582	collection_identifier	NCPPB_3582	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3583	collection_identifier	NCPPB_3583	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3662	collection_identifier	NCPPB_3662	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_3693	collection_identifier	NCPPB_3693	PRJNA1437286-pseudomonas	PRJNA1437286	1	Hybracter	1	0
+NCPPB_3743	collection_identifier	NCPPB_3743	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_3758	collection_identifier	NCPPB_3758	PRJNA1130018-cyamopsidis	PRJNA1130018	1	Hybracter	1	0
+NCPPB_3761	collection_identifier	NCPPB_3761	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_3792	collection_identifier	NCPPB_3792	PRJNA1130007-ralstonia	PRJNA1130007	1	Hybracter	1	0
+NCPPB_3883	collection_identifier	NCPPB_3883	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_3884	collection_identifier	NCPPB_3884	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_3927	collection_identifier	NCPPB-3927	Fera_sequencing_August_2024		1	Unicycler	1	0
+NCPPB_3959	collection_identifier	NCPPB3959	PRJNA1129555-Xsp	PRJNA1129555	1	Unicycler	1	0
+NCPPB_3983	collection_identifier	NCPPB_3983	PRJNA1130007-ralstonia	PRJNA1130007	1	Hybracter	1	0
+NCPPB_4013	approved_alias	NCPPB_4013_asclepiadis	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4037	collection_identifier	NCPPB_4037	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_4055	collection_identifier	NCPPB_4055	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_4181	collection_identifier	NCPPB_4181	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_4347	collection_identifier	NCPPB_4347	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+NCPPB_4350	approved_alias	NCPPB_4350_codiaei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4363	approved_alias;collection_identifier	NCPPB_4363;NCPPB_4363_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4364	approved_alias;collection_identifier	NCPPB_4364;NCPPB_4364_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4367	approved_alias	NCPPB_4367_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4379	collection_identifier	NCPPB_4379	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
+NCPPB_4381	collection_identifier	NCPPB_4381	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
+NCPPB_4395	collection_identifier	NCPPB_4395	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
+NCPPB_4416	collection_identifier	NCPPB_4416	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_4430	collection_identifier	NCPPB_4430	Project_12297		2	Hybracter	1	1
+NCPPB_4446	approved_alias;collection_identifier	NCPPB_4446;NCPPB_4446_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4466	collection_identifier	NCPPB_4466	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_4467	collection_identifier	NCPPB_4467	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_4468	collection_identifier	NCPPB_4468	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_4594	collection_identifier	NCPPB_4594	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4629	approved_alias;collection_identifier	NCPPB_4629;NCPPB_4629_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4630	approved_alias	NCPPB_4630_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4632	approved_alias	NCPPB_4632_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4633	approved_alias	NCPPB_4633_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4634	approved_alias;collection_identifier	NCPPB_4634;NCPPB_4634_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_4678	approved_alias;collection_identifier	NCPPB-4678;NCPPB_4678_xcc	Fera_sequencing_August_2024;PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter;Unicycler	2	0
+NCPPB_4679	approved_alias	NCPPB_4679_xcc	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4680	approved_alias;collection_identifier	NCPPB-4680;NCPPB_4680_xcc	Fera_sequencing_August_2024;PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter;Unicycler	2	0
+NCPPB_4681	approved_alias	NCPPB_4681_xcc	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_4682	approved_alias;collection_identifier	NCPPB4682;NCPPB_4682_xcc	Fera_sequencing_August_2024;PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter;Unicycler	2	0
+NCPPB_4772	collection_identifier	NCPPB_4772	X_fragariae_feb_2024		1	SPAdes	1	0
+NCPPB_478	collection_identifier	NCPPB_478	PRJNA1129911-cassiae	PRJNA1129911	1	Unicycler	1	0
+NCPPB_4800	collection_identifier	NCPPB_4800	PRJNA1437147-agrobacterium	PRJNA1437147	1	Hybracter	1	0
+NCPPB_4801	collection_identifier	NCPPB_4801	PRJNA1437147-agrobacterium	PRJNA1437147	1	Hybracter	1	0
+NCPPB_481	collection_identifier	NCPPB_481	PRJNA742925	PRJNA742925	2	Hybracter;Unicycler	2	0
+NCPPB_485	collection_identifier	NCPPB_485	PRJNA1131447-betlicola	PRJNA1131447	3	Hybracter;Unicycler	3	0
+NCPPB_488	collection_identifier	NCPPB_488	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_535	collection_identifier	NCPPB_535	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
+NCPPB_536	collection_identifier	NCPPB_536	PRJNA1131458-khayae	PRJNA1131458	3	Hybracter;Unicycler	3	0
+NCPPB_552	collection_identifier	NCPPB_552	PRJNA1423221-pectobacterium	PRJNA1423221	2	Hybracter;Unicycler	2	0
+NCPPB_556	collection_identifier	NCPPB_556	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
+NCPPB_557	approved_alias	NCPPB_557_lablab	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_570	collection_identifier	NCPPB_570	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+NCPPB_573	collection_identifier	NCPPB_573	PRJNA1131453-cajani	PRJNA1131453	3	Hybracter;Unicycler	3	0
+NCPPB_577	collection_identifier	NCPPB_577	PRJNA742925	PRJNA742925	1	Hybracter	1	0
+NCPPB_637	collection_identifier	NCPPB_637	PRJNA1130018-cyamopsidis	PRJNA1130018	1	Hybracter	1	0
+NCPPB_645	collection_identifier	NCPPB_645	PRJNA1129911-cassiae	PRJNA1129911	1	Hybracter	1	0
+NCPPB_646	collection_identifier	NCPPB_646	PRJNA1131458-khayae	PRJNA1131458	3	Hybracter;Unicycler	3	0
+NCPPB_840	collection_identifier	NCPPB_840	PRJNA742925	PRJNA742925	1	Hybracter	1	0
+NCPPB_881	approved_alias	NCPPB_881_gardneri	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
+NCPPB_885	collection_identifier	NCPPB_885	PRJNA742925	PRJNA742925	1	Hybracter	1	0
+NCPPB_900	approved_alias;collection_identifier	NCPPB_900;NNCPPB_900	PRJNA1437458-xanthomonas	PRJNA1437458	3	Hybracter	3	0
+NCPPB_901	collection_identifier	NCPPB_901	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
+NCPPB_942	collection_identifier	NCPPB_942	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_971	collection_identifier	NCPPB_971	PRJNA1131460-maculifoliigardeniae	PRJNA1131460	1	Hybracter	1	0
+NCPPB_972	collection_identifier	NCPPB_972	PRJNA1131460-maculifoliigardeniae	PRJNA1131460	1	Hybracter	1	0
+NCPPB_993	collection_identifier	NCPPB_993	PRJNA742925	PRJNA742925	1	Unicycler	1	0
+WHRI_10018A	collection_identifier	WHRI_10018A	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
+WHRI_10260	collection_identifier	WHRI-10260	Fera_sequencing_August_2024		1	Unicycler	1	0
+WHRI_3851A	collection_identifier	WHRI_3851A	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
+WHRI_3873	collection_identifier	WHRI_3873	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
+WHRI_6056	collection_identifier	WHRI_6056	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
+WHRI_6066	collection_identifier	WHRI_6066	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
+WHRI_738C	collection_identifier	WHRI_738C	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
+WHRI_8497	collection_identifier	WHRI_8497	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
+WHRI_8524	approved_alias	20901016_WHRI_8524	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+WHRI_8892A	collection_identifier	WHRI_8892A	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
+WHRI_8978	collection_identifier	WHRI_8978	PRJNA988133-Xcc	PRJNA988133	2	Hybracter;Unicycler	2	0
+local:Fera_sequencing_August_2024:2022000542	pending_review	2022000542	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_August_2024:2022007670	pending_review	2022007670	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_August_2024:2023012719	pending_review	2023012719	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_July_2026:20901018	pending_review	20901018	Fera_sequencing_July_2026		1	Unicycler	1	0
+local:Fera_sequencing_July_2026:P765	pending_review	P765	Fera_sequencing_July_2026		1	Unicycler	1	0
+local:PRJNA485808-ornamentals:10303-A_S47	pending_review	10303-A_S47	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+local:PRJNA485808-ornamentals:10304-A_S48	pending_review	10304-A_S48	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+local:PRJNA485808-ornamentals:2023027163	pending_review	2023027163	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
