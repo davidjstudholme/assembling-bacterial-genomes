@@ -1,24 +1,48 @@
-isolate_key	submission_id	portal_status	batch_last_updated	date_observed	biosample_accession	portal_genome_acc	public_gca_snapshot	filename	evidence_source	note
-NCPPB_1231	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498881		GCA_062053317.1	NCPPB_1231_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_1236	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498882		GCA_062053316.1	NCPPB_1236_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_1639	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498883		GCA_062052476.1	NCPPB_1639_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_2058	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278565			NCPPB_2058.unicycler.fasta	genome-info-16681704.tsv	
-NCPPB_2228	SUB16687078	Processing	2026-12-05	2026-12-11				NCPPB_2228_final.fasta	portal screenshot (submission title)	
-NCPPB_2349	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498884		GCA_062052477.1	NCPPB_2349_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_2368	SUB16686620	Processing	2026-12-05	2026-12-11				NCPPB_2368_final.fasta	portal screenshot (submission title)	
-NCPPB_2477	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022150	JCFKXU000000000		NCPPB_2477_chromosome.fasta	genome-info-16560897.tsv	
-NCPPB_2511	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022151	JCHJDW000000000		NCPPB_2511_chromosome.fasta	genome-info-16560897.tsv	
-NCPPB_2832	SUB16681625	Processing	2026-12-03	2026-12-11				NCPPB_2832.unicycler.fasta	portal screenshot (submission title)	
-NCPPB_2915	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022152	JCFKXS000000000		NCPPB_2915_chromosome.fasta	genome-info-16560897.tsv	
-NCPPB_2924	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022153	JCHJDX000000000		NCPPB_2924_chromosome.fasta	genome-info-16560897.tsv	
-NCPPB_3074	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498885		GCA_062052473.1	NCPPB_3074_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_355	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498886		GCA_062052475.1	NCPPB_355_chromosome.fasta	genome-info-16561007.tsv	
-NCPPB_4347	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42488056			NCPPB_4347.unicycler.fasta	genome-info-16681704.tsv	
-NCPPB_4430	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022154	JCFKXT000000000		NCPPB_4430_chromosome.fasta	genome-info-16560897.tsv	
-NCPPB_481	SUB16687085	Processing	2026-12-05	2026-12-11				NCPPB_481_final.fasta	portal screenshot (submission title)	
-NCPPB_552	SUB16560951	Processing	2026-10-15	2026-12-11			GCA_062052474.1	NCPPB_552_final.fasta	portal screenshot (submission title)	Recovered submission sequence identical to public assembly
-NCPPB_570	SUB16681678	Processing	2026-12-03	2026-12-11				NCPPB_570.unicycler.fasta	portal screenshot (submission title)	
-NCPPB_577	SUB16687087	Processing	2026-12-05	2026-12-11			GCA_041464215.1	NCPPB_577_final.fasta	portal screenshot (submission title)	
-NCPPB_840	SUB16687091	Processing	2026-12-05	2026-12-11			GCA_041464165.1	NCPPB_840_final.fasta	portal screenshot (submission title)	Submitter confirms newer submission not yet public; older public accession retained
-NCPPB_885	SUB16687095	Processing	2026-12-05	2026-12-11			GCA_041464115.1	NCPPB_885_final.fasta	portal screenshot (submission title)	
-NCPPB_993	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278571			NCPPB_993.unicycler.fasta	genome-info-16681704.tsv	
+isolate_key	submission_id	portal_status	batch_last_updated	date_observed	biosample_accession	portal_genome_acc	public_gca_snapshot	filename	evidence_source	note	bioproject_accession	scheduled_release_date	pgap_validation_status	portal_access_status	correspondence_date	evidence_confidence
+NCPPB_1059	SUB16088707			2026-12-11	SAMN56511356	JCHRNZ000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_1061	SUB16092841			2026-12-11	SAMN56511357	JCHROJ000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_1231	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498881		GCA_062053317.1	NCPPB_1231_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_1236	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498882		GCA_062053316.1	NCPPB_1236_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_1337	SUB16088707			2026-12-11	SAMN56511361	JCHRNY000000000	GCA_041448975.1		NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_151	SUB16088707			2026-12-11	SAMN56511362	JCHUHI000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-14	passed_automated_manual_review_pending			confirmed
+NCPPB_1639	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498883		GCA_062052476.1	NCPPB_1639_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_1713	SUB16092866			2026-12-11	SAMN56511364	JCHROK000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_1932	SUB16089285			2026-12-11	SAMN56511365	JCHROD000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_1933	SUB16089285			2026-12-11	SAMN56511366	JCHROC000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_2058	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278565			NCPPB_2058.unicycler.fasta	genome-info-16681704.tsv							
+NCPPB_2064				2026-12-11					submitter recollection	Possible inaccessible submission; existence and identifier unconfirmed; check with NCBI before resubmitting				suspected_inaccessible		suspected
+NCPPB_2190	SUB16088655			2026-12-11	SAMN56511368	JCHRNX000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_2228	SUB16687078	Processing	2026-12-05	2026-12-11				NCPPB_2228_final.fasta	portal screenshot (submission title)							
+NCPPB_2349	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498884		GCA_062052477.1	NCPPB_2349_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_2368	SUB16686620	Processing	2026-12-05	2026-12-11				NCPPB_2368_final.fasta	portal screenshot (submission title)							
+NCPPB_2439	SUB16088655			2026-12-11	SAMN56511370	JCHRNW000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_2477	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022150	JCFKXU000000000		NCPPB_2477_chromosome.fasta	genome-info-16560897.tsv							
+NCPPB_2511	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022151	JCHJDW000000000		NCPPB_2511_chromosome.fasta	genome-info-16560897.tsv							
+NCPPB_2832	SUB16681625	Processing	2026-12-03	2026-12-11				NCPPB_2832.unicycler.fasta	portal screenshot (submission title)							
+NCPPB_2915	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022152	JCFKXS000000000		NCPPB_2915_chromosome.fasta	genome-info-16560897.tsv							
+NCPPB_2924	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022153	JCHJDX000000000		NCPPB_2924_chromosome.fasta	genome-info-16560897.tsv							
+NCPPB_3074	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498885		GCA_062052473.1	NCPPB_3074_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_355	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498886		GCA_062052475.1	NCPPB_355_chromosome.fasta	genome-info-16561007.tsv							
+NCPPB_4013	SUB16088654			2026-12-11	SAMN56511371	JCHRNV000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4347	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42488056			NCPPB_4347.unicycler.fasta	genome-info-16681704.tsv							
+NCPPB_4350	SUB16089285			2026-12-11	SAMN56511372	JCHROB000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4367	SUB16094176			2026-12-11	SAMN56511375	JCHROP000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4430	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022154	JCFKXT000000000		NCPPB_4430_chromosome.fasta	genome-info-16560897.tsv							
+NCPPB_4446	SUB16094176			2026-12-11	SAMN56511376	JCHROO000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4630	SUB16094176			2026-12-11	SAMN56511379	JCHRON000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4632	SUB16094176			2026-12-11	SAMN56511380	JCHROM000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4633	SUB16094176			2026-12-11	SAMN56511381	JCHROL000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4678	SUB16091346			2026-12-11	SAMN56511383	JCHROI000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4679	SUB16091346			2026-12-11	SAMN56511384	JCHROH000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4680	SUB16091346			2026-12-11	SAMN56511385	JCHROG000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4681	SUB16091346			2026-12-11	SAMN56511386	JCHROF000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_4682	SUB16091346			2026-12-11	SAMN56511387	JCHROE000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_481	SUB16687085	Processing	2026-12-05	2026-12-11				NCPPB_481_final.fasta	portal screenshot (submission title)							
+NCPPB_552	SUB16560951	Processing	2026-10-15	2026-12-11			GCA_062052474.1	NCPPB_552_final.fasta	portal screenshot (submission title)	Recovered submission sequence identical to public assembly						
+NCPPB_557	SUB16088649			2026-12-11					NCBI error notification and submitter reply	Errors require correction; submitter cannot access submission; seek restoration or alternative correction instructions				inaccessible	2026-12-07	confirmed
+NCPPB_570	SUB16681678	Processing	2026-12-03	2026-12-11				NCPPB_570.unicycler.fasta	portal screenshot (submission title)							
+NCPPB_577	SUB16687087	Processing	2026-12-05	2026-12-11			GCA_041464215.1	NCPPB_577_final.fasta	portal screenshot (submission title)							
+NCPPB_840	SUB16687091	Processing	2026-12-05	2026-12-11			GCA_041464165.1	NCPPB_840_final.fasta	portal screenshot (submission title)	Submitter confirms newer submission not yet public; older public accession retained						
+NCPPB_881	SUB16089285			2026-12-11	SAMN56511390	JCHROA000000000			NCBI PGAP correspondence	Processing reported by NCBI; automated validation passed; manual review outstanding; scheduled release not verified; submitted sequence not compared	PRJNA1437458	2026-12-12	passed_automated_manual_review_pending			confirmed
+NCPPB_885	SUB16687095	Processing	2026-12-05	2026-12-11			GCA_041464115.1	NCPPB_885_final.fasta	portal screenshot (submission title)							
+NCPPB_993	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278571			NCPPB_993.unicycler.fasta	genome-info-16681704.tsv							
