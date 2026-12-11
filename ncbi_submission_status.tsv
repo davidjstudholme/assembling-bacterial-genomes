@@ -1,0 +1,24 @@
+isolate_key	submission_id	portal_status	batch_last_updated	date_observed	biosample_accession	portal_genome_acc	public_gca_snapshot	filename	evidence_source	note
+NCPPB_1231	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498881		GCA_062053317.1	NCPPB_1231_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_1236	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498882		GCA_062053316.1	NCPPB_1236_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_1639	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498883		GCA_062052476.1	NCPPB_1639_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_2058	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278565			NCPPB_2058.unicycler.fasta	genome-info-16681704.tsv	
+NCPPB_2228	SUB16687078	Processing	2026-12-05	2026-12-11				NCPPB_2228_final.fasta	portal screenshot (submission title)	
+NCPPB_2349	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498884		GCA_062052477.1	NCPPB_2349_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_2368	SUB16686620	Processing	2026-12-05	2026-12-11				NCPPB_2368_final.fasta	portal screenshot (submission title)	
+NCPPB_2477	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022150	JCFKXU000000000		NCPPB_2477_chromosome.fasta	genome-info-16560897.tsv	
+NCPPB_2511	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022151	JCHJDW000000000		NCPPB_2511_chromosome.fasta	genome-info-16560897.tsv	
+NCPPB_2832	SUB16681625	Processing	2026-12-03	2026-12-11				NCPPB_2832.unicycler.fasta	portal screenshot (submission title)	
+NCPPB_2915	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022152	JCFKXS000000000		NCPPB_2915_chromosome.fasta	genome-info-16560897.tsv	
+NCPPB_2924	SUB16560897	Processed	2026-11-29	2026-12-11	SAMN64022153	JCHJDX000000000		NCPPB_2924_chromosome.fasta	genome-info-16560897.tsv	
+NCPPB_3074	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498885		GCA_062052473.1	NCPPB_3074_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_355	SUB16561007	Processing	2026-10-15	2026-12-11	SAMN56498886		GCA_062052475.1	NCPPB_355_chromosome.fasta	genome-info-16561007.tsv	
+NCPPB_4347	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42488056			NCPPB_4347.unicycler.fasta	genome-info-16681704.tsv	
+NCPPB_4430	SUB16560897	Processing	2026-11-29	2026-12-11	SAMN64022154	JCFKXT000000000		NCPPB_4430_chromosome.fasta	genome-info-16560897.tsv	
+NCPPB_481	SUB16687085	Processing	2026-12-05	2026-12-11				NCPPB_481_final.fasta	portal screenshot (submission title)	
+NCPPB_552	SUB16560951	Processing	2026-10-15	2026-12-11			GCA_062052474.1	NCPPB_552_final.fasta	portal screenshot (submission title)	Recovered submission sequence identical to public assembly
+NCPPB_570	SUB16681678	Processing	2026-12-03	2026-12-11				NCPPB_570.unicycler.fasta	portal screenshot (submission title)	
+NCPPB_577	SUB16687087	Processing	2026-12-05	2026-12-11			GCA_041464215.1	NCPPB_577_final.fasta	portal screenshot (submission title)	
+NCPPB_840	SUB16687091	Processing	2026-12-05	2026-12-11			GCA_041464165.1	NCPPB_840_final.fasta	portal screenshot (submission title)	Submitter confirms newer submission not yet public; older public accession retained
+NCPPB_885	SUB16687095	Processing	2026-12-05	2026-12-11			GCA_041464115.1	NCPPB_885_final.fasta	portal screenshot (submission title)	
+NCPPB_993	SUB16681704	Processing	2026-12-03	2026-12-11	SAMN42278571			NCPPB_993.unicycler.fasta	genome-info-16681704.tsv	
