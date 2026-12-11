@@ -2,8 +2,8 @@ project_directory	sample_id	proposed_isolate_id	status	note
 Fera_sequencing_August_2024	2022000542		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
 Fera_sequencing_August_2024	2022007670		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
 Fera_sequencing_August_2024	2023012719		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
-Fera_sequencing_July_2026	20901018		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
-Fera_sequencing_July_2026	P765		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
+Fera_sequencing_July_2026	20901018	WHRI_8526	approved	Collaborator sequencing correspondence 2026-07-29 explicitly identifies 20901018 as WHRI 8526; successful resequencing of same DNA extract
+Fera_sequencing_July_2026	P765	NCPPB_4416	approved	Collaborator sequencing correspondence 2026-07-29 explicitly identifies P765 as NCPPB 4416 / WHRI 8475; newly isolated Xanthomonas culture
 PRJNA1437458-xanthomonas	NCPPB_1059_papavericola	NCPPB_1059	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
 PRJNA1437458-xanthomonas	NCPPB_1061_plantaginis	NCPPB_1061	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
 PRJNA1437458-xanthomonas	NCPPB_1155_dyei	NCPPB_1155	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
