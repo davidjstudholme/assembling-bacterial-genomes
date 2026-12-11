@@ -1,0 +1,87 @@
+/data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-clade_1/FINAL_OUTPUT/complete/NCPPB_1132_final.fasta /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_1132_final.fasta
+NUCMER
+
+                               [REF]                [QRY]
+[Sequences]
+TotalSeqs                          2                    2
+AlignedSeqs               2(100.00%)           2(100.00%)
+UnalignedSeqs               0(0.00%)             0(0.00%)
+
+[Bases]
+TotalBases                   4994731              4994684
+AlignedBases        4994697(100.00%)     4994683(100.00%)
+UnalignedBases             34(0.00%)             1(0.00%)
+
+[Alignments]
+1-to-1                             5                    5
+TotalLength                  4994697              4994694
+AvgLength                  998939.40            998938.80
+AvgIdentity                    99.99                99.99
+
+M-to-M                             5                    5
+TotalLength                  4994697              4994694
+AvgLength                  998939.40            998938.80
+AvgIdentity                    99.99                99.99
+
+[Feature Estimates]
+Breakpoints                        6                    6
+Relocations                        2                    2
+Translocations                     0                    0
+Inversions                         0                    0
+
+Insertions                         1                    1
+InsertionSum                      45                    1
+InsertionAvg                   45.00                 1.00
+
+TandemIns                          0                    0
+TandemInsSum                       0                    0
+TandemInsAvg                    0.00                 0.00
+
+[SNPs]
+TotalSNPs                         13                   13
+CT                          1(7.69%)            3(23.08%)
+CA                          1(7.69%)            2(15.38%)
+CG                          0(0.00%)            2(15.38%)
+TG                          0(0.00%)             0(0.00%)
+TA                          1(7.69%)             0(0.00%)
+TC                         3(23.08%)             1(7.69%)
+AC                         2(15.38%)             1(7.69%)
+AT                          0(0.00%)             1(7.69%)
+AG                         3(23.08%)             0(0.00%)
+GC                         2(15.38%)             0(0.00%)
+GT                          0(0.00%)             0(0.00%)
+GA                          0(0.00%)            3(23.08%)
+
+TotalGSNPs                         7                    7
+GA                          0(0.00%)            2(28.57%)
+GC                          0(0.00%)             0(0.00%)
+GT                          0(0.00%)             0(0.00%)
+AT                          0(0.00%)            1(14.29%)
+AC                          0(0.00%)             0(0.00%)
+AG                         2(28.57%)             0(0.00%)
+CG                          0(0.00%)             0(0.00%)
+CA                          0(0.00%)             0(0.00%)
+CT                         1(14.29%)            3(42.86%)
+TG                          0(0.00%)             0(0.00%)
+TA                         1(14.29%)             0(0.00%)
+TC                         3(42.86%)            1(14.29%)
+
+TotalIndels                        5                    5
+C.                         1(20.00%)             0(0.00%)
+T.                         1(20.00%)            1(20.00%)
+A.                         2(40.00%)             0(0.00%)
+G.                          0(0.00%)             0(0.00%)
+.G                          0(0.00%)             0(0.00%)
+.A                          0(0.00%)            2(40.00%)
+.C                          0(0.00%)            1(20.00%)
+.T                         1(20.00%)            1(20.00%)
+
+TotalGIndels                       2                    2
+G.                          0(0.00%)             0(0.00%)
+A.                          0(0.00%)             0(0.00%)
+C.                         1(50.00%)             0(0.00%)
+T.                          0(0.00%)            1(50.00%)
+.C                          0(0.00%)            1(50.00%)
+.T                         1(50.00%)             0(0.00%)
+.A                          0(0.00%)             0(0.00%)
+.G                          0(0.00%)             0(0.00%)
