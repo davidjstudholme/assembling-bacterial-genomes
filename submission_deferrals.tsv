@@ -1,0 +1,4 @@
+isolate_key	decision	decision_date	reason	next_action
+local:Fera_sequencing_August_2024:2022000542	deferred_pending_metadata	2026-12-11	No BioSample found by local identifier; historical working directory unavailable at recorded path; organism and submission history unconfirmed	Recover original sample metadata and check existing deposits before submission
+local:Fera_sequencing_August_2024:2022007670	deferred_pending_metadata	2026-12-11	No BioSample found by local identifier; historical working directory unavailable at recorded path; organism and submission history unconfirmed	Recover original sample metadata and check existing deposits before submission
+local:Fera_sequencing_August_2024:2023012719	deferred_pending_metadata	2026-12-11	No BioSample found by local identifier; historical working directory unavailable at recorded path; organism and submission history unconfirmed	Recover original sample metadata and check existing deposits before submission
