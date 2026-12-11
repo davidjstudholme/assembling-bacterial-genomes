@@ -1,0 +1,19 @@
+# Downloaded sequencing reads
+/reads/*.fastq.gz
+/reads/*.fq.gz
+
+# Read alignments and indexes
+/mapping/*.bam
+/mapping/*.bai
+/mapping/*.csi
+/mapping/*.sam
+/mapping/*.cram
+
+# Local copies of reference genomes
+/reference/
+
+# Generated mosdepth outputs
+/coverage/*.gz
+/coverage/*.csi
+/coverage/*.tbi
+/coverage/*.mosdepth.*.txt

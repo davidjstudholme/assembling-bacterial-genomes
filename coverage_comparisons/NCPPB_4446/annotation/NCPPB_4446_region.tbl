@@ -1,0 +1,91 @@
+>Feature chromosome00001
+27	2513	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00001
+			product	hypothetical protein
+3362	2949	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00002
+			product	hypothetical protein
+3379	3630	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00003
+			product	hypothetical protein
+4212	3925	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00004
+			product	hypothetical protein
+5489	4299	CDS
+			gene	mcpA
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:Q9I6V2
+			locus_tag	KFMCAFEA_00005
+			product	Methyl-accepting chemotaxis protein McpA
+6248	5634	CDS
+			db_xref	COG:COG2915
+			gene	hflD
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:P25746
+			locus_tag	KFMCAFEA_00006
+			product	High frequency lysogenization protein HflD
+7384	6248	CDS
+			EC_number	2.8.1.13
+			db_xref	COG:COG0482
+			gene	mnmA
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:P25745
+			locus_tag	KFMCAFEA_00007
+			product	tRNA-specific 2-thiouridylase MnmA
+7839	7381	CDS
+			EC_number	3.6.1.-
+			gene	nudJ
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:A1AA28
+			locus_tag	KFMCAFEA_00008
+			product	Phosphatase NudJ
+8090	8410	CDS
+			db_xref	COG:COG2127
+			gene	clpS
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:P0A8Q6
+			locus_tag	KFMCAFEA_00009
+			product	ATP-dependent Clp protease adapter protein ClpS
+8553	10835	CDS
+			db_xref	COG:COG0542
+			gene	clpA
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:P0ABH9
+			locus_tag	KFMCAFEA_00010
+			product	ATP-dependent Clp protease ATP-binding subunit ClpA
+12163	11327	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:ISfinder:ISPa43
+			locus_tag	KFMCAFEA_00011
+			product	Tn3 family transposase ISPa43
+14320	12224	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:ISfinder:ISPa43
+			locus_tag	KFMCAFEA_00012
+			product	Tn3 family transposase ISPa43
+14730	14329	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00013
+			product	hypothetical protein
+15603	14758	CDS
+			inference	ab initio prediction:Prodigal:v2.6
+			locus_tag	KFMCAFEA_00014
+			product	hypothetical protein
+15796	16848	CDS
+			gene	smc
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	protein motif:HAMAP:MF_01894
+			locus_tag	KFMCAFEA_00015
+			product	Chromosome partition protein Smc
+16993	17643	CDS
+			EC_number	3.1.3.48
+			db_xref	COG:COG5599
+			gene	hopD2
+			inference	ab initio prediction:Prodigal:v2.6
+			inference	similar to AA sequence:UniProtKB:Q79LY0
+			locus_tag	KFMCAFEA_00016
+			product	Effector protein hopD2

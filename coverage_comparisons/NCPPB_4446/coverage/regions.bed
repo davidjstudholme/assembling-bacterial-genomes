@@ -1,0 +1,5 @@
+chromosome00001	0	5433197	chromosome
+chromosome00001	2562498	2572498	left_flank
+chromosome00001	2572498	2590722	additional_region
+chromosome00001	2590722	2600722	right_flank
+chromosome00001	2562498	2600722	entire_local_region

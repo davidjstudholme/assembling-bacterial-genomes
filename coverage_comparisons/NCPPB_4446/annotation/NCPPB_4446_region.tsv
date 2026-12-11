@@ -1,0 +1,17 @@
+locus_tag	ftype	length_bp	gene	EC_number	COG	product
+KFMCAFEA_00001	CDS	2487				hypothetical protein
+KFMCAFEA_00002	CDS	414				hypothetical protein
+KFMCAFEA_00003	CDS	252				hypothetical protein
+KFMCAFEA_00004	CDS	288				hypothetical protein
+KFMCAFEA_00005	CDS	1191	mcpA			Methyl-accepting chemotaxis protein McpA
+KFMCAFEA_00006	CDS	615	hflD		COG2915	High frequency lysogenization protein HflD
+KFMCAFEA_00007	CDS	1137	mnmA	2.8.1.13	COG0482	tRNA-specific 2-thiouridylase MnmA
+KFMCAFEA_00008	CDS	459	nudJ	3.6.1.-		Phosphatase NudJ
+KFMCAFEA_00009	CDS	321	clpS		COG2127	ATP-dependent Clp protease adapter protein ClpS
+KFMCAFEA_00010	CDS	2283	clpA		COG0542	ATP-dependent Clp protease ATP-binding subunit ClpA
+KFMCAFEA_00011	CDS	837				Tn3 family transposase ISPa43
+KFMCAFEA_00012	CDS	2097				Tn3 family transposase ISPa43
+KFMCAFEA_00013	CDS	402				hypothetical protein
+KFMCAFEA_00014	CDS	846				hypothetical protein
+KFMCAFEA_00015	CDS	1053	smc			Chromosome partition protein Smc
+KFMCAFEA_00016	CDS	651	hopD2	3.1.3.48	COG5599	Effector protein hopD2

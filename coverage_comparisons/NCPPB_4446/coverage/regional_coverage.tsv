@@ -1,0 +1,11 @@
+technology	chromosome	start	end	region	mean_depth
+nanopore	chromosome00001	0	5433197	chromosome	293.25
+nanopore	chromosome00001	2562498	2572498	left_flank	303.82
+nanopore	chromosome00001	2562498	2600722	entire_local_region	282.57
+nanopore	chromosome00001	2572498	2590722	additional_region	283.31
+nanopore	chromosome00001	2590722	2600722	right_flank	260.00
+illumina	chromosome00001	0	5433197	chromosome	372.20
+illumina	chromosome00001	2562498	2572498	left_flank	370.16
+illumina	chromosome00001	2562498	2600722	entire_local_region	350.46
+illumina	chromosome00001	2572498	2590722	additional_region	351.79
+illumina	chromosome00001	2590722	2600722	right_flank	328.34

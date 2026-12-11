@@ -1,0 +1,15 @@
+/data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_4446_dyei_final.fasta /data/djs217/PROJECTS/02_assembling-bacterial-genomes/PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_4446_final.fasta
+NUCMER
+>chromosome00001 chromosome00001 5433197 5414980
+1 2572498 2842479 5414976 0 0 0
+0
+2583413 2583567 116698 116852 7 7 0
+0
+2588311 2589471 60133 61293 4 4 0
+0
+2588984 2589669 7245 7929 43 43 0
+375
+0
+2590723 5433197 5 2842478 1 1 0
+2253326
+0

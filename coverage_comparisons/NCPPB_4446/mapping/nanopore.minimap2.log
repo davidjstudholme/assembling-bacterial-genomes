@@ -1,0 +1,13 @@
+[M::mm_idx_gen::0.204*1.03] collected minimizers
+[M::mm_idx_gen::0.246*2.61] sorted minimizers
+[M::main::0.246*2.61] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.282*2.40] mid_occ = 42
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.298*2.33] distinct minimizers: 931652 (94.75% are singletons); average occurrences: 1.089; average spacing: 5.357; total length: 5433197
+[M::worker_pipeline::21.030*8.73] mapped 87508 sequences
+[M::worker_pipeline::33.202*10.13] mapped 86825 sequences
+[M::worker_pipeline::45.667*10.70] mapped 86589 sequences
+[M::worker_pipeline::48.830*10.69] mapped 25864 sequences
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -t 12 -ax map-ont coverage_comparisons/NCPPB_4446/reference/corrected.fasta coverage_comparisons/NCPPB_4446/reads/SRR37789899_1.fastq.gz
+[M::main] Real time: 48.934 sec; CPU: 522.230 sec; Peak RSS: 2.996 GB
