@@ -9,13 +9,16 @@ from pathlib import Path
 
 from reconcile_strain_identifiers import read_rows, reconcile
 from assembly_read_mode import read_mode
-from assembly_exclusions import load_exclusions, eligible_records
+from assembly_exclusions import load_exclusions, eligible_records, run_key
+from deposited_assembly_evidence import load_evidence, select_deposited
 
 COLUMNS = ["isolate_key", "identity_status", "assembly_count", "recommendation_status",
            "preferred_run_directory", "preferred_sample_id", "preferred_fasta",
            "preferred_method", "preferred_read_mode", "reason", "review_flags",
            "short_circular_unicycler_candidates", "alternative_fastas",
-           "eligible_assembly_count", "invalidated_assembly_count"]
+           "eligible_assembly_count", "invalidated_assembly_count",
+           "preferred_current_ncbi_accessions", "preferred_ncbi_evidence",
+           "sequence_equivalent_alternative_fastas"]
 
 
 
@@ -75,7 +78,8 @@ def choose(rows):
     return None, "review", "multiple_candidates_require_review"
 
 
-def recommendations(root, groups, preferences, exclusions=None):
+def recommendations(root, groups, preferences, exclusions=None, deposited=None):
+    deposited = deposited or {}
     exclusions = exclusions or {}
     overrides = {}
     for item in preferences:
@@ -111,6 +115,8 @@ def recommendations(root, groups, preferences, exclusions=None):
             flags.add("short_circular_unicycler_contigs_to_check")
         if any(r["read_mode"] == "hybrid" for r in rows):
             flags.add("unicycler_hybrid_available")
+        evidence = deposited.get(key, [])
+        candidate, deposit_reason, equivalents = select_deposited(rows, evidence)
         if key in overrides:
             pref = overrides[key]
             matched = [r for r in rows if r["run_directory"] == pref["run_directory"]
@@ -118,8 +124,25 @@ def recommendations(root, groups, preferences, exclusions=None):
             if len(matched) != 1:
                 raise ValueError(f"Preference does not identify an available FASTA: {key}")
             best, status, reason = matched[0], "manual", pref["note"]
+        elif candidate is not None:
+            best, status, reason = candidate, "provisional", deposit_reason
+        elif deposit_reason:
+            best, status, reason = None, "review", deposit_reason
         else:
             best, status, reason = choose(rows)
+        selected_evidence = [e for e in evidence if best and run_key(e) == run_key(best)]
+        verified = [e for e in selected_evidence if e["evidence_type"] == "sequence_verified"]
+        if verified:
+            equivalents = sorted({e["assembly_fasta"] for e in evidence
+                                  if e["evidence_type"] == "sequence_verified"
+                                  and e["fingerprint"] == verified[0]["fingerprint"]
+                                  and run_key(e) != run_key(best)})
+        else:
+            equivalents = []
+        if equivalents:
+            flags.add("sequence_equivalent_local_runs")
+        if deposit_reason in {"conflicting_verified_deposits", "deposited_sequence_requires_review", "ambiguous_deposited_metadata"}:
+            flags.add(deposit_reason)
         if best and best["historical_name_flag"] == "yes":
             flags.add("historical_candidate")
         if "identity_pending" in flags and status == "provisional":
@@ -135,6 +158,9 @@ def recommendations(root, groups, preferences, exclusions=None):
             "preferred_method": best["assembly_method"] if best else "",
             "preferred_read_mode": best["read_mode"] if best else "",
             "reason": reason, "review_flags": ";".join(sorted(flags)),
+            "preferred_current_ncbi_accessions": ";".join(sorted({e["genbank_accession"] for e in selected_evidence if e["evidence_type"] in {"sequence_verified", "metadata"}})),
+            "preferred_ncbi_evidence": "sequence_verified" if verified else "metadata" if any(e["evidence_type"] == "metadata" for e in selected_evidence) else "",
+            "sequence_equivalent_alternative_fastas": ";".join(equivalents),
             "short_circular_unicycler_candidates": ";".join(sorted(circles)),
             "alternative_fastas": ";".join(sorted(r["assembly_fasta"] for r in rows
                                                    if r is not best and r["assembly_fasta"])),
@@ -163,7 +189,9 @@ def main():
                 raise ValueError("Invalid assembly length")
             if r["assembly_fasta"] and not (root / r["assembly_fasta"]).is_file():
                 raise ValueError(f"Missing catalogue FASTA: {r['assembly_fasta']}")
-        rows = recommendations(root, reconcile(runs, aliases), preferences, exclusions)
+        groups = reconcile(runs, aliases)
+        deposited = load_evidence(root, groups, exclusions)
+        rows = recommendations(root, groups, preferences, exclusions, deposited)
         if not rows:
             raise ValueError("No isolate groups")
         output = root / "assembly_recommendations.tsv"
