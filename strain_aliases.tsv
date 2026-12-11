@@ -36,7 +36,7 @@ PRJNA1437458-xanthomonas	NCPPB_4682_xcc	NCPPB_4682	approved	Confirmed by David S
 PRJNA1437458-xanthomonas	NCPPB_557_lablab	NCPPB_557	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
 PRJNA1437458-xanthomonas	NCPPB_881_gardneri	NCPPB_881	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
 PRJNA1437458-xanthomonas	NNCPPB_900	NCPPB_900	approved	Confirmed by David Studholme on 2026-12-11: typographical error for NCPPB 900
-PRJNA485808-ornamentals	10303-A_S47		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
-PRJNA485808-ornamentals	10304-A_S48		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
-PRJNA485808-ornamentals	2023027163		retain	Reviewed by David Studholme on 2026-12-11; believed to be a legitimate Fera strain identifier. Retain project-local identity; original sample manifest not independently checked.
+PRJNA485808-ornamentals	10303-A_S47	WHRI_10303A	approved	BioSample SAMN53688593 under PRJNA485808; sample name and strain metadata match local identifier (reviewed 2026-12-11)
+PRJNA485808-ornamentals	10304-A_S48	WHRI_10304A	approved	BioSample SAMN53688594 under PRJNA485808; sample name and strain metadata match local identifier (reviewed 2026-12-11)
+PRJNA485808-ornamentals	2023027163	WHRI_10269	approved	BioSample SAMN53688592 under PRJNA485808; sample name and strain metadata match local identifier (reviewed 2026-12-11)
 PRJNA485808-ornamentals-april-2026	20901016_WHRI_8524	WHRI_8524	approved	Confirmed by David Studholme on 2026-12-11: compound identifier refers to WHRI 8524
