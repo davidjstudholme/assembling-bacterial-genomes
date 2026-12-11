@@ -1,0 +1,634 @@
+genbank_accession	assembly_status	biosample	isolate_key	match_status	candidate_count	exact_count	run_directory	sample_id	assembly_fasta	local_bioproject	reported_bioproject	project_agreement	local_method	ncbi_method	length_difference_bp	contig_count_difference	n50_difference_bp	method_agreement
+GCA_003410095.1	current	SAMN09828751	WHRI_10004	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410105.1	current	SAMN09828752	WHRI_10006	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410125.1	current	SAMN09828750	WHRI_10003	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410175.1	current	SAMN09828782	WHRI_8473	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410195.1	current	SAMN09828784	WHRI_8527	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410215.1	current	SAMN09828783	WHRI_8525	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003410225.1	current	SAMN09828785	WHRI_8481	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_003413645.1	current	SAMN09828786	WHRI_8960	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.12.0				
+GCA_019192985.1	current	SAMN19988972	NCPPB_1756	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019193005.1	current	SAMN19988971	NCPPB_1336	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201065.1	previous	SAMN19988989	NCPPB_464	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201065.2	previous	SAMN19988989	NCPPB_464	no_local_candidate	0	0					PRJNA742925			Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6				
+GCA_019201065.3	current	SAMN19988989	NCPPB_464	no_local_candidate	0	0					PRJNA742925			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_019201075.1	current	SAMN19988995	NCPPB_2346	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201105.1	current	SAMN19988984	NCPPB_3759	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201115.1	current	SAMN19988992	NCPPB_586	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201145.1	current	SAMN19988985	NCPPB_4348	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201165.1	current	SAMN19988986	NCPPB_4349	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201185.1	current	SAMN19988991	NCPPB_579	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201205.1	current	SAMN19988988	NCPPB_4352	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201225.1	current	SAMN19988990	NCPPB_575	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201245.1	current	SAMN19988981	NCPPB_2498	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201265.1	current	SAMN19988987	NCPPB_4351	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201285.1	current	SAMN19988983	NCPPB_3079	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201305.1	current	SAMN19988974	NCPPB_1758	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201325.1	current	SAMN19988982	NCPPB_2932	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201345.1	current	SAMN19988976	NCPPB_1787	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201365.1	current	SAMN19988980	NCPPB_2373	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201375.1	current	SAMN19988979	NCPPB_2372	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201405.1	current	SAMN19988978	NCPPB_2057	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201425.1	current	SAMN19988977	NCPPB_1828	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201445.1	current	SAMN19988975	NCPPB_1760	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201465.1	current	SAMN19988970	NCPPB_1334	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201485.1	current	SAMN19988973	NCPPB_1757	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201525.1	current	SAMN19988994	NCPPB_585	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_019201545.1	current	SAMN19988993	NCPPB_3114	no_local_candidate	0	0					PRJNA742925			SPAdes v. 3.15.1				
+GCA_023337295.1	previous	SAMN27412262		unrecognised_strain_identifier	0	0					PRJNA742925			SPAdes v. 3.15.3				
+GCA_023337365.1	previous	SAMN27412259		unrecognised_strain_identifier	0	0					PRJNA742925			SPAdes v. 3.15.3				
+GCA_034527775.1	current	SAMN36001463		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552475.1	current	SAMN36001474		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552495.1	current	SAMN36001464		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552505.1	current	SAMN36001475		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552535.1	current	SAMN36001473		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552575.1	current	SAMN36001478		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552595.1	current	SAMN36001477		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552615.1	current	SAMN36001479		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552635.1	current	SAMN36001476		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552655.1	current	SAMN36001480		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552675.1	current	SAMN36001481		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552695.1	current	SAMN36001465		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552715.1	current	SAMN36001482		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552735.1	current	SAMN36001483		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552755.1	current	SAMN36001485		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552775.1	current	SAMN36001484		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552795.1	current	SAMN36001486		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552815.1	current	SAMN36001488		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552835.1	current	SAMN36001487		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552855.1	current	SAMN36001489		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552875.1	current	SAMN36001490		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552895.1	current	SAMN36001491		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552915.1	current	SAMN36001492		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552935.1	current	SAMN36001466		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552955.1	current	SAMN36001493		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552975.1	current	SAMN36001494		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034552995.1	current	SAMN36001495		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553015.1	current	SAMN36001496		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553035.1	current	SAMN36001498		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553055.1	current	SAMN36001497		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553085.1	current	SAMN36001505		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553105.1	current	SAMN36001499		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553135.1	current	SAMN36001467		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553235.1	current	SAMN36001500		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553255.1	current	SAMN36001501		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553265.1	current	SAMN36001504		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553275.1	current	SAMN36001506		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553285.1	current	SAMN36001502		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553335.1	current	SAMN36001507		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553355.1	current	SAMN36001509		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553365.1	current	SAMN36001510		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553375.1	current	SAMN36001511		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553385.1	current	SAMN36001508		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553435.1	current	SAMN36001512		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553455.1	current	SAMN36001515		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553465.1	current	SAMN36001468		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553475.1	current	SAMN36001514		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553515.1	current	SAMN36001513		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553525.1	current	SAMN36001516		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553535.1	current	SAMN36001519		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553555.1	current	SAMN36001518		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553575.1	current	SAMN36001517		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553595.1	current	SAMN36001521		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553615.1	current	SAMN36001522		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553635.1	current	SAMN36001520		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553655.1	current	SAMN36001469		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553675.1	current	SAMN36001523		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553695.1	current	SAMN36001524		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553715.1	current	SAMN36001525		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553735.1	current	SAMN36001526		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553755.1	current	SAMN36001527		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553775.1	current	SAMN36001528		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553795.1	current	SAMN36001529		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553815.1	current	SAMN36001530		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553835.1	current	SAMN36001531		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553855.1	current	SAMN36001532		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553875.1	current	SAMN36001470		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553895.1	current	SAMN36001533		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553925.1	current	SAMN36001534		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553955.1	current	SAMN36001535		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553975.1	current	SAMN36001536		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034553995.1	current	SAMN36001538		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554015.1	current	SAMN36001539		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554035.1	current	SAMN36001540		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554055.1	current	SAMN36001537		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554075.1	current	SAMN36001541		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554095.1	current	SAMN36001542		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554115.1	current	SAMN36001544		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554135.1	current	SAMN36001543		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554155.1	current	SAMN36001471		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554165.1	current	SAMN36001545		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_034554195.1	current	SAMN36001472		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035011285.1	current	SAMN36315990	WHRI_10046	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011305.1	current	SAMN36293680	WHRI_10114	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011325.1	current	SAMN36293679	WHRI_10004	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011345.1	current	SAMN36318709	WHRI_8527	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011365.1	current	SAMN36318708	WHRI_8523	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011385.1	current	SAMN36318705	WHRI_6378	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011505.1	current	SAMN36315978	WHRI_10041	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011525.1	current	SAMN36318711	WHRI_10028A	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011545.1	current	SAMN36315988	WHRI_10039	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011565.1	current	SAMN36315982	WHRI_8477	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011585.1	current	SAMN36315983	WHRI_10005	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011605.1	current	SAMN36315987	WHRI_10038	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011625.1	current	SAMN36315981	WHRI_8476	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011645.1	current	SAMN36315980	WHRI_10045	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011665.1	current	SAMN36315986	WHRI_10037	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011685.1	current	SAMN36315985	WHRI_10050A	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011705.1	current	SAMN36315979	WHRI_10043	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011725.1	current	SAMN36293678	WHRI_10003	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011745.1	current	SAMN36318710	WHRI_10027B	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011765.1	current	SAMN36315991	WHRI_8963	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011785.1	current	SAMN36315989	WHRI_10044	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011805.1	current	SAMN36318707	WHRI_3777A	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011825.1	current	SAMN36318706	WHRI_8522	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011845.1	current	SAMN36293677	WHRI_8960	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035011865.1	current	SAMN36315984	WHRI_8474	no_local_candidate	0	0					PRJNA485808			SPAdes v. 3.15.1				
+GCA_035023025.1	current	SAMN36368321		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023045.1	current	SAMN36368389	WHRI_6081	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023065.1	current	SAMN36368315	WHRI_3836E	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023085.1	current	SAMN36368395	WHRI_8462A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023105.1	current	SAMN36368387	WHRI_6076	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023125.1	current	SAMN36368388	WHRI_6077	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023145.1	current	SAMN36368392	WHRI_6084	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023165.1	current	SAMN36368393	WHRI_6085	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023185.1	current	SAMN36368394	WHRI_6086	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023205.1	current	SAMN36346932	WHRI_6191	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023225.1	current	SAMN36346920	WHRI_6090	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023245.1	current	SAMN36346929	WHRI_6188	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023265.1	current	SAMN36346930	WHRI_6189	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023285.1	current	SAMN36346921	WHRI_6136	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023305.1	current	SAMN36346923	WHRI_6181	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023325.1	current	SAMN36346939	WHRI_6309A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023345.1	current	SAMN36368330		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023365.1	current	SAMN36368336	WHRI_8441A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023385.1	current	SAMN36368326	WHRI_3971A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023405.1	current	SAMN36368337	WHRI_8446	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023425.1	current	SAMN36368309	WHRI_3811	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023445.1	current	SAMN36368327	WHRI_5176	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023465.1	current	SAMN36368328	WHRI_5190	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023485.1	current	SAMN36368331	WHRI_5485	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023505.1	current	SAMN36368332	WHRI_5487	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023525.1	current	SAMN36368322		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023545.1	current	SAMN36368341	WHRI_8455A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023565.1	current	SAMN36368333	WHRI_5494A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023585.1	current	SAMN36368334	WHRI_8429A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023605.1	current	SAMN36368343	WHRI_8463B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023625.1	current	SAMN36368335	WHRI_8436	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023645.1	current	SAMN36368348	WHRI_3974A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023655.1	current	SAMN36368342	WHRI_8458A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023685.1	current	SAMN36368338	WHRI_8447A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023705.1	current	SAMN36368339	WHRI_8448A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023725.1	current	SAMN36368344	WHRI_8469	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023745.1	current	SAMN36368324		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023765.1	current	SAMN36368310	WHRI_3818A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023785.1	current	SAMN36368325	WHRI_3964	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023805.1	current	SAMN36368323		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023825.1	current	SAMN36368329		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023845.1	current	SAMN36368311	WHRI_3819A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023865.1	current	SAMN36368352	WHRI_6046	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023885.1	current	SAMN36368349	WHRI_3975A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023905.1	current	SAMN36368355	WHRI_6049	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023925.1	current	SAMN36368350	WHRI_6044	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023945.1	current	SAMN36368354	WHRI_6048	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023965.1	current	SAMN36368358	WHRI_6052	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035023985.1	current	SAMN36368359	WHRI_6053	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035024005.1	current	SAMN36368351	WHRI_6045	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035024025.1	current	SAMN36368353	WHRI_6047	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025165.1	current	SAMN36368375	WHRI_6070	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025205.1	current	SAMN36368376	WHRI_6071	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025225.1	current	SAMN36368377	WHRI_6075	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025245.1	current	SAMN36368385	WHRI_6073	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025265.1	current	SAMN36368383	WHRI_6024A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025285.1	current	SAMN36368316	WHRI_3843B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025305.1	current	SAMN36368382	WHRI_6022A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025325.1	current	SAMN36368378	WHRI_6184	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025345.1	current	SAMN36368380	WHRI_10061	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025365.1	current	SAMN36368384	WHRI_6072	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025385.1	current	SAMN36368379	WHRI_6312A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025405.1	current	SAMN36346934	WHRI_6194	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025425.1	current	SAMN36368381	WHRI_10062A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025445.1	current	SAMN36368390	WHRI_6082	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025465.1	current	SAMN36346919	WHRI_6089	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025485.1	current	SAMN36368391	WHRI_6083	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025505.1	previous	SAMN36368371	WHRI_6066	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6066	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/incomplete/WHRI_6066_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	104642	-99	1199609	no
+GCA_035025505.2	previous	SAMN36368371	WHRI_6066	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6066	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/incomplete/WHRI_6066_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	34827	4	-3684742	no
+GCA_035025505.3	current	SAMN36368371	WHRI_6066	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6066	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/incomplete/WHRI_6066_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	34352	4	-3685217	no
+GCA_035025525.1	current	SAMN36368386	WHRI_6074	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025545.1	current	SAMN36368364	WHRI_6058	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025565.1	current	SAMN36368367	WHRI_6062	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025585.1	current	SAMN36368369	WHRI_6064	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025605.1	current	SAMN36368368	WHRI_6063	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025625.1	current	SAMN36368373	WHRI_6068	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025645.1	current	SAMN36368356	WHRI_6050	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025665.1	current	SAMN36368360	WHRI_6054	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025685.1	current	SAMN36368374	WHRI_6069	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025705.1	current	SAMN36368372	WHRI_6067	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025725.1	current	SAMN36368313	WHRI_3830A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025745.1	current	SAMN36368312	WHRI_3820A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025765.1	current	SAMN36368357	WHRI_6051	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025785.1	current	SAMN36368366	WHRI_6061	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025805.1	current	SAMN36368314	WHRI_3832A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025825.1	current	SAMN36368370	WHRI_6065	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025845.1	current	SAMN36368361	WHRI_6055	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025865.1	current	SAMN36368365	WHRI_6059	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025885.1	previous	SAMN36368362	WHRI_6056	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6056	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_6056_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	69776	-98	4892706	no
+GCA_035025885.2	current	SAMN36368362	WHRI_6056	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6056	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_6056_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	286	0	286	no
+GCA_035025905.1	current	SAMN36368363	WHRI_6057	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025925.1	current	SAMN36368340	WHRI_8450A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025945.1	current	SAMN36368345	WHRI_8572	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025965.1	current	SAMN36368347	WHRI_3973A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035025985.1	current	SAMN36368346	WHRI_8578	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026005.1	current	SAMN36346963	WHRI_8023C	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026025.1	current	SAMN36346949	WHRI_7264	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026045.1	current	SAMN36346933	WHRI_6192	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026065.1	current	SAMN36346936	WHRI_6196	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026085.1	current	SAMN36346941	WHRI_7072	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026105.1	current	SAMN36346943	WHRI_7074	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026125.1	current	SAMN36346950	WHRI_7273	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026145.1	current	SAMN36346940	WHRI_7071	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026165.1	current	SAMN36346944	WHRI_7230	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026185.1	current	SAMN36346922	WHRI_6180	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026205.1	current	SAMN36346955	WHRI_7779	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026225.1	current	SAMN36346945	WHRI_7234	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026245.1	current	SAMN36346946	WHRI_7240	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026265.1	current	SAMN36346947	WHRI_7260	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026285.1	current	SAMN36346948	WHRI_7262	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026305.1	current	SAMN36346951	WHRI_7275	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026335.1	current	SAMN36346962	WHRI_8022C	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026355.1	current	SAMN36346957	WHRI_7797	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026385.1	current	SAMN36346952	WHRI_7277	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026405.1	current	SAMN36346964	WHRI_8820	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026425.1	current	SAMN36346953	WHRI_7279	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026445.1	current	SAMN36346954	WHRI_7281	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026465.1	current	SAMN36348448	WHRI_8650	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026485.1	current	SAMN36346969	WHRI_6369	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026505.1	current	SAMN36346958	WHRI_7943	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026525.1	current	SAMN36346961	WHRI_8020C	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026545.1	current	SAMN36346959	WHRI_7944	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026565.1	current	SAMN36346970		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026585.1	current	SAMN36346960	WHRI_7945	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026605.1	current	SAMN36346924	WHRI_6182	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026625.1	current	SAMN36346965	WHRI_6087	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026645.1	current	SAMN36346968	WHRI_6368	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026665.1	current	SAMN36346966	WHRI_6366	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026685.1	current	SAMN36346975	WHRI_6412	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026705.1	current	SAMN36346967	WHRI_6367	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026725.1	current	SAMN36346928	WHRI_6187	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026745.1	current	SAMN36346971		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026765.1	current	SAMN36348433	WHRI_8789	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026785.1	current	SAMN36346973		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026805.1	current	SAMN36346976	WHRI_6413	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026825.1	current	SAMN36348443	WHRI_8788	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026845.1	current	SAMN36346972		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026865.1	current	SAMN36346974		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026885.1	current	SAMN36348434	WHRI_8794	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026905.1	current	SAMN36346925	WHRI_6183	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026925.1	current	SAMN36348450	WHRI_8733	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026945.1	current	SAMN36348454	WHRI_8662	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026965.1	current	SAMN36346927	WHRI_6186	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035026985.1	current	SAMN36346926	WHRI_6185	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027005.1	current	SAMN36348461	WHRI_8402	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027025.1	current	SAMN36348449	WHRI_8653	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027045.1	current	SAMN36348447	WHRI_8544	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027065.1	current	SAMN36348444	WHRI_8879	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027085.1	current	SAMN36346956	WHRI_7787	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027105.1	current	SAMN36348445	WHRI_10034B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027125.1	current	SAMN36348460	WHRI_8746	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027145.1	current	SAMN36348455	WHRI_8737	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027155.1	current	SAMN36348446	WHRI_8414A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027185.1	current	SAMN36348451	WHRI_10035A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027205.1	current	SAMN36348453	WHRI_8596	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027225.1	current	SAMN36348452	WHRI_8416A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027245.1	current	SAMN36348435	WHRI_8795	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027265.1	current	SAMN36348466	WHRI_10040	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027285.1	current	SAMN36348457	WHRI_8420A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027305.1	current	SAMN36348503	WHRI_10018B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027325.1	current	SAMN36348459	WHRI_8668	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027345.1	current	SAMN36348509	WHRI_10023A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027365.1	current	SAMN36348506	WHRI_10020A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027385.1	current	SAMN36348442	WHRI_8730	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027405.1	current	SAMN36348458	WHRI_8618	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027425.1	current	SAMN36348462	WHRI_8423A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027445.1	current	SAMN36348436	WHRI_8800	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027465.1	current	SAMN36348463	WHRI_8622	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027485.1	current	SAMN36348465	WHRI_8758	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027505.1	current	SAMN36348464	WHRI_8688	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027525.1	current	SAMN36348440	WHRI_8856	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027545.1	current	SAMN36348467	WHRI_8403	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027565.1	previous	SAMN36348468	WHRI_8497	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8497	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8497_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	89233	-84	5102527	no
+GCA_035027565.2	previous	SAMN36348468	WHRI_8497	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8497	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8497_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	8	0	8	no
+GCA_035027565.3	previous	SAMN36348468	WHRI_8497	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8497	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8497_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	1428	0	1428	no
+GCA_035027565.4	current	SAMN36348468	WHRI_8497	unique_exact_metadata	1	1	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8497	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8497_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_035027585.1	current	SAMN36348510	WHRI_10024A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027605.1	previous	SAMN36348502	WHRI_10018A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_10018A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_10018A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	132430	-72	4954354	no
+GCA_035027605.2	previous	SAMN36348502	WHRI_10018A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_10018A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_10018A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	94126	10	372	no
+GCA_035027605.3	previous	SAMN36348502	WHRI_10018A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_10018A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_10018A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	95022	10	1268	no
+GCA_035027605.4	current	SAMN36348502	WHRI_10018A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_10018A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_10018A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Hybracter v. 0.12.0	93754	10	0	yes
+GCA_035027625.1	current	SAMN36348505	WHRI_10019C	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035027645.1	current	SAMN36348470	WHRI_8709	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058325.1	current	SAMN36348507	WHRI_10021A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058335.1	current	SAMN36348475	WHRI_8500	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058355.1	current	SAMN36348456	WHRI_8401	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058365.1	current	SAMN36348480	WHRI_8405	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058525.1	current	SAMN36348486	WHRI_8409	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058545.1	current	SAMN36348441	WHRI_8857	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058605.1	current	SAMN36348508	WHRI_10021B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058615.1	current	SAMN36348473	WHRI_8868	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058625.1	current	SAMN36348481	WHRI_8539	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058725.1	current	SAMN36348471	WHRI_8759	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058785.1	current	SAMN36348472	WHRI_10042	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058795.1	current	SAMN36348482	WHRI_8648	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058815.1	current	SAMN36348437	WHRI_8801	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058875.1	current	SAMN36348476	WHRI_8646	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035058925.1	current	SAMN36348479	WHRI_10030A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059005.1	current	SAMN36348478	WHRI_8763	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059025.1	current	SAMN36348496	WHRI_8975A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059065.1	current	SAMN36348483	WHRI_8779	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059075.1	current	SAMN36348477	WHRI_8713	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059085.1	current	SAMN36348487	WHRI_8541	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059185.1	current	SAMN36348438	WHRI_8807	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059245.1	current	SAMN36348484	WHRI_8721	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059285.1	current	SAMN36346294	WHRI_8320	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059305.1	current	SAMN36348485	WHRI_10033A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059315.1	current	SAMN36348504	WHRI_10019A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059345.1	current	SAMN36348474	WHRI_8404	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059355.1	current	SAMN36348469	WHRI_8629	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059375.1	current	SAMN36348439	WHRI_8808	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059395.1	previous	SAMN36348488	WHRI_8892A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8892A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8892A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	73303	-73	4880787	no
+GCA_035059395.2	previous	SAMN36348488	WHRI_8892A	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8892A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8892A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	182	0	182	no
+GCA_035059395.3	current	SAMN36348488	WHRI_8892A	unique_exact_metadata	1	1	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8892A	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_8892A_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_035059405.1	current	SAMN36348497	WHRI_8976	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059435.1	current	SAMN36348495	WHRI_8968	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059455.1	current	SAMN36348501	WHRI_8981	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059475.1	current	SAMN36348490	WHRI_8895	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059495.1	current	SAMN36348489	WHRI_8894	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059505.1	current	SAMN36348493	WHRI_8952A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059535.1	current	SAMN36348494	WHRI_8966	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059555.1	current	SAMN36346308	WHRI_8430	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059575.1	current	SAMN36346309	WHRI_8434	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059585.1	previous	SAMN36348498	WHRI_8978	no_exact_metadata	2	0	PRJNA988133-Xcc/WHRI_8978.unicycler	WHRI_8978	PRJNA988133-Xcc/WHRI_8978.unicycler/assembly.fasta	PRJNA988133	PRJNA988133	yes	Unicycler	SPAdes v. 3.15.1	54500	-8	587810	no
+GCA_035059585.1	previous	SAMN36348498	WHRI_8978	no_exact_metadata	2	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8978	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/incomplete/WHRI_8978_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	SPAdes v. 3.15.1	-4488607	-40	-126853	no
+GCA_035059585.2	current	SAMN36348498	WHRI_8978	no_exact_metadata	2	0	PRJNA988133-Xcc/WHRI_8978.unicycler	WHRI_8978	PRJNA988133-Xcc/WHRI_8978.unicycler/assembly.fasta	PRJNA988133	PRJNA988133	yes	Unicycler	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	-18784	50	-4365105	no
+GCA_035059585.2	current	SAMN36348498	WHRI_8978	no_exact_metadata	2	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_8978	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/incomplete/WHRI_8978_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Flye v. v. 2.9; Pilon v. v. 1.24; Circlator v. v. 1.5.6-6	-4561891	18	-5079768	no
+GCA_035059615.1	current	SAMN36348499	WHRI_8979	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059635.1	current	SAMN36346295	WHRI_8322	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059655.1	current	SAMN36346307	WHRI_8412	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059675.1	current	SAMN36346304	WHRI_8374	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059695.1	current	SAMN36346310	WHRI_8443B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059715.1	current	SAMN36346313	WHRI_8450B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059735.1	current	SAMN36346311	WHRI_8444A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059755.1	current	SAMN36346312	WHRI_8449A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059785.1	current	SAMN36346318	WHRI_8460B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059835.1	current	SAMN36346314	WHRI_8452A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059915.1	current	SAMN36346305	WHRI_8377	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059935.1	current	SAMN36346306	WHRI_8387	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059975.1	current	SAMN36348500	WHRI_8980	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035059995.1	current	SAMN36346296	WHRI_8323	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060055.1	current	SAMN36346321	WHRI_8471	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060115.1	current	SAMN36346315	WHRI_8453B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060135.1	current	SAMN36346320	WHRI_8468A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060175.1	current	SAMN36346316	WHRI_8454A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060195.1	current	SAMN36346327	WHRI_8839	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060295.1	current	SAMN36346317	WHRI_8459B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060315.1	current	SAMN36346340	WHRI_7761	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060355.1	current	SAMN36346328	WHRI_8840	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060375.1	current	SAMN36346319	WHRI_8463A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060415.1	current	SAMN36346326	WHRI_8838	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060455.1	current	SAMN36346333	WHRI_7286	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060475.1	current	SAMN36346302	WHRI_8348	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060495.1	current	SAMN36346297	WHRI_8329	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060515.1	current	SAMN36346322		unrecognised_strain_identifier	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060535.1	current	SAMN36346324	WHRI_8836	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060555.1	current	SAMN36346323	WHRI_8816	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060575.1	current	SAMN36346329	WHRI_8841	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060595.1	current	SAMN36346325	WHRI_8837	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060605.1	current	SAMN36346298	WHRI_8330	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060635.1	current	SAMN36346331	WHRI_7284	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060655.1	current	SAMN36346330	WHRI_7283	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060675.1	current	SAMN36346342	WHRI_7782	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060695.1	current	SAMN36346332	WHRI_7285	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060715.1	current	SAMN36346334	WHRI_7287	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060735.1	current	SAMN36346341	WHRI_7776	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060755.1	current	SAMN36346344	WHRI_7803	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060775.1	current	SAMN36346339	WHRI_7657	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060795.1	current	SAMN36346335	WHRI_7289	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060815.1	current	SAMN36346336	WHRI_7290	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060835.1	current	SAMN36346345	WHRI_7804	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060855.1	current	SAMN36346338	WHRI_7294	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060875.1	current	SAMN36346337	WHRI_7292	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060895.1	current	SAMN36346346	WHRI_7805	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060915.1	current	SAMN36346343	WHRI_7795	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060935.1	current	SAMN36346347	WHRI_7806	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060975.1	current	SAMN36346348	WHRI_7807	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035060995.1	current	SAMN36346349	WHRI_7808	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061015.1	current	SAMN36346359	WHRI_8127	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061035.1	current	SAMN36346299	WHRI_8332	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061055.1	current	SAMN36346352	WHRI_7942	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061075.1	current	SAMN36346351	WHRI_7810	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061095.1	current	SAMN36346353	WHRI_8020A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061115.1	current	SAMN36346360	WHRI_8310	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061135.1	current	SAMN36346300	WHRI_8337B	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061155.1	current	SAMN36346350	WHRI_7809	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061175.1	current	SAMN36346358	WHRI_8078	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061195.1	current	SAMN36346355	WHRI_8022A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061215.1	current	SAMN36346357	WHRI_8063	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061235.1	current	SAMN36346354	WHRI_8021	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061255.1	current	SAMN36346303	WHRI_8372	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061275.1	current	SAMN36346356	WHRI_8023A	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061315.1	current	SAMN36346361	WHRI_8333	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061335.1	current	SAMN36346362	WHRI_8806	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_035061355.1	current	SAMN36346301	WHRI_8346	no_local_candidate	0	0					PRJNA988133			SPAdes v. 3.15.1				
+GCA_040223885.1	previous	SAMN40354449	WHRI_7836	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040223885.2	current	SAMN40354449	WHRI_7836	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_040223925.1	previous	SAMN40354450	WHRI_8282	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040223925.2	current	SAMN40354450	WHRI_8282	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_040223965.1	previous	SAMN40300214	WHRI_8086	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040223965.2	current	SAMN40300214	WHRI_8086	no_local_candidate	0	0					PRJNA1085284			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_040223985.1	current	SAMN40354453	WHRI_8822A	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040223995.1	previous	SAMN40300213	WHRI_8082	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040223995.2	current	SAMN40300213	WHRI_8082	no_local_candidate	0	0					PRJNA1085284			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_040224035.1	previous	SAMN40354447	WHRI_5854	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040224035.2	current	SAMN40354447	WHRI_5854	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_040224055.1	previous	SAMN40354452	WHRI_8519	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040224055.2	current	SAMN40354452	WHRI_8519	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_040224095.1	previous	SAMN40354448	WHRI_7043	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040224095.2	current	SAMN40354448	WHRI_7043	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_040224115.1	previous	SAMN40354451	WHRI_8279	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040224115.2	current	SAMN40354451	WHRI_8279	no_local_candidate	0	0					PRJNA1085284			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_040224145.1	previous	SAMN40301017	WHRI_6310E	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_040224145.2	current	SAMN40301017	WHRI_6310E	no_local_candidate	0	0					PRJNA1085284			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_041228075.1	previous	SAMN42161506	NCPPB_2632	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2632	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2632_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	178	0	178	no
+GCA_041228075.2	current	SAMN42161506	NCPPB_2632	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2632	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2632_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041228115.1	previous	SAMN42180106	NCPPB_3728	no_local_candidate	0	0					PRJNA1130007			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_041228115.2	previous	SAMN42180106	NCPPB_3728	no_local_candidate	0	0					PRJNA1130007			Unicycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041228115.3	current	SAMN42180106	NCPPB_3728	no_local_candidate	0	0					PRJNA1130007			Unicycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041447795.1	current	SAMN42278570	NCPPB_2230	no_local_candidate	0	0					PRJNA742925			Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0				
+GCA_041448975.1	current	SAMN42278572	NCPPB_1337	no_exact_metadata	1	0	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc	NCPPB_1337_nakataecorchorii	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc/FINAL_OUTPUT/complete/NCPPB_1337_nakataecorchorii_final.fasta	PRJNA1437458	PRJNA742925	no	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	23126	-13	2194985	no
+GCA_041461625.1	current	SAMN42178445	NCPPB_2369	no_exact_metadata	1	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_2369	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2369_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	72711	1	0	no
+GCA_041462375.1	current	SAMN42178444	NCPPB_1684	no_exact_metadata	1	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_1684	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1684_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	181	0	3	no
+GCA_041462925.1	current	SAMN42180201	NCPPB_3758	no_exact_metadata	1	0	PRJNA1130018-cyamopsidis/hybracter-hybrid	NCPPB_3758	PRJNA1130018-cyamopsidis/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3758_final.fasta	PRJNA1130018	PRJNA1130018	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	27516	2	-3938	no
+GCA_041463595.1	current	SAMN42180202	NCPPB_637	no_exact_metadata	1	0	PRJNA1130018-cyamopsidis/hybracter-hybrid	NCPPB_637	PRJNA1130018-cyamopsidis/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_637_final.fasta	PRJNA1130018	PRJNA1130018	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-4717	0	-4597	no
+GCA_041463965.1	current	SAMN42178440	NCPPB_535	no_exact_metadata	1	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_535	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_535_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-557	0	1	no
+GCA_041464105.1	current	SAMN42278573	NCPPB_2066	no_local_candidate	0	0					PRJNA742925			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041464115.1	current	SAMN42278569	NCPPB_885	no_exact_metadata	1	0	PRJNA742925/hybracter-hybrid	NCPPB_885	PRJNA742925/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_885_final.fasta	PRJNA742925	PRJNA742925	yes	Hybracter	Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0	103982	4	-8	no
+GCA_041464165.1	current	SAMN42280122	NCPPB_840	no_exact_metadata	1	0	PRJNA742925/hybracter-hybrid	NCPPB_840	PRJNA742925/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_840_final.fasta	PRJNA742925	PRJNA742925	yes	Hybracter	Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0	36237	1	0	no
+GCA_041464215.1	current	SAMN42278567	NCPPB_577	no_exact_metadata	1	0	PRJNA742925/hybracter-hybrid	NCPPB_577	PRJNA742925/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_577_final.fasta	PRJNA742925	PRJNA742925	yes	Hybracter	Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0	55595	1	6	no
+GCA_041466645.1	current	SAMN42278574	NCPPB_584	no_local_candidate	0	0					PRJNA742925			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041475625.1	current	SAMN42278568	NCPPB_3086	no_exact_metadata	1	0	PRJNA742925/hybracter-hybrid	NCPPB_3086	PRJNA742925/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3086_final.fasta	PRJNA742925	PRJNA742925	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	88233	25	-284	no
+GCA_041475635.1	previous	SAMN42161501	NCPPB_1638	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1638	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1638_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	3110	0	3110	no
+GCA_041475635.2	current	SAMN42161501	NCPPB_1638	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1638	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1638_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475645.1	previous	SAMN42161486	NCPPB_3569	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3569	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3569_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-1166	0	-1165	no
+GCA_041475645.2	current	SAMN42161486	NCPPB_3569	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3569	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3569_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475655.1	current	SAMN42284474	NCPPB_2063	no_exact_metadata	3	0	PRJNA1131453-cajani/NCPPB_2063.unfiltered.unicycler	NCPPB_2063	PRJNA1131453-cajani/NCPPB_2063.unfiltered.unicycler/assembly.fasta	PRJNA1131453	PRJNA1131453	yes	Unicycler	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-3524	2	-80503	yes
+GCA_041475655.1	current	SAMN42284474	NCPPB_2063	no_exact_metadata	3	0	PRJNA1131453-cajani/NCPPB_2063.unicycler	NCPPB_2063	PRJNA1131453-cajani/NCPPB_2063.unicycler/assembly.fasta	PRJNA1131453	PRJNA1131453	yes	Unicycler	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-2255	0	-2255	yes
+GCA_041475655.1	current	SAMN42284474	NCPPB_2063	no_exact_metadata	3	0	PRJNA1131453-cajani/hybracter-hybrid	NCPPB_2063	PRJNA1131453-cajani/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2063_final.fasta	PRJNA1131453	PRJNA1131453	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	1268	0	1391	no
+GCA_041475665.1	previous	SAMN42161494	NCPPB_4467	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4467	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4467_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	123	0	123	no
+GCA_041475665.2	current	SAMN42161494	NCPPB_4467	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4467	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4467_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475675.1	previous	SAMN42161495	NCPPB_4468	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4468	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4468_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	123	0	123	no
+GCA_041475675.2	current	SAMN42161495	NCPPB_4468	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4468	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4468_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475685.1	previous	SAMN42161485	NCPPB_3443	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3443	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3443_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	216	0	216	no
+GCA_041475685.2	current	SAMN42161485	NCPPB_3443	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3443	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3443_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475695.1	previous	SAMN42161492	NCPPB_4037	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4037	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4037_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-87	0	-87	no
+GCA_041475695.2	current	SAMN42161492	NCPPB_4037	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4037	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4037_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475705.1	previous	SAMN42161490	NCPPB_3761	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3761	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3761_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-1677	0	-45	no
+GCA_041475705.2	current	SAMN42161490	NCPPB_3761	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3761	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3761_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475715.1	previous	SAMN42161489	NCPPB_3583	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3583	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3583_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-1	0	-1	no
+GCA_041475715.2	current	SAMN42161489	NCPPB_3583	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3583	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3583_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475725.1	previous	SAMN42161502	NCPPB_1754	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1754	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1754_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	51	-1	65611	no
+GCA_041475725.2	current	SAMN42161502	NCPPB_1754	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1754	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1754_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475735.1	previous	SAMN42161488	NCPPB_3582	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3582	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3582_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	3376	1	952	no
+GCA_041475735.2	current	SAMN42161488	NCPPB_3582	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3582	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3582_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	2424	1	0	yes
+GCA_041475745.1	previous	SAMN42161511	NCPPB_2866	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2866	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2866_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	923	0	923	no
+GCA_041475745.2	current	SAMN42161511	NCPPB_2866	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2866	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2866_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475775.1	previous	SAMN42161505	NCPPB_2586	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2586	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2586_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	-759	0	354	no
+GCA_041475775.2	current	SAMN42161505	NCPPB_2586	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2586	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2586_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475785.1	previous	SAMN42161510	NCPPB_2865	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2865	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2865_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	23643	1	723	no
+GCA_041475785.2	current	SAMN42161510	NCPPB_2865	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2865	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2865_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041475815.1	previous	SAMN42161500	NCPPB_1560	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1560	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1560_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	23303	1	-9	no
+GCA_041475815.2	current	SAMN42161500	NCPPB_1560	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1560	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1560_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041477645.1	previous	SAMN42161499	NCPPB_1325	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1325	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1325_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	708	0	708	no
+GCA_041477645.2	current	SAMN42161499	NCPPB_1325	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1325	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1325_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041479385.1	previous	SAMN42161498	NCPPB_1068	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1068	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1068_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	150	0	150	no
+GCA_041479385.2	current	SAMN42161498	NCPPB_1068	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1068	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1068_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041481705.1	previous	SAMN42161497	NCPPB_1062	no_exact_metadata	1	0	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1062	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1062_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	57	0	57	no
+GCA_041481705.2	current	SAMN42161497	NCPPB_1062	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1062	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1062_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_041492255.1	current	SAMN42284547	NCPPB_971	no_exact_metadata	1	0	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid	NCPPB_971	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_971_final.fasta	PRJNA1131460	PRJNA1131460	yes	Hybracter	Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0	2	0	2	no
+GCA_041519315.1	current	SAMN42284548	NCPPB_972	no_exact_metadata	1	0	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid	NCPPB_972	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_972_final.fasta	PRJNA1131460	PRJNA1131460	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	494	0	650	no
+GCA_041519365.1	current	SAMN42178452	NCPPB_645	no_exact_metadata	1	0	PRJNA1129911-cassiae/hybracter-hybrid	NCPPB_645	PRJNA1129911-cassiae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_645_final.fasta	PRJNA1129911	PRJNA1129911	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	125827	1	289	no
+GCA_041520885.1	current	SAMN43286070	NCPPB_2922	no_exact_metadata	1	0	Fera_sequencing_August_2024/NCPPB-2922.unicycler	NCPPB-2922	Fera_sequencing_August_2024/NCPPB-2922.unicycler/assembly.fasta		PRJNA485808	unknown	Unicycler	Unicycler v. 0.5.1; SPAdes v. 4.0.0	5796	22	0	yes
+GCA_041734835.1	current	SAMN42180105	NCPPB_3727	no_local_candidate	0	0					PRJNA1130007			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041734965.1	current	SAMN42180103	NCPPB_3725	no_local_candidate	0	0					PRJNA1130007			Trycycler v. 0.5.5; Flye v. 2.9.4-b1799; Medaka v. 1.11.3; Polypolish v. 0.6.0				
+GCA_041889105.1	current	SAMN43274174	WHRI_6056	no_exact_metadata	1	0	PRJNA988133-Xcc/hybracter-hybrid	WHRI_6056	PRJNA988133-Xcc/hybracter-hybrid/FINAL_OUTPUT/complete/WHRI_6056_final.fasta	PRJNA988133	PRJNA988133	yes	Hybracter	Unicycler v. 0.5.1; SPAdes v. 4.0.0; Racon v. 1.5.0	2099	0	2099	no
+GCA_042867185.1	current	SAMN41764004	NCPPB_2984	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_042867205.1	current	SAMN41764005	NCPPB_2930	no_local_candidate	0	0					PRJNA1085284			SPAdes v. 3.15.5				
+GCA_053571385.1	current	SAMN42178446	NCPPB_113	no_exact_metadata	4	0	PRJNA1129907-ricini/NCPPB_113.unfiltered.unicycler	NCPPB_113	PRJNA1129907-ricini/NCPPB_113.unfiltered.unicycler/assembly.fasta	PRJNA1129907	PRJNA1129907	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-130148	-8	40865	yes
+GCA_053571385.1	current	SAMN42178446	NCPPB_113	no_exact_metadata	4	0	PRJNA1129907-ricini/NCPPB_113.unicycler	NCPPB_113	PRJNA1129907-ricini/NCPPB_113.unicycler/assembly.fasta	PRJNA1129907	PRJNA1129907	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	3179	21	0	yes
+GCA_053571385.1	current	SAMN42178446	NCPPB_113	no_exact_metadata	4	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_113	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_113_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-4592058	-51	-261454	no
+GCA_053571385.1	current	SAMN42178446	NCPPB_113	no_exact_metadata	4	0	Project_12297/hybracter-hybrid.old	NCPPB_113	Project_12297/hybracter-hybrid.old/FINAL_OUTPUT/complete/NCPPB_113_final.fasta		PRJNA1129907	unknown	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	27819	-55	4554817	no
+GCA_053571405.1	current	SAMN42178439	NCPPB_488	no_exact_metadata	1	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_488	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_488_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Hybracter v. 0.11.2	1975	1	0	yes
+GCA_053571425.1	current	SAMN42178438	NCPPB_3662	no_exact_metadata	1	0	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_3662	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3662_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Hybracter v. 0.11.2	14181	1	0	yes
+GCA_053571445.1	current	SAMN42178443	NCPPB_1473	unique_exact_metadata	1	1	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_1473	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1473_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_053571465.1	current	SAMN42178441	NCPPB_1063	unique_exact_metadata	1	1	PRJNA1129907-ricini/hybracter-hybrid	NCPPB_1063	PRJNA1129907-ricini/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1063_final.fasta	PRJNA1129907	PRJNA1129907	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_053571485.1	current	SAMN42180189	NCPPB_2060	no_exact_metadata	2	0	PRJNA1130015-rhynchosiae/NCPPB_2060.unicycler	NCPPB_2060	PRJNA1130015-rhynchosiae/NCPPB_2060.unicycler/assembly.fasta	PRJNA1130015	PRJNA1130015	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	5958	43	0	yes
+GCA_053571485.1	current	SAMN42180189	NCPPB_2060	no_exact_metadata	2	0	PRJNA1130015-rhynchosiae/hybracter-hybrid	NCPPB_2060	PRJNA1130015-rhynchosiae/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_2060_final.fasta	PRJNA1130015	PRJNA1130015	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-4285263	-24	-261086	no
+GCA_053571505.1	current	SAMN42178442	NCPPB_1324	no_exact_metadata	2	0	PRJNA1129907-ricini/NCPPB_1324.unfiltered.unicycler	NCPPB_1324	PRJNA1129907-ricini/NCPPB_1324.unfiltered.unicycler/assembly.fasta	PRJNA1129907	PRJNA1129907	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	5411	38	-1	yes
+GCA_053571505.1	current	SAMN42178442	NCPPB_1324	no_exact_metadata	2	0	PRJNA1129907-ricini/NCPPB_1324.unicycler	NCPPB_1324	PRJNA1129907-ricini/NCPPB_1324.unicycler/assembly.fasta	PRJNA1129907	PRJNA1129907	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	4346	31	0	yes
+GCA_053571525.1	current	SAMN42180190	NCPPB_2914	no_exact_metadata	2	0	PRJNA1130015-rhynchosiae/NCPPB_2914.unicycler	NCPPB_2914	PRJNA1130015-rhynchosiae/NCPPB_2914.unicycler/assembly.fasta	PRJNA1130015	PRJNA1130015	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	5022	37	0	yes
+GCA_053571525.1	current	SAMN42180190	NCPPB_2914	no_exact_metadata	2	0	PRJNA1130015-rhynchosiae/hybracter-hybrid	NCPPB_2914	PRJNA1130015-rhynchosiae/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_2914_final.fasta	PRJNA1130015	PRJNA1130015	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-2490458	185	-263558	no
+GCA_053571545.1	current	SAMN42283061	NCPPB_1335	unique_exact_metadata	1	1	PRJNA1131443-bauhiniae/PRJNA1131443.hybracter	NCPPB_1335	PRJNA1131443-bauhiniae/PRJNA1131443.hybracter/FINAL_OUTPUT/incomplete/NCPPB_1335_final.fasta	PRJNA1131443	PRJNA1131443	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_053571565.1	current	SAMN42284447	NCPPB_2972	unique_exact_metadata	1	1	PRJNA1131447-betlicola/hybracter-hybrid	NCPPB_2972	PRJNA1131447-betlicola/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2972_final.fasta	PRJNA1131447	PRJNA1131447	yes	Hybracter	Hybracter v. 0.4.8	0	0	0	yes
+GCA_053614595.1	current	SAMN42284473	NCPPB_573	no_exact_metadata	3	0	PRJNA1131453-cajani/NCPPB_573.unfiltered.unicycler	NCPPB_573	PRJNA1131453-cajani/NCPPB_573.unfiltered.unicycler/assembly.fasta	PRJNA1131453	PRJNA1131453	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	7139	59	-101545	yes
+GCA_053614595.1	current	SAMN42284473	NCPPB_573	no_exact_metadata	3	0	PRJNA1131453-cajani/NCPPB_573.unicycler	NCPPB_573	PRJNA1131453-cajani/NCPPB_573.unicycler/assembly.fasta	PRJNA1131453	PRJNA1131453	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	5234	37	0	yes
+GCA_053614595.1	current	SAMN42284473	NCPPB_573	no_exact_metadata	3	0	PRJNA1131453-cajani/hybracter-hybrid	NCPPB_573	PRJNA1131453-cajani/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_573_final.fasta	PRJNA1131453	PRJNA1131453	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-670342	144	-440012	no
+GCA_053615295.1	current	SAMN42284537	NCPPB_646	unique_exact_metadata	3	1	PRJNA1131458-khayae/NCPPB_646.unfiltered.unicycler	NCPPB_646	PRJNA1131458-khayae/NCPPB_646.unfiltered.unicycler/assembly.fasta	PRJNA1131458	PRJNA1131458	yes	Unicycler	Hybracter v. 0.11.2	34663	39	-5329	no
+GCA_053615295.1	current	SAMN42284537	NCPPB_646	unique_exact_metadata	3	1	PRJNA1131458-khayae/NCPPB_646.unicycler	NCPPB_646	PRJNA1131458-khayae/NCPPB_646.unicycler/assembly.fasta	PRJNA1131458	PRJNA1131458	yes	Unicycler	Hybracter v. 0.11.2	47798	54	-5420	no
+GCA_053615295.1	current	SAMN42284537	NCPPB_646	unique_exact_metadata	3	1	PRJNA1131458-khayae/hybracter-hybrid	NCPPB_646	PRJNA1131458-khayae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_646_final.fasta	PRJNA1131458	PRJNA1131458	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_053615305.1	current	SAMN42284536	NCPPB_536	no_exact_metadata	3	0	PRJNA1131458-khayae/NCPPB_536.unfiltered.unicycler	NCPPB_536	PRJNA1131458-khayae/NCPPB_536.unfiltered.unicycler/assembly.fasta	PRJNA1131458	PRJNA1131458	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	83844	36	569778	yes
+GCA_053615305.1	current	SAMN42284536	NCPPB_536	no_exact_metadata	3	0	PRJNA1131458-khayae/NCPPB_536.unicycler	NCPPB_536	PRJNA1131458-khayae/NCPPB_536.unicycler/assembly.fasta	PRJNA1131458	PRJNA1131458	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	8727	68	0	yes
+GCA_053615305.1	current	SAMN42284536	NCPPB_536	no_exact_metadata	3	0	PRJNA1131458-khayae/hybracter-hybrid	NCPPB_536	PRJNA1131458-khayae/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_536_final.fasta	PRJNA1131458	PRJNA1131458	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-10939	50	-554686	no
+GCA_053646475.1	current	SAMN42284549	NCPPB_2352	no_exact_metadata	1	0	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid	NCPPB_2352	PRJNA1131460-maculifoliigardeniae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2352_final.fasta	PRJNA1131460	PRJNA1131460	yes	Hybracter	Hybracter v. 0.11.2	7556	3	0	yes
+GCA_053646535.1	current	SAMN42178451	NCPPB_478	no_exact_metadata	1	0	PRJNA1129911-cassiae/NCPPB_478.unicycler	NCPPB_478	PRJNA1129911-cassiae/NCPPB_478.unicycler/assembly.fasta	PRJNA1129911	PRJNA1129911	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	3041	23	0	yes
+GCA_053646575.1	current	SAMN42178453	NCPPB_1475	no_exact_metadata	1	0	PRJNA1129911-cassiae/hybracter-hybrid	NCPPB_1475	PRJNA1129911-cassiae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1475_final.fasta	PRJNA1129911	PRJNA1129911	yes	Hybracter	Hybracter v. 0.11.2	165698	4	0	yes
+GCA_053646635.1	current	SAMN42178454	NCPPB_2973	unique_exact_metadata	1	1	PRJNA1129911-cassiae/hybracter-hybrid	NCPPB_2973	PRJNA1129911-cassiae/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2973_final.fasta	PRJNA1129911	PRJNA1129911	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_053646645.1	current	SAMN36368318	WHRI_3851A	no_exact_metadata	1	0	PRJNA988133-Xcc/WHRI_3851A.unicycler	WHRI_3851A	PRJNA988133-Xcc/WHRI_3851A.unicycler/assembly.fasta	PRJNA988133	PRJNA988133	yes	Unicycler	Unicycler v. 0.4.8	1476	11	0	yes
+GCA_053646735.1	current	SAMN36368307	WHRI_738C	no_exact_metadata	1	0	PRJNA988133-Xcc/WHRI_738C.unicycler	WHRI_738C	PRJNA988133-Xcc/WHRI_738C.unicycler/assembly.fasta	PRJNA988133	PRJNA988133	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	2137	16	0	yes
+GCA_053646755.1	current	SAMN36368319	WHRI_3873	no_exact_metadata	1	0	PRJNA988133-Xcc/WHRI_3873.unicycler	WHRI_3873	PRJNA988133-Xcc/WHRI_3873.unicycler/assembly.fasta	PRJNA988133	PRJNA988133	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	2488	17	0	yes
+GCA_054065335.1	current	SAMN53688594	WHRI_10304A	no_local_candidate	0	0					PRJNA485808			Unicycler v. 0.4.8; SPAdes v. 3.13.1				
+GCA_054065375.1	current	SAMN53688593	WHRI_10303A	no_local_candidate	0	0					PRJNA485808			Unicycler v. 0.4.8; SPAdes v. 3.13.1				
+GCA_054065415.1	current	SAMN53688592	WHRI_10269	no_local_candidate	0	0					PRJNA485808			Unicycler v. 0.4.8; SPAdes v. 3.13.1				
+GCA_055485555.1	current	SAMN55335834		unrecognised_strain_identifier	0	0					PRJNA1423221			Unicycler v. v0.5.1; SPAdes v. v4.0.0				
+GCA_055485575.1	current	SAMN55335833		unrecognised_strain_identifier	0	0					PRJNA1423221			Unicycler v. v0.5.1; SPAdes v. v4.0.0				
+GCA_055485595.1	current	SAMN55335832		unrecognised_strain_identifier	0	0					PRJNA1423221			Unicycler v. v0.5.1; SPAdes v. v4.0.0				
+GCA_055597605.1	current	SAMN49535421	NCPPB_4395	unique_exact_metadata	1	1	PRJNA1280879-musacearum/hybracter-hybrid	NCPPB_4395	PRJNA1280879-musacearum/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4395_final.fasta	PRJNA1280879	PRJNA1280879	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_055597685.1	current	SAMN49535423	NCPPB_4379	unique_exact_metadata	1	1	PRJNA1280879-musacearum/hybracter-hybrid	NCPPB_4379	PRJNA1280879-musacearum/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4379_final.fasta	PRJNA1280879	PRJNA1280879	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_055597905.1	current	SAMN49535420	NCPPB_2251	unique_exact_metadata	1	1	PRJNA1280879-musacearum/hybracter-hybrid	NCPPB_2251	PRJNA1280879-musacearum/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2251_final.fasta	PRJNA1280879	PRJNA1280879	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_055597945.1	current	SAMN49535419	NCPPB_2005	unique_exact_metadata	1	1	PRJNA1280879-musacearum/hybracter-hybrid	NCPPB_2005	PRJNA1280879-musacearum/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2005_final.fasta	PRJNA1280879	PRJNA1280879	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_055598165.1	current	SAMN49535422	NCPPB_4381	unique_exact_metadata	1	1	PRJNA1280879-musacearum/hybracter-hybrid	NCPPB_4381	PRJNA1280879-musacearum/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4381_final.fasta	PRJNA1280879	PRJNA1280879	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056392075.1	current	SAMN56498090	NCPPB_4800	unique_exact_metadata	1	1	PRJNA1437147-agrobacterium/hybracter-hybrid	NCPPB_4800	PRJNA1437147-agrobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4800_final.fasta	PRJNA1437147	PRJNA1437147	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_056392595.1	current	SAMN56498091	NCPPB_4801	unique_exact_metadata	1	1	PRJNA1437147-agrobacterium/hybracter-hybrid	NCPPB_4801	PRJNA1437147-agrobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4801_final.fasta	PRJNA1437147	PRJNA1437147	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_056393585.1	current	SAMN42923733	NCPPB_3200	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-long	NCPPB3200	PRJNA1129555-Xsp/hybracter-long/FINAL_OUTPUT/complete/NCPPB3200_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056612685.1	current	SAMN56511358	NCPPB_1131	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-clade_1	NCPPB_1131	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-clade_1/FINAL_OUTPUT/complete/NCPPB_1131_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_056612685.1	current	SAMN56511358	NCPPB_1131	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_1131	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_1131_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	-604	0	-604	yes
+GCA_056612795.1	current	SAMN56511363	NCPPB_1594	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc	NCPPB_1594_nakataecorchorii	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc/FINAL_OUTPUT/complete/NCPPB_1594_nakataecorchorii_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_056612795.1	current	SAMN56511363	NCPPB_1594	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_1594	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_1594_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	-408	0	0	yes
+GCA_056629235.1	current	SAMN56511359	NCPPB_1132	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-clade_1	NCPPB_1132	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-clade_1/FINAL_OUTPUT/complete/NCPPB_1132_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	47	0	45	yes
+GCA_056629235.1	current	SAMN56511359	NCPPB_1132	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_1132	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_1132_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_056675575.1	current	SAMN42161491	NCPPB_3959	no_exact_metadata	1	0	PRJNA1129555-Xsp/NCPPB3959.unicycler	NCPPB3959	PRJNA1129555-Xsp/NCPPB3959.unicycler/assembly.fasta	PRJNA1129555	PRJNA1129555	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	1126	7	0	yes
+GCA_056675615.1	current	SAMN42161509	NCPPB_2864	no_exact_metadata	1	0	PRJNA1129555-Xsp/NCPPB2864.unicycler	NCPPB2864	PRJNA1129555-Xsp/NCPPB2864.unicycler/assembly.fasta	PRJNA1129555	PRJNA1129555	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	1262	6	140	yes
+GCA_056675635.1	current	SAMN42161508	NCPPB_2856	no_exact_metadata	1	0	PRJNA1129555-Xsp/NCPPB2856.unicycler	NCPPB2856	PRJNA1129555-Xsp/NCPPB2856.unicycler/assembly.fasta	PRJNA1129555	PRJNA1129555	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	1343	8	0	yes
+GCA_056725085.1	current	SAMN42161496	NCPPB_901	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_901	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_901_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725105.1	current	SAMN42161493	NCPPB_4466	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_4466	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4466_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725115.1	current	SAMN42161487	NCPPB_3570	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3570	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3570_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725145.1	current	SAMN42161516	NCPPB_3442	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3442	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3442_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725165.1	current	SAMN42161515	NCPPB_3441	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3441	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3441_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725185.1	current	SAMN42161514	NCPPB_3218	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3218	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3218_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725205.1	current	SAMN42161513	NCPPB_3174	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_3174	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3174_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725225.1	current	SAMN42161512	NCPPB_2933	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2933	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2933_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725245.1	current	SAMN42161507	NCPPB_2654	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2654	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2654_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725265.1	current	SAMN42161504	NCPPB_2250	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_2250	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2250_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_056725285.1	current	SAMN42161503	NCPPB_1826	unique_exact_metadata	1	1	PRJNA1129555-Xsp/hybracter-hybrid	NCPPB_1826	PRJNA1129555-Xsp/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1826_final.fasta	PRJNA1129555	PRJNA1129555	yes	Hybracter	Hybracter v. 0.11.2	0	0	0	yes
+GCA_057218975.1	current	SAMN57360828	NCPPB_2918	no_exact_metadata	1	0	PRJNA485808-ornamentals-april-2026/NCPPB_2918.unicycler	NCPPB_2918	PRJNA485808-ornamentals-april-2026/NCPPB_2918.unicycler/assembly.fasta	PRJNA485808	PRJNA485808	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	2890	20	0	yes
+GCA_060114775.1	current	SAMN62112114		conflicting_strain_identifiers	0	0					PRJNA485808			Unicycler v. 0.5.1				
+GCA_060115555.1	current	SAMN62112113	WHRI_8526	no_local_candidate	0	0					PRJNA485808			Unicycler v. 0.5.1				
+GCA_060952405.1	current	SAMN56511388	NCPPB_556	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-556	NCPPB_556	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-556/FINAL_OUTPUT/complete/NCPPB_556_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952405.1	current	SAMN56511388	NCPPB_556	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_556	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_556_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	12	0	0	yes
+GCA_060952425.1	current	SAMN56511382	NCPPB_4634	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_4634_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_4634_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952425.1	current	SAMN56511382	NCPPB_4634	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_4634	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_4634_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	1023	0	1023	yes
+GCA_060952445.1	current	SAMN56511378	NCPPB_4629	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_4629_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_4629_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952445.1	current	SAMN56511378	NCPPB_4629	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_4629	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_4629_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	-2	0	-2	yes
+GCA_060952465.1	current	SAMN56511373	NCPPB_4363	no_exact_metadata	2	0	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_4363_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_4363_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	212214	21	0	yes
+GCA_060952465.1	current	SAMN56511373	NCPPB_4363	no_exact_metadata	2	0	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_4363	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_4363_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	212835	13	-3	yes
+GCA_060952485.1	current	SAMN56511374	NCPPB_4364	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_4364_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_4364_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952485.1	current	SAMN56511374	NCPPB_4364	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_4364	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_4364_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	-19888	12	-1	yes
+GCA_060952505.1	current	SAMN56511369	NCPPB_2338	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_2338_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_2338_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952505.1	current	SAMN56511369	NCPPB_2338	unique_exact_metadata	2	1	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_2338	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_2338_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	1	0	1	yes
+GCA_060952525.1	current	SAMN56511360	NCPPB_1155	no_exact_metadata	2	0	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_1155_dyei	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2/FINAL_OUTPUT/complete/NCPPB_1155_dyei_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	26911	10	0	yes
+GCA_060952525.1	current	SAMN56511360	NCPPB_1155	no_exact_metadata	2	0	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NCPPB_1155	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NCPPB_1155_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	15847	5	-1	yes
+GCA_060952565.1	current	SAMN56511391	NCPPB_900	ambiguous_exact_metadata	3	2	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-900	NCPPB_900	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-900/FINAL_OUTPUT/complete/NCPPB_900_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952565.1	current	SAMN56511391	NCPPB_900	ambiguous_exact_metadata	3	2	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-Xav	NCPPB_900	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-Xav/FINAL_OUTPUT/complete/NCPPB_900_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_060952565.1	current	SAMN56511391	NCPPB_900	ambiguous_exact_metadata	3	2	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	NNCPPB_900	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage/FINAL_OUTPUT/complete/NNCPPB_900_final.fasta	PRJNA1437458	PRJNA1437458	yes	Hybracter	Hybracter v. 0.12.0	9459	0	9459	yes
+GCA_060952585.1	current	SAMN56511377		unrecognised_strain_identifier	0	0					PRJNA1437458			Hybracter v. 0.12.0				
+GCA_061142845.1	current	SAMN42284446	NCPPB_485	no_exact_metadata	3	0	PRJNA1131447-betlicola/NCPPB_485.unfiltered.unicycler	NCPPB_485	PRJNA1131447-betlicola/NCPPB_485.unfiltered.unicycler/assembly.fasta	PRJNA1131447	PRJNA1131447	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-2974	3	464790	yes
+GCA_061142845.1	current	SAMN42284446	NCPPB_485	no_exact_metadata	3	0	PRJNA1131447-betlicola/NCPPB_485.unicycler	NCPPB_485	PRJNA1131447-betlicola/NCPPB_485.unicycler/assembly.fasta	PRJNA1131447	PRJNA1131447	yes	Unicycler	Unicycler v. 0.4.8; SPAdes v. 3.13.1	561	4	0	yes
+GCA_061142845.1	current	SAMN42284446	NCPPB_485	no_exact_metadata	3	0	PRJNA1131447-betlicola/hybracter-hybrid	NCPPB_485	PRJNA1131447-betlicola/hybracter-hybrid/FINAL_OUTPUT/incomplete/NCPPB_485_final.fasta	PRJNA1131447	PRJNA1131447	yes	Hybracter	Unicycler v. 0.4.8; SPAdes v. 3.13.1	-2682179	21	-2570141	no
+GCA_062052470.1	current	SAMN56502587	NCPPB_3693	unique_exact_metadata	1	1	PRJNA1437286-pseudomonas/hybracter-hybrid	NCPPB_3693	PRJNA1437286-pseudomonas/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3693_final.fasta	PRJNA1437286	PRJNA1437286	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052472.1	current	SAMN56502586	NCPPB_3063	unique_exact_metadata	1	1	PRJNA1437286-pseudomonas/hybracter-hybrid	NCPPB_3063	PRJNA1437286-pseudomonas/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3063_final.fasta	PRJNA1437286	PRJNA1437286	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052473.1	current	SAMN56498885	NCPPB_3074	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_3074.unicycler	NCPPB_3074	PRJNA1423221-pectobacterium/NCPPB_3074.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-61270	85	-4592910	no
+GCA_062052473.1	current	SAMN56498885	NCPPB_3074	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_3074	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3074_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052474.1	current	SAMN56498887	NCPPB_552	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_552.unicycler	NCPPB_552	PRJNA1423221-pectobacterium/NCPPB_552.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-55862	69	-4569568	no
+GCA_062052474.1	current	SAMN56498887	NCPPB_552	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_552	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_552_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052475.1	current	SAMN56498886	NCPPB_355	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_355.unicycler	NCPPB_355	PRJNA1423221-pectobacterium/NCPPB_355.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-80356	113	-4646720	no
+GCA_062052475.1	current	SAMN56498886	NCPPB_355	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_355	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_355_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052476.1	current	SAMN56498883	NCPPB_1639	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_1639.unicycler	NCPPB_1639	PRJNA1423221-pectobacterium/NCPPB_1639.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-94472	83	-4621290	no
+GCA_062052476.1	current	SAMN56498883	NCPPB_1639	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_1639	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1639_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052477.1	current	SAMN56498884	NCPPB_2349	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_2349.unicycler	NCPPB_2349	PRJNA1423221-pectobacterium/NCPPB_2349.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-59054	48	-4518208	no
+GCA_062052477.1	current	SAMN56498884	NCPPB_2349	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_2349	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2349_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052478.1	current	SAMN56505474	NCPPB_3983	unique_exact_metadata	1	1	PRJNA1130007-ralstonia/hybracter-hybrid	NCPPB_3983	PRJNA1130007-ralstonia/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3983_final.fasta	PRJNA1130007	PRJNA1130007	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052479.1	current	SAMN56505473	NCPPB_3792	no_exact_metadata	1	0	PRJNA1130007-ralstonia/hybracter-hybrid	NCPPB_3792	PRJNA1130007-ralstonia/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3792_final.fasta	PRJNA1130007	PRJNA1130007	yes	Hybracter	Hybracter v. 0.12.0	33823	30	0	yes
+GCA_062052480.1	current	SAMN56505472	NCPPB_3445	unique_exact_metadata	1	1	PRJNA1130007-ralstonia/hybracter-hybrid	NCPPB_3445	PRJNA1130007-ralstonia/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3445_final.fasta	PRJNA1130007	PRJNA1130007	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062052481.1	current	SAMN56505471	NCPPB_3219	unique_exact_metadata	1	1	PRJNA1130007-ralstonia/hybracter-hybrid	NCPPB_3219	PRJNA1130007-ralstonia/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_3219_final.fasta	PRJNA1130007	PRJNA1130007	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062053316.1	current	SAMN56498882	NCPPB_1236	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_1236.unicycler	NCPPB_1236	PRJNA1423221-pectobacterium/NCPPB_1236.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-39908	56	-4461068	no
+GCA_062053316.1	current	SAMN56498882	NCPPB_1236	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_1236	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1236_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
+GCA_062053317.1	current	SAMN56498881	NCPPB_1231	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/NCPPB_1231.unicycler	NCPPB_1231	PRJNA1423221-pectobacterium/NCPPB_1231.unicycler/assembly.fasta	PRJNA1423221	PRJNA1423221	yes	Unicycler	Hybracter v. 0.12.0	-39534	76	-4447533	no
+GCA_062053317.1	current	SAMN56498881	NCPPB_1231	unique_exact_metadata	2	1	PRJNA1423221-pectobacterium/hybracter-hybrid	NCPPB_1231	PRJNA1423221-pectobacterium/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_1231_final.fasta	PRJNA1423221	PRJNA1423221	yes	Hybracter	Hybracter v. 0.12.0	0	0	0	yes
