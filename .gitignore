@@ -59,3 +59,6 @@ checkm_out
 # Python bytecode and cache directories
 __pycache__/
 *.py[cod]
+
+# Reproducible downloaded genomes for sequence verification
+/ncbi_sequence_verification/
