@@ -25,6 +25,8 @@ COLUMNS = [
     "portal_observation_dates", "portal_genome_accessions", "portal_notes",
     "recovered_submission_fasta", "submitted_sequence_relationship",
     "submission_public_relationships", "assessment_category", "suggested_next_action",
+    "reported_submission_status", "submission_evidence_confidence",
+    "scheduled_release_dates", "portal_access_status", "known_assembly_record_issues",
 ]
 
 
@@ -73,7 +75,10 @@ def summarise(root):
                                   "left_is_preferred", "right_is_preferred"]))
     portal = group(read_rows(root / "ncbi_submission_status.tsv",
                             ["isolate_key", "submission_id", "portal_status", "date_observed",
-                             "portal_genome_acc", "note"]))
+                             "portal_genome_acc", "note", "submission_status", "evidence_confidence",
+                             "scheduled_release_date", "portal_access_status"]))
+    issues = group(read_rows(root / "ncbi_record_issues.tsv",
+                             ["isolate_key", "assembly_accession", "resolution_status"]))
     recovered = group(read_rows(root / "submitted-assemblies/submission_manifest.tsv",
                                ["isolate_key", "original_filename"]))
     keys = [r["isolate_key"] for r in recs]
@@ -119,6 +124,18 @@ def summarise(root):
         submission_public = [x for x in cp if x["left_source"] == "portal_submission"
                              and x["right_source"] == "public_ncbi"]
         category, action = assess(pref, public, exact, subset, bool(p or s))
+        statuses = {x["submission_status"] for x in p}
+        if "error_requires_correction" in statuses:
+            if category == "submission_evidence_no_public":
+                category = "submission_blocked"
+            action += "; resolve submission errors and portal access with NCBI before resubmission"
+        elif p and not s and all(x["evidence_confidence"] == "suspected" for x in p):
+            if category == "submission_evidence_no_public":
+                category = "suspected_submission"
+            action = "Confirm suspected submission with NCBI before considering resubmission"
+        unresolved_issues = [x for x in issues[key] if x["resolution_status"] != "resolved"]
+        if unresolved_issues:
+            action += "; check restoration of affected assembly versions and ENA before alignment"
         if (exact or subset) and public - exact - subset:
             action += "; other public accession relationships remain unresolved"
         if any(x["project_agreement"] == "no" for x in public_rows):
@@ -134,8 +151,8 @@ def summarise(root):
             join(exact), join(subset), join(public - exact - subset),
             join(f"{x['genbank_accession']}={x['relationship']}:{x['left_fasta']}" for x in alternatives),
             join(x["submission_id"] for x in p),
-            join(f"{x['submission_id']}={x['portal_status']}" for x in p),
-            join(f"{x['submission_id']}={x['date_observed']}" for x in p),
+            join(f"{x['submission_id']}={x['portal_status']}" for x in p if x["submission_id"] and x["portal_status"]),
+            join(f"{x['submission_id'] or 'unidentified_submission'}={x['date_observed']}" for x in p),
             join(x["portal_genome_acc"] for x in p),
             join(x["note"] for x in p),
             join("submitted-assemblies/" + x["original_filename"] for x in s),
@@ -143,6 +160,11 @@ def summarise(root):
             or ("no_preferred_assembly" if s and not pref else "not_compared" if s else ""),
             join(f"{x['genbank_accession']}:{x['left_fasta']}={x['relationship']}" for x in submission_public),
             category, action,
+            join(x["submission_status"] for x in p),
+            join(x["evidence_confidence"] for x in p),
+            join(x["scheduled_release_date"] for x in p),
+            join(x["portal_access_status"] for x in p),
+            join(f"{x['assembly_accession']}={x['resolution_status']}" for x in issues[key]),
         ])))
     return output
 
