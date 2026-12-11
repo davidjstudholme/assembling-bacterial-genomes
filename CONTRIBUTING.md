@@ -82,3 +82,13 @@ python3 scripts/update_ncbi_metadata.py
 The script derives distinct BioProjects from assembly_runs.tsv and queries public GenBank assemblies, requesting all available accession versions. It saves original JSON Lines reports in ncbi_metadata/ (one per queried project), a retrieval manifest recording CLI version and report counts, and a combined ncbi_assemblies.tsv keyed by versioned GCA accession. Queried projects and reported assembly BioProject are separate fields. Missing metadata remain blank. Paired assembly accessions are retained when reported. An accession appearing in multiple queries is counted once, without collapsing distinct versions. All queries are staged before output replacement; failed or empty queries stop the update rather than silently treating missing results as absence of deposited genomes. The manifest defines the current query set; older raw reports may remain in the directory if projects are removed.
 
 This is an inventory of public metadata returned by the selected project queries, not proof of ownership, completeness of submission history or a match to a local FASTA. Projects with unknown BioProject identifiers and submissions outside queried projects require separate investigation. Metadata extraction follows the [NCBI genome assembly report schema](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/data-reports/genome-assembly/). Review the raw reports and generated table before committing. Do not automatically modify assembly preferences on the basis of retrieval alone.
+
+The parser accepts both snake_case CLI reports (including Datasets 18.42.0) and camelCase reports. The original 25 TSV columns retain their positions; current_accession and five CheckM fields are appended. CheckM metrics describe the deposited assembly report, not necessarily a local assembly. Missing values remain blank, and the script rejects a table with entirely missing organism names, assembly levels or total sequence lengths. It prints field population counts for review.
+
+To regenerate the TSV from the saved raw reports without downloading anything:
+
+```bash
+python3 scripts/update_ncbi_metadata.py --from-cache
+```
+
+Cache mode checks the manifest's query scope and record counts against the saved JSONL files and preserves those files and the original manifest unchanged. It does not check for newer NCBI records. Run without --from-cache when refreshing public metadata.
