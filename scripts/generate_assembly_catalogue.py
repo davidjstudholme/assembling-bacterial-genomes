@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 from collections import Counter
 
+from assembly_read_mode import read_mode
+
 FIELDS = {
     "Sample": "sample_id",
     "Complete": "hybracter_complete",
@@ -22,7 +24,7 @@ COLUMNS = ["project_directory", "bioproject", "run_directory",
            "historical_name_flag", *FIELDS.values(), "source_summary",
            "assembly_method", "assembly_fasta", "assembly_variant",
            "n50_bp", "l50", "gc_percent", "ambiguous_bases", "n_bases",
-           "circular_contigs", "source_log"]
+           "circular_contigs", "source_log", "read_mode"]
 
 
 def discover(root):
@@ -261,6 +263,8 @@ def main():
         hybrid_count = len(records)
         records.extend(collect_unicycler(root, unicycler, tracked))
         records.extend(collect_spades(root, spades, tracked))
+        for row in records:
+            row['read_mode'] = read_mode(root, row)
         records.sort(key=lambda r: (r['project_directory'], r['run_directory'], r['sample_id']))
         if not records:
             raise ValueError("No assembly records found")
