@@ -1,1 +1,5 @@
 isolate_key	run_directory	sample_id	note
+NCPPB_4446	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_4446_dyei	Preferred following read-based validation of the 18224 bp region missing from the shallow assembly; see coverage_comparisons/NCPPB_4446/README.md
+NCPPB_1061	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_1061_plantaginis	Prefer intended higher long-read coverage (87x vs 8x); both assemblies have one contig and near-identical aligned sequences, with a 399 bp net length difference. See coverage_comparisons.tsv.
+NCPPB_2064	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-misc2	NCPPB_2064_lablab	Prefer intended higher long-read coverage (84x vs 8x); both assemblies have three contigs, complete aligned sequence coverage and a 1 bp net length difference. See coverage_comparisons.tsv.
+NCPPB_4594	PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-Nyagatare	NCPPB_4594	Prefer intended higher long-read coverage (98x vs 9x); both assemblies have one contig, complete aligned sequence coverage and a 1 bp net length difference. See coverage_comparisons.tsv.
