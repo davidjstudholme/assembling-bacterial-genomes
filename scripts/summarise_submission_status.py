@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from reconcile_strain_identifiers import read_rows
+from recommend_analysis_assemblies import load_research_exclusions
 
 EXACT = "identical_sequence_multiset"
 SUBSET = "right_exact_subset"
@@ -27,6 +28,11 @@ COLUMNS = [
     "submission_public_relationships", "assessment_category", "suggested_next_action",
     "reported_submission_status", "submission_evidence_confidence",
     "scheduled_release_dates", "portal_access_status", "known_assembly_record_issues",
+    "biosample_accessions", "biosample_bioprojects", "biosample_evidence",
+    "sra_associations", "genbank_wgs_accessions", "refseq_wgs_accessions",
+    "wgs_evidence_notes", "submission_deferral", "improvement_priority",
+    "identity_issue_notes", "analysis_recommendation_status", "preferred_analysis_fasta",
+    "research_exclusion_reason",
 ]
 
 
@@ -63,6 +69,31 @@ def assess(preferred, public, exact, subset, evidence):
             "Check portal and broader public metadata before considering a new submission")
 
 
+def apply_registry_decisions(category, action, *, excluded="", deferral=None,
+                             improvement=None, wgs=False, public=False,
+                             portal_evidence=False, biosamples=False,
+                             analysis_status=""):
+    # Explicit restrictions override all positive deposit evidence.
+    if excluded:
+        return "research_excluded", "Do not use or submit pending ABS clearance: " + excluded
+    if deferral:
+        decision = deferral["decision"]
+        if decision == "existing_corrective_deposit":
+            return "existing_corrective_deposit", deferral["next_action"]
+        return decision, deferral["next_action"]
+    if improvement and improvement["genome_submission_decision"] == "deferred_pending_improvement":
+        return "deferred_pending_improvement", improvement["proposed_improvement"] + "; check submission history before submission"
+    if wgs and category not in {"preferred_exact", "preferred_subset", "submission_blocked", "suspected_submission"}:
+        if not public:
+            return "existing_wgs_deposit", "Existing WGS deposit; verify Assembly accession and sequence relationship; avoid duplicate submission"
+        action += "; WGS deposit independently documented"
+    if analysis_status == "approved_curated":
+        action += "; use approved curated assembly for analysis; compare submission evidence separately"
+    if category == "no_public_or_submission_evidence" and biosamples and not wgs and not portal_evidence:
+        return "candidate_pending_submission_checks", "Verify BioSample identity, SRA association, assembly QC and outstanding submission history before submission"
+    return category, action
+
+
 def summarise(root):
     recs = read_rows(root / "assembly_recommendations.tsv",
                      ["isolate_key", "identity_status", "recommendation_status", "preferred_fasta"])
@@ -81,6 +112,23 @@ def summarise(root):
                              ["isolate_key", "assembly_accession", "resolution_status"]))
     recovered = group(read_rows(root / "submitted-assemblies/submission_manifest.tsv",
                                ["isolate_key", "original_filename"]))
+    biosamples = group(read_rows(root / "isolate_biosamples.tsv", [
+        "isolate_key", "biosample_accession", "bioproject_accession", "organism",
+        "sra_association", "nucleotide_link_search", "note"]))
+    wgs = group(read_rows(root / "ncbi_wgs_evidence.tsv", [
+        "isolate_key", "biosample_accession", "genbank_wgs_master",
+        "refseq_wgs_master", "note"]))
+    deferrals = group(read_rows(root / "submission_deferrals.tsv", [
+        "isolate_key", "decision", "reason", "next_action"]))
+    improvements = group(read_rows(root / "assembly_improvement_priorities.tsv", [
+        "isolate_key", "improvement_priority", "proposed_improvement",
+        "genome_submission_decision", "reason"]))
+    identity = group(read_rows(root / "isolate_identity_issues.tsv", [
+        "isolate_key", "issue_type", "note", "recommended_action"]))
+    analyses = group(read_rows(root / "analysis_assembly_recommendations.tsv", [
+        "isolate_key", "preferred_assembler_fasta", "analysis_recommendation_status",
+        "preferred_analysis_fasta"]))
+    restrictions = load_research_exclusions(root)
     keys = [r["isolate_key"] for r in recs]
     if not keys or len(keys) != len(set(keys)) or not all(keys):
         raise ValueError("Empty or duplicate isolate keys in recommendations")
@@ -90,6 +138,17 @@ def summarise(root):
         if extra:
             print(f"WARNING: {name} outside recommendations: {join(extra)}", file=sys.stderr)
 
+    if set(analyses) != set(keys) or any(len(v) != 1 for v in analyses.values()):
+        raise ValueError("Analysis recommendations do not match assembler isolate keys")
+    for name, registry in [("deferrals", deferrals), ("improvements", improvements)]:
+        if any(len(v) != 1 for v in registry.values()):
+            raise ValueError("Duplicate isolate in " + name)
+    for name, registry in [("BioSamples", biosamples), ("WGS", wgs),
+                           ("deferrals", deferrals), ("improvements", improvements),
+                           ("identity issues", identity)]:
+        extra = set(registry) - set(keys)
+        if extra:
+            print(f"WARNING: {name} outside recommendations: {join(extra)}", file=sys.stderr)
     output = []
     for r in sorted(recs, key=lambda x: x["isolate_key"]):
         key, pref = r["isolate_key"], r["preferred_fasta"]
@@ -143,6 +202,22 @@ def summarise(root):
         if key == "NCPPB_2368" and not pref and (
                 root / "assembly_curation/NCPPB_2368/README.md").is_file():
             action += "; sequence-verified curated submission documented in assembly_curation/NCPPB_2368/README.md"
+        a = analyses[key][0]
+        if a["preferred_assembler_fasta"] != pref:
+            raise ValueError(f"{key}: stale analysis recommendations")
+        excluded = restrictions.get(key, "")
+        if excluded and (a["preferred_analysis_fasta"] or a["analysis_recommendation_status"] != "research_excluded"):
+            raise ValueError(f"{key}: stale research exclusion in analysis recommendations")
+        b, w = biosamples[key], wgs[key]
+        d = deferrals[key][0] if deferrals[key] else None
+        i = improvements[key][0] if improvements[key] else None
+        category, action = apply_registry_decisions(
+            category, action, excluded=excluded, deferral=d, improvement=i,
+            wgs=any(x["genbank_wgs_master"] for x in w), public=bool(public),
+            portal_evidence=bool(p or s), biosamples=bool(b),
+            analysis_status=a["analysis_recommendation_status"])
+        if identity[key] and not excluded:
+            action += "; consult recorded isolate identity issues"
         output.append(dict(zip(COLUMNS, [
             key, r["identity_status"], r["recommendation_status"], pref,
             join(public),
@@ -165,6 +240,17 @@ def summarise(root):
             join(x["scheduled_release_date"] for x in p),
             join(x["portal_access_status"] for x in p),
             join(f"{x['assembly_accession']}={x['resolution_status']}" for x in issues[key]),
+            join(x["biosample_accession"] for x in b),
+            join(x["bioproject_accession"] for x in b),
+            join(f"{x['biosample_accession']}={x['organism']}:{x['nucleotide_link_search']}:{x['note']}" for x in b),
+            join(f"{x['biosample_accession']}={x['sra_association']}" for x in b),
+            join(x["genbank_wgs_master"] for x in w),
+            join(x["refseq_wgs_master"] for x in w),
+            join(x["note"] for x in w),
+            d["decision"] if d else "",
+            i["improvement_priority"] if i else "",
+            join(f"{x['issue_type']}:{x['note']}" for x in identity[key]),
+            a["analysis_recommendation_status"], a["preferred_analysis_fasta"], excluded,
         ])))
     return output
 
@@ -181,6 +267,12 @@ def self_test():
     ]
     for *args, expected in cases:
         assert assess(*args)[0] == expected
+    assert apply_registry_decisions("preferred_exact", "", excluded="ABS")[0] == "research_excluded"
+    assert apply_registry_decisions("no_public_or_submission_evidence", "", biosamples=True)[0] == "candidate_pending_submission_checks"
+    assert apply_registry_decisions("no_public_or_submission_evidence", "", biosamples=True, wgs=True)[0] == "existing_wgs_deposit"
+    assert apply_registry_decisions("preferred_subset", "", wgs=True)[0] == "preferred_subset"
+    assert apply_registry_decisions("no_public_or_submission_evidence", "", deferral={"decision": "deferred_pending_qc", "next_action": "QC"})[0] == "deferred_pending_qc"
+    assert apply_registry_decisions("no_public_or_submission_evidence", "", improvement={"genome_submission_decision": "deferred_pending_improvement", "proposed_improvement": "long reads"})[0] == "deferred_pending_improvement"
     print("Assessment self-tests passed")
 
 
