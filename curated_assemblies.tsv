@@ -1,0 +1,2 @@
+isolate_key	curated_fasta	approval_status	approval_date	contig_count	total_bp	sequence_content_sha256	provenance_document	limitations
+NCPPB_2368	submitted-assemblies/NCPPB_2368_final.fasta	approved	2026-12-11	27	5103353	d999bd2c1a1acae28e654966e5b95f37b1b238f871e447f5ec0892e4bc72c4fe	assembly_curation/NCPPB_2368/README.md	Unicycler contig 18 reported depth 3.58x; equivalence to removed Hybracter contig and biological circularity not independently validated; fragmented chromosome assembly
