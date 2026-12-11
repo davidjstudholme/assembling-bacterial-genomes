@@ -4,39 +4,39 @@ Fera_sequencing_August_2024	2022007670		pending	Local identifier; retain project
 Fera_sequencing_August_2024	2023012719		pending	Local identifier; retain project scope until identity confirmed
 Fera_sequencing_July_2026	20901018		pending	Local identifier; retain project scope until identity confirmed
 Fera_sequencing_July_2026	P765		pending	Local identifier; retain project scope until identity confirmed
-PRJNA1437458-xanthomonas	NCPPB_1059_papavericola	NCPPB_1059	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1061_plantaginis	NCPPB_1061	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1155_dyei	NCPPB_1155	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1337_nakataecorchorii	NCPPB_1337	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_151_papavericola	NCPPB_151	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1594_nakataecorchorii	NCPPB_1594	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1713_lablab	NCPPB_1713	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1932_guizotiae	NCPPB_1932	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_1933_guizotiae	NCPPB_1933	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_2064_lablab	NCPPB_2064	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_2190_esculenti	NCPPB_2190	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_2338_dyei	NCPPB_2338	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_2439_zinniae	NCPPB_2439	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4013_asclepiadis	NCPPB_4013	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4350_codiaei	NCPPB_4350	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4363_dyei	NCPPB_4363	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4364_dyei	NCPPB_4364	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4367_dyei	NCPPB_4367	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4446_dyei	NCPPB_4446	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4629_dyei	NCPPB_4629	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4630_dyei	NCPPB_4630	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4632_dyei	NCPPB_4632	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4633_dyei	NCPPB_4633	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4634_dyei	NCPPB_4634	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4678_xcc	NCPPB_4678	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4679_xcc	NCPPB_4679	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4680_xcc	NCPPB_4680	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4681_xcc	NCPPB_4681	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_4682_xcc	NCPPB_4682	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_557_lablab	NCPPB_557	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NCPPB_881_gardneri	NCPPB_881	pending	Appended taxonomic label; verify culture collection identity
-PRJNA1437458-xanthomonas	NNCPPB_900	NCPPB_900	pending	Possible duplicated initial N; verify input manifest
+PRJNA1437458-xanthomonas	NCPPB_1059_papavericola	NCPPB_1059	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1061_plantaginis	NCPPB_1061	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1155_dyei	NCPPB_1155	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1337_nakataecorchorii	NCPPB_1337	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_151_papavericola	NCPPB_151	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1594_nakataecorchorii	NCPPB_1594	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1713_lablab	NCPPB_1713	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1932_guizotiae	NCPPB_1932	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_1933_guizotiae	NCPPB_1933	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_2064_lablab	NCPPB_2064	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_2190_esculenti	NCPPB_2190	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_2338_dyei	NCPPB_2338	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_2439_zinniae	NCPPB_2439	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4013_asclepiadis	NCPPB_4013	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4350_codiaei	NCPPB_4350	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4363_dyei	NCPPB_4363	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4364_dyei	NCPPB_4364	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4367_dyei	NCPPB_4367	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4446_dyei	NCPPB_4446	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4629_dyei	NCPPB_4629	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4630_dyei	NCPPB_4630	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4632_dyei	NCPPB_4632	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4633_dyei	NCPPB_4633	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4634_dyei	NCPPB_4634	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4678_xcc	NCPPB_4678	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4679_xcc	NCPPB_4679	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4680_xcc	NCPPB_4680	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4681_xcc	NCPPB_4681	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_4682_xcc	NCPPB_4682	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_557_lablab	NCPPB_557	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NCPPB_881_gardneri	NCPPB_881	approved	Confirmed by David Studholme on 2026-12-11: appended taxonomic suffix does not alter strain identity
+PRJNA1437458-xanthomonas	NNCPPB_900	NCPPB_900	approved	Confirmed by David Studholme on 2026-12-11: typographical error for NCPPB 900
 PRJNA485808-ornamentals	10303-A_S47		pending	Possible library suffix; verify sample manifest
 PRJNA485808-ornamentals	10304-A_S48		pending	Possible library suffix; verify sample manifest
 PRJNA485808-ornamentals	2023027163		pending	Local identifier; retain project scope until identity confirmed
-PRJNA485808-ornamentals-april-2026	20901016_WHRI_8524	WHRI_8524	pending	Compound identifier; verify correspondence
+PRJNA485808-ornamentals-april-2026	20901016_WHRI_8524	WHRI_8524	approved	Confirmed by David Studholme on 2026-12-11: compound identifier refers to WHRI 8524
