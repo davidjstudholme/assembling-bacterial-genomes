@@ -1,0 +1,28 @@
+{
+  "assembly_source": "GenBank",
+  "assembly_version": "all",
+  "datasets_version": "datasets version: 18.42.0",
+  "project_counts": {
+    "PRJNA1085284": 21,
+    "PRJNA1129555": 51,
+    "PRJNA1129907": 9,
+    "PRJNA1129911": 4,
+    "PRJNA1130007": 9,
+    "PRJNA1130015": 2,
+    "PRJNA1130018": 2,
+    "PRJNA1131443": 1,
+    "PRJNA1131447": 2,
+    "PRJNA1131453": 2,
+    "PRJNA1131458": 2,
+    "PRJNA1131460": 3,
+    "PRJNA1280879": 5,
+    "PRJNA1423221": 10,
+    "PRJNA1437147": 2,
+    "PRJNA1437286": 2,
+    "PRJNA1437458": 12,
+    "PRJNA485808": 40,
+    "PRJNA742925": 38,
+    "PRJNA988133": 379
+  },
+  "unique_assembly_accessions": 596
+}
