@@ -50,3 +50,17 @@ The generated isolate_reconciliation.tsv is a provisional grouping, not a defini
 Other identifiers are scoped to their project. Review strain_aliases.tsv, whose rows are keyed by project_directory and original sample_id. Pending candidates are never applied automatically. Set status to approved only after checking the input manifest or culture collection records and record evidence in note. Approved targets must be canonical NCPPB or WHRI identifiers. Set status to retain for a reviewed project-local identifier. New non-standard identifiers without a mapping remain pending and appear in the report. Never alter original assembly sample IDs just to achieve a match.
 
 The reconciliation report counts all assembly runs, including historical runs; it does not select preferred assemblies or infer public accessions. Review both the alias table and report before committing changes.
+
+## Recommending primary assemblies
+
+After regenerating the assembly and reconciliation reports, run:
+
+```bash
+python3 scripts/recommend_preferred_assemblies.py
+```
+
+The generated assembly_recommendations.tsv distinguishes provisional candidates, unresolved review cases and manual choices. The automated rules favour an available FASTA, exclude severely truncated unsuccessful Hybracter runs from candidate selection (less than 70% of the largest available assembly), and may recommend a Hybracter-complete assembly over verified short-read-only Unicycler alternatives when lengths are within 10% and N50 is at least twice as large. These are provisional triage heuristics, not validated completeness or accuracy thresholds. All other ambiguous comparisons remain for review. Length disagreement above 10% of the largest assembly is flagged, including historical summary-only records. A single available sequence does not establish quality.
+
+Unicycler read mode is inferred from its original logged invocation; unknown modes remain unknown. Hybrid Unicycler alternatives are flagged for review, reflecting the maintainer's experience that they can perform better at low long-read coverage. No universal coverage threshold is assumed. For Unicycler FASTA files, explicitly circular contigs at most 100 kb long are listed for accessory-element review. This is a screening cutoff, not a plasmid definition; these elements may already exist in the preferred assembly, and their sequence identity and circularity need checking. No sequence is appended, removed or declared absent automatically.
+
+Record a manual preference in assembly_preferences.tsv with the isolate_key, exact run_directory, sample_id and supporting note. Manual choices override automated candidates, but flags remain visible. Review sequence accuracy, contamination, completeness, coverage, accessory sequences and accession provenance independently. Alternative FASTA paths remain in the report and all original run records are retained.
