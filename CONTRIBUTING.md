@@ -36,3 +36,17 @@ SPAdes circularity is left blank, and Hybracter-specific fields are not populate
 ## First use
 
 After merging the generator, run the command above locally to regenerate the `assembly_runs.tsv`. If a source summary fails validation, inspect the reported file and line before deciding how to handle the discrepancy. Do not silently discard records or alter historical outputs merely to satisfy the generator.
+
+## Reconciling strain identifiers
+
+After regenerating assembly_runs.tsv, run:
+
+```bash
+python3 scripts/reconcile_strain_identifiers.py
+```
+
+The generated isolate_reconciliation.tsv is a provisional grouping, not a definitive biological catalogue. Simple NCPPB and WHRI punctuation/case variants are standardised automatically, retaining leading zeros and WHRI letter suffixes. Matching collection identifiers are grouped across projects, but this does not verify sample provenance or rule out mislabelling.
+
+Other identifiers are scoped to their project. Review strain_aliases.tsv, whose rows are keyed by project_directory and original sample_id. Pending candidates are never applied automatically. Set status to approved only after checking the input manifest or culture collection records and record evidence in note. Approved targets must be canonical NCPPB or WHRI identifiers. Set status to retain for a reviewed project-local identifier. New non-standard identifiers without a mapping remain pending and appear in the report. Never alter original assembly sample IDs just to achieve a match.
+
+The reconciliation report counts all assembly runs, including historical runs; it does not select preferred assemblies or infer public accessions. Review both the alias table and report before committing changes.
