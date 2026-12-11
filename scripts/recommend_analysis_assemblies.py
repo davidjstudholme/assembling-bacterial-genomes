@@ -28,7 +28,9 @@ REGISTRY_COLUMNS = [
 ]
 
 
-def select(preferred, curated):
+def select(preferred, curated, excluded=False):
+    if excluded:
+        return "research_excluded", "", ""
     if curated:
         return "approved_curated", curated["curated_fasta"], "curated"
     if preferred:
@@ -46,7 +48,23 @@ def checked_path(root, value):
     return resolved
 
 
+def load_research_exclusions(root):
+    rows = read_rows(root / "research_exclusions.tsv", [
+        "isolate_key", "research_status", "reason",
+    ])
+    exclusions = {}
+    for row in rows:
+        key = row["isolate_key"]
+        if not key or key in exclusions or not row["reason"].strip():
+            raise ValueError("Invalid or duplicate research exclusion: " + key)
+        if row["research_status"] != "excluded_pending_ABS_clearance":
+            raise ValueError("Unrecognised research exclusion status: " + key)
+        exclusions[key] = row["reason"]
+    return exclusions
+
+
 def summarise(root):
+    exclusions = load_research_exclusions(root)
     recommendations = read_rows(root / "assembly_recommendations.tsv", [
         "isolate_key", "identity_status", "recommendation_status",
         "preferred_fasta", "preferred_method", "review_flags", "reason",
@@ -64,7 +82,7 @@ def summarise(root):
         seen.add((key, path))
         if row["approval_status"] not in {"approved", "candidate", "rejected"}:
             raise ValueError("Invalid approval status: " + key)
-        if row["approval_status"] != "approved":
+        if key in exclusions or row["approval_status"] != "approved":
             continue
         if key in approved:
             raise ValueError("Multiple approved curated assemblies: " + key)
@@ -82,7 +100,8 @@ def summarise(root):
     for row in sorted(recommendations, key=lambda r: r["isolate_key"]):
         key = row["isolate_key"]
         curated = approved.get(key, {})
-        status, path, kind = select(row["preferred_fasta"], curated)
+        excluded = key in exclusions
+        status, path, kind = select(row["preferred_fasta"], curated, excluded)
         if path:
             checked_path(root, path)
         output.append(dict(zip(COLUMNS, [
@@ -92,7 +111,8 @@ def summarise(root):
             curated.get("approval_date", ""), curated.get("sequence_content_sha256", ""),
             curated.get("provenance_document", ""), curated.get("limitations", ""),
             row["review_flags"],
-            "submitter_approved_curated_assembly" if curated else row["reason"],
+            exclusions[key] if excluded else (
+                "submitter_approved_curated_assembly" if curated else row["reason"]),
         ])))
     return output
 
@@ -103,6 +123,8 @@ def self_test():
     c = {"curated_fasta": "curated.fasta"}
     assert select("original.fasta", c) == ("approved_curated", "curated.fasta", "curated")
     assert select("", c) == ("approved_curated", "curated.fasta", "curated")
+    assert select("original.fasta", c, True) == ("research_excluded", "", "")
+    assert select("original.fasta", {}, True) == ("research_excluded", "", "")
     print("Selection self-tests passed")
 
 
