@@ -9,11 +9,13 @@ from pathlib import Path
 
 from reconcile_strain_identifiers import read_rows, reconcile
 from assembly_read_mode import read_mode
+from assembly_exclusions import load_exclusions, eligible_records
 
 COLUMNS = ["isolate_key", "identity_status", "assembly_count", "recommendation_status",
            "preferred_run_directory", "preferred_sample_id", "preferred_fasta",
            "preferred_method", "preferred_read_mode", "reason", "review_flags",
-           "short_circular_unicycler_candidates", "alternative_fastas"]
+           "short_circular_unicycler_candidates", "alternative_fastas",
+           "eligible_assembly_count", "invalidated_assembly_count"]
 
 
 
@@ -73,7 +75,8 @@ def choose(rows):
     return None, "review", "multiple_candidates_require_review"
 
 
-def recommendations(root, groups, preferences):
+def recommendations(root, groups, preferences, exclusions=None):
+    exclusions = exclusions or {}
     overrides = {}
     for item in preferences:
         key = item["isolate_key"]
@@ -82,15 +85,18 @@ def recommendations(root, groups, preferences):
         overrides[key] = item
     output = []
     for key, entries in sorted(groups.items()):
-        rows = [dict(r) for r, _ in entries]
+        all_rows = [dict(r) for r, _ in entries]
+        rows = eligible_records(all_rows, exclusions)
         flags = set()
+        if len(rows) != len(all_rows):
+            flags.add("invalidated_historical_assembly_excluded")
         identities = sorted({s for _, s in entries})
         if "pending_review" in identities:
             flags.add("identity_pending")
         if any(not r["assembly_fasta"] for r in rows):
             flags.add("missing_final_fasta")
         lengths = [number(r, "assembly_length_bp") for r in rows]
-        if min(lengths) < 0.9 * max(lengths):
+        if lengths and min(lengths) < 0.9 * max(lengths):
             flags.add("length_disagreement_gt_10pct_of_max")
         circles = []
         for r in rows:
@@ -120,7 +126,9 @@ def recommendations(root, groups, preferences):
             status = "review"
         output.append({
             "isolate_key": key, "identity_status": ";".join(identities),
-            "assembly_count": len(rows), "recommendation_status": status,
+            "assembly_count": len(all_rows), "recommendation_status": status,
+            "eligible_assembly_count": len(rows),
+            "invalidated_assembly_count": len(all_rows) - len(rows),
             "preferred_run_directory": best["run_directory"] if best else "",
             "preferred_sample_id": best["sample_id"] if best else "",
             "preferred_fasta": best["assembly_fasta"] if best else "",
@@ -149,12 +157,13 @@ def main():
             "isolate_key", "run_directory", "sample_id", "note"])
         if len({(r["run_directory"], r["sample_id"]) for r in runs}) != len(runs):
             raise ValueError("Duplicate assembly run/sample keys")
-        for r in runs:
+        exclusions = load_exclusions(root, runs)
+        for r in eligible_records(runs, exclusions):
             if number(r, "assembly_length_bp") <= 0:
                 raise ValueError("Invalid assembly length")
             if r["assembly_fasta"] and not (root / r["assembly_fasta"]).is_file():
                 raise ValueError(f"Missing catalogue FASTA: {r['assembly_fasta']}")
-        rows = recommendations(root, reconcile(runs, aliases), preferences)
+        rows = recommendations(root, reconcile(runs, aliases), preferences, exclusions)
         if not rows:
             raise ValueError("No isolate groups")
         output = root / "assembly_recommendations.tsv"
