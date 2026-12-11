@@ -3,33 +3,18 @@
 import argparse
 import csv
 import re
-import shlex
 import sys
 from collections import Counter
 from pathlib import Path
 
 from reconcile_strain_identifiers import read_rows, reconcile
+from assembly_read_mode import read_mode
 
 COLUMNS = ["isolate_key", "identity_status", "assembly_count", "recommendation_status",
            "preferred_run_directory", "preferred_sample_id", "preferred_fasta",
            "preferred_method", "preferred_read_mode", "reason", "review_flags",
            "short_circular_unicycler_candidates", "alternative_fastas"]
 
-
-def read_mode(root, row):
-    if row["assembly_method"] != "Unicycler" or not row["source_log"]:
-        return "unknown"
-    with (root / row["source_log"]).open(encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            if not line.startswith("Command:"):
-                continue
-            args = shlex.split(line.removeprefix("Command:").strip()) if sys.version_info >= (3, 9) else shlex.split(line[len("Command:"):].strip())
-            if not args or Path(args[0]).name != "unicycler":
-                continue
-            short = any(a in {"-1", "-2", "-s", "--short1", "--short2", "--unpaired"} or a.startswith(("--short1=", "--short2=", "--unpaired=")) for a in args[1:])
-            long = any(a in {"-l", "--long"} or a.startswith("--long=") for a in args[1:])
-            return "hybrid" if short and long else "short_only" if short else "long_only" if long else "unknown"
-    return "unknown"
 
 
 def short_circles(path, max_bp=100000):
