@@ -92,3 +92,7 @@ python3 scripts/update_ncbi_metadata.py --from-cache
 ```
 
 Cache mode checks the manifest's query scope and record counts against the saved JSONL files and preserves those files and the original manifest unchanged. It does not check for newer NCBI records. Run without --from-cache when refreshing public metadata.
+
+## Comparing deposited and local assemblies
+
+Run `python3 scripts/match_ncbi_assemblies.py` after regenerating local and NCBI inventories. The output ncbi_assembly_matches.tsv includes one row per accession/candidate-run pair, or one placeholder row when no candidate exists. Counts printed by the script are per accession, not per comparison row. Canonical NCPPB and WHRI identifiers and approved local aliases define candidate groups. Unprefixed numbers and conflicting collection identifiers are not automatically reconciled. Explicit exclusions apply before matching. A unique exact metadata match requires a single candidate with the same principal assembler (first named in the NCBI method string), total length, contig count and contig N50. Missing metrics cannot constitute exact matches. Differences are local minus deposited; project agreement is reported independently and not required for a match. Inspect project discrepancies, BioSample and sequence provenance before accepting a match. Distinct accession versions remain separate; exact metadata matches do not prove sequence identity. The report does not alter recommendations or preferences.
