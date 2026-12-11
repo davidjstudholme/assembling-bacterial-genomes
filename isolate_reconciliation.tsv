@@ -168,11 +168,11 @@ WHRI_8497	collection_identifier	WHRI_8497	PRJNA988133-Xcc	PRJNA988133	1	Hybracte
 WHRI_8524	approved_alias	20901016_WHRI_8524	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
 WHRI_8892A	collection_identifier	WHRI_8892A	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
 WHRI_8978	collection_identifier	WHRI_8978	PRJNA988133-Xcc	PRJNA988133	2	Hybracter;Unicycler	2	0
-local:Fera_sequencing_August_2024:2022000542	pending_review	2022000542	Fera_sequencing_August_2024		1	Unicycler	1	0
-local:Fera_sequencing_August_2024:2022007670	pending_review	2022007670	Fera_sequencing_August_2024		1	Unicycler	1	0
-local:Fera_sequencing_August_2024:2023012719	pending_review	2023012719	Fera_sequencing_August_2024		1	Unicycler	1	0
-local:Fera_sequencing_July_2026:20901018	pending_review	20901018	Fera_sequencing_July_2026		1	Unicycler	1	0
-local:Fera_sequencing_July_2026:P765	pending_review	P765	Fera_sequencing_July_2026		1	Unicycler	1	0
-local:PRJNA485808-ornamentals:10303-A_S47	pending_review	10303-A_S47	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
-local:PRJNA485808-ornamentals:10304-A_S48	pending_review	10304-A_S48	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
-local:PRJNA485808-ornamentals:2023027163	pending_review	2023027163	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+local:Fera_sequencing_August_2024:2022000542	retained_local	2022000542	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_August_2024:2022007670	retained_local	2022007670	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_August_2024:2023012719	retained_local	2023012719	Fera_sequencing_August_2024		1	Unicycler	1	0
+local:Fera_sequencing_July_2026:20901018	retained_local	20901018	Fera_sequencing_July_2026		1	Unicycler	1	0
+local:Fera_sequencing_July_2026:P765	retained_local	P765	Fera_sequencing_July_2026		1	Unicycler	1	0
+local:PRJNA485808-ornamentals:10303-A_S47	retained_local	10303-A_S47	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+local:PRJNA485808-ornamentals:10304-A_S48	retained_local	10304-A_S48	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+local:PRJNA485808-ornamentals:2023027163	retained_local	2023027163	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
