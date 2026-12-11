@@ -62,3 +62,16 @@ __pycache__/
 
 # Reproducible downloaded genomes for sequence verification
 /ncbi_sequence_verification/
+
+# Generated SeqKit sequence indexes
+*.seqkit.fai
+
+# Intermediate MUMmer assembly comparison outputs
+/coverage_comparisons/*/comparison.delta
+/coverage_comparisons/*/comparison.1delta
+/coverage_comparisons/*/comparison.mdelta
+/coverage_comparisons/*/comparison.1coords
+/coverage_comparisons/*/comparison.mcoords
+/coverage_comparisons/*/comparison.qdiff
+/coverage_comparisons/*/comparison.rdiff
+/coverage_comparisons/*/comparison.snps
