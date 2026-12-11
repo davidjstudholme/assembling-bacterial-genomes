@@ -1,0 +1,2 @@
+run_directory	note_type	date	note
+PRJNA1437458-xanthomonas/hybracter-hybrid-results/hybracter-hybrid-shallow-coverage	expected_genome_size_tenfold_underestimate	2026-12-11	Confirmed by David Studholme on 2026-12-11: a typographical error set the expected genome size to one-tenth of the intended value. Hybracter used this parameter for long-read downsampling, resulting in much lower coverage than intended. Subsequent runs used the corrected parameter. These assemblies remain eligible; this note does not invalidate their sequence content.
