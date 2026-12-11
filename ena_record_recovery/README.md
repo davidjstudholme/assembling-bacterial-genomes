@@ -12,6 +12,20 @@ NCBI correspondence of 2026-11-18 (case GBC-866 1) reported suspected technical 
 - Searches by unversioned accession root for all eleven affected versions returned header-only responses except the request labelled GCA_041519365.3, which returned the same unversioned accession and description. The request labelled GCA_041519365.2 used the identical root query but returned no row. Neither response identifies the missing version.
 - The attempted URL https://ftp.ebi.ac.uk/pub/databases/ena/assembly/GCA_041/GCA_041519/GCA_041519365.3_sequence_report.txt returned HTTP 404. The archive path has not been independently verified.
 
-## Conclusion
+## Successful FASTA recovery
 
-No missing version was recovered by these tests. Empty search results and HTTP errors do not prove absence from ENA or loss of underlying sequences. Restoration status remains unknown for all eleven versions. Defer further recovery attempts pending updated archive metadata or NCBI clarification; avoid duplicate submissions based solely on missing assembly records.
+Subsequent testing on 2026-12-11 established that the ENA Browser FASTA endpoint works even when the Portal search returns no matching metadata:
+
+```bash
+curl -fLsS "https://www.ebi.ac.uk/ena/browser/api/fasta/${acc}?download=true&gzip=true" -o "${acc}.fasta.gz"
+```
+
+Nine of eleven requested assembly versions were recovered as gzip-compressed FASTA and inspected using SeqKit and their sequence headers. The recovered strain identifiers, component nucleotide accessions, sequence counts and total lengths are recorded in the linked registry. The nine files contain 46,137,999 bases across 20 sequences, described in their headers as nine chromosomes and eleven plasmids. No corresponding isolate keys occur in the current assembly recommendations. These files are historical deposited sequences, not newly selected local assembler outputs.
+
+The two requested later versions GCA_041519365.2 and GCA_041519365.3 (NCPPB 645) were not recovered. The earlier unversioned search result does not establish availability of either version.
+
+## Interpretation and preservation
+
+Assembly record restoration at NCBI, accessibility of individual NCBI nucleotide records, successful ENA FASTA retrieval, and sequence identity with local assembler outputs are distinct questions. NCBI reported the underlying sequence records remained live; the individual NCBI accessions have not been independently checked in this investigation. Restoration status remains unknown for all eleven versions. Recovery from ENA does not resolve the NCBI assembly record issue.
+
+Preserve the raw search responses, genome statistics, recovered compressed FASTA files and sequence/file checksums. Do not resubmit solely because an assembly record is missing from NCBI Datasets. Keep recovered historical deposits separate from the current 177-isolate catalogue. No sequence comparisons against original local assemblies were made for these nine genomes.
