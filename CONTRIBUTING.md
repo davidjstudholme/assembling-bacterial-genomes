@@ -1,6 +1,113 @@
 # Maintaining the assembly catalogue
 
-The assembly run catalogue is generated from tracked Hybracter run summaries and original Unicycler and SPAdes assembly FASTA files. It is not yet a comprehensive genome catalogue and does not select a preferred assembly for each isolate.
+The assembly run catalogue is generated from tracked Hybracter run summaries and original Unicycler and SPAdes assembly FASTA files. Separate derived reports reconcile isolate identities, select preferred assembler outputs and curated analysis sequences, and summarise public deposits and submission evidence. The catalogue is a working research inventory, not an independently validated reference collection.
+
+## Routine catalogue regeneration
+
+Run from the repository root with Python 3.9 or later and Git available. NCBI Datasets is required for refreshing metadata or downloading public genome FASTAs. The following workflow assumes manually maintained registries have been reviewed, intended source files are tracked (or staged), and the working tree is synchronised with GitHub. Inspect any local changes before pulling.
+
+1. Regenerate the local assembly inventory and strain reconciliation:
+
+   ```bash
+   python3 scripts/generate_assembly_catalogue.py
+   python3 scripts/reconcile_strain_identifiers.py
+   ```
+
+2. Retain the saved NCBI metadata snapshot for an offline rebuild, or run `python3 scripts/update_ncbi_metadata.py` to refresh it. Do not treat a failed retrieval as evidence of absence. A metadata refresh may introduce additional required public genome FASTAs.
+
+3. Regenerate candidate matches:
+
+   ```bash
+   python3 scripts/match_ncbi_assemblies.py
+   python3 scripts/compare_submission_sequences.py --missing-accessions
+   ```
+
+   Review missing accession numbers, check research restrictions before downloading, and obtain eligible public genome FASTAs with NCBI Datasets (`datasets download genome accession ... --include genome`). Extract into `ncbi_sequence_verification/` without overwriting unrelated cached files. Each accession must have exactly one version-matched genomic FASTA under `ncbi_dataset/data/<accession>/`. Check again for missing files before proceeding. The comparison script reports missing public candidates; separately ensure all exact-metadata candidates required by the verification script are available.
+
+4. Regenerate sequence verification and recommendations, in this order:
+
+   ```bash
+   python3 scripts/verify_ncbi_sequences.py
+   python3 scripts/recommend_preferred_assemblies.py
+   python3 scripts/recommend_analysis_assemblies.py --self-test
+   python3 scripts/recommend_analysis_assemblies.py
+   ```
+
+5. Regenerate submission comparisons and the consolidated assessment:
+
+   ```bash
+   python3 scripts/compare_submission_sequences.py --self-test
+   python3 scripts/compare_submission_sequences.py
+   python3 scripts/summarise_submission_status.py --self-test
+   python3 scripts/summarise_submission_status.py
+   ```
+
+6. Review the output, warnings and changes before committing:
+
+   ```bash
+   git diff --stat
+   git diff --check
+   git status -sb
+   ```
+
+   Check isolate counts, eligibility, selected sequence paths, public accession versions, pending submission categories and the submission shortlist. Stage only intended source records, registries and derived reports. Update the dated statistics in README.md when the snapshot changes. Do not proceed to dependent steps after a failed command. A failed regeneration can leave an older report in place.
+
+The saved public metadata and cached public FASTAs are not a live view of NCBI. Refreshing metadata is a separate operation from regenerating the reports. A change only to submission correspondence or deferral decisions normally requires only regeneration of the submission summary, provided its other inputs remain current. Changes to research exclusions require regeneration of the analysis recommendations and submission summary; review other workflows and input caches independently.
+
+## Inputs and derived reports
+
+Maintain the source registries directly; regenerate the derived reports with the scripts rather than editing report rows manually. Preserve original assembly files, submission filenames and historical evidence. Use canonical reconciled isolate keys and record the source and date of each substantive decision.
+
+| Maintained input | Purpose |
+|---|---|
+| `strain_aliases.tsv` | Project-scoped sample identifier mappings |
+| `assembly_preferences.tsv` | Explicit selection of an eligible assembler output |
+| `assembly_exclusions.tsv` | Run/sample-level invalidations |
+| `assembly_run_notes.tsv` | Technical provenance |
+| `curated_assemblies.tsv` | Candidate, approved or rejected curated sequences and validation fingerprints |
+| `isolate_biosamples.tsv` | BioSample associations and search evidence; multiple samples per isolate may be legitimate |
+| `ncbi_wgs_evidence.tsv` | Independently established WGS deposits |
+| `ncbi_submission_status.tsv` | Dated evidence of genome submissions and portal observations |
+| `ncbi_record_issues.tsv` | Known public assembly record availability issues |
+| `submission_deferrals.tsv` | Explicit decisions and prerequisites for reconsideration |
+| `assembly_improvement_priorities.tsv` | Planned sequencing or assembly improvements |
+| `isolate_identity_issues.tsv` | Sample identity concerns and corrective sequencing evidence |
+| `research_exclusions.tsv` | Precautionary research exclusions |
+| `submitted-assemblies/submission_manifest.tsv` | Recovered submission-file provenance and checksums |
+
+The principal derived reports are `assembly_runs.tsv`, `isolate_reconciliation.tsv`, `ncbi_assemblies.tsv`, `ncbi_assembly_matches.tsv`, `ncbi_sequence_verification.tsv`, `assembly_recommendations.tsv`, `analysis_assembly_recommendations.tsv`, `assembly_submission_comparisons.tsv` and `assembly_submission_summary.tsv`. The coverage comparison report is maintained separately as described below.
+
+## Selecting sequences for research
+
+Use `analysis_assembly_recommendations.tsv` rather than the assembler-only report for downstream sequence selection. The analysis selector validates approved curated FASTAs against their registered content fingerprint, contig count and length. Research exclusions override both curated and assembler preferences. An excluded isolate has no preferred analysis FASTA.
+
+Consult [RESEARCH_EXCLUSIONS.md](RESEARCH_EXCLUSIONS.md) and `research_exclusions.tsv` before adding, downloading, comparing, sharing or submitting material. The analysis selector and submission summary enforce restrictions by reconciled isolate key; other scripts and external workflows do not universally enforce them. Check aliases, sample provenance and permissions independently. Do not recover suppressed datasets for redistribution. Do not publish private correspondence, confidential permit details or suppressed sequence data. Research exclusions are distinct from assembly invalidations and submission deferrals. Removing a restriction requires documented clearance, not a new assembly or public accession.
+
+## Maintaining submission evidence
+
+A BioSample registration or SRA record does not establish a genome submission. An independently identified WGS record establishes deposit evidence but not sequence identity with a particular local assembly. Preserve the specific BioSample, BioProject and accession relationships, especially when multiple datasets exist for one strain. Do not assume that an assigned accession has been publicly released. Record dated historical portal observations separately from current status, and leave unknown fields unknown. Preserve historical error notifications without assuming they remain unresolved; check the existing submission before creating a replacement. For an NCBI batch requiring correction, follow the instructions for the existing SUB identifier and retain the required original filename.
+
+The exact contig comparison script compares eligible assembler outputs, preparation files, recovered submissions and downloaded public genomes as sequence multisets. It verifies recovered submission file hashes and content fingerprints. A public exact subset means every deposited contig is present in the local sequence multiset, preserving multiplicity and orientation; it does not by itself establish the reason for omitted contigs. No exact contig match does not imply absence of nucleotide homology.
+
+The submission assessment uses the assembler preference for existing sequence comparison relationships and includes the separate analysis preference. These are intentionally distinct: a curated analysis choice does not automatically establish a public sequence match. Explicit exclusions and deferrals take precedence in the assessment; positive deposit evidence remains visible in its supporting columns. Historical identity issue records outside the current catalogue may produce warnings and should be retained. Review conflicts between evidence sources rather than assuming that the assessment category alone settles submission history.
+
+To extract provisional new submission candidates from the regenerated summary:
+
+```bash
+python3 - <<'PY'
+import csv
+with open("assembly_submission_summary.tsv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f, delimiter="\t"):
+        if row["assessment_category"] in {
+            "candidate_pending_submission_checks",
+            "no_public_or_submission_evidence",
+        }:
+            print(row["isolate_key"], row["biosample_accessions"],
+                  row["assessment_category"], sep="\t")
+PY
+```
+
+This is a triage list, not authorisation to submit. Verify identity, raw-read associations, assembly quality, applicable permissions and existing submission history first. Pending releases, historical submission errors, unresolved preferences and explicit deferrals have separate categories or evidence fields.
 
 ## Adding a new assembly project
 
@@ -19,7 +126,7 @@ The assembly run catalogue is generated from tracked Hybracter run summaries and
 
 6. Review the staged files, then commit and push as usual.
 
-The generator requires Python 3.8+ and Git, with no third-party Python packages. It discovers tracked source files (including newly staged ones) using `git ls-files` and reads their working-tree contents. It validates the records before replacing the root catalogue. It does not change any source summary or FASTA file. Named FASTA aliases and submission copies are not counted as independent Unicycler runs.
+The inventory generator requires Python 3.8+ and Git, with no third-party Python packages; use Python 3.9+ for the complete workflow. It discovers tracked source files (including newly staged ones) using `git ls-files` and reads their working-tree contents. It validates the records before replacing the root catalogue. It does not change any source summary or FASTA file. Named FASTA aliases and submission copies are not counted as independent Unicycler runs.
 
 ## Interpretation
 
@@ -95,7 +202,7 @@ Cache mode checks the manifest's query scope and record counts against the saved
 
 ## Comparing deposited and local assemblies
 
-Run `python3 scripts/match_ncbi_assemblies.py` after regenerating local and NCBI inventories. The output ncbi_assembly_matches.tsv includes one row per accession/candidate-run pair, or one placeholder row when no candidate exists. Counts printed by the script are per accession, not per comparison row. Canonical NCPPB and WHRI identifiers and approved local aliases define candidate groups. Unprefixed numbers and conflicting collection identifiers are not automatically reconciled. Explicit exclusions apply before matching. A unique exact metadata match requires a single candidate with the same principal assembler (first named in the NCBI method string), total length, contig count and contig N50. Missing metrics cannot constitute exact matches. Differences are local minus deposited; project agreement is reported independently and not required for a match. Inspect project discrepancies, BioSample and sequence provenance before accepting a match. Distinct accession versions remain separate; exact metadata matches do not prove sequence identity. The report does not alter recommendations or preferences.
+Run `python3 scripts/match_ncbi_assemblies.py` after regenerating local and NCBI inventories. A known remaining limitation is that multiple distinct collection identifiers in public metadata may be reported as conflicting even when their equivalence is documented (for example NCPPB 4416 / WHRI 8475). A July 2026 Fera assembly without a BioProject in its directory name may also have unknown local project agreement; consult the BioSample registry. Do not relax identity checks globally. The output ncbi_assembly_matches.tsv includes one row per accession/candidate-run pair, or one placeholder row when no candidate exists. Counts printed by the script are per accession, not per comparison row. Canonical NCPPB and WHRI identifiers and approved local aliases define candidate groups. Unprefixed numbers and conflicting collection identifiers are not automatically reconciled. Explicit exclusions apply before matching. A unique exact metadata match requires a single candidate with the same principal assembler (first named in the NCBI method string), total length, contig count and contig N50. Missing metrics cannot constitute exact matches. Differences are local minus deposited; project agreement is reported independently and not required for a match. Inspect project discrepancies, BioSample and sequence provenance before accepting a match. Distinct accession versions remain separate; exact metadata matches do not prove sequence identity. The report does not alter recommendations or preferences.
 
 ## Verifying deposited sequence content
 
