@@ -113,7 +113,7 @@ NCPPB_4367	approved_alias	NCPPB_4367_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	
 NCPPB_4379	collection_identifier	NCPPB_4379	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
 NCPPB_4381	collection_identifier	NCPPB_4381	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
 NCPPB_4395	collection_identifier	NCPPB_4395	PRJNA1280879-musacearum	PRJNA1280879	1	Hybracter	1	0
-NCPPB_4416	collection_identifier	NCPPB_4416	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+NCPPB_4416	approved_alias;collection_identifier	NCPPB_4416;P765	Fera_sequencing_July_2026;PRJNA485808-ornamentals-april-2026	PRJNA485808	2	Unicycler	2	0
 NCPPB_4430	collection_identifier	NCPPB_4430	Project_12297		2	Hybracter	1	1
 NCPPB_4446	approved_alias;collection_identifier	NCPPB_4446;NCPPB_4446_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
 NCPPB_4466	collection_identifier	NCPPB_4466	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
@@ -159,6 +159,9 @@ NCPPB_972	collection_identifier	NCPPB_972	PRJNA1131460-maculifoliigardeniae	PRJN
 NCPPB_993	collection_identifier	NCPPB_993	PRJNA742925	PRJNA742925	1	Unicycler	1	0
 WHRI_10018A	collection_identifier	WHRI_10018A	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
 WHRI_10260	collection_identifier	WHRI-10260	Fera_sequencing_August_2024		1	Unicycler	1	0
+WHRI_10269	approved_alias	2023027163	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+WHRI_10303A	approved_alias	10303-A_S47	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
+WHRI_10304A	approved_alias	10304-A_S48	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
 WHRI_3851A	collection_identifier	WHRI_3851A	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
 WHRI_3873	collection_identifier	WHRI_3873	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
 WHRI_6056	collection_identifier	WHRI_6056	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
@@ -166,13 +169,9 @@ WHRI_6066	collection_identifier	WHRI_6066	PRJNA988133-Xcc	PRJNA988133	1	Hybracte
 WHRI_738C	collection_identifier	WHRI_738C	PRJNA988133-Xcc	PRJNA988133	1	Unicycler	1	0
 WHRI_8497	collection_identifier	WHRI_8497	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
 WHRI_8524	approved_alias	20901016_WHRI_8524	PRJNA485808-ornamentals-april-2026	PRJNA485808	1	Unicycler	1	0
+WHRI_8526	approved_alias	20901018	Fera_sequencing_July_2026		1	Unicycler	1	0
 WHRI_8892A	collection_identifier	WHRI_8892A	PRJNA988133-Xcc	PRJNA988133	1	Hybracter	1	0
 WHRI_8978	collection_identifier	WHRI_8978	PRJNA988133-Xcc	PRJNA988133	2	Hybracter;Unicycler	2	0
 local:Fera_sequencing_August_2024:2022000542	retained_local	2022000542	Fera_sequencing_August_2024		1	Unicycler	1	0
 local:Fera_sequencing_August_2024:2022007670	retained_local	2022007670	Fera_sequencing_August_2024		1	Unicycler	1	0
 local:Fera_sequencing_August_2024:2023012719	retained_local	2023012719	Fera_sequencing_August_2024		1	Unicycler	1	0
-local:Fera_sequencing_July_2026:20901018	retained_local	20901018	Fera_sequencing_July_2026		1	Unicycler	1	0
-local:Fera_sequencing_July_2026:P765	retained_local	P765	Fera_sequencing_July_2026		1	Unicycler	1	0
-local:PRJNA485808-ornamentals:10303-A_S47	retained_local	10303-A_S47	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
-local:PRJNA485808-ornamentals:10304-A_S48	retained_local	10304-A_S48	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
-local:PRJNA485808-ornamentals:2023027163	retained_local	2023027163	PRJNA485808-ornamentals	PRJNA485808	1	Unicycler	1	0
