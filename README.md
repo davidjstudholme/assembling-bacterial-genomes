@@ -4,73 +4,104 @@ This repository brings together bacterial genome assemblies generated across mul
 
 It contains genome sequences, assembly outputs, software logs, provenance information and scripts for cataloguing assemblies, reconciling strain identifiers, comparing alternative assemblies and establishing relationships with publicly deposited genome sequences.
 
+## Start here
+
+| File | Purpose |
+|---|---|
+| [analysis_assembly_recommendations.tsv](analysis_assembly_recommendations.tsv) | Preferred local sequences for downstream analysis, including approved curated assemblies |
+| [assembly_submission_summary.tsv](assembly_submission_summary.tsv) | Consolidated evidence of deposits, pending submissions, deferrals and outstanding checks |
+| [assembly_runs.tsv](assembly_runs.tsv) | Inventory of original assembly runs, including historical and invalidated records |
+| [RESEARCH_EXCLUSIONS.md](RESEARCH_EXCLUSIONS.md) | Precautionary research exclusions on access and benefit-sharing grounds |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Instructions for maintaining the catalogue |
+
 ## Current status
 
-Catalogue snapshot: 11 December 2026.
+Catalogue snapshot: 11 December 2026. These counts describe a curated working inventory, not a formally validated reference genome collection.
 
 | Metric | Count |
 |---|---:|
 | Assembly records | 238 |
-| Reconciled isolate groups | 177 |
-| Isolate groups with a preferred assembly | 166 |
-| Manually selected preferred assemblies | 8 |
-| Provisional preferred assemblies | 158 |
-| Isolate groups requiring further assembly review | 11 |
-| Preferred assemblies with sequence-verified current NCBI deposits | 65 |
+| Reconciled isolate groups | 176 |
+| Invalidated assembly records | 5 |
+| Preferred assembler outputs (8 manual; 157 provisional) | 165 |
+| Approved curated analysis assemblies | 1 |
+| Isolate groups with selected analysis sequences | 166 |
+| Isolate groups awaiting analysis assembly selection | 10 |
+| Preferred assembler outputs identical to a public deposit | 65 |
+| Preferred assembler outputs with a public exact-subset deposit | 21 |
 | NCBI assembly accessions examined | 596 |
 | Isolate identifiers awaiting reconciliation review | 0 |
 
-These statistics describe the current catalogue, rather than a formally validated collection of reference genomes.
-
 ## Finding a genome assembly
 
-The recommended starting point is [assembly_recommendations.tsv](assembly_recommendations.tsv), which provides one record per reconciled isolate group.
+Use [analysis_assembly_recommendations.tsv](analysis_assembly_recommendations.tsv) for analysis sequence selection. The report selects an approved curated assembly where available, otherwise a preferred assembler output. Research exclusions override both. A selected sequence is not necessarily complete, contamination-free or appropriate for every biological analysis.
 
-For each isolate, the table records the preferred assembly, where one has been selected, together with the assembly method, available alternative assemblies, supporting evidence and relevant review flags.
+The underlying [assembly_recommendations.tsv](assembly_recommendations.tsv) records assembler preferences, alternatives and review flags. Its statuses are `manual`, `provisional` and `review`. The downstream analysis report distinguishes `approved_curated`, `assembler_preference`, `review` and `research_excluded`.
 
-Three recommendation statuses are used:
+To identify the selected analysis assembly for NCPPB 4446:
 
-- **manual** — an assembly has been explicitly selected following review of available evidence.
-- **provisional** — an assembly has been selected using automated rules, including assembly availability, assembly statistics and evidence from NCBI deposits.
-- **review** — available evidence is insufficient to select a preferred assembly confidently.
+```bash
+awk -F '\t' '$1 == "NCPPB_4446" {print $6}' analysis_assembly_recommendations.tsv
+```
 
-A preferred assembly is not necessarily a complete or independently quality-validated genome. Users should assess assembly suitability for their intended analyses.
+To list selected analysis FASTA paths:
+
+```bash
+awk -F '\t' 'NR > 1 && ($5 == "assembler_preference" ||
+    $5 == "approved_curated") && $6 != "" {print $6}' \
+    analysis_assembly_recommendations.tsv
+```
+
+Paths are relative to the repository root. Review quality, provenance and the accompanying flags before using any selected sequence. The curated NCPPB 2368 assembly and its limitations are documented in [assembly_curation/NCPPB_2368/README.md](assembly_curation/NCPPB_2368/README.md).
+
+## Genome submission assessment
+
+The [consolidated submission summary](assembly_submission_summary.tsv) combines saved public assembly metadata, exact contig comparisons, BioSample records, WGS accessions, submission correspondence and explicit decisions. It distinguishes evidence of an existing deposit from proof of sequence equivalence. BioSample registration alone is not evidence of genome submission.
+
+Three provisional candidates for new submissions remain in this snapshot:
+
+| Isolate | BioSample | BioProject |
+|---|---|---|
+| NCPPB 1629 | SAMN42283062 | PRJNA1131443 |
+| NCPPB 942 | SAMN57360824 | PRJNA485808 |
+| WHRI 8524 | SAMN57360829 | PRJNA485808 |
+
+These require verification of sample identity, raw read associations, assembly quality, permissions and outstanding submission history before submission. Historical submission errors are recorded for six isolates across three batches; current correction status must be checked before any replacement upload. Nine fragmented *X. fragariae* assemblies are prioritised for long-read sequencing. Other deferrals and unresolved assembly comparisons remain documented. The absence of a public record must not be interpreted as permission to create a duplicate submission.
+
+## Research ethics and access and benefit-sharing
+
+Seven WHRI isolates are subject to precautionary research exclusion pending resolution of access and benefit-sharing (ABS) concerns, including concerns relating to the Nagoya Protocol. See [RESEARCH_EXCLUSIONS.md](RESEARCH_EXCLUSIONS.md) and [research_exclusions.tsv](research_exclusions.tsv). They are not among the 176 current isolate groups. The analysis selection and submission summary scripts enforce the registered exclusions for reconciled isolate keys. This does not establish the ABS status of other isolates or prevent arbitrary use of files outside these reports. Check the applicable permissions and benefit-sharing arrangements independently.
 
 ## Catalogue and supporting tables
 
+### Assembly inventory and selection
+
 | File | Description |
 |---|---|
-| [assembly_recommendations.tsv](assembly_recommendations.tsv) | Preferred assemblies and outstanding review cases |
-| [assembly_runs.tsv](assembly_runs.tsv) | Comprehensive inventory of assembly runs and assembly statistics |
-| [isolate_reconciliation.tsv](isolate_reconciliation.tsv) | Grouping of assembly records by reconciled isolate identifier |
-| [strain_aliases.tsv](strain_aliases.tsv) | Reviewed strain identifiers and alias decisions |
-| [assembly_preferences.tsv](assembly_preferences.tsv) | Explicit, manually curated assembly preferences |
-| [assembly_exclusions.tsv](assembly_exclusions.tsv) | Invalidated assembly records and reasons for exclusion |
-| [assembly_run_notes.tsv](assembly_run_notes.tsv) | Run-level provenance notes and known technical issues |
-| [ncbi_assemblies.tsv](ncbi_assemblies.tsv) | Metadata for publicly deposited genome assemblies |
-| [ncbi_assembly_matches.tsv](ncbi_assembly_matches.tsv) | Comparisons between local assemblies and NCBI assembly metadata |
-| [ncbi_sequence_verification.tsv](ncbi_sequence_verification.tsv) | Sequence-level verification of candidate NCBI matches |
-| [coverage_comparisons.tsv](coverage_comparisons.tsv) | Paired comparisons of assemblies generated at contrasting long-read coverages |
+| [isolate_reconciliation.tsv](isolate_reconciliation.tsv) | Reconciled isolate groups |
+| [strain_aliases.tsv](strain_aliases.tsv) | Reviewed strain identifier mappings |
+| [assembly_recommendations.tsv](assembly_recommendations.tsv) | Preferred assembler outputs and outstanding review cases |
+| [assembly_preferences.tsv](assembly_preferences.tsv) | Explicit manual assembly preferences |
+| [curated_assemblies.tsv](curated_assemblies.tsv) | Approved or candidate curated sequences and provenance |
+| [assembly_exclusions.tsv](assembly_exclusions.tsv) | Invalidated assembly records |
+| [assembly_run_notes.tsv](assembly_run_notes.tsv) | Run-level provenance and technical issues |
+| [isolate_identity_issues.tsv](isolate_identity_issues.tsv) | Historical sample identity concerns and corrective sequencing |
+| [assembly_improvement_priorities.tsv](assembly_improvement_priorities.tsv) | Priorities for improved sequencing and assembly |
 
-## Example: retrieving a preferred assembly
+### Public deposits and submission evidence
 
-To identify the recommended assembly for NCPPB 4446:
-
-```bash
-awk -F '\t' '$1 == "NCPPB_4446" {
-    print $7
-}' assembly_recommendations.tsv
-```
-
-To generate a list of preferred FASTA paths for downstream analysis:
-
-```bash
-awk -F '\t' 'NR > 1 &&
-    ($4 == "manual" || $4 == "provisional") &&
-    $7 != "" {print $7}' assembly_recommendations.tsv
-```
-
-These paths are relative to the repository root. Review the associated recommendation evidence and flags before using assemblies in downstream analyses.
+| File | Description |
+|---|---|
+| [ncbi_assemblies.tsv](ncbi_assemblies.tsv) | Saved public assembly metadata |
+| [ncbi_assembly_matches.tsv](ncbi_assembly_matches.tsv) | Local-to-public assembly metadata comparisons |
+| [ncbi_sequence_verification.tsv](ncbi_sequence_verification.tsv) | Sequence verification of exact metadata candidates |
+| [assembly_submission_comparisons.tsv](assembly_submission_comparisons.tsv) | Exact contig comparisons across assembly, preparation, submission and public sequence files |
+| [isolate_biosamples.tsv](isolate_biosamples.tsv) | BioSample and BioProject associations |
+| [ncbi_wgs_evidence.tsv](ncbi_wgs_evidence.tsv) | Independently documented WGS deposits |
+| [ncbi_submission_status.tsv](ncbi_submission_status.tsv) | Recorded submission evidence and historical status |
+| [ncbi_record_issues.tsv](ncbi_record_issues.tsv) | Known assembly record availability issues |
+| [submission_deferrals.tsv](submission_deferrals.tsv) | Explicit decisions to defer submission |
+| [submitted-assemblies/submission_manifest.tsv](submitted-assemblies/submission_manifest.tsv) | Recovered submission FASTAs and fingerprints |
 
 ## Assembly methods
 
@@ -102,7 +133,7 @@ Known invalidated assemblies are explicitly documented in [assembly_exclusions.t
 
 Run-level technical issues are documented in [assembly_run_notes.tsv](assembly_run_notes.tsv). In particular, an erroneous expected genome size resulted in excessive long-read downsampling in one Hybracter run.
 
-Comparisons between 16 paired assemblies generated using shallow and corrected long-read coverage are summarised in [coverage_comparisons.tsv](coverage_comparisons.tsv).
+Comparisons between 16 paired assemblies generated using shallow and corrected long-read coverage are summarised in [coverage_comparisons.tsv](coverage_comparisons.tsv). The April 2026 NCPPB 4416 assembly is excluded as an incorrect organism for the intended isolate; the July P765 assembly is selected instead. Historical records are retained for provenance.
 
 For one isolate, NCPPB 4446, additional read-based analysis strongly supports the presence of an approximately 18 kb chromosomal region missing from the shallow-coverage assembly. The supporting analysis is documented [here](coverage_comparisons/NCPPB_4446/README.md).
 
@@ -117,9 +148,9 @@ Such cases are retained with a `review` recommendation status rather than assign
 To list these isolates:
 
 ```bash
-awk -F '\t' 'NR > 1 && $4 == "review" {
+awk -F '\t' 'NR > 1 && $5 == "review" {
     print $1
-}' assembly_recommendations.tsv
+}' analysis_assembly_recommendations.tsv
 ```
 
 ## Repository organisation
@@ -129,7 +160,10 @@ awk -F '\t' 'NR > 1 && $4 == "review" {
 - `scripts/` contains scripts for generating and maintaining the catalogues.
 - `ncbi_metadata/` contains retrieved NCBI assembly metadata.
 - `coverage_comparisons/` contains supporting assembly comparison results.
-- `for-submission/` contains material associated with genome submissions.
+- `for-submission/` contains preparation files associated with genome submissions.
+- `submitted-assemblies/` contains recovered submission FASTAs and associated manifests and reports.
+- `assembly_curation/` records curated assembly provenance.
+- `ena_record_recovery/` documents recovery of certain unavailable NCBI Assembly versions from ENA; these recovered records are separate from the current local assembly catalogue.
 
 ## Maintaining the catalogue
 
