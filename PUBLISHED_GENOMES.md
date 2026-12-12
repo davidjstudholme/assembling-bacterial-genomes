@@ -23,25 +23,9 @@ The three matched isolates have newer Hybracter assemblies under PRJNA1437458. H
 
 ## 2025 Plant Health Risk Register resource
 
-[Amoako et al. (2025)](https://doi.org/10.1099/acmi.0.001085.v3) reports complete assemblies, rather than draft assemblies, for 17 strains. The abstract lists the following identifiers; none matches the current reconciled keys exactly. Alternate collection aliases and accession-level reconciliation remain outstanding.
+[Oteng Amoako et al. (2025)](https://doi.org/10.1099/acmi.0.001085.v3) reported 17 complete genomes across six BioProjects. The [central inventory](published_genomes.tsv) records each NCPPB number, versioned GenBank accession and published taxon from supplementary Table S2. The [Table S2 strain index](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/published_records.tsv) also supplies BioSamples and BioProjects. For NCPPB 1939, see the [companion spelling note](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing#finding-a-record) on *Xanthomonas codiaei*.
 
-- NCPPB 4602
-- NCPPB 929
-- NCPPB 4692
-- NCPPB 935
-- NCPPB 416
-- NCPPB 581
-- NCPPB 2372
-- NCPPB 3725
-- NCPPB 3727
-- NCPPB 3728
-- NCPPB 1939
-- NCPPB 3948
-- NCPPB 3886
-- NCPPB 3887
-- NCPPB 3797
-- NCPPB 3795
-- NCPPB 3796
+None of the 17 assembly identifiers, even without version suffixes, or BioSample identifiers occurs in the [submission summary](assembly_submission_summary.tsv) checked on 12 December 2026. The earlier catalogue review recorded GCA_041228115.3, GCA_041734835.1 and GCA_041734965.1 in saved NCBI metadata. Those records alone do not establish local sequence identity. Collection aliases remain unresolved.
 
 Associated projects: [PRJNA1126170](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1126170), [PRJNA1127186](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127186), [PRJNA1127218](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1127218), [PRJNA1129842](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129842), [PRJNA1129913](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129913), [PRJNA1130007](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130007).
 
@@ -50,5 +34,3 @@ Associated projects: [PRJNA1126170](https://www.ncbi.nlm.nih.gov/bioproject/PRJN
 [Popović Milovanović et al. (2024)](https://doi.org/10.1099/acmi.0.000870.v3) reports 61 isolates under [PRJNA985555](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA985555). Individual strain/accession reconciliation remains outstanding.
 
 Machine-readable partial inventory: [published_genomes.tsv](published_genomes.tsv). See [related publications](PUBLICATIONS.md) and [current catalogue](GENOME_CATALOGUE.md).
-
-The [PHRR companion repository](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing) preserves the [17 versioned assembly accessions](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/assm_accs.txt). None occurs verbatim in the current local submission summary; three (GCA_041228115.3, GCA_041734835.1 and GCA_041734965.1) occur in saved NCBI assembly metadata. See [related repositories](RELATED_REPOSITORIES.md).
