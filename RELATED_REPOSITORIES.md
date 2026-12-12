@@ -20,6 +20,6 @@ This assembly repository is a catalogue of local assembly workflows and provenan
 
 ## PHRR genome resource
 
-See the [published accession list](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/assm_accs.txt) and [published genome reconciliation](PUBLISHED_GENOMES.md). Exact accession overlap with the local submission summary is absent in the current snapshot; alternate versions and strain aliases remain to be assessed.
+Use the [Table S2 strain index](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/published_records.tsv) for all 17 published strain, assembly, BioProject and BioSample mappings. The [central reconciliation](PUBLISHED_GENOMES.md#2025-plant-health-risk-register-resource) distinguishes publication records from local matches.
 
 Machine-readable index: [related_repositories.tsv](related_repositories.tsv).
