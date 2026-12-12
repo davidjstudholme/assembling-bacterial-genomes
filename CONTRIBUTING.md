@@ -234,3 +234,5 @@ Run `python3 scripts/generate_genome_catalogue.py` from the repository root afte
 Maintain `bioproject_topics.tsv` with concise project topics and evidence; these are descriptive labels, not necessarily official BioProject titles. Regenerate the catalogue after changes.
 
 Maintain `published_genomes.tsv` as an independent literature-derived inventory. Do not add historical accessions to preferred-assembly evidence without sequence comparison. Resolve ambiguous strain identifiers before linking them to reconciled keys.
+
+Maintain `companion_read_runs.tsv` with evidence-scoped read-run associations and regenerate the catalogue. Companion repository links come from `related_repositories.tsv`. Do not infer identical inputs for distinct assembly workflows.

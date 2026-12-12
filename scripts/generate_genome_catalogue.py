@@ -37,6 +37,17 @@ def main():
     for r in read("isolate_publications.tsv"):
         pubs[r["isolate_key"]].append(f'[{r["relationship"]}](https://doi.org/{r["doi"]})')
     topics = {r["bioproject_accession"]: r["topic"] for r in read("bioproject_topics.tsv")}
+    related = {r["related_local_bioproject"]: r["repository_url"] for r in read("related_repositories.tsv") if r["related_local_bioproject"]}
+    read_evidence = {r["isolate_key"]: r for r in read("companion_read_runs.tsv")}
+    def companion_link(project):
+        url = related.get(project)
+        return f"[{url.split('/')[-1]}]({url})" if url else "—"
+    def run_links(key):
+        r = read_evidence.get(key)
+        if not r:
+            return "—"
+        runs = [f"{label}: [{r[field]}](https://www.ncbi.nlm.nih.gov/sra/{r[field]})" for field, label in (("illumina_sra", "Illumina"), ("ont_sra", "Nanopore")) if r[field]]
+        return "; ".join(runs) + f" ([source]({r['evidence_url']}))" if runs else "—"
     rows, taxa, projects = [], Counter(), defaultdict(set)
     for r in rec:
         key = r["isolate_key"]
@@ -65,11 +76,11 @@ def main():
            "Generated from tracked catalogue evidence (not a live database query). One row per reconciled isolate; research exclusions are omitted. Recorded labels are not independently validated taxonomy. Public assembly candidates are not necessarily identical to the selected local assembly. Missing links indicate missing catalogue evidence. See [related publications](PUBLICATIONS.md) and [submission evidence](assembly_submission_summary.tsv).", "",
            "## Recorded taxonomic labels", "", "| Label | Isolate groups |", "|---|---:|"]
     out += [f"| {cell(k)} | {v} |" for k,v in sorted(taxa.items(), key=lambda kv: (-kv[1],kv[0]))]
-    out += ["", "## BioProjects", "", "Counts are distinct isolate associations per project; an isolate may occur in multiple projects.", "", "Topics are concise descriptions inferred from repository directories and saved organism metadata, not necessarily the official BioProject titles. See [topic evidence](bioproject_topics.tsv).", "", "| BioProject | Project topic | Isolates |", "|---|---|---:|"]
-    out += [f"| {links([k], 'bioproject')} | {cell(topics.get(k, 'Topic not recorded'))} | {len(v)} |" for k,v in sorted(projects.items())]
-    out += ["", "## Isolate catalogue", "", "| Isolate | Recorded organism labels | Reviewed taxonomy | BioProject | BioSample | Public assembly candidates | Analysis status | Related publications |", "|---|---|---|---|---|---|---|---|"]
+    out += ["", "## BioProjects", "", "Counts are distinct isolate associations per project; an isolate may occur in multiple projects.", "", "Topics are concise descriptions inferred from repository directories and saved organism metadata, not necessarily the official BioProject titles. See [topic evidence](bioproject_topics.tsv).", "", "| BioProject | Project topic | Isolates | Companion research |", "|---|---|---:|---|"]
+    out += [f"| {links([k], 'bioproject')} | {cell(topics.get(k, 'Topic not recorded'))} | {len(v)} | {companion_link(k)} |" for k,v in sorted(projects.items())]
+    out += ["", "## Isolate catalogue", "", "Companion read runs are documented in [companion_read_runs.tsv](companion_read_runs.tsv). These are runs used in the linked studies or workflows, not necessarily in every local assembly.", "", "| Isolate | Recorded organism labels | Reviewed taxonomy | BioProject | BioSample | Public assembly candidates | Analysis status | Related publications | Companion read runs |", "|---|---|---|---|---|---|---|---|---|"]
     for _,key,names,pp,bb,aa,s in sorted(rows,key=lambda x:(x[0],x[1])):
-        fields = [key, "; ".join(names) or "Not recorded", "; ".join(reviewed[key]) or "Not reviewed", links(pp,"bioproject"), links(bb,"biosample"), links(aa,"datasets/genome"), s["analysis_recommendation_status"], "; ".join(pubs[key]) or "—"]
+        fields = [key, "; ".join(names) or "Not recorded", "; ".join(reviewed[key]) or "Not reviewed", links(pp,"bioproject"), links(bb,"biosample"), links(aa,"datasets/genome"), s["analysis_recommendation_status"], "; ".join(pubs[key]) or "—", run_links(key)]
         out.append("| " + " | ".join(map(cell,fields)) + " |")
     (ROOT / "GENOME_CATALOGUE.md").write_text("\n".join(out)+"\n",encoding="utf-8")
 
