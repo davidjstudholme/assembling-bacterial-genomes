@@ -23,3 +23,7 @@ This assembly repository is a catalogue of local assembly workflows and provenan
 See the [published accession list](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/assm_accs.txt) and [published genome reconciliation](PUBLISHED_GENOMES.md). Exact accession overlap with the local submission summary is absent in the current snapshot; alternate versions and strain aliases remain to be assessed.
 
 Machine-readable index: [related_repositories.tsv](related_repositories.tsv).
+
+## Companion landing pages and read evidence
+
+All seven companion repositories now provide landing pages with reciprocal links. The [companion read-run table](companion_read_runs.tsv) records 33 NCPPB study-manifest associations (all assembly accessions and BioSamples agree with saved metadata) and five Trycycler workflow associations. The latter establish the runs used in the alternative workflow, not necessarily the inputs to the corresponding Hybracter run. See the [catalogue](GENOME_CATALOGUE.md) for per-isolate links.
