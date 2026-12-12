@@ -127,11 +127,11 @@ Topics are concise descriptions inferred from repository directories and saved o
 | NCPPB_1933 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
 | NCPPB_2058 | Not recorded | Not reviewed | [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | — | — | assembler_preference | — |
 | NCPPB_2064 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
-| NCPPB_2190 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
+| NCPPB_2190 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | [Earlier draft](https://doi.org/10.1099/acmi.0.000532.v3) |
 | NCPPB_2217 | Not recorded | Not reviewed | [PRJNA1085284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1085284) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1085284)) | — | — | assembler_preference | — |
 | NCPPB_2228 | Not recorded | Not reviewed | [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | — | — | assembler_preference | — |
 | NCPPB_2368 | Not recorded | Not reviewed | [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | — | — | approved_curated | — |
-| NCPPB_2439 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
+| NCPPB_2439 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | [Earlier draft](https://doi.org/10.1099/acmi.0.000532.v3) |
 | NCPPB_2477 | Not recorded | Not reviewed | — | — | — | assembler_preference | — |
 | NCPPB_2494 | Not recorded | Not reviewed | [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | — | — | review | — |
 | NCPPB_2511 | Not recorded | Not reviewed | — | — | — | assembler_preference | — |
@@ -141,7 +141,7 @@ Topics are concise descriptions inferred from repository directories and saved o
 | NCPPB_2997 | Not recorded | Not reviewed | [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | — | — | review | — |
 | NCPPB_2998 | Not recorded | Not reviewed | [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | — | — | review | — |
 | NCPPB_3204 | Not recorded | Not reviewed | [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | — | — | review | — |
-| NCPPB_4013 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
+| NCPPB_4013 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | [Earlier draft](https://doi.org/10.1099/acmi.0.000532.v3) |
 | NCPPB_4347 | Not recorded | Not reviewed | [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | — | — | assembler_preference | — |
 | NCPPB_4350 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |
 | NCPPB_4367 | Not recorded | Not reviewed | [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | — | — | assembler_preference | — |

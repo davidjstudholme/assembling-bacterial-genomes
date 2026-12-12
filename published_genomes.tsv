@@ -1,0 +1,28 @@
+doi	published_strain	published_assembly_accession	published_taxon_label	evidence	catalogue_match_status	catalogue_isolate_key
+10.1099/acmi.0.000532.v3	NCPPB_4013	GCA_020784175.1	asclepiadis	Table 2, this study	exact_reconciled_key	NCPPB_4013
+10.1099/acmi.0.000532.v3	NCPPB_4345	GCA_020783755.1	cannae	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.000532.v3	NCPPB_2190	GCA_020784125.1	esculenti	Table 2, this study	exact_reconciled_key	NCPPB_2190
+10.1099/acmi.0.000532.v3	NCPPB_1935	GCA_020783725.1	nigromaculans	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.000532.v3	NCPPB_3888	GCA_020783765.1	parthenii	Table 2 lists 3888; narrative lists 3880; identity requires review	identity_review	
+10.1099/acmi.0.000532.v3	NCPPB_2983	GCA_020783715.1	phormiicola	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.000532.v3	NCPPB_2439	GCA_020783815.1	zinniae	Table 2, this study	exact_reconciled_key	NCPPB_2439
+10.1099/acmi.0.000532.v3	NCPPB_2337	GCA_020783675.1	eucalypti	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.000532.v3	NCPPB_3434	GCA_020783655.1	X. melonis	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.000532.v3	NCPPB_1067	GCA_020783795.1	Xanthomonas sp.	Table 2, this study	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_4602			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_929			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_4692			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_935			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_416			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_581			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_2372			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3725			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3727			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3728			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_1939			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3948			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3886			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3887			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3797			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3795			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	
+10.1099/acmi.0.001085.v3	NCPPB_3796			Abstract strain list; accession not yet reconciled	no_exact_reconciled_key	

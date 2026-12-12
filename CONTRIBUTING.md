@@ -232,3 +232,5 @@ Run `python3 scripts/compare_coverage_assemblies.py` with MUMmer's nucmer and dn
 Run `python3 scripts/generate_genome_catalogue.py` from the repository root after refreshing the underlying catalogues. Maintain `reviewed_taxonomy.tsv` only with evidence-backed reviewed assignments and `isolate_publications.tsv` with explicitly documented strain-to-paper associations. Do not infer exact assembly equivalence from publication association. Review the generated diff before committing.
 
 Maintain `bioproject_topics.tsv` with concise project topics and evidence; these are descriptive labels, not necessarily official BioProject titles. Regenerate the catalogue after changes.
+
+Maintain `published_genomes.tsv` as an independent literature-derived inventory. Do not add historical accessions to preferred-assembly evidence without sequence comparison. Resolve ambiguous strain identifiers before linking them to reconciled keys.

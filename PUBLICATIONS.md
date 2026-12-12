@@ -28,3 +28,5 @@ The following publications provide historical genome resources, comparative geno
 | NCPPB 4801 (BA2520) | [2025 species description](https://doi.org/10.1038/s41598-025-23123-7) | Isolate described and marker sequences reported; paper reports whole-genome sequencing of BA1120, not BA2520. |
 
 Further strain-to-paper mappings require comparison of published strain identifiers and accessions against the reconciled catalogue. See [genome catalogue](GENOME_CATALOGUE.md).
+
+See [published genome reconciliation](PUBLISHED_GENOMES.md) for a partial strain-level inventory and historical accessions.
