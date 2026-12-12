@@ -31,6 +31,10 @@ The net difference in chromosome lengths was 18,217 bp.
 The additional region has a GC content of 62.79%.
 Annotation using Prokka identified 16 predicted CDSs.
 
+![Predicted coding sequences in the additional region](region_annotation.svg)
+
+*Figure 1. Predicted CDS coordinates and strand from the [Prokka GFF](annotation/NCPPB_4446_region.gff). Labels indicate predictions, not experimentally validated functions.*
+
 ## Raw sequencing data
 
 BioProject: PRJNA1437458
@@ -88,7 +92,7 @@ approximately normal chromosomal copy number.
 
 ![Mean Nanopore and Illumina coverage by region](regional_coverage.svg)
 
-*Figure 1. Mean sequencing depth in the longer chromosome and the three local intervals, from [regional coverage measurements](coverage/regional_coverage.tsv). Bars show regional averages, not basewise coverage.*
+*Figure 2. Mean sequencing depth in the longer chromosome and the three local intervals, from [regional coverage measurements](coverage/regional_coverage.tsv). Bars show regional averages, not basewise coverage.*
 
 ## Nanopore spanning-read evidence
 
@@ -118,6 +122,10 @@ deletion exceeding 12 bp.
 | SRR37789899.192328 | 99.713 |
 | SRR37789899.194982 | 99.699 |
 | SRR37789899.128680 | 99.776 |
+
+![Six full-length Nanopore alignment spans](spanning_reads.svg)
+
+*Figure 3. Reference alignment spans of the six full-length reads, from [spanning-read results](mapping/nanopore.spanning_reads.tsv). Small indels are not displayed.*
 
 ## Testing the shorter assembly
 
