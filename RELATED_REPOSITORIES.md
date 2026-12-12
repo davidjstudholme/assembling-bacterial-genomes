@@ -12,6 +12,10 @@ This assembly repository is a catalogue of local assembly workflows and provenan
 | [xanthomonas-phaseoli-serbia](https://github.com/davidjstudholme/xanthomonas-phaseoli-serbia) | Serbian Xanthomonas phaseoli assembly workflow | — | [Source](https://github.com/davidjstudholme/xanthomonas-phaseoli-serbia/blob/main/01_unicycler_assemblies/commands.sh) | Unicycler commands; exact isolate overlap not established |
 | [xanthomonas-arboricola-serbia](https://github.com/davidjstudholme/xanthomonas-arboricola-serbia) | Serbian Xanthomonas arboricola assembly workflow | — | [Source](https://github.com/davidjstudholme/xanthomonas-arboricola-serbia/blob/main/01_unicycler_assemblies/commands.sh) | Unicycler commands; exact isolate overlap not established |
 
+## Plant-associated pseudomonads
+
+The [NCPPB Pseudomonas census](https://github.com/davidjstudholme/pseudomonas-ncppb-sequencing#bioproject-prjna1437286) links to [NCPPB 3063 and 3693](PRJNA1437286-pseudomonas/) in [PRJNA1437286](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437286). The project notes explain the genus change for NCPPB 3063.
+
 ## Direct strain-level connections
 
 - PRJNA1129555: see the [33-isolate study manifest](https://github.com/davidjstudholme/ncppb-xanthomonas/blob/main/manifests/study_genomes.tsv) for versioned accessions, BioSamples, read runs and analysis inclusion flags. The companion analysis records a TYGS placement of NCPPB 2632 within Luteibacter; this is not a reviewed taxonomic reassignment in this catalogue.
