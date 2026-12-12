@@ -86,6 +86,10 @@ Illumina depths, respectively.
 These results support the presence of the region at
 approximately normal chromosomal copy number.
 
+![Mean Nanopore and Illumina coverage by region](regional_coverage.svg)
+
+*Figure 1. Mean sequencing depth in the longer chromosome and the three local intervals, from [regional coverage measurements](coverage/regional_coverage.tsv). Bars show regional averages, not basewise coverage.*
+
 ## Nanopore spanning-read evidence
 
 Primary alignments with MAPQ >= 30 were screened for

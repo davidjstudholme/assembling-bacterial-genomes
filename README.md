@@ -8,6 +8,7 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 | File | Purpose |
 |---|---|
+| [Genome catalogue](GENOME_CATALOGUE.md) | Browse sequenced isolates, recorded taxa and public database links |
 | [analysis_assembly_recommendations.tsv](analysis_assembly_recommendations.tsv) | Preferred local sequences for downstream analysis, including approved curated assemblies |
 | [assembly_submission_summary.tsv](assembly_submission_summary.tsv) | Consolidated evidence of deposits, pending submissions, deferrals and outstanding checks |
 | [assembly_runs.tsv](assembly_runs.tsv) | Inventory of original assembly runs, including historical and invalidated records |
