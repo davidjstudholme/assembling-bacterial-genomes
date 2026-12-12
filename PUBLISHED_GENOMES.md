@@ -12,14 +12,14 @@ This is a partial, evidence-backed inventory of genomes explicitly sequenced in 
 | NCPPB 4345 | [GCA_020783755.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783755.1/) | No exact reconciled key |
 | NCPPB 2190 | [GCA_020784125.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020784125.1/) | Exact reconciled key; newer local assembly |
 | NCPPB 1935 | [GCA_020783725.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783725.1/) | No exact reconciled key |
-| NCPPB 3888 | [GCA_020783765.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783765.1/) | Identity review: narrative says 3880 |
+| NCPPB 3888 | [GCA_020783765.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783765.1/) | No exact reconciled key; pathotype identity confirmed |
 | NCPPB 2983 | [GCA_020783715.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783715.1/) | No exact reconciled key |
 | NCPPB 2439 | [GCA_020783815.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783815.1/) | Exact reconciled key; newer local assembly |
 | NCPPB 2337 | [GCA_020783675.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783675.1/) | No exact reconciled key |
 | NCPPB 3434 | [GCA_020783655.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783655.1/) | No exact reconciled key |
 | NCPPB 1067 | [GCA_020783795.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020783795.1/) | No exact reconciled key |
 
-The three matched isolates have newer Hybracter assemblies under PRJNA1437458. Historical-to-modern sequence comparison remains outstanding. The parthenii strain identifier differs between the narrative and Table 2; verify against original sample metadata before assigning an association.
+The three matched isolates have newer Hybracter assemblies under PRJNA1437458. Historical-to-modern sequence comparison remains outstanding. The correct pathotype of *Xanthomonas campestris* pv. *parthenii* Chand, Singh, Singh & Singh 1995 is NCPPB 3888 (= ICMP 12476), confirmed by the [ISPP 2005 list](https://www.isppweb.org/names_bacterial_xant2005.asp), [BioSample SAMN22555468](https://www.ncbi.nlm.nih.gov/biosample/SAMN22555468) and [BioProject PRJNA774146](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA774146). NCPPB 3880 in the narrative is an apparent typographical error. No exact local reconciled key is present.
 
 ## 2025 Plant Health Risk Register resource
 
