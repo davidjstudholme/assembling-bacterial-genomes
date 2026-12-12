@@ -36,6 +36,7 @@ def main():
     pubs = defaultdict(list)
     for r in read("isolate_publications.tsv"):
         pubs[r["isolate_key"]].append(f'[{r["relationship"]}](https://doi.org/{r["doi"]})')
+    topics = {r["bioproject_accession"]: r["topic"] for r in read("bioproject_topics.tsv")}
     rows, taxa, projects = [], Counter(), defaultdict(set)
     for r in rec:
         key = r["isolate_key"]
@@ -64,8 +65,8 @@ def main():
            "Generated from tracked catalogue evidence (not a live database query). One row per reconciled isolate; research exclusions are omitted. Recorded labels are not independently validated taxonomy. Public assembly candidates are not necessarily identical to the selected local assembly. Missing links indicate missing catalogue evidence. See [related publications](PUBLICATIONS.md) and [submission evidence](assembly_submission_summary.tsv).", "",
            "## Recorded taxonomic labels", "", "| Label | Isolate groups |", "|---|---:|"]
     out += [f"| {cell(k)} | {v} |" for k,v in sorted(taxa.items(), key=lambda kv: (-kv[1],kv[0]))]
-    out += ["", "## BioProjects", "", "Counts are distinct isolate associations per project; an isolate may occur in multiple projects.", "", "| BioProject | Isolates |", "|---|---:|"]
-    out += [f"| {links([k], 'bioproject')} | {len(v)} |" for k,v in sorted(projects.items())]
+    out += ["", "## BioProjects", "", "Counts are distinct isolate associations per project; an isolate may occur in multiple projects.", "", "Topics are concise descriptions inferred from repository directories and saved organism metadata, not necessarily the official BioProject titles. See [topic evidence](bioproject_topics.tsv).", "", "| BioProject | Project topic | Isolates |", "|---|---|---:|"]
+    out += [f"| {links([k], 'bioproject')} | {cell(topics.get(k, 'Topic not recorded'))} | {len(v)} |" for k,v in sorted(projects.items())]
     out += ["", "## Isolate catalogue", "", "| Isolate | Recorded organism labels | Reviewed taxonomy | BioProject | BioSample | Public assembly candidates | Analysis status | Related publications |", "|---|---|---|---|---|---|---|---|"]
     for _,key,names,pp,bb,aa,s in sorted(rows,key=lambda x:(x[0],x[1])):
         fields = [key, "; ".join(names) or "Not recorded", "; ".join(reviewed[key]) or "Not reviewed", links(pp,"bioproject"), links(bb,"biosample"), links(aa,"datasets/genome"), s["analysis_recommendation_status"], "; ".join(pubs[key]) or "—"]

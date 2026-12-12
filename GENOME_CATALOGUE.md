@@ -84,31 +84,33 @@ Generated from tracked catalogue evidence (not a live database query). One row p
 
 Counts are distinct isolate associations per project; an isolate may occur in multiple projects.
 
-| BioProject | Isolates |
-|---|---:|
-| [PRJNA1085284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1085284) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1085284)) | 1 |
-| [PRJNA1129555](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129555) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129555)) | 33 |
-| [PRJNA1129907](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129907) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129907)) | 9 |
-| [PRJNA1129911](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129911) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129911)) | 4 |
-| [PRJNA1130007](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130007) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130007)) | 4 |
-| [PRJNA1130015](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130015) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130015)) | 3 |
-| [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | 6 |
-| [PRJNA1131443](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131443) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131443)) | 2 |
-| [PRJNA1131447](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131447) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131447)) | 2 |
-| [PRJNA1131453](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131453) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131453)) | 2 |
-| [PRJNA1131458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131458)) | 2 |
-| [PRJNA1131460](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131460) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131460)) | 3 |
-| [PRJNA1280879](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1280879) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1280879)) | 5 |
-| [PRJNA1423221](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1423221) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1423221)) | 7 |
-| [PRJNA1437147](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437147) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437147)) | 2 |
-| [PRJNA1437286](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437286) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437286)) | 2 |
-| [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | 36 |
-| [PRJNA485808](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA485808) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA485808)) | 11 |
-| [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | 14 |
-| [PRJNA774128](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA774128) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA774128)) | 4 |
-| [PRJNA982082](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA982082) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA982082)) | 1 |
-| [PRJNA988133](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA988133) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA988133)) | 9 |
-| [PRJNA991941](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA991941) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA991941)) | 9 |
+Topics are concise descriptions inferred from repository directories and saved organism metadata, not necessarily the official BioProject titles. See [topic evidence](bioproject_topics.tsv).
+
+| BioProject | Project topic | Isolates |
+|---|---|---:|
+| [PRJNA1085284](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1085284) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1085284)) | Plant-associated bacteria; local assembly directory labelled xylophilus | 1 |
+| [PRJNA1129555](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129555) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129555)) | Diverse Xanthomonas strains | 33 |
+| [PRJNA1129907](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129907) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129907)) | Xanthomonas pv. ricini | 9 |
+| [PRJNA1129911](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1129911) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1129911)) | Xanthomonas pv. cassiae | 4 |
+| [PRJNA1130007](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130007) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130007)) | Ralstonia syzygii species complex | 4 |
+| [PRJNA1130015](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130015) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130015)) | Xanthomonas citri pv. rhynchosiae | 3 |
+| [PRJNA1130018](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1130018) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1130018)) | Xanthomonas pv. cyamopsidis | 6 |
+| [PRJNA1131443](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131443) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131443)) | Xanthomonas pv. bauhiniae | 2 |
+| [PRJNA1131447](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131447) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131447)) | Xanthomonas pv. betlicola | 2 |
+| [PRJNA1131453](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131453) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131453)) | Xanthomonas pv. cajani | 2 |
+| [PRJNA1131458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131458)) | Xanthomonas pv. khayae | 2 |
+| [PRJNA1131460](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1131460) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1131460)) | Xanthomonas pv. maculifoliigardeniae | 3 |
+| [PRJNA1280879](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1280879) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1280879)) | Xanthomonas vasicola pv. musacearum (banana wilt pathogen) | 5 |
+| [PRJNA1423221](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1423221) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1423221)) | Pectobacterium, including P. brasiliense and P. jejuense | 7 |
+| [PRJNA1437147](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437147) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437147)) | Agrobacterium vacciniicorymbosi | 2 |
+| [PRJNA1437286](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437286) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437286)) | Pseudomonas ficuserectae and Phytopseudomonas flavescens | 2 |
+| [PRJNA1437458](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1437458) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA1437458)) | Diverse Xanthomonas strains, including historical isolates | 36 |
+| [PRJNA485808](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA485808) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA485808)) | Xanthomonas campestris and other plant-associated bacteria; ornamental-associated assemblies | 11 |
+| [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA742925)) | Diverse Xanthomonas pathovars | 14 |
+| [PRJNA774128](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA774128) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA774128)) | Xanthomonas campestris, including pv. campestris | 4 |
+| [PRJNA982082](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA982082) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA982082)) | Xanthomonas nasturtii | 1 |
+| [PRJNA988133](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA988133) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA988133)) | Xanthomonas campestris, including pv. campestris | 9 |
+| [PRJNA991941](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA991941) ([ENA](https://www.ebi.ac.uk/ena/browser/view/PRJNA991941)) | Xanthomonas fragariae (strawberry angular leaf spot pathogen) | 9 |
 
 ## Isolate catalogue
 
