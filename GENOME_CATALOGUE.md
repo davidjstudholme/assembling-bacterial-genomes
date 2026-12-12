@@ -2,6 +2,8 @@
 
 Generated from the repository catalogue snapshot (11 December 2026). One row per reconciled isolate group; research exclusions are omitted. Organism names are recorded metadata labels, not independently validated taxonomic assignments. Multiple labels are retained rather than resolved by guesswork. Public assembly candidates are not necessarily identical to the selected local assembly. Missing links indicate missing catalogue evidence, not absence from INSDC. See [submission evidence](assembly_submission_summary.tsv) and [analysis recommendations](analysis_assembly_recommendations.tsv).
 
+See also [related publications](PUBLICATIONS.md), including historical draft genome descriptions.
+
 ## Recorded taxonomic labels
 
 | Label | Isolate groups |
