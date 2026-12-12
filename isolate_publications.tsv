@@ -2,3 +2,6 @@ isolate_key	doi	relationship	evidence
 NCPPB_900	10.1111/1574-6968.12607	Earlier draft	Strain named in article title
 NCPPB_4800	10.1038/s41598-025-23123-7	Earlier draft	BA1120; GCA_040427045.1
 NCPPB_4801	10.1038/s41598-025-23123-7	Isolate description	BA2520; marker sequences, not whole genome in paper
+NCPPB_1131	10.3390/genes2041050	Earlier draft	2011 paper reports strain and 4158 scaffolds
+NCPPB_1132	10.3390/genes2041050	Earlier draft	2011 paper reports strain and 1652 scaffolds
+NCPPB_4594	10.1093/femsle/fnu055	Earlier draft	Nyagatare alias documented in isolate_biosamples.tsv; paper describes Nyagatare
