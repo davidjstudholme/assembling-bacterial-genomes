@@ -30,3 +30,5 @@ The following publications provide historical genome resources, comparative geno
 Further strain-to-paper mappings require comparison of published strain identifiers and accessions against the reconciled catalogue. See [genome catalogue](GENOME_CATALOGUE.md).
 
 See [published genome reconciliation](PUBLISHED_GENOMES.md) for a partial strain-level inventory and historical accessions.
+
+See also [related research repositories](RELATED_REPOSITORIES.md) for companion bioinformatics analyses.

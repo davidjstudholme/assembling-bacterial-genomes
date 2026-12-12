@@ -8,6 +8,7 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 | File | Purpose |
 |---|---|
+| [Related research repositories](RELATED_REPOSITORIES.md) | Companion analyses, published genome resources and alternative assembly workflows |
 | [Assembly histories](ASSEMBLY_HISTORIES.md) | Selected historical-to-modern assembly comparisons |
 | [Published genome reconciliation](PUBLISHED_GENOMES.md) | Historical genome accessions and current catalogue associations |
 | [Related publications](PUBLICATIONS.md) | Earlier genome descriptions, taxonomic studies and comparative genomics |

@@ -50,3 +50,5 @@ Associated projects: [PRJNA1126170](https://www.ncbi.nlm.nih.gov/bioproject/PRJN
 [Popović Milovanović et al. (2024)](https://doi.org/10.1099/acmi.0.000870.v3) reports 61 isolates under [PRJNA985555](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA985555). Individual strain/accession reconciliation remains outstanding.
 
 Machine-readable partial inventory: [published_genomes.tsv](published_genomes.tsv). See [related publications](PUBLICATIONS.md) and [current catalogue](GENOME_CATALOGUE.md).
+
+The [PHRR companion repository](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing) preserves the [17 versioned assembly accessions](https://github.com/davidjstudholme/phrr-bacterial-genome-sequencing/blob/main/02_genome_assemblies/assm_accs.txt). None occurs verbatim in the current local submission summary; three (GCA_041228115.3, GCA_041734835.1 and GCA_041734965.1) occur in saved NCBI assembly metadata. See [related repositories](RELATED_REPOSITORIES.md).
