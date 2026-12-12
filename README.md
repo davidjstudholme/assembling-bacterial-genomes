@@ -9,6 +9,7 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 | File | Purpose |
 |---|---|
 | [Assembly histories](ASSEMBLY_HISTORIES.md) | Selected historical-to-modern assembly comparisons |
+| [Published genome reconciliation](PUBLISHED_GENOMES.md) | Historical genome accessions and current catalogue associations |
 | [Related publications](PUBLICATIONS.md) | Earlier genome descriptions, taxonomic studies and comparative genomics |
 | [Genome catalogue](GENOME_CATALOGUE.md) | Browse sequenced isolates, recorded taxa and public database links |
 | [analysis_assembly_recommendations.tsv](analysis_assembly_recommendations.tsv) | Preferred local sequences for downstream analysis, including approved curated assemblies |
