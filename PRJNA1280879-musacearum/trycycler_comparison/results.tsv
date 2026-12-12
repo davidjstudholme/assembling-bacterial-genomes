@@ -1,0 +1,8 @@
+isolate_key	trycycler_cluster	hybracter_record	length_bp	exact_circular_or_reverse_complement_match
+NCPPB_2005	001	chromosome00001	4781166	true
+NCPPB_2251	001	chromosome00001	4793408	true
+NCPPB_4379	001	chromosome00001	4788122	true
+NCPPB_4379	007	plasmid00001	42259	true
+NCPPB_4381	001	chromosome00001	4788164	true
+NCPPB_4395	001	chromosome00001	4777576	true
+NCPPB_4395	002	plasmid00001	42251	true
