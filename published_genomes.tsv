@@ -3,7 +3,7 @@ doi	published_strain	published_assembly_accession	published_taxon_label	evidence
 10.1099/acmi.0.000532.v3	NCPPB_4345	GCA_020783755.1	cannae	Table 2, this study	no_exact_reconciled_key	
 10.1099/acmi.0.000532.v3	NCPPB_2190	GCA_020784125.1	esculenti	Table 2, this study	exact_reconciled_key	NCPPB_2190
 10.1099/acmi.0.000532.v3	NCPPB_1935	GCA_020783725.1	nigromaculans	Table 2, this study	no_exact_reconciled_key	
-10.1099/acmi.0.000532.v3	NCPPB_3888	GCA_020783765.1	parthenii	Table 2 lists 3888; narrative lists 3880; identity requires review	identity_review	
+10.1099/acmi.0.000532.v3	NCPPB_3888	GCA_020783765.1	parthenii	Table 2 and NCBI BioSample SAMN22555468 confirm NCPPB 3888; ISPP 2005 list confirms parthenii and pathotype NCPPB 3888 = ICMP 12476 (https://www.isppweb.org/names_bacterial_xant2005.asp); narrative 3880 is apparent typo	no_exact_reconciled_key	
 10.1099/acmi.0.000532.v3	NCPPB_2983	GCA_020783715.1	phormiicola	Table 2, this study	no_exact_reconciled_key	
 10.1099/acmi.0.000532.v3	NCPPB_2439	GCA_020783815.1	zinniae	Table 2, this study	exact_reconciled_key	NCPPB_2439
 10.1099/acmi.0.000532.v3	NCPPB_2337	GCA_020783675.1	eucalypti	Table 2, this study	no_exact_reconciled_key	
