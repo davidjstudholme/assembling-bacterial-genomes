@@ -6,6 +6,8 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 ## Start here
 
+[Exeter project 11319 sequencing QC](exeter-11319/README.md) links facility reports to 76 catalogue strain numbers and the separate NCPPB 3005 case.
+
 | File | Purpose |
 |---|---|
 | [Pathovar roadmap](ROADMAP.md) | Published transfers, historical references and unresolved strain assignments |
