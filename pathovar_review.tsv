@@ -1,0 +1,61 @@
+isolate_key	recorded_label	catalogue_gca	source_key	review_reason	published_alias
+NCPPB_1061	Not recorded		Harrison2023	missing_label	
+NCPPB_1335	Xanthomonas axonopodis pv. bauhiniae	GCA_053571545.1	Bull2010	historical_reference	LMG 548
+NCPPB_1629	Xanthomonas axonopodis pv. bauhiniae		Bull2010	check_other_isolate	
+NCPPB_2972	Xanthomonas axonopodis pv. betlicola	GCA_053571565.1	Bull2010	historical_reference	LMG 555
+NCPPB_485	Xanthomonas axonopodis pv. betlicola	GCA_061142845.1	Bull2010	check_other_isolate	
+NCPPB_2063	Xanthomonas axonopodis pv. cajani	GCA_041475655.1	Bull2010	check_other_isolate	
+NCPPB_573	Xanthomonas axonopodis pv. cajani	GCA_053614595.1	Bull2010	historical_reference	LMG 558
+NCPPB_1475	Xanthomonas axonopodis pv. cassiae	GCA_053646575.1	Bull2010	check_other_isolate	
+NCPPB_2973	Xanthomonas axonopodis pv. cassiae	GCA_053646635.1	Bull2010	historical_reference	LMG 675
+NCPPB_478	Xanthomonas axonopodis pv. cassiae	GCA_053646535.1	Bull2010	check_other_isolate	
+NCPPB_645	Xanthomonas axonopodis pv. cassiae	GCA_041519365.1	Bull2010	check_other_isolate	
+NCPPB_3758	Xanthomonas axonopodis pv. cyamopsidis	GCA_041462925.1	Bull2010	check_other_isolate	
+NCPPB_637	Xanthomonas axonopodis pv. cyamopsidis	GCA_041463595.1	Bull2010	historical_reference	LMG 691
+NCPPB_577	Xanthomonas axonopodis pv. desmodiigangetici	GCA_041464215.1	Bull2010	historical_reference	LMG 693
+NCPPB_3086	Xanthomonas axonopodis pv. desmodiilaxiflori	GCA_041475625.1	Bull2010	historical_reference	LMG 9046
+NCPPB_885	Xanthomonas axonopodis pv. desmodiirotundifolii	GCA_041464115.1	Bull2010	historical_reference	LMG 694
+NCPPB_536	Xanthomonas axonopodis pv. khayae	GCA_053615305.1	Bull2010	historical_reference	LMG 753
+NCPPB_646	Xanthomonas axonopodis pv. khayae	GCA_053615295.1	Bull2010	check_other_isolate	
+NCPPB_2352	Xanthomonas axonopodis pv. maculifoliigardeniae	GCA_053646475.1	Bull2010	check_other_isolate	
+NCPPB_971	Xanthomonas axonopodis pv. maculifoliigardeniae	GCA_041492255.1	Bull2010	historical_reference	LMG 758
+NCPPB_972	Xanthomonas axonopodis pv. maculifoliigardeniae	GCA_041519315.1	Bull2010	check_other_isolate	
+NCPPB_1337	Xanthomonas axonopodis pv. nakataecorchori	GCA_041448975.1	Bull2010	historical_reference	LMG 786
+NCPPB_1594	Xanthomonas axonopodis pv. nakataecorchori	GCA_056612795.1	Bull2010	check_other_isolate	
+NCPPB_840	Xanthomonas axonopodis pv. patelii	GCA_041464165.1	Bull2010	historical_reference	LMG 811
+NCPPB_1063	Xanthomonas axonopodis pv. ricini	GCA_053571465.1	Badel2026	pathotype_match	ICMP 5747 = LMG 861
+NCPPB_113	Xanthomonas axonopodis pv. ricini	GCA_053571385.1	Badel2026	check_other_isolate	
+NCPPB_1324	Xanthomonas axonopodis pv. ricini	GCA_053571505.1	Badel2026	check_other_isolate	
+NCPPB_1473	Xanthomonas axonopodis pv. ricini	GCA_053571445.1	Badel2026	check_other_isolate	
+NCPPB_1684	Xanthomonas axonopodis pv. ricini	GCA_041462375.1	Badel2026	check_other_isolate	
+NCPPB_2369	Xanthomonas axonopodis pv. ricini	GCA_041461625.1	Badel2026	check_other_isolate	
+NCPPB_3662	Xanthomonas axonopodis pv. ricini	GCA_053571425.1	Badel2026	check_other_isolate	
+NCPPB_488	Xanthomonas axonopodis pv. ricini	GCA_053571405.1	Badel2026	check_other_isolate	
+NCPPB_535	Xanthomonas axonopodis pv. ricini	GCA_041463965.1	Badel2026	check_other_isolate	
+NCPPB_900	Xanthomonas axonopodis pv. vasculorum	GCA_060952565.1	Harrison2014	same_epithet_check	
+NCPPB_942	Xanthomonas campestris pv. barbareae		Harrison2023	different_strain	
+NCPPB_1144	Xanthomonas campestris pv. campestris		Harrison2023	species_context	
+NCPPB_3927	Xanthomonas campestris pv. campestris		Harrison2023	species_context	
+WHRI_10018A	Xanthomonas campestris pv. campestris	GCA_035027605.4	Harrison2023	species_context	
+WHRI_3851A	Xanthomonas campestris pv. campestris	GCA_053646645.1	Harrison2023	species_context	
+WHRI_3873	Xanthomonas campestris pv. campestris	GCA_053646755.1	Harrison2023	species_context	
+WHRI_6056	Xanthomonas campestris pv. campestris	GCA_035025885.2	Harrison2023	species_context	
+WHRI_6066	Xanthomonas campestris pv. campestris	GCA_035025505.3	Harrison2023	species_context	
+WHRI_738C	Xanthomonas campestris pv. campestris	GCA_053646735.1	Harrison2023	species_context	
+WHRI_8497	Xanthomonas campestris pv. campestris	GCA_035027565.4	Harrison2023	species_context	
+WHRI_8892A	Xanthomonas campestris pv. campestris	GCA_035059395.3	Harrison2023	species_context	
+WHRI_8978	Xanthomonas campestris pv. campestris	GCA_035059585.2	Harrison2023	species_context	
+NCPPB_2182	Xanthomonas campestris pv. gummisudans		Bull2010	historical_reference	LMG 732
+NCPPB_4594	Xanthomonas cannabis pv. phaseoli		Aritua2015	database_usage	
+NCPPB_1827	Xanthomonas citri pv. rhynchosiae		Constantin2016	pathotype_match	LMG 8021
+NCPPB_2060	Xanthomonas citri pv. rhynchosiae	GCA_053571485.1	Constantin2016	check_other_isolate	
+NCPPB_2914	Xanthomonas citri pv. rhynchosiae	GCA_053571525.1	Constantin2016	check_other_isolate	
+NCPPB_4363	Xanthomonas dyei pv. dysoxyli	GCA_060952465.1	Young2010	species_context	
+NCPPB_4364	Xanthomonas dyei pv. dysoxyli	GCA_060952485.1	Young2010	species_context	
+NCPPB_2338	Xanthomonas dyei pv. eucalypti	GCA_060952505.1	Young2010	species_context	
+NCPPB_1155	Xanthomonas dyei pv. laureliae	GCA_060952525.1	Young2010	species_context	
+NCPPB_2005	Xanthomonas vasicola pv. musacearum	GCA_055597945.1	Studholme2020	transfer_context	
+NCPPB_2251	Xanthomonas vasicola pv. musacearum	GCA_055597905.1	Studholme2020	transfer_context	
+NCPPB_4379	Xanthomonas vasicola pv. musacearum	GCA_055597685.1	Studholme2020	transfer_context	
+NCPPB_4381	Xanthomonas vasicola pv. musacearum	GCA_055598165.1	Studholme2020	transfer_context	
+NCPPB_4395	Xanthomonas vasicola pv. musacearum	GCA_055597605.1	Studholme2020	transfer_context	
