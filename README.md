@@ -11,6 +11,7 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 | [Related research repositories](RELATED_REPOSITORIES.md) | Companion analyses, published genome resources and alternative assembly workflows |
 | [Trycycler–Hybracter comparison](PRJNA1280879-musacearum/trycycler_comparison/README.md) | Exact circular sequence comparison for five banana wilt pathogen isolates |
 | [Assembly histories](ASSEMBLY_HISTORIES.md) | Selected historical-to-modern assembly comparisons |
+| [NCPPB 900 (B386)](NCPPB_900.md) | Harrison and Studholme’s sugarcane isolate, historical draft and verified comparisons between assembly runs |
 | [NCPPB 1131 and 1132](NCPPB_1131_1132.md) | Samoan banana isolates, 2011 drafts, alternative Hybracter runs and questions for reanalysis |
 | [Published genome reconciliation](PUBLISHED_GENOMES.md) | Historical genome accessions and current catalogue associations |
 | [Related publications](PUBLICATIONS.md) | Earlier genome descriptions, taxonomic studies and comparative genomics |
