@@ -4,6 +4,8 @@ This repository brings together bacterial genome assemblies generated across mul
 
 It contains genome sequences, assembly outputs, software logs, provenance information and scripts for cataloguing assemblies, reconciling strain identifiers, comparing alternative assemblies and establishing relationships with publicly deposited genome sequences.
 
+[Materials and Methods guide](SEQUENCING_METHODS.md) compares seven Exeter projects, including [project 10225](exeter-10225/README.md) and its three QC reports.
+
 [Exeter 11203 and 11497](exeter-11203-11497/README.md) documents library wells, sequencing QC and the separate 4350 datasets.
 
 ## Start here
