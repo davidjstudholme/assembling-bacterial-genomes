@@ -6,6 +6,8 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 ## Start here
 
+[Exeter projects 12037 and 12297](exeter-12037-12297/README.md) provide Illumina and Nanopore QC for 58 catalogue numbers, with caveats for the four replaced assemblies.
+
 [Exeter project 11319 sequencing QC](exeter-11319/README.md) links facility reports to 76 catalogue strain numbers and the separate NCPPB 3005 case.
 
 | File | Purpose |
