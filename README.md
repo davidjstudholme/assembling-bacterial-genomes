@@ -8,6 +8,8 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 | File | Purpose |
 |---|---|
+| [Pathovar roadmap](ROADMAP.md) | Published transfers, historical references and unresolved strain assignments |
+| [Taxonomy handover](HANDOVER.md) | [Review table](pathovar_review.tsv), literature sources and how to record decisions |
 | [Related research repositories](RELATED_REPOSITORIES.md) | Companion analyses, published genome resources and alternative assembly workflows |
 | [Trycycler–Hybracter comparison](PRJNA1280879-musacearum/trycycler_comparison/README.md) | Exact circular sequence comparison for five banana wilt pathogen isolates |
 | [Assembly histories](ASSEMBLY_HISTORIES.md) | Selected historical-to-modern assembly comparisons |
