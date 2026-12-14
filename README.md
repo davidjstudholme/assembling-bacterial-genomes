@@ -196,3 +196,7 @@ The catalogue is designed to be updated as additional genome assemblies and supp
 
 David J. Studholme  
 University of Exeter, United Kingdom
+
+---
+
+[David J. Studholme](https://github.com/davidjstudholme) · [Research catalogue](https://github.com/davidjstudholme/davidjstudholme/blob/main/RESEARCH_CATALOGUE.md)
