@@ -11,8 +11,9 @@ Choose the row that matches the actual input reads. Project IDs are Exeter facil
 | 11671 [Cala/Nox](https://github.com/davidjstudholme/hpa-genome-assembly/tree/main/exeter-11671) and [EXE/Guernsey](https://github.com/davidjstudholme/vibrio/tree/main/exeter-11671) | 1.26 | 2 × 150 bp | X0052 includes both groups. X0062 covers Cala/Nox and Nc. Duplicate ONT statistics preclude summing Cala/Nox yields. |
 | [12037](exeter-12037-12297/README.md) X0106 | 1.31 | 2 × 150 bp | NEBNext Ultra II FS half-reaction workbook with a project-specific LIMS sheet. |
 | [12297](exeter-12037-12297/README.md) X0133 | 1.31 | Median 150 bp per mate | Mean lengths 147–149 bp. Preserve the four historical assembly exclusions. No kit assignment from 12037. |
+| [12388](exeter-12388/README.md) X0146 | 1.31 | 2 × 150 bp configured | NovaSeq X 25B. Online DRAGEN 4.4.12 demultiplexed and removed adapters. See the linked methods and composition-screen discrepancy. |
 
-Read lengths come from raw mate rows in MultiQC General Statistics. For 10225 the field is Length. For 11203, 11497, 11671 and 12037 the displayed mean and median agree. See the linked review for 11319.
+Except for the 12388 configuration from the facility note, read lengths come from raw mate rows in MultiQC General Statistics. For 10225 the field is Length. For 11203, 11497, 11671 and 12037 the displayed mean and median agree. See the linked review for 11319.
 
 ## Details recovered from the facility records
 
@@ -52,7 +53,7 @@ These versions come from the Software Versions tables of the individual MultiQC 
 | 11203 V0334 SGP7 | 0.14.0 | 0.11.9 | Unlisted | 1.19 |
 | 11497 N0006 | 0.16.0 | 0.12.1 | 0.23.4 | 1.25.1 |
 | 11671 X0052 and X0062 | 0.16.0 | 0.12.1 | 0.23.4 | 1.26 |
-| 12037 X0106 and 12297 X0133 | 0.16.0 | 0.12.1 | 0.23.4 | 1.31 |
+| 12037 X0106, 12297 X0133 and 12388 X0146 | 0.16.0 | 0.12.1 | 0.23.4 | 1.31 |
 
 ## Suggested wording for confirmed inputs
 
