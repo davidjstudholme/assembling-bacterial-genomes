@@ -55,6 +55,10 @@ These versions come from the Software Versions tables of the individual MultiQC 
 | 11671 X0052 and X0062 | 0.16.0 | 0.12.1 | 0.23.4 | 1.26 |
 | 12037 X0106, 12297 X0133 and 12388 X0146 | 0.16.0 | 0.12.1 | 0.23.4 | 1.31 |
 
+### Project 12388, Oxford Nanopore
+
+[Long-read methods and QC](exeter-12388/README.md#long-read-evidence) document P0272 and the distinct Dorado versions for basecalling and adapter removal.
+
 ## Suggested wording for confirmed inputs
 
 **10225, 48-library batch.** The Exeter Sequencing Service prepared Illumina libraries using NEBNext Ultra II FS chemistry at one-quarter of the standard reaction volume. Paired-end sequencing yielded 151 bp reads from each end. The facility summarised FastQC and fastp results using MultiQC v1.9.

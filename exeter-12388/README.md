@@ -1,8 +1,27 @@
-# Exeter project 12388 · X0146
+# Exeter project 12388 · X0146 and P0272
 
 [Sample inventory and QC](qc.tsv) · [Cross-project methods](../SEQUENCING_METHODS.md)
 
-On 15 December 2026 the Exeter Sequencing Facility announced that the short reads were available. Long-read sequencing was reported complete, with delivery expected 16–17 December. Long-read receipt remains unconfirmed.
+On 15 December 2026 the Exeter Sequencing Facility announced that the short reads were available. On 17 December the facility announced long-read availability. Download, integrity and long-read FTP staging remain unverified.
+
+## Long-read evidence
+
+The [paired inventory](nanopore.tsv) matches the P0272_261208_12388 NanoPlot CSV, HTML and Krona datasets to X0146 by exact sample label. All three reports contain 53 samples including all 25 NCPPB labels, plus the NTC.
+
+- Sl_3, Sl_5, Sl_6, Sl_8, Sl_30, Sl_31 and Sl_32 are absent from all three reports. Blanks indicate missing evidence. The alphabetically sorted list ends at Sl_2.
+- The facility lists PBM97466 and PBM98794 but every dataset label ends in PBM97466. Confirm whether results were combined or another report is due.
+- Five yields are below 20 Mb — LPO1_4 (2), C_fab (4), NCPPB_1106 (7), HA14_2 (10) and HA14_1 (19). The next lowest is 402 Mb. The NTC has 2 Mb. The cause remains unconfirmed.
+- The note specifies a 1,000-read screen. Krona Root counts are 10,000 for 48 labels and 160–1,163 for six. Confirm before publication.
+
+NanoPlot columns 1–4, 6, 8 and 10 avoid duplicated quality headings. Counts in thousands can display zero for non-empty libraries. Krona counts follow the exact dataset IDs.
+
+### Suggested long-read methods
+
+The Exeter Sequencing Facility generated Oxford Nanopore reads using kit SQK-RBK114.96 and FLO-PRO114M flow cells. On-instrument super-accurate basecalling (v5.2.0, 400 bases/s) used Dorado Server 7.13.9 (Dorado 1.3.2). The facility removed adapters with Dorado CLI 1.2.0+f9443bb8, excluded reads shorter than 500 bp with Filtlong 0.3.1 and assessed quality with NanoPlot 1.43.0. The composition screen used BLASTN 2.11.0+ against NCBI nt dated 6 April 2020.
+
+### Follow-up
+
+The facility requested Illumina polishing statistics. Record per-sample changes by polishing step separately from net changes and long-read corrections when results become available.
 
 ## Short-read upload reported on 17 December 2026
 
