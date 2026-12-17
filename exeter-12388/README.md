@@ -2,14 +2,20 @@
 
 [Sample inventory and QC](qc.tsv) · [Cross-project methods](../SEQUENCING_METHODS.md)
 
-On 15 December 2026 the Exeter Sequencing Facility announced that the short reads were available. Long-read sequencing was reported complete, with delivery expected 16–17 December. This is a record of the reports supplied before download. Neither FASTQ receipt nor integrity has been verified.
+On 15 December 2026 the Exeter Sequencing Facility announced that the short reads were available. Long-read sequencing was reported complete, with delivery expected 16–17 December. Long-read receipt remains unconfirmed.
+
+## Short-read upload reported on 17 December 2026
+
+The [NCBI FTP manifest](ftp_manifest.tsv) records the supplied filename listing. **SRA submission had not been initiated.** All 61 facility identifiers match the QC inventory, each with one R1 and one R2 file. The 122 filenames cover 60 samples and the NTC. The control is recorded separately by role. Its inclusion in the upload does not determine whether it will be submitted.
+
+This check covers filenames only. FTP contents, file sizes and checksums have not been independently verified.
 
 ## Inventory and delivery checks
 
 All 61 labels and well positions agree between the populated half-reaction sheet and Upload to LIMS. Each has both FastQC mate rows, one fastp row and a Krona dataset. There are 25 NCPPB labels, 35 other samples and one NTC. The two mates have identical reported sequence counts for every label.
 
 - Preserve the spelling of `SI_4` (capital I). The other 29 `Sl_` labels use lowercase L. Neither `Sl_7` nor `Sl_9` occurs in the workbook. Check against the original submission list before renaming or inferring missing samples.
-- Compare the delivered mate files against the inventory by sample, allowing for split files. Check facility checksums where available, record local checksums and retain an independent backup. Record any omitted control separately.
+- Check facility checksums where available, record local checksums and retain an independent backup.
 - Keep NCPPB 2182 separate from the earlier catalogue record pending confirmation of read provenance. No assembly or accession is assigned by this table.
 - Reconcile the long-read manifest independently on arrival. The short-read inventory does not establish long-read membership.
 
