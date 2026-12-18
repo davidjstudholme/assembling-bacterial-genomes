@@ -4,6 +4,18 @@
 
 On 15 December 2026 the Exeter Sequencing Facility announced that the short reads were available. On 17 December the facility announced long-read availability. Download, integrity and long-read FTP staging remain unverified.
 
+## Xcc Slovenia
+
+On 18 December 2026 the study owner supplied a directory listing for `xcc-slovenia`. The 83 FASTQ filenames cover 30 sample labels. All have both Illumina mates from X0146. For 23 labels the listing also contains a Nanopore file bearing PBM97466. The seven labels absent from the P0272 reports also lack a long-read filename here. This agreement establishes the scope of the supplied listing. It leaves open whether another delivery exists. File integrity and biological identity have not been independently verified.
+
+The identifier `SI_4` has a capital I in both technologies. Keep the facility spelling in provenance records. The remaining 29 identifiers use a lowercase L. No sample numbered 7 or 9 occurs in the facility inventory for this group.
+
+### Manuscript record
+
+The Exeter Sequencing Facility generated paired-end Illumina reads for 30 samples on a NovaSeq X (2 × 150 bp). The facility used Online DRAGEN v4.4.12 for demultiplexing and adapter removal. Oxford Nanopore read files were also listed for 23 of these samples. See the [short-read methods](#suggested-short-read-methods) and [long-read evidence](#long-read-evidence) for the facility records.
+
+Hybracter hybrid assembly was proposed. No execution or assembly results are documented by this inventory. For the final manuscript, record the actual software version, input provenance, run date, analysis settings, polishing history and outcome per sample from the completed run records. Keep sample counts for sequencing, assembly and deposition separate.
+
 ## Long-read evidence
 
 The [paired inventory](nanopore.tsv) matches the P0272_261208_12388 NanoPlot CSV, HTML and Krona datasets to X0146 by exact sample label. All three reports contain 53 samples including all 25 NCPPB labels, plus the NTC.
@@ -36,7 +48,7 @@ All 61 labels and well positions agree between the populated half-reaction sheet
 - Preserve the spelling of `SI_4` (capital I). The other 29 `Sl_` labels use lowercase L. Neither `Sl_7` nor `Sl_9` occurs in the workbook. Check against the original submission list before renaming or inferring missing samples.
 - Check facility checksums where available, record local checksums and retain an independent backup.
 - Keep NCPPB 2182 separate from the earlier catalogue record pending confirmation of read provenance. No assembly or accession is assigned by this table.
-- Reconcile the long-read manifest independently on arrival. The short-read inventory does not establish long-read membership.
+- The Slovenia listing covers a subset of the project. Receipt of the full long-read delivery remains unverified.
 
 The facility warns that links can expire and data may be deleted after six months. Treat 15 June 2027 as a planning date only. Archive the files well beforehand.
 
