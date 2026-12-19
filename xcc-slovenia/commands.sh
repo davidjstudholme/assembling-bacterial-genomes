@@ -9,3 +9,5 @@ conda list -n hybracter_env > hybracter_env_packages.txt
 conda env export > hybracter_env.yaml
 
 hybracter hybrid -i hybracter.csv -o hybracter-hybrid -t 12
+
+python ../scripts/cleanup_hybracter_ale_sams.py hybracter-hybrid --apply

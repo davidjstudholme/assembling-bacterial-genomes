@@ -1,0 +1,57 @@
+
+[1;4;93mStarting Polypolish polish[0m [2m(2026-12-19 03:20:33)[0m
+[2m    Polypolish is a tool for polishing genome assemblies with short reads.
+Unlike other tools in this category, Polypolish uses SAM files where each read
+has been aligned to all possible locations (not just a single best location).
+This allows it to repair errors in repeat regions that other alignment-based
+polishers cannot fix.[0m
+
+Polypolish version: 0.6.1
+
+Input assembly:
+  hybracter-hybrid/processing/complete/medaka_rd_2/24/consensus.fasta
+
+Input short-read alignments:
+  hybracter-hybrid/processing/complete/bwa/24_1.sam
+  hybracter-hybrid/processing/complete/bwa/24_2.sam
+
+Settings:
+  --fraction_invalid 0.2
+  --fraction_valid 0.5
+  --max_errors 10
+  --min_depth 5
+  not logging debugging information
+
+
+[1;4;93mLoading assembly[0m [2m(2026-12-19 03:20:33)[0m
+contig_1 (5,117,131 bp)
+
+
+[1;4;93mLoading alignments[0m [2m(2026-12-19 03:20:33)[0m
+hybracter-hybrid/processing/complete/bwa/24_1.sam: 7,229,854 alignments from 6,491,715 reads
+hybracter-hybrid/processing/complete/bwa/24_2.sam: 7,227,187 alignments from 6,486,195 reads
+
+Filtering for high-quality end-to-end alignments:
+  13,969,043 alignments kept
+  487,998 alignments discarded
+
+
+[1;4;93mPolishing assembly sequences[0m [2m(2026-12-19 03:21:28)[0m
+[2m    For each position in the assembly, Polypolish determines the read depth
+at that position and collects all aligned bases. It then polishes the assembly
+by looking for positions where the pileup unambiguously supports a different
+sequence than the assembly.[0m
+
+Polishing contig_1 (5,117,131 bp):
+  mean read depth: 349.8x
+  2 bp have a depth of zero (100.0000% coverage)
+  1 position changed (0.0000% of total positions)
+  estimated pre-polishing sequence accuracy: 100.0000% (Q67.09)
+
+
+[1;4;93mFinished![0m [2m(2026-12-19 03:21:28)[0m
+Polished sequence (to stdout):
+  contig_1_polypolish (5,117,130 bp)
+
+Time to run: 0:00:55.676579
+
