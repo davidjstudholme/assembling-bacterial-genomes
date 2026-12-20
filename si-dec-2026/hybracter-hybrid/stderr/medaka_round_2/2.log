@@ -1,0 +1,84 @@
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[23:55:47 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpj6eg11og.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[23:55:50 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpf657oz33.
+Creating fai index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/complete/dnaapler/2/2_reoriented_chrom_and_plasmids.fasta.fai
+Creating mmi index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/complete/dnaapler/2/2_reoriented_chrom_and_plasmids.fasta.map-ont.mmi
+[M::mm_idx_gen::0.194*1.02] collected minimizers
+[M::mm_idx_gen::0.255*1.47] sorted minimizers
+[M::main::0.322*1.37] loaded/built the index for 1 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.337*1.36] distinct minimizers: 884519 (94.35% are singletons); average occurrences: 1.078; average spacing: 5.365; total length: 5115974
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/complete/dnaapler/2/2_reoriented_chrom_and_plasmids.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/complete/dnaapler/2/2_reoriented_chrom_and_plasmids.fasta
+[M::main] Real time: 0.345 sec; CPU: 0.465 sec; Peak RSS: 0.052 GB
+[M::main::0.067*1.02] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.088*1.02] mid_occ = 14
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.102*1.02] distinct minimizers: 884519 (94.35% are singletons); average occurrences: 1.078; average spacing: 5.365; total length: 5115974
+[M::worker_pipeline::54.838*2.72] mapped 50403 sequences
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 12 -a /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/complete/dnaapler/2/2_reoriented_chrom_and_plasmids.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/qc/2_filt_trim.fastq.gz
+[M::main] Real time: 54.853 sec; CPU: 148.936 sec; Peak RSS: 1.270 GB
+[bam_sort_core] merging from 0 files and 12 in-memory blocks...
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[23:56:57 - Predict] Processing region(s): contig_1:0-5115974
+[23:56:57 - Predict] Using model: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/data/r1041_e82_400bps_sup_v5.0.0_model_pt.tar.gz.
+[23:56:57 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[23:56:57 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[23:56:57 - MdlStrTGZ] loading weights from /data/djs217/tmp/tmpv0dh2jnm/model/weights.pt
+[23:56:57 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpv0dh2jnm.
+[23:56:57 - Predict] Model device: cpu
+[23:56:57 - Predict] Running prediction at full precision
+[23:56:57 - BAMFile] Creating pool of 16 BAM file sets.
+[23:56:57 - Predict] Processing 6 long region(s) with batching.
+[23:56:57 - Sampler] Initializing sampler for consensus of region contig_1:0-1000000.
+[23:56:57 - Sampler] Initializing sampler for consensus of region contig_1:999000-1999000.
+[23:56:57 - PWorker] Running inference for 5.1M draft bases.
+[23:56:59 - Feature] Processed contig_1:0.0-999999.0 (median depth 107.0)
+[23:56:59 - Sampler] Took 1.92s to make features.
+[23:56:59 - Sampler] Initializing sampler for consensus of region contig_1:1998000-2998000.
+[23:56:59 - Feature] Processed contig_1:999000.0-1998999.0 (median depth 89.0)
+[23:56:59 - Sampler] Took 1.95s to make features.
+[23:56:59 - Sampler] Initializing sampler for consensus of region contig_1:2997000-3997000.
+[23:57:00 - Feature] Processed contig_1:1998000.0-2997999.0 (median depth 78.0)
+[23:57:00 - Sampler] Took 1.10s to make features.
+[23:57:00 - Sampler] Initializing sampler for consensus of region contig_1:3996000-4996000.
+[23:57:00 - Feature] Processed contig_1:2997000.0-3996999.0 (median depth 87.0)
+[23:57:00 - Sampler] Took 1.32s to make features.
+[23:57:00 - Sampler] Initializing sampler for consensus of region contig_1:4995000-5115974.
+[23:57:01 - Feature] Processed contig_1:4995000.0-5115973.0 (median depth 117.0)
+[23:57:01 - Sampler] Took 0.59s to make features.
+[23:57:01 - Feature] Processed contig_1:3996000.0-4995999.0 (median depth 102.0)
+[23:57:01 - Sampler] Took 1.30s to make features.
+[23:57:09 - PWorker] Batches in cache: 7.
+[23:57:09 - PWorker] 16.3% Done (0.8/5.1 Mbases) in 11.7s
+[23:57:16 - PWorker] Batches in cache: 6.
+[23:57:23 - PWorker] Batches in cache: 5.
+[23:57:23 - PWorker] 49.4% Done (2.5/5.1 Mbases) in 26.0s
+[23:57:30 - PWorker] Batches in cache: 4.
+[23:57:37 - PWorker] Batches in cache: 3.
+[23:57:37 - PWorker] 82.5% Done (4.2/5.1 Mbases) in 40.0s
+[23:57:44 - PWorker] Batches in cache: 2.
+[23:57:45 - PWorker] Processed 7 batches
+[23:57:45 - PWorker] All done, 0 remainder regions.
+[23:57:45 - Predict] Finished processing all regions.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[23:57:47 - DataIndx] Loaded 1/1 (100.00%) sample files.
