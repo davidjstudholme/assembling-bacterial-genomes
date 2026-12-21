@@ -149,3 +149,14 @@ The comparison output was printed from the locally generated
 `polishing-analysis/ont_vs_polishing.tsv` file. To preserve an auditable
 record, this small TSV should be committed to GitHub after reviewing
 the local working-tree state.
+
+
+## Sequencing Facility QC records located (21 December 2026)
+
+The original uploaded Facility report **P0272_261208_12388_nanoplot_output_by_sample.html** has been located and inspected. It includes sample-specific read-length, bases-by-read-length and **read length versus average read quality** (Phred-like Q-score) plots, including NCPPB_2436, NCPPB_1593, NCPPB_2755, NCPPB_2982 and Slovenian isolate 20. Thus ONT quality data exist and can be inspected now; the earlier suggestion to ask the Facility for the same QC plots was unnecessary. Unlike a numerical TSV, this particular HTML report embeds the plots as images: do not invent precise per-sample quality statistics from their appearance.
+
+Facility notes **12388-long-reads-bioinformatics.md** document rapid adapter ligation library SQK-RBK114.96, PromethION FLO-PRO114M flowcells PBM97466/PBM98794, on-machine super-accurate basecalling model v5.2.0 400bps (Dorado Server 7.13.9, Dorado v1.3.2), adapter removal with Dorado CLI v1.2.0+f9443bb8, Filtlong v0.3.1 (reads shorter than 500 bp removed), and NanoPlot 1.43.0 QC. These are laboratory processing facts, not sample-level read quality estimates.
+
+Preliminary visual inspection of read-length-versus-quality plots for NCPPB_2436 (301 Illumina comparison blocks) and NCPPB_1593 (0 blocks) shows broad, overlapping quality distributions; there is no defensible simple numerical Q-score difference established by visual comparison. The original length plots also differ, but the reported ONT read N50 is already available quantitatively from Hybracter QC.
+
+**Next rigorous step:** find or generate the underlying per-sample NanoPlot summary statistics (yield/read Q scores), ideally from original post-Dorado/pre-Hybracter FASTQs or their companion NanoPlotStats.txt outputs; match samples to PBM97466/PBM98794 flowcells and investigate whether high polishing counts track Q-score distributions or known library-preparation issues. If the reports remain image-only, numerical measurements must be recomputed from retained FASTQ rather than estimated from plots. Separate raw read QC from the approximately 480 Mb capped Hybracter read input.
