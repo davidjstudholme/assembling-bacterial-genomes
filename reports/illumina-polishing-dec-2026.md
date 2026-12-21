@@ -33,11 +33,18 @@ Polypolish produced changes in 17 samples; Pypolca changed seven relative to the
 
 The tracked GitHub snapshot has 23 complete and 2 incomplete assemblies but does not contain the Hybracter comparison reports or intermediate stage FASTAs, so a reliable NCPPB polishing total is not yet available. The reusable summariser in scripts/summarise_hybracter_polishing.py can extract stage counts from the original Hybracter results on the server. Complete net-alignment and read-support QC should follow the Slovenian method.
 
+
+## Additional rationale for Illumina sequencing: plan B if ONT fails
+
+The comparisons above evaluate **polishing after a successful ONT-based assembly**. They do not capture a second practical benefit of sequencing the same samples with Illumina: when the ONT run produces insufficient usable reads or fails completely, Illumina data may still permit **short-read-only draft assembly** (for example using a suitable short-read assembler), provided there is enough Illumina coverage and quality. This can salvage the project or provide an interpretable draft without immediately repeating the long-read experiment. It is not itself hybrid polishing, and it cannot be evaluated by the number of polishing SNDs or indel bases.
+
+An Illumina-only assembly is typically more fragmented than a successful ONT/hybrid assembly and may not resolve long repeats, chromosome circularisation or plasmid topology. Adequate Illumina data are not guaranteed to rescue every sample; contamination or poor DNA quality may affect both technologies. For the Facility's decision, the **failure/low-yield frequency, cost of resequencing, and value of a usable draft** should be considered alongside the measurable nucleotide-refinement benefit. Two incomplete NCPPB hybrid assemblies were omitted from the completed-isolate comparisons; this is a reason to examine their underlying QC and potential Illumina-only recoverability, **not evidence yet that they were rescued**.
+
 ## Interpretation and recommendation
 
 Illumina does contribute additional, usually small modifications to the chromosome consensus after ONT/Medaka polishing, and most observed Slovenian edits coincide with improved ALE read-support scores. This is evidence of added sequence refinement, especially involving small indels, **not proof of the actual error rate or of the cost-effectiveness of hybrid sequencing for every isolate**.
 
-A rigorous decision on whether to sequence Illumina reads routinely requires paired ONT-only versus hybrid runs (same isolates and comparable computational workflows), an independent high-confidence reference or validation, plus accuracy, gene-frame integrity, plasmid recovery, sequencing cost and turnaround time. In the meantime, the current data support retaining Illumina for applications where small base-level errors matter, while evaluating which isolates might need it.
+A rigorous decision on whether to sequence Illumina reads routinely requires paired ONT-only versus hybrid runs (same isolates and comparable computational workflows), an independent high-confidence reference or validation, plus accuracy, gene-frame integrity, plasmid recovery, sequencing cost and turnaround time. In the meantime, the current data support retaining Illumina where small base-level errors matter **and as a short-read-only contingency when ONT yield is inadequate**, while evaluating which isolates need it routinely.
 
 **Reproducibility:** docs/hybracter-polishing-qc.md and the existing si-dec-2026/polishing-qc/results-all QC outputs.
 
