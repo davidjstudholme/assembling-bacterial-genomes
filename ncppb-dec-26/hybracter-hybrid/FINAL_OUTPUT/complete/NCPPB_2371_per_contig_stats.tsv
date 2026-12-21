@@ -1,0 +1,4 @@
+contig_name	contig_type	length	gc	circular
+chromosome00001	chromosome	4828826	64.93	False
+plasmid00001	plasmid	285923	64.32	False
+plasmid00002	plasmid	51767	61.21	True

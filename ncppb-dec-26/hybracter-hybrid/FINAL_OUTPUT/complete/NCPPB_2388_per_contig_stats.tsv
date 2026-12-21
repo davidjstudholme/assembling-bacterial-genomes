@@ -1,0 +1,17 @@
+contig_name	contig_type	length	gc	circular
+chromosome00001	chromosome	5165742	64.58	True
+plasmid00001	plasmid	56996	60.27	True
+plasmid00002	plasmid	51522	61.67	True
+plasmid00003	plasmid	32386	63.01	True
+plasmid00004	plasmid	31100	60.23	True
+plasmid00005	plasmid	10471	59.14	False
+plasmid00006	plasmid	6842	58.33	False
+plasmid00007	plasmid	5579	61.03	False
+plasmid00008	plasmid	2401	60.14	False
+plasmid00009	plasmid	894	62.53	False
+plasmid00010	plasmid	824	63.96	False
+plasmid00011	plasmid	680	55.59	False
+plasmid00012	plasmid	570	48.6	False
+plasmid00013	plasmid	557	63.38	False
+plasmid00014	plasmid	380	59.74	False
+plasmid00015	plasmid	138	66.67	False
