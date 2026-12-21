@@ -80,3 +80,24 @@ This is now a priority analysis, rather than a resolved finding. The two Hybract
 The repository contains ONT read-length summaries and read counts, plus reported ONT and Illumina coverages. It does not yet establish the original per-isolate ONT yield or direct basecalling Q-score distributions. We have added a reproducible join/correlation script: [ont_polishing_covariates.py](../scripts/ont_polishing_covariates.py), with a study plan: [ONT coverage and quality](../docs/ont-polishing-coverage-quality.md). The analysis should be run on the full Hybracter output and interpreted cautiously; no association is reported yet.
 
 For Paul's final decision about whether Illumina is worth generating, the strongest evidence would be independently validated assembly accuracy across replicated ONT downsampling levels, with controlled read-quality differences, rather than simply polishing counts. The briefing and covering email should be finalised after this analysis and the NCPPB net sequence comparisons are complete.
+
+
+## ONT input quantity/read length versus additional Illumina polishing (21 December 2026)
+
+The local covariate script was run successfully across 48 project samples. For 23 isolates per project it could join stagewise Illumina polishing comparison-block counts to filtered ONT read metrics (NCPPB: 23; Slovenian: 23). A further two NCPPB assemblies were incomplete and are not included in these correlations. Slovenian net sequence-edit data were available for 23 samples; NCPPB net sequence-edit calls were not yet available.
+
+Exploratory Spearman coefficients (rho):
+
+| Predictor | NCPPB: gross blocks (n=23) | Slovenian: gross blocks (n=23) | Slovenian: net edits (n=23) |
+|---|---:|---:|---:|
+| Retained ONT bases (post filtering) | -0.450 | +0.013 | +0.105 |
+| ONT read N50 | -0.205 | -0.097 | +0.023 |
+| ONT average read length | -0.137 | -0.088 | +0.023 |
+| Illumina read coverage | -0.059 | -0.073 | -0.172 |
+| ONT coverage | NA: no variation | NA: no variation | NA: no variation |
+
+The NCPPB retained-ONT-bases versus gross-block correlation is moderately negative. The Slovenian dataset shows no analogous pattern, so it would be premature to infer that higher ONT yield reduces the need for Illumina. Even in NCPPB, the post-filtering read quantity appears to have been capped around 100x (see above); modest differences near a filtering threshold, outliers, chromosome length and biological/sample differences could influence the association. Read N50 showed only weak associations and is not a proxy for basecalling quality. The measured ONT coverage was constant, so its effect cannot be estimated at all here.
+
+**What is still needed:** Original pre-filter ONT yield and read-level Phred Q-score information from the Sequencing Facility; net sequence alignments for the NCPPB chromosome assemblies; plots with individual samples/outliers; and a controlled ONT downsampling experiment with independent validation to establish whether more/better ONT reads materially reduce the value of additional Illumina sequencing. Do not compare the 23 NCPPB gross difference-block counts directly with the 23 Slovenian net-edit counts as if the metrics were interchangeable.
+
+Command: `python3 scripts/ont_polishing_covariates.py ncppb-dec-26 si-dec-2026 --counts polishing-analysis/stage_counts.tsv --out polishing-analysis/ont_vs_polishing.tsv`. The source TSV is currently on the local server; commit the small derived TSV when reviewed if it is to become part of the permanent analysis record.
