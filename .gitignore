@@ -14,7 +14,7 @@ fastq-dump
 */ncbi_dataset
 
 hybracter_install_intermediate_files
-processing
+# Keep processing directories visible; stage small files selectively.
 supplementary_results
 benchmarks
 supplementary_results
@@ -28,6 +28,12 @@ md5sum.txt
 *.bam
 *.bai
 *.sam
+*.sam.gz
+*.sam.bz2
+*.sam.xz
+*.sam.zst
+*.cram
+*.crai
 
 */*.jsonl
 *.dmanifest
