@@ -102,3 +102,6 @@ __pycache__/
 # Flye intermediate alignment and graph dumps
 **/processing/**/read_alignment_dump
 **/processing/**/repeat_graph_dump
+
+# Intermediate MUMmer dnadiff files; keep only reviewed summary TSVs
+/polishing-analysis/dnadiff-work/
