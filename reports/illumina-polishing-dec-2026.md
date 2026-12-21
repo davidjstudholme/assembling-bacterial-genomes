@@ -71,3 +71,12 @@ genes. We still cannot infer how many actual errors were corrected, whether
 the changed gene calls are more accurate, or whether the incremental
 benefit justifies the additional sequencing cost without an independent
 ONT-only versus hybrid benchmark.
+
+
+## New question: does ONT yield or read quality affect Illumina's contribution? (21 December 2026)
+
+This is now a priority analysis, rather than a resolved finding. The two Hybracter input manifests specify an expected genome size of 4.8 Mb and example post-filter ONT QC outputs show about 480 Mb (approximately 100x) of retained ONT sequence. This suggests that the assembled ONT input was standardised to a fixed read budget. Consequently, correlation between post-filter ONT volume and number of Illumina edits may be uninformative even if the original sequencing yields differed substantially.
+
+The repository contains ONT read-length summaries and read counts, plus reported ONT and Illumina coverages. It does not yet establish the original per-isolate ONT yield or direct basecalling Q-score distributions. We have added a reproducible join/correlation script: [ont_polishing_covariates.py](../scripts/ont_polishing_covariates.py), with a study plan: [ONT coverage and quality](../docs/ont-polishing-coverage-quality.md). The analysis should be run on the full Hybracter output and interpreted cautiously; no association is reported yet.
+
+For Paul's final decision about whether Illumina is worth generating, the strongest evidence would be independently validated assembly accuracy across replicated ONT downsampling levels, with controlled read-quality differences, rather than simply polishing counts. The briefing and covering email should be finalised after this analysis and the NCPPB net sequence comparisons are complete.
