@@ -171,3 +171,24 @@ A reusable Python standard-library script, [summarise_dorado_qc.py](../scripts/s
 NCPPB_2436 provides an additional caution: of 187 extracted Polypolish comparison context regions, 46 are placed within 0-10 kb and 14 within 10-20 kb. That is 60/187 (~32%) of extracted context regions in the first 20 kb, not 60/300 individual edit events; distinguish assembly-origin alignment behaviour from genuine error hotspots before interpreting them.
 
 The derived polishing summary tables were successfully rebased and pushed to GitHub at commit `8bd16f80`. The new ONT QC script is committed after that push and can be obtained via `git pull --ff-only` on a clean checkout.
+
+
+## Original Dorado ONT read-quality association results (21 December 2026)
+
+The new `scripts/summarise_dorado_qc.py` was run on the facility's compressed read-level sequencing summaries, with 25/25 NCPPB and 23/23 Slovenian QC files matched. Polishing comparison-block outcomes are available for 23 complete NCPPB and 23 Slovenian isolates. Net sequence-edit outcomes are available for the 23 Slovenian isolates, but **not** yet for NCPPB. The source table, `polishing-analysis/dorado_read_quality.tsv`, has been generated **locally** and should be reviewed/committed to GitHub to preserve a reproducible record.
+
+Exploratory Spearman rank correlations (rho, n=23 per nonmissing outcome):
+
+| ONT predictor from original sequencing summary | NCPPB gross comparison blocks | Slovenian gross comparison blocks | Slovenian net edit events |
+|---|---:|---:|---:|
+| Total ONT read yield (bp) | -0.0105 | -0.1490 | +0.0179 |
+| Pass-read yield (bp) | -0.0105 | -0.1490 | +0.0179 |
+| Median pass-read mean Q-score | -0.2073 | +0.0822 | +0.1606 |
+| Percentage of pass bases within reads of mean Q >=20 | -0.3841 | -0.0031 | +0.0284 |
+| Pass-read N50 | -0.5325 | -0.1400 | -0.0313 |
+
+**Interpretation:** NCPPB Illumina comparison-block counts tend to be lower with longer original pass-read N50 and with a greater proportion of bases in high-mean-Q reads, but not with original total/pass sequencing yield. Corresponding associations are weak or absent in the Slovenian dataset. No association has yet been demonstrated between ONT read quality and independently validated correction of sequence errors. The NCPPB polishing blocks are **not** the same as net nucleotide edits and could be concentrated in a few problematic genomic regions, especially NCPPB_2436. We must assess outlier robustness and the possible influence of species/genome features or sequencing batch before inferring a mechanism or statistical significance.
+
+The equality of reported total-yield and pass-yield coefficients is worth checking against the underlying TSV: it might reflect identical ranks across these particular samples and is not itself evidence of a bug. We should also confirm how many ONT sequencing-summary rows fail filtering, and ensure sample-to-barcode and pass/fail aggregation are correct. Q20-based fractions refer to the **mean Q of each read**, not individual base Q values.
+
+**Immediate next work:** publish the derived sample-level aggregate QC TSV; inspect NCPPB_2436 and comparator sample QC values; run a leave-one-out rank-correlation sensitivity check for the NCPPB results and plot polishing blocks against pass-read N50 and high-Q read fractions. Complete NCPPB net sequence comparisons, then revisit the report to Paul.
