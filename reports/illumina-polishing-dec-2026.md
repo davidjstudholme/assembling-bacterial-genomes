@@ -160,3 +160,14 @@ Facility notes **12388-long-reads-bioinformatics.md** document rapid adapter lig
 Preliminary visual inspection of read-length-versus-quality plots for NCPPB_2436 (301 Illumina comparison blocks) and NCPPB_1593 (0 blocks) shows broad, overlapping quality distributions; there is no defensible simple numerical Q-score difference established by visual comparison. The original length plots also differ, but the reported ONT read N50 is already available quantitatively from Hybracter QC.
 
 **Next rigorous step:** find or generate the underlying per-sample NanoPlot summary statistics (yield/read Q scores), ideally from original post-Dorado/pre-Hybracter FASTQs or their companion NanoPlotStats.txt outputs; match samples to PBM97466/PBM98794 flowcells and investigate whether high polishing counts track Q-score distributions or known library-preparation issues. If the reports remain image-only, numerical measurements must be recomputed from retained FASTQ rather than estimated from plots. Separate raw read QC from the approximately 480 Mb capped Hybracter read input.
+
+
+## Original Dorado sequencing-summary analysis: ready to run (21 December 2026)
+
+Per-isolate compressed sequencing-summary files were confirmed on the sequencing server in `project-12388/P0272_261208_12388/09_QC_reports/`. Example headers contain the exact fields `passes_filtering`, `sequence_length_template` and `mean_qscore_template`. A sampled NCPPB_2436 read was marked TRUE and had mean Q22.37; an NCPPB_1593 sampled read was marked FALSE and had Q8.25. **Single reads are not representative of sample quality.** The summaries contain both pass and fail reads, which must be handled separately.
+
+A reusable Python standard-library script, [summarise_dorado_qc.py](../scripts/summarise_dorado_qc.py), now calculates original yield, pass/fail yield, median mean-read Q, proportions of reads and bases carried by reads with mean Q>=20/30, and read-length distribution from every matched compressed summary. It then joins the summary with Hybracter polishing counts and calculates preliminary project-specific Spearman correlations. Exact run instructions and caveats are in [dorado-qc-illumina-polishing.md](../docs/dorado-qc-illumina-polishing.md). **The results of this new script have not yet been generated on the sequencing server**, so no Q-score association is claimed here.
+
+NCPPB_2436 provides an additional caution: of 187 extracted Polypolish comparison context regions, 46 are placed within 0-10 kb and 14 within 10-20 kb. That is 60/187 (~32%) of extracted context regions in the first 20 kb, not 60/300 individual edit events; distinguish assembly-origin alignment behaviour from genuine error hotspots before interpreting them.
+
+The derived polishing summary tables were successfully rebased and pushed to GitHub at commit `8bd16f80`. The new ONT QC script is committed after that push and can be obtained via `git pull --ff-only` on a clean checkout.
