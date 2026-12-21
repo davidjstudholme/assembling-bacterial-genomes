@@ -1,5 +1,7 @@
 # Contribution of Illumina short-read polishing after ONT assembly
 
+> **For a concise answer to Paul's question, read the [one-page executive summary](illumina-polishing-executive-summary.md) first.** The remainder of this report retains the chronology, methods and detailed exploratory findings.
+
 **Briefing for Paul, Sequencing Facility — 21 December 2026**
 
 ## Purpose and method
