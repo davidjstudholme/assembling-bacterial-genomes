@@ -77,6 +77,8 @@ Paths are relative to the repository root. Review quality, provenance and the ac
 
 ## Genome submission assessment
 
+**21 December 2026 accession update:** Four genomes under PRJNA742925 (NCPPB 2832, 570, 993 and 2058) passed initial validation and were assigned WGS master accessions. See [accession assignment evidence](ncbi_accession_assignments_2026-12-21.tsv). Manual review and release remain pending; public sequence identity has not been verified.
+
 **13 December 2026 release update:** GenBank correspondence confirms release of 21 Xanthomonas genomes under PRJNA1437458. See [accession-level release evidence](ncbi_release_2026-12-13.tsv). Public GCA identifiers, database propagation and exact sequence equivalence to local assemblies remain to be verified; the catalogue snapshot counts below have not been regenerated.
 
 The [consolidated submission summary](assembly_submission_summary.tsv) combines saved public assembly metadata, exact contig comparisons, BioSample records, WGS accessions, submission correspondence and explicit decisions. It distinguishes evidence of an existing deposit from proof of sequence equivalence. BioSample registration alone is not evidence of genome submission.
