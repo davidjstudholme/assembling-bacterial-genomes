@@ -52,6 +52,14 @@ A suggested triage scheme is:
 
 The **short-read-first rescue path** is not equivalent to ONT-first hybrid polishing, and the two outputs should be labelled accordingly in metadata and any manuscript. In the NCPPB batch, the two incomplete Hybracter samples are candidates for assessing this strategy; the existing evidence does not establish that Illumina-only assemblies of them have already succeeded.
 
+## Small plasmids: use a complementary short-read-first assembly even when ONT succeeds
+
+The role of short-read assembly is not limited to failed ONT runs. **Small plasmids may be missed in long-read-first assemblies**, due either to library-preparation bias or long-read assembler behaviour. Published work finds that small plasmids (especially <20 kb) can be underrepresented in **ONT ligation** libraries, while **rapid** preparations are less susceptible to this particular bias; see [Wick et al., *Recovery of small plasmid sequences via Oxford Nanopore sequencing*](https://pmc.ncbi.nlm.nih.gov/articles/PMC8549360/). Published studies also describe recovery of plasmids from Illumina-only or short-read-first Unicycler assembly graphs that were absent from ONT-only assemblies ([Wick & Holt, *Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing*](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010905); [*Long read genome assemblers struggle with small plasmids*](https://pmc.ncbi.nlm.nih.gov/articles/PMC10272865/)).
+
+The ONT library used for project 12388 was prepared with a rapid barcoding kit, so the specific ligation-associated depletion should **not** be assumed for this dataset. Nevertheless, a **parallel short-read-first assembly/graph inspection** is justified when small plasmids matter, including for isolates whose Hybracter chromosome assembly is complete. Compare circular short-read contigs and assembly-graph paths with Hybracter plasmid predictions, examine Illumina and ONT read coverage, and evaluate repeats and possible cross-barcode contamination before declaring an additional plasmid. Small-plasmid recovery and plasmid structure are **separate study outcomes** from chromosome SND/indel polishing counts. The present dataset has not yet demonstrated additional recovered plasmids.
+
+This creates a third practical value of Illumina: **plasmid discovery**, complementing **base-level consensus refinement** and **fallback draft assembly** when ONT yield is inadequate.
+
 ## Interpretation and recommendation
 
 Illumina does contribute additional, usually small modifications to the chromosome consensus after ONT/Medaka polishing, and most observed Slovenian edits coincide with improved ALE read-support scores. This is evidence of added sequence refinement, especially involving small indels, **not proof of the actual error rate or of the cost-effectiveness of hybrid sequencing for every isolate**.
