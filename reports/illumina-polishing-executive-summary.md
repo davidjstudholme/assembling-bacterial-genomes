@@ -32,6 +32,12 @@ A pragmatic **two-track assembly strategy** is:
 
 For a sequencing facility, this contingency should be considered alongside polishing benefits. The present study does not quantify failure-recovery cost savings or establish a universal ONT-yield threshold.
 
+### Small-plasmid recovery: a further reason to retain Illumina
+
+**Short-read-first assembly can recover small plasmids missed by ONT-first assembly, even when the ONT chromosome assembles successfully.** Small circular plasmids, especially those under approximately 20 kb, can be underrepresented in some ONT libraries or overlooked by long-read assembly algorithms. Where plasmid discovery matters, it is therefore worth examining an Illumina-only or short-read-first assembly and its graph alongside Hybracter's final result, rather than using short-read assembly solely for failed ONT samples. Candidate plasmids need validation through sequence coverage, circularity, repeat structure and agreement with available ONT reads; short reads do not always resolve complex plasmids.
+
+**Project-specific qualification:** published underrepresentation is strongest for ONT ligation-based library preparation; this project's rapid barcoding protocol may mitigate that source of bias. Plasmid recovery has **not** yet been compared systematically in our December datasets. Relevant evidence: Wick et al., [*Recovery of small plasmid sequences via Oxford Nanopore sequencing*](https://pmc.ncbi.nlm.nih.gov/articles/PMC8549360/), and Wick & Holt, [*Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing*](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010905).
+
 ### Practical interpretation
 
 **Illumina often adds relatively little polishing for a successfully assembled isolate, but for some isolates it changes many bases; it also offers a short-read assembly fallback if ONT sequencing fails.** Reasons to retain it include possible base-level refinement and gene-prediction integrity, **plus its contingency value when ONT reads are inadequate**.
