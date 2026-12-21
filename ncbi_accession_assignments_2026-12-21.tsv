@@ -1,5 +1,5 @@
-isolate_key	submission	bioproject	biosample	wgs_master	wgs_version_reported	confirmation_received	status_from_correspondence	organism_in_correspondence	local_catalogue_candidate
-NCPPB_2832	SUB16681625	PRJNA742925	SAMN42278575	JCIGBU000000000		2026-12-21	accession_assigned_pending_review	Xanthomonas citri pv. aracearum	PRJNA742925/NCPPB_2832.unicycler/assembly.fasta
-NCPPB_570	SUB16681678	PRJNA742925	SAMN42488058	JCIGBV000000000		2026-12-21	accession_assigned_pending_review	Xanthomonas campestris pv. amaranthicola	PRJNA742925/NCPPB_570.unicycler/assembly.fasta
-NCPPB_993	SUB16681704	PRJNA742925	SAMN42278571	JCIGBW000000000		2026-12-21	accession_assigned_pending_review	Xanthomonas axonopodis pv. lespedezae	PRJNA742925/NCPPB_993.unicycler/assembly.fasta
-NCPPB_2058	SUB16681704	PRJNA742925	SAMN42278565	JCIGBX000000000		2026-12-21	accession_assigned_pending_review	Xanthomonas citri pv. vignaeradiatae	PRJNA742925/NCPPB_2058.unicycler/assembly.fasta
+isolate_key	submission	bioproject	biosample	wgs_master	wgs_version_reported	confirmation_received	status_from_correspondence	organism_in_correspondence	local_catalogue_candidate	scheduled_release_date	pgap_validation_status
+NCPPB_2832	SUB16681625	PRJNA742925	SAMN42278575	JCIGBU000000000		2026-12-21	processing_pgap_validated	Xanthomonas citri pv. aracearum	PRJNA742925/NCPPB_2832.unicycler/assembly.fasta	2026-12-26	passed_automated_manual_review_pending
+NCPPB_570	SUB16681678	PRJNA742925	SAMN42488058	JCIGBV000000000		2026-12-21	processing_pgap_validated	Xanthomonas campestris pv. amaranthicola	PRJNA742925/NCPPB_570.unicycler/assembly.fasta	2026-12-26	passed_automated_manual_review_pending
+NCPPB_993	SUB16681704	PRJNA742925	SAMN42278571	JCIGBW000000000		2026-12-21	processing_pgap_validated	Xanthomonas axonopodis pv. lespedezae	PRJNA742925/NCPPB_993.unicycler/assembly.fasta	2026-12-26	passed_automated_manual_review_pending
+NCPPB_2058	SUB16681704	PRJNA742925	SAMN42278565	JCIGBX000000000		2026-12-21	processing_pgap_validated	Xanthomonas citri pv. vignaeradiatae	PRJNA742925/NCPPB_2058.unicycler/assembly.fasta	2026-12-26	passed_automated_manual_review_pending
