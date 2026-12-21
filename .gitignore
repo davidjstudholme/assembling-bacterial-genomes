@@ -105,3 +105,6 @@ __pycache__/
 
 # Intermediate MUMmer dnadiff files; keep only reviewed summary TSVs
 /polishing-analysis/dnadiff-work/
+
+# Illumina-only Unicycler outputs (large assemblies and intermediates)
+**/unicycler-short-reads/
