@@ -1,0 +1,44 @@
+
+Starting Unicycler (2026-12-19 10:48:00)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided both short and long reads, Unicycler will perform a hybrid assembly. It will first use SPAdes to make a short-read assembly graph, and then it will use various methods to scaffold that graph with the long reads.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/bin/unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_2445/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output
+
+Unicycler version: v0.5.1
+Using 12 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output
+
+Dependencies:
+  Program       Version   Status
+  spades.py     4.2.0     good  
+  racon         1.5.0     good  
+  makeblastdb   2.17.0+   good  
+  tblastn       2.17.0+   good  
+
+
+Choosing k-mer range for assembly (2026-12-19 10:48:00)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 35
+K-mer range: 11, 17, 21, 25, 27, 29, 31, 33
+
+
+SPAdes assemblies (2026-12-19 10:48:00)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly -k 11 --threads 12 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R1.fastq -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R2.fastq -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly -k 11,17 --threads 12 --gfa11 --restart-from k11 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly -k 11,17,21 --threads 12 --gfa11 --restart-from k17 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly -k 11,17,21,25 --threads 12 --gfa11 --restart-from k21 -m 1024
+Error: SPAdes encountered an error:
+

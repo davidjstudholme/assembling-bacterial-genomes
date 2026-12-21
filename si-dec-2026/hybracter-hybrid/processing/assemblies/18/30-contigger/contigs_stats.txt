@@ -1,0 +1,3 @@
+#seq_name	length	coverage	circular	repeat	mult	telomere	alt_group	graph_path
+contig_1	5114707	78	Y	N	1	none	*	1
+contig_2	96463	835	Y	Y	9	none	*	2

@@ -81,3 +81,24 @@ __pycache__/
 /coverage_comparisons/*/comparison.qdiff
 /coverage_comparisons/*/comparison.rdiff
 /coverage_comparisons/*/comparison.snps
+
+# Large intermediate ALE outputs and Minimap2 indexes
+*.ale
+*.mmi
+
+# Hybracter intermediate assemblies and assembly graphs
+**/processing/**/*.fasta
+**/processing/**/*.gfa
+
+# BWA and other reproducible sequence indexes
+**/processing/**/*.bwt
+**/processing/**/*.sa
+**/processing/**/*.pac
+**/processing/**/*.ann
+**/processing/**/*.amb
+**/processing/**/*.fai
+**/processing/**/*.csi
+
+# Flye intermediate alignment and graph dumps
+**/processing/**/read_alignment_dump
+**/processing/**/repeat_graph_dump

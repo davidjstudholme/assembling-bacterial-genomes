@@ -1,0 +1,2 @@
+Contig	Gene_Reoriented	Start	Strand	Top_Hit	Top_Hit_Length	Covered_Length	Coverage	Identical_AAs	Identity_Percentage	Overlapping_Contig_End
+contig_1	dnaA	656145	forward	sp~P0A116~DNAA_PSEPK	506	512	101.19	452	88.28	False

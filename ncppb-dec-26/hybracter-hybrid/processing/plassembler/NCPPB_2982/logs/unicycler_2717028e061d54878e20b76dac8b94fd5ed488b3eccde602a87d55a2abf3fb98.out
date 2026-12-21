@@ -1,0 +1,1694 @@
+
+[93m[1m[4mStarting Unicycler[0m [2m(2026-12-20 13:06:42)[0m
+[2m    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you[0m
+[2mprovided both short and long reads, Unicycler will perform a hybrid assembly.[0m
+[2mIt will first use SPAdes to make a short-read assembly graph, and then it will[0m
+[2muse various methods to scaffold that graph with the long reads.[0m
+[2m    For more information, please see https://github.com/rrwick/Unicycler[0m
+
+Command: [1m/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/bin/unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_2982/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2982/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_2982/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output[0m
+
+Unicycler version: v0.5.1
+Using 12 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output
+
+Dependencies:
+  [4mProgram       Version   Status[0m
+  spades.py     4.2.0     [32mgood[0m  
+  racon         1.5.0     [32mgood[0m  
+  makeblastdb   2.17.0+   [32mgood[0m  
+  tblastn       2.17.0+   [32mgood[0m  
+
+
+[93m[1m[4mChoosing k-mer range for assembly[0m [2m(2026-12-20 13:06:43)[0m
+[2m    Unicycler chooses a k-mer range for SPAdes based on the length of the input[0m
+[2mreads. It uses a wide range of many k-mer sizes to maximise the chance of[0m
+[2mfinding an ideal assembly.[0m
+
+SPAdes maximum k-mer: 127
+Median read length: 150
+K-mer range: 27, 53, 71, 87, 99, 111, 119, 127
+
+
+[93m[1m[4mSPAdes assemblies[0m [2m(2026-12-20 13:06:44)[0m
+[2m    Unicycler now uses SPAdes to assemble the short reads. It scores the[0m
+[2massembly graph for each k-mer using the number of contigs (fewer is better) and[0m
+[2mthe number of dead ends (fewer is better). The score function is 1/(c*(d+2)),[0m
+[2mwhere c is the contig count and d is the dead end count.[0m
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27 --threads 12 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/short_read_concat_R1.fastq -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/short_read_concat_R2.fastq -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53 --threads 12 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71 --threads 12 --gfa11 --restart-from k53 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71,87 --threads 12 --gfa11 --restart-from k71 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71,87,99 --threads 12 --gfa11 --restart-from k87 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71,87,99,111 --threads 12 --gfa11 --restart-from k99 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71,87,99,111,119 --threads 12 --gfa11 --restart-from k111 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly -k 27,53,71,87,99,111,119,127 --threads 12 --gfa11 --restart-from k119 -m 1024
+
+[4mK-mer   Contigs   Dead ends   Score   [0m
+   27       496           0   1.01e-03
+   53       319           0   1.57e-03
+   71       283           0   1.77e-03
+[32m   87       277           0   1.81e-03 <-best[0m
+   99       280           0   1.79e-03
+  111       301           0   1.66e-03
+  119       289           0   1.73e-03
+  127       283           0   1.77e-03
+
+Read depth filter: removed 57 contigs totalling 14529 bp
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/spades_assembly/
+
+
+[93m[1m[4mDetermining graph multiplicity[0m [2m(2026-12-20 13:09:34)[0m
+[2m    Multiplicity is the number of times a sequence occurs in the underlying[0m
+[2msequence. Single-copy contigs (those with a multiplicity of one, occurring only[0m
+[2monce in the underlying sequence) are particularly useful.[0m
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/002_depth_filter.gfa
+
+
+[93m[1m[4mCleaning graph[0m [2m(2026-12-20 13:09:34)[0m
+[2m    Unicycler now performs various cleaning procedures on the graph to remove[0m
+[2moverlaps and simplify the graph structure. The end result is a graph ready for[0m
+[2mbridging.[0m
+
+Graph overlaps removed
+
+Removed zero-length segments:
+    103, 104, 108, 109, 111, 112, 113, 114, 115, 118, 119, 120, 123, 126, 128,
+129, 130, 133, 134, 148, 149, 151, 154, 155, 156, 162, 163, 166, 167, 168, 169,
+170, 178, 179, 180, 186, 188, 189, 191, 195, 196, 197, 198, 199, 200, 206, 217,
+226, 227, 237, 238, 239, 241, 242, 243, 244, 260, 266, 274
+
+Removed zero-length segments:
+    106, 110, 176, 183, 184, 190, 213, 214, 224, 225, 236, 240, 261, 263, 270,
+272, 276
+
+Removed zero-length segments:
+    218, 220, 222, 228, 251
+
+Removed zero-length segments:
+    271, 279, 281
+
+Merged small segments:
+    216, 219, 221, 223, 230, 233, 234, 247, 248, 250, 252, 253, 254, 255, 256,
+257, 262, 264, 265, 267, 269, 273
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/003_overlaps_removed.gfa
+
+[2m    Unicycler now selects a set of anchor contigs from the single-copy contigs.[0m
+[2mThese are the contigs which will be connected via bridges to form the final[0m
+[2massembly.[0m
+
+38 anchor segments (169,651 bp) out of 176 total segments (206,079 bp)
+
+
+[93m[1m[4mCreating SPAdes contig bridges[0m [2m(2026-12-20 13:09:34)[0m
+[2m    SPAdes uses paired-end information to perform repeat resolution (RR) and[0m
+[2mproduce contigs from the assembly graph. SPAdes saves the graph paths[0m
+[2mcorresponding to these contigs in the contigs.paths file. When one of these[0m
+[2mpaths contains two or more anchor contigs, Unicycler can create a bridge from[0m
+[2mthe path.[0m
+
+                         Bridge[0m
+[4mStart    Path   End     quality[0m
+  -30    108    35         62.4
+  -17    101    19         62.1
+    8    -107   43         62.2
+   24     91    28         63.2
+   28    106    36         62.4
+   38     85    8          63.2
+
+
+[93m[1m[4mCreating loop unrolling bridges[0m [2m(2026-12-20 13:09:34)[0m
+[2m    When a SPAdes contig path connects an anchor contig with the middle contig[0m
+[2mof a simple loop, Unicycler concludes that the sequences are contiguous (i.e.[0m
+[2mthe loop is not a separate piece of DNA). It then uses the read depth of the[0m
+[2mmiddle and repeat contigs to guess the number of times to traverse the loop and[0m
+[2mmakes a bridge.[0m
+
+No loop unrolling bridges made
+
+
+[93m[1m[4mLoading reads[0m [2m(2026-12-20 13:09:34)[0m
+0 / 1,345 (0.0%)14 / 1,345 (1.0%) - 470,757 bp27 / 1,345 (2.0%) - 955,950 bp41 / 1,345 (3.0%) - 1,394,758 bp54 / 1,345 (4.0%) - 1,847,599 bp68 / 1,345 (5.1%) - 2,243,409 bp81 / 1,345 (6.0%) - 2,691,192 bp95 / 1,345 (7.1%) - 3,115,979 bp108 / 1,345 (8.0%) - 3,654,095 bp122 / 1,345 (9.1%) - 4,091,572 bp135 / 1,345 (10.0%) - 4,534,554 bp148 / 1,345 (11.0%) - 4,950,053 bp162 / 1,345 (12.0%) - 5,474,803 bp175 / 1,345 (13.0%) - 5,906,748 bp189 / 1,345 (14.1%) - 6,350,008 bp202 / 1,345 (15.0%) - 6,798,333 bp216 / 1,345 (16.1%) - 7,241,184 bp229 / 1,345 (17.0%) - 7,712,868 bp243 / 1,345 (18.1%) - 8,143,642 bp256 / 1,345 (19.0%) - 8,652,259 bp269 / 1,345 (20.0%) - 9,061,311 bp283 / 1,345 (21.0%) - 9,475,840 bp296 / 1,345 (22.0%) - 9,894,443 bp310 / 1,345 (23.0%) - 10,369,948 bp323 / 1,345 (24.0%) - 10,807,296 bp337 / 1,345 (25.1%) - 11,254,620 bp350 / 1,345 (26.0%) - 11,713,469 bp364 / 1,345 (27.1%) - 12,255,733 bp377 / 1,345 (28.0%) - 12,720,947 bp391 / 1,345 (29.1%) - 13,185,927 bp404 / 1,345 (30.0%) - 13,600,571 bp417 / 1,345 (31.0%) - 13,986,487 bp431 / 1,345 (32.0%) - 14,449,664 bp444 / 1,345 (33.0%) - 14,902,981 bp458 / 1,345 (34.1%) - 15,364,347 bp471 / 1,345 (35.0%) - 15,809,964 bp485 / 1,345 (36.1%) - 16,307,110 bp498 / 1,345 (37.0%) - 16,687,895 bp512 / 1,345 (38.1%) - 17,185,425 bp525 / 1,345 (39.0%) - 17,694,202 bp538 / 1,345 (40.0%) - 18,170,714 bp552 / 1,345 (41.0%) - 18,669,288 bp565 / 1,345 (42.0%) - 19,076,484 bp579 / 1,345 (43.0%) - 19,594,342 bp592 / 1,345 (44.0%) - 19,981,536 bp606 / 1,345 (45.1%) - 20,479,733 bp619 / 1,345 (46.0%) - 20,941,503 bp633 / 1,345 (47.1%) - 21,403,668 bp646 / 1,345 (48.0%) - 21,799,831 bp660 / 1,345 (49.1%) - 22,282,055 bp673 / 1,345 (50.0%) - 22,801,208 bp686 / 1,345 (51.0%) - 23,258,985 bp700 / 1,345 (52.0%) - 23,740,358 bp713 / 1,345 (53.0%) - 24,195,694 bp727 / 1,345 (54.1%) - 24,678,130 bp740 / 1,345 (55.0%) - 25,165,660 bp754 / 1,345 (56.1%) - 25,664,762 bp767 / 1,345 (57.0%) - 26,073,191 bp781 / 1,345 (58.1%) - 26,574,424 bp794 / 1,345 (59.0%) - 27,009,461 bp807 / 1,345 (60.0%) - 27,446,274 bp821 / 1,345 (61.0%) - 27,895,958 bp834 / 1,345 (62.0%) - 28,283,333 bp848 / 1,345 (63.0%) - 28,793,898 bp861 / 1,345 (64.0%) - 29,212,450 bp875 / 1,345 (65.1%) - 29,661,516 bp888 / 1,345 (66.0%) - 30,123,232 bp902 / 1,345 (67.1%) - 30,572,121 bp915 / 1,345 (68.0%) - 31,024,502 bp929 / 1,345 (69.1%) - 31,504,839 bp942 / 1,345 (70.0%) - 31,912,944 bp955 / 1,345 (71.0%) - 32,382,518 bp969 / 1,345 (72.0%) - 32,911,536 bp982 / 1,345 (73.0%) - 33,307,791 bp996 / 1,345 (74.1%) - 33,759,940 bp1,009 / 1,345 (75.0%) - 34,272,191 bp1,023 / 1,345 (76.1%) - 34,681,042 bp1,036 / 1,345 (77.0%) - 35,213,827 bp1,050 / 1,345 (78.1%) - 35,635,183 bp1,063 / 1,345 (79.0%) - 36,000,370 bp1,076 / 1,345 (80.0%) - 36,435,304 bp1,090 / 1,345 (81.0%) - 36,944,413 bp1,103 / 1,345 (82.0%) - 37,363,318 bp1,117 / 1,345 (83.0%) - 37,851,428 bp1,130 / 1,345 (84.0%) - 38,256,414 bp1,144 / 1,345 (85.1%) - 38,723,620 bp1,157 / 1,345 (86.0%) - 39,162,139 bp1,171 / 1,345 (87.1%) - 39,641,811 bp1,184 / 1,345 (88.0%) - 40,093,232 bp1,198 / 1,345 (89.1%) - 40,568,041 bp1,211 / 1,345 (90.0%) - 40,999,369 bp1,224 / 1,345 (91.0%) - 41,404,124 bp1,238 / 1,345 (92.0%) - 41,867,694 bp1,251 / 1,345 (93.0%) - 42,313,342 bp1,265 / 1,345 (94.1%) - 42,824,993 bp1,278 / 1,345 (95.0%) - 43,332,507 bp1,292 / 1,345 (96.1%) - 43,833,793 bp1,305 / 1,345 (97.0%) - 44,288,889 bp1,319 / 1,345 (98.1%) - 44,773,562 bp1,332 / 1,345 (99.0%) - 45,190,245 bp1,345 / 1,345 (100.0%) - 45,658,653 bp1,345 / 1,345 (100.0%) - 45,658,653 bp
+
+
+[93m[1m[4mAssembling contigs and long reads with miniasm[0m [2m(2026-12-20 13:09:34)[0m
+[2m    Unicycler uses miniasm to construct a string graph assembly using both the[0m
+[2mshort read contigs and the long reads. It will then use the resulting string[0m
+[2mgraph to produce bridges between contigs. This method requires decent coverage[0m
+[2mof long reads and therefore may not be fruitful if long reads are sparse.[0m
+[2mHowever, it does not rely on the short read assembly graph having good[0m
+[2mconnectivity and is able to bridge an assembly graph even when it contains many[0m
+[2mdead ends.[0m
+[2m    Unicycler uses two types of "reads" as assembly input: anchor contigs from[0m
+[2mthe short-read assembly and actual long reads which overlap two or more of[0m
+[2mthese contigs. It then assembles them with miniasm.[0m
+
+Aligning long reads to graph using minimap
+
+Saving to /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/01_assembly_reads.fastq:
+  38 short-read contigs
+  1,338 long reads
+
+Finding overlaps with minimap... [32msuccess[0m
+  3,124,906 overlaps
+
+Assembling reads with miniasm... [32msuccess[0m
+  116 segments, 116 links
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/11_branching_paths_removed.gfa
+Merging segments into unitigs:
+  2 circular unitigs
+  total size = 268,632 bp
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/12_unitig_graph.gfa
+
+
+[93m[1m[4mPolishing miniasm assembly with Racon[0m [2m(2026-12-20 13:10:33)[0m
+[2m    Unicycler now uses Racon to polish the miniasm assembly. It does multiple[0m
+[2mrounds of polishing to get the best consensus. Circular unitigs are rotated[0m
+[2mbetween rounds such that all parts (including the ends) are polished well.[0m
+
+Saving to /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/racon_polish/polishing_reads.fastq:
+  38 short-read contigs
+  1,345 long reads
+
+Polish       Assembly          Mapping[0m
+[4mround            size          quality[0m
+begin         268,632         1,843.61
+1             268,694         1,959.19
+
+Best polish: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/racon_polish/006_rotated.fasta
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/13_racon_polished.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/004_long_read_assembly.gfa
+
+[2m    Contigs in the short-read assembly graph which end in dead ends may contain[0m
+[2mbogus sequence near the dead end. Unicycler therefore uses the read clipping[0m
+[2mvalues from the miniasm assembly to trim these dead ends to only the parts[0m
+[2mwhich aligned well to long reads.[0m
+
+No dead ends required trimming.
+
+[2m    Unicycler now places the single copy contigs back into the unitig graph.[0m
+[2mThis serves two purposes: a) it replaces long read assembly sequences (which[0m
+[2mmay be error prone) with Illumina assembly sequence (which is probably quite[0m
+[2maccurate), improving the assembly quality, and b) it defines inter-contig[0m
+[2msequences for use in building bridges.[0m
+
+Searching for contigs using 5,000 bp of contig ends.
+
+[4mContig   Result              Start pos   End pos   Strand[0m
+     1   found in unitig 1      154290    181048        -
+     2   found in unitig 1      184327    198046        -
+     3   found in unitig 1      133342    143683        -
+     4   found in unitig 1       48309     57921        +
+     5   found in unitig 2       17147     25444        +
+     6   found in unitig 1       40962     47491        -
+     7   found in unitig 1      200362    206207        +
+     8   found in unitig 1       26451     32249        -
+     9   found in unitig 1      123680    129468        -
+    10   found in unitig 2        1848      7589        +
+    11   found in unitig 1       18320     24045        -
+    12   found in unitig 1       -2177      3477        -
+    13   found in unitig 1       34860     39759        -
+    14   found in unitig 1      115303    120049        +
+    15   found in unitig 1      208769    213441        +
+    17   found in unitig 1       87345     91212        -
+    18   found in unitig 1       74796     78382        +
+    19   found in unitig 1       91329     94552        +
+    20   found in unitig 1       83919     86541        +
+    21   found in unitig 1      215976    218579        -
+    22   found in unitig 1      112073    114485        -
+    23   found in unitig 1       66205     68601        -
+    24   found in unitig 2       32580     34888        -
+    25   found in unitig 1      108678    110913        -
+    27   found in unitig 1      149179    151110        +
+    28   found in unitig 2       30566     32454        -
+    29   found in unitig 2       -1243       625        +
+    30   found in unitig 2       14995     16695        +
+    31   found in unitig 1       62182     63767        +
+    32   found in unitig 1      144758    146278        -
+    34   found in unitig 1      101021    102372        -
+    35   found in unitig 2       13588     14903        -
+    36   found in unitig 2       29178     30472        -
+    37   found in unitig 1      182251    183509        +
+    38   found in unitig 1       32429     33637        -
+    40   found in unitig 1      130628    131826        -
+    43   found in unitig 1       25231     26358        -
+    46   found in unitig 1      152270    153297        -
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/miniasm_assembly/14_contigs_placed.gfa
+
+
+[93m[1m[4mCreating miniasm/Racon bridges[0m [2m(2026-12-20 13:11:04)[0m
+[2m    Now that the miniasm/Racon string graph is complete, Unicycler will use it[0m
+[2mto build bridges between anchor segments.[0m
+
+[4m       Start -> end    Best path                                 Quality[0m
+ 1/38   -12 -> -11     -69, 48, 41, -161, -49, 173, -148, -42,    49.731
+                       -129, 175, 150, 167, 121, 166, 158, 176,         
+                       141, 162, 120, -138, 150, -136, 131,             
+                       141, -171, -136, 131, 141, -171, -136,           
+                       131, 141, 162, 120, -149, 176, 140,              
+                       -146, 126, -149, 176, 141, -171, 169,            
+                       121, 166, 158, 176, 141, -171, 169, 121,         
+                       166, 158, 176, 140, 147, 130, 166, 158,          
+                       176, 141, -171, 169, 121, 166, 158, 176,         
+                       141, -171, -136, -125, 176, 141, -171,           
+                       169, 121, 166, 158, 176, 141, -171,              
+                       -136, -125, 176, 141, -171, 169, -156,           
+                       -119, 140, -146, 126, -149, 176, 141,            
+                       -171, -136, -125, 176, 141, -171, 169,           
+                       121, 166, 158, 176, 141, -171, -136,             
+                       159, -128, 150, -136, -125, 176, 137,            
+                       -113, 141, -171, 169, -156, -122, -51,           
+                       109, 50, 132, 67, 102, -84, -155, 68,            
+                       89, -143, -56, 173, -148, -42, -128,             
+                       150, 167, 121, 165, -142, 175, 150, 168,         
+                       120, -149, 176, 141, 162, 120, -149,             
+                       176, 141, 162, 120, -149, 176, 140, 147,         
+                       130, 166, 158, 176, 141, -171, 169, 121,         
+                       165, -142, 175, 150, 168, 120, -149,             
+                       176, 141, 162, -157, 115, 152, 117, 158,         
+                       176, 141, 162, 120, -149, 176, 141,              
+                       -171, -136, -125, 176, 141, -171, -136,          
+                       131, 141, 162, 120, -149, 176, 141, 162,         
+                       120, -149, 176, 141, -171, 169, 121,             
+                       166, 158, 176, 141, -171, 169, -156,             
+                       -122, -51, 132, 67, 102, -84, -155               
+ 2/38   -23 -> 18      -52, 26, 132, 67, 102, -84, -155, 68,      66.408
+                       89, -47, 41                                      
+ 3/38    18 -> 20      -107, 74, -93, -92, 110, 58, -42, -129,    67.911
+                       154, 133, -125, 176, 140, 133, -125,             
+                       -127, 124, -149, 176, 141, -171, 169,            
+                       121, 166, 158, 176, 137, 135, 131, 141,          
+                       162, 120, -149, 176, 140, 147, 130, 166,         
+                       158, 176, 140, 147, 130, 166, 158, 176,          
+                       140, 133, -125, 176, 140, 133, -125,             
+                       176, 140, 133, -125, 176, 140, -146,             
+                       126, -149, 176, 140, -146, 126, -149,            
+                       176, 140, -146, 126, -149, 176, 140,             
+                       -146, 115, 152, 117, -142, 175, 150,             
+                       168, 120, -149, 176, 140, 147, 130, 166,         
+                       158, 176, 141, -171, 169, -156, -122,            
+                       -51, 109, 88, -101                               
+ 4/38    20 -> -17     144, 53, -116                              89.967
+ 5/38   -17 -> 19      101                                        97.075
+ 6/38    19 -> -34     161, -41, -72, 108, -54, -16               65.732
+ 7/38   -34 -> -25     60, 80, 103, -77, 75, 70, -76, 143, -89,   66.403
+                       73, -109, 51, 122, 156, -169, 171, -141,         
+                       -176, -158, -166, -121, -169, 171, -141,         
+                       -176, 149, -124, -151, -137, -176, 125,          
+                       136, 171, -141, -176, 149, -120, -162,           
+                       -141, -176, -158, -166, -121, -169, 171,         
+                       -141, -176, -158, -166, -121, -169, 171,         
+                       -141, -131, -135, -137, -176, 149, -120,         
+                       -162, -141, -176, -158, -166, -130,              
+                       -147, -140, -176, 149, -126, 146, -140,          
+                       119, -147, -140, -176, -158, -166, -121,         
+                       -169, 171, -141, -176, -158, -166, -121,         
+                       -167, -150, -175, 142, -165, -121, -167,         
+                       -150, -175, 129, 42, 148, -173, 84, -102         
+ 8/38   -25 -> -22     -41                                        90.056
+ 9/38   -22 -> 14      153, 53, -116, 145                         92.580
+10/38    14 -> -9      -145, 116, -170, -45, 172, -53, 63, 98,    76.064
+                       -44                                              
+11/38    -9 -> -40     -41                                        90.092
+12/38   -11 -> -43     116, -53, -153, 123, -110, 94, 93          82.446
+13/38   -40 -> -3      -33                                        87.535
+14/38    -3 -> -32     -45                                        86.760
+15/38   -32 -> 27      44, -98, -64, -41                          77.369
+16/38    27 -> -46     -41                                        89.955
+17/38   -46 -> -1      143, -89, -68, -102, -67                   90.949
+18/38    -1 -> 37      -39                                        89.652
+19/38    37 -> -2      153, 53, -116, 145                         92.702
+20/38    -2 -> 7       -33, 153, 53, -116                         82.602
+21/38     7 -> 15      -41, 83, 39                                81.311
+22/38    15 -> -21     144, 53, -116, 145, 55, -172, 45, 170      80.577
+23/38   -43 -> -8      107                                        97.460
+24/38   -21 -> -12     143, -89, -68, 155, 84, -102, -67, -132,   69.195
+                       -26, 45, 170, 174, 52                            
+25/38    29 -> 10      98, -44                                    89.362
+26/38    10 -> -35     95, 95, 95, 111, 104, 90, 104, 118, 118,   66.922
+                       -57, 105, -82, -148, -42, -128, 150,             
+                       167, 121, 165, -142, 175, 150, -136,             
+                       160, -129, 175, 152, 117, -142, 175,             
+                       152, 135, 131, 141, -171, -136, 131,             
+                       141, -171, -136, 160, -129, 175, 150,            
+                       -136, 160, -129, 175, 150, 168, 120,             
+                       -149, 176, 140, 147, 130, 166, 158, 176,         
+                       137, 151, 124, -149, 176, 137, 135, 131,         
+                       141, -171, 169, 121, 166, 158, 176, 140,         
+                       133, -125, 176, 140, 147, 130, 166, 158,         
+                       176, 140, 133, -125, 176, 141, -171,             
+                       169, 121, 166, 158, 176, 141, -171,              
+                       -136, 159, -128, 150, -136, 131, 141,            
+                       -171, 169, -156, -122, 134, -171, 169,           
+                       -156, -122, -51, 109                             
+27/38   -35 -> 30      -108                                       97.747
+28/38    30 -> 5       -98, 69                                    95.764
+29/38     5 -> -36     106, 65, 97, 112, 86, -59, -100, 164,      75.483
+                       -66, 116, -53, 66, 163, 100, -139, -86,          
+                       114, -97                                         
+30/38   -36 -> -28     -106                                       97.817
+31/38   -28 -> -24     -91                                        98.760
+32/38   -24 -> 29      105, 79, 76, -71, -75, -78, -103, 81,      65.517
+                       -60, 96, 16                                      
+33/38    -8 -> -38     -85                                        98.174
+34/38   -38 -> -13     98, -44                                    88.419
+35/38   -13 -> -6      -39                                        88.878
+36/38    -6 -> 4       153, 53, -116, 145                         92.659
+37/38     4 -> 31      -33, -62, 91, 61, 44, -98, 87, -85         73.291
+38/38    31 -> -23     -41, -99, 41                               81.951
+
+
+[93m[1m[4mCreating simple long read bridges[0m [2m(2026-12-20 13:12:24)[0m
+[2m    Unicycler uses long read alignments (from minimap) to resolve simple repeat[0m
+[2mstructures in the graph. This takes care of some "low-hanging fruit" of the[0m
+[2mgraph simplification.[0m
+
+Aligning long reads to graph using minimap
+
+[2m    Two-way junctions are defined as cases where two graph contigs (A and B)[0m
+[2mjoin together (C) and then split apart again (D and E). This usually represents[0m
+[2ma simple 2-copy repeat, and there are two possible options for its resolution:[0m
+[2m(A->C->D and B->C->E) or (A->C->E and B->C->D). Each read which spans such a[0m
+[2mjunction gets to "vote" for option 1, option 2 or neither. Unicycler creates a[0m
+[2mbridge at each junction for the most voted for option.[0m
+
+No suitable two-way junctions present
+
+[2m    Simple loops are parts of the graph where two contigs (A and B) are[0m
+[2mconnected via a repeat (C) which loops back to itself (via D). It is possible[0m
+[2mto traverse the loop zero times (A->C->B), one time (A->C->D->C->B), two times[0m
+[2m(A->C->D->C->D->C->B), etc. Long reads which span the loop inform which is the[0m
+[2mcorrect number of times through. In this step, such reads are found and each is[0m
+[2maligned against alternative loop counts. A reads casts its "vote" for the loop[0m
+[2mcount it agrees best with, and Unicycler creates a bridge using the most voted[0m
+[2mfor count.[0m
+
+No suitable simple loops present
+
+
+[93m[1m[4mDetermining low score threshold[0m [2m(2026-12-20 13:12:26)[0m
+[2m    Before conducting semi-global alignment of the long reads to the assembly[0m
+[2mgraph, Unicycler must determine a minimum alignment score threshold such that[0m
+[2mnonsense alignments are excluded. To choose a threshold automatically, it[0m
+[2mexamines alignments between random sequences and selects a score a few standard[0m
+[2mdeviations above the mean.[0m
+
+Automatically choosing a threshold using random alignment scores.
+
+Random alignment mean score: 61.66
+         standard deviation:  1.31
+        Low score threshold: 61.66 + (7 x 1.31) = 70.86
+
+
+[93m[1m[4mAligning reads[0m [2m(2026-12-20 13:12:27)[0m
+0 / 1,345 (0.0%)1 / 1,345 (0.1%)2 / 1,345 (0.1%)3 / 1,345 (0.2%)4 / 1,345 (0.3%)5 / 1,345 (0.4%)6 / 1,345 (0.4%)7 / 1,345 (0.5%)8 / 1,345 (0.6%)9 / 1,345 (0.7%)10 / 1,345 (0.7%)11 / 1,345 (0.8%)12 / 1,345 (0.9%)13 / 1,345 (1.0%)14 / 1,345 (1.0%)15 / 1,345 (1.1%)16 / 1,345 (1.2%)17 / 1,345 (1.3%)18 / 1,345 (1.3%)19 / 1,345 (1.4%)20 / 1,345 (1.5%)21 / 1,345 (1.6%)22 / 1,345 (1.6%)23 / 1,345 (1.7%)24 / 1,345 (1.8%)25 / 1,345 (1.9%)26 / 1,345 (1.9%)27 / 1,345 (2.0%)28 / 1,345 (2.1%)29 / 1,345 (2.2%)30 / 1,345 (2.2%)31 / 1,345 (2.3%)32 / 1,345 (2.4%)33 / 1,345 (2.5%)34 / 1,345 (2.5%)35 / 1,345 (2.6%)36 / 1,345 (2.7%)37 / 1,345 (2.8%)38 / 1,345 (2.8%)39 / 1,345 (2.9%)40 / 1,345 (3.0%)41 / 1,345 (3.0%)42 / 1,345 (3.1%)43 / 1,345 (3.2%)44 / 1,345 (3.3%)45 / 1,345 (3.3%)46 / 1,345 (3.4%)47 / 1,345 (3.5%)48 / 1,345 (3.6%)49 / 1,345 (3.6%)50 / 1,345 (3.7%)51 / 1,345 (3.8%)52 / 1,345 (3.9%)53 / 1,345 (3.9%)54 / 1,345 (4.0%)55 / 1,345 (4.1%)56 / 1,345 (4.2%)57 / 1,345 (4.2%)58 / 1,345 (4.3%)59 / 1,345 (4.4%)60 / 1,345 (4.5%)61 / 1,345 (4.5%)62 / 1,345 (4.6%)63 / 1,345 (4.7%)64 / 1,345 (4.8%)65 / 1,345 (4.8%)66 / 1,345 (4.9%)67 / 1,345 (5.0%)68 / 1,345 (5.1%)69 / 1,345 (5.1%)70 / 1,345 (5.2%)71 / 1,345 (5.3%)72 / 1,345 (5.4%)73 / 1,345 (5.4%)74 / 1,345 (5.5%)75 / 1,345 (5.6%)76 / 1,345 (5.7%)77 / 1,345 (5.7%)78 / 1,345 (5.8%)79 / 1,345 (5.9%)80 / 1,345 (5.9%)81 / 1,345 (6.0%)82 / 1,345 (6.1%)83 / 1,345 (6.2%)84 / 1,345 (6.2%)85 / 1,345 (6.3%)86 / 1,345 (6.4%)87 / 1,345 (6.5%)88 / 1,345 (6.5%)89 / 1,345 (6.6%)90 / 1,345 (6.7%)91 / 1,345 (6.8%)92 / 1,345 (6.8%)93 / 1,345 (6.9%)94 / 1,345 (7.0%)95 / 1,345 (7.1%)96 / 1,345 (7.1%)97 / 1,345 (7.2%)98 / 1,345 (7.3%)99 / 1,345 (7.4%)100 / 1,345 (7.4%)101 / 1,345 (7.5%)102 / 1,345 (7.6%)103 / 1,345 (7.7%)104 / 1,345 (7.7%)105 / 1,345 (7.8%)106 / 1,345 (7.9%)107 / 1,345 (8.0%)108 / 1,345 (8.0%)109 / 1,345 (8.1%)110 / 1,345 (8.2%)111 / 1,345 (8.3%)112 / 1,345 (8.3%)113 / 1,345 (8.4%)114 / 1,345 (8.5%)115 / 1,345 (8.6%)116 / 1,345 (8.6%)117 / 1,345 (8.7%)118 / 1,345 (8.8%)119 / 1,345 (8.8%)120 / 1,345 (8.9%)121 / 1,345 (9.0%)122 / 1,345 (9.1%)123 / 1,345 (9.1%)124 / 1,345 (9.2%)125 / 1,345 (9.3%)126 / 1,345 (9.4%)127 / 1,345 (9.4%)128 / 1,345 (9.5%)129 / 1,345 (9.6%)130 / 1,345 (9.7%)131 / 1,345 (9.7%)132 / 1,345 (9.8%)133 / 1,345 (9.9%)134 / 1,345 (10.0%)135 / 1,345 (10.0%)136 / 1,345 (10.1%)137 / 1,345 (10.2%)138 / 1,345 (10.3%)139 / 1,345 (10.3%)140 / 1,345 (10.4%)141 / 1,345 (10.5%)142 / 1,345 (10.6%)143 / 1,345 (10.6%)144 / 1,345 (10.7%)145 / 1,345 (10.8%)146 / 1,345 (10.9%)147 / 1,345 (10.9%)148 / 1,345 (11.0%)149 / 1,345 (11.1%)150 / 1,345 (11.2%)151 / 1,345 (11.2%)152 / 1,345 (11.3%)153 / 1,345 (11.4%)154 / 1,345 (11.4%)155 / 1,345 (11.5%)156 / 1,345 (11.6%)157 / 1,345 (11.7%)158 / 1,345 (11.7%)159 / 1,345 (11.8%)160 / 1,345 (11.9%)161 / 1,345 (12.0%)162 / 1,345 (12.0%)163 / 1,345 (12.1%)164 / 1,345 (12.2%)165 / 1,345 (12.3%)166 / 1,345 (12.3%)167 / 1,345 (12.4%)168 / 1,345 (12.5%)169 / 1,345 (12.6%)170 / 1,345 (12.6%)171 / 1,345 (12.7%)172 / 1,345 (12.8%)173 / 1,345 (12.9%)174 / 1,345 (12.9%)175 / 1,345 (13.0%)176 / 1,345 (13.1%)177 / 1,345 (13.2%)178 / 1,345 (13.2%)179 / 1,345 (13.3%)180 / 1,345 (13.4%)181 / 1,345 (13.5%)182 / 1,345 (13.5%)183 / 1,345 (13.6%)184 / 1,345 (13.7%)185 / 1,345 (13.8%)186 / 1,345 (13.8%)187 / 1,345 (13.9%)188 / 1,345 (14.0%)189 / 1,345 (14.1%)190 / 1,345 (14.1%)191 / 1,345 (14.2%)192 / 1,345 (14.3%)193 / 1,345 (14.3%)194 / 1,345 (14.4%)195 / 1,345 (14.5%)196 / 1,345 (14.6%)197 / 1,345 (14.6%)198 / 1,345 (14.7%)199 / 1,345 (14.8%)200 / 1,345 (14.9%)201 / 1,345 (14.9%)202 / 1,345 (15.0%)203 / 1,345 (15.1%)204 / 1,345 (15.2%)205 / 1,345 (15.2%)206 / 1,345 (15.3%)207 / 1,345 (15.4%)208 / 1,345 (15.5%)209 / 1,345 (15.5%)210 / 1,345 (15.6%)211 / 1,345 (15.7%)212 / 1,345 (15.8%)213 / 1,345 (15.8%)214 / 1,345 (15.9%)215 / 1,345 (16.0%)216 / 1,345 (16.1%)217 / 1,345 (16.1%)218 / 1,345 (16.2%)219 / 1,345 (16.3%)220 / 1,345 (16.4%)221 / 1,345 (16.4%)222 / 1,345 (16.5%)223 / 1,345 (16.6%)224 / 1,345 (16.7%)225 / 1,345 (16.7%)226 / 1,345 (16.8%)227 / 1,345 (16.9%)228 / 1,345 (17.0%)229 / 1,345 (17.0%)230 / 1,345 (17.1%)231 / 1,345 (17.2%)232 / 1,345 (17.2%)233 / 1,345 (17.3%)234 / 1,345 (17.4%)235 / 1,345 (17.5%)236 / 1,345 (17.5%)237 / 1,345 (17.6%)238 / 1,345 (17.7%)239 / 1,345 (17.8%)240 / 1,345 (17.8%)241 / 1,345 (17.9%)242 / 1,345 (18.0%)243 / 1,345 (18.1%)244 / 1,345 (18.1%)245 / 1,345 (18.2%)246 / 1,345 (18.3%)247 / 1,345 (18.4%)248 / 1,345 (18.4%)249 / 1,345 (18.5%)250 / 1,345 (18.6%)251 / 1,345 (18.7%)252 / 1,345 (18.7%)253 / 1,345 (18.8%)254 / 1,345 (18.9%)255 / 1,345 (19.0%)256 / 1,345 (19.0%)257 / 1,345 (19.1%)258 / 1,345 (19.2%)259 / 1,345 (19.3%)260 / 1,345 (19.3%)261 / 1,345 (19.4%)262 / 1,345 (19.5%)263 / 1,345 (19.6%)264 / 1,345 (19.6%)265 / 1,345 (19.7%)266 / 1,345 (19.8%)267 / 1,345 (19.9%)268 / 1,345 (19.9%)269 / 1,345 (20.0%)270 / 1,345 (20.1%)271 / 1,345 (20.1%)272 / 1,345 (20.2%)273 / 1,345 (20.3%)274 / 1,345 (20.4%)275 / 1,345 (20.4%)276 / 1,345 (20.5%)277 / 1,345 (20.6%)278 / 1,345 (20.7%)279 / 1,345 (20.7%)280 / 1,345 (20.8%)281 / 1,345 (20.9%)282 / 1,345 (21.0%)283 / 1,345 (21.0%)284 / 1,345 (21.1%)285 / 1,345 (21.2%)286 / 1,345 (21.3%)287 / 1,345 (21.3%)288 / 1,345 (21.4%)289 / 1,345 (21.5%)290 / 1,345 (21.6%)291 / 1,345 (21.6%)292 / 1,345 (21.7%)293 / 1,345 (21.8%)294 / 1,345 (21.9%)295 / 1,345 (21.9%)296 / 1,345 (22.0%)297 / 1,345 (22.1%)298 / 1,345 (22.2%)299 / 1,345 (22.2%)300 / 1,345 (22.3%)301 / 1,345 (22.4%)302 / 1,345 (22.5%)303 / 1,345 (22.5%)304 / 1,345 (22.6%)305 / 1,345 (22.7%)306 / 1,345 (22.8%)307 / 1,345 (22.8%)308 / 1,345 (22.9%)309 / 1,345 (23.0%)310 / 1,345 (23.0%)311 / 1,345 (23.1%)312 / 1,345 (23.2%)313 / 1,345 (23.3%)314 / 1,345 (23.3%)315 / 1,345 (23.4%)316 / 1,345 (23.5%)317 / 1,345 (23.6%)318 / 1,345 (23.6%)319 / 1,345 (23.7%)320 / 1,345 (23.8%)321 / 1,345 (23.9%)322 / 1,345 (23.9%)323 / 1,345 (24.0%)324 / 1,345 (24.1%)325 / 1,345 (24.2%)326 / 1,345 (24.2%)327 / 1,345 (24.3%)328 / 1,345 (24.4%)329 / 1,345 (24.5%)330 / 1,345 (24.5%)331 / 1,345 (24.6%)332 / 1,345 (24.7%)333 / 1,345 (24.8%)334 / 1,345 (24.8%)335 / 1,345 (24.9%)336 / 1,345 (25.0%)337 / 1,345 (25.1%)338 / 1,345 (25.1%)339 / 1,345 (25.2%)340 / 1,345 (25.3%)341 / 1,345 (25.4%)342 / 1,345 (25.4%)343 / 1,345 (25.5%)344 / 1,345 (25.6%)345 / 1,345 (25.7%)346 / 1,345 (25.7%)347 / 1,345 (25.8%)348 / 1,345 (25.9%)349 / 1,345 (25.9%)350 / 1,345 (26.0%)351 / 1,345 (26.1%)352 / 1,345 (26.2%)353 / 1,345 (26.2%)354 / 1,345 (26.3%)355 / 1,345 (26.4%)356 / 1,345 (26.5%)357 / 1,345 (26.5%)358 / 1,345 (26.6%)359 / 1,345 (26.7%)360 / 1,345 (26.8%)361 / 1,345 (26.8%)362 / 1,345 (26.9%)363 / 1,345 (27.0%)364 / 1,345 (27.1%)365 / 1,345 (27.1%)366 / 1,345 (27.2%)367 / 1,345 (27.3%)368 / 1,345 (27.4%)369 / 1,345 (27.4%)370 / 1,345 (27.5%)371 / 1,345 (27.6%)372 / 1,345 (27.7%)373 / 1,345 (27.7%)374 / 1,345 (27.8%)375 / 1,345 (27.9%)376 / 1,345 (28.0%)377 / 1,345 (28.0%)378 / 1,345 (28.1%)379 / 1,345 (28.2%)380 / 1,345 (28.3%)381 / 1,345 (28.3%)382 / 1,345 (28.4%)383 / 1,345 (28.5%)384 / 1,345 (28.6%)385 / 1,345 (28.6%)386 / 1,345 (28.7%)387 / 1,345 (28.8%)388 / 1,345 (28.8%)389 / 1,345 (28.9%)390 / 1,345 (29.0%)391 / 1,345 (29.1%)392 / 1,345 (29.1%)393 / 1,345 (29.2%)394 / 1,345 (29.3%)395 / 1,345 (29.4%)396 / 1,345 (29.4%)397 / 1,345 (29.5%)398 / 1,345 (29.6%)399 / 1,345 (29.7%)400 / 1,345 (29.7%)401 / 1,345 (29.8%)402 / 1,345 (29.9%)403 / 1,345 (30.0%)404 / 1,345 (30.0%)405 / 1,345 (30.1%)406 / 1,345 (30.2%)407 / 1,345 (30.3%)408 / 1,345 (30.3%)409 / 1,345 (30.4%)410 / 1,345 (30.5%)411 / 1,345 (30.6%)412 / 1,345 (30.6%)413 / 1,345 (30.7%)414 / 1,345 (30.8%)415 / 1,345 (30.9%)416 / 1,345 (30.9%)417 / 1,345 (31.0%)418 / 1,345 (31.1%)419 / 1,345 (31.2%)420 / 1,345 (31.2%)421 / 1,345 (31.3%)422 / 1,345 (31.4%)423 / 1,345 (31.4%)424 / 1,345 (31.5%)425 / 1,345 (31.6%)426 / 1,345 (31.7%)427 / 1,345 (31.7%)428 / 1,345 (31.8%)429 / 1,345 (31.9%)430 / 1,345 (32.0%)431 / 1,345 (32.0%)432 / 1,345 (32.1%)433 / 1,345 (32.2%)434 / 1,345 (32.3%)435 / 1,345 (32.3%)436 / 1,345 (32.4%)437 / 1,345 (32.5%)438 / 1,345 (32.6%)439 / 1,345 (32.6%)440 / 1,345 (32.7%)441 / 1,345 (32.8%)442 / 1,345 (32.9%)443 / 1,345 (32.9%)444 / 1,345 (33.0%)445 / 1,345 (33.1%)446 / 1,345 (33.2%)447 / 1,345 (33.2%)448 / 1,345 (33.3%)449 / 1,345 (33.4%)450 / 1,345 (33.5%)451 / 1,345 (33.5%)452 / 1,345 (33.6%)453 / 1,345 (33.7%)454 / 1,345 (33.8%)455 / 1,345 (33.8%)456 / 1,345 (33.9%)457 / 1,345 (34.0%)458 / 1,345 (34.1%)459 / 1,345 (34.1%)460 / 1,345 (34.2%)461 / 1,345 (34.3%)462 / 1,345 (34.3%)463 / 1,345 (34.4%)464 / 1,345 (34.5%)465 / 1,345 (34.6%)466 / 1,345 (34.6%)467 / 1,345 (34.7%)468 / 1,345 (34.8%)469 / 1,345 (34.9%)470 / 1,345 (34.9%)471 / 1,345 (35.0%)472 / 1,345 (35.1%)473 / 1,345 (35.2%)474 / 1,345 (35.2%)475 / 1,345 (35.3%)476 / 1,345 (35.4%)477 / 1,345 (35.5%)478 / 1,345 (35.5%)479 / 1,345 (35.6%)480 / 1,345 (35.7%)481 / 1,345 (35.8%)482 / 1,345 (35.8%)483 / 1,345 (35.9%)484 / 1,345 (36.0%)485 / 1,345 (36.1%)486 / 1,345 (36.1%)487 / 1,345 (36.2%)488 / 1,345 (36.3%)489 / 1,345 (36.4%)490 / 1,345 (36.4%)491 / 1,345 (36.5%)492 / 1,345 (36.6%)493 / 1,345 (36.7%)494 / 1,345 (36.7%)495 / 1,345 (36.8%)496 / 1,345 (36.9%)497 / 1,345 (37.0%)498 / 1,345 (37.0%)499 / 1,345 (37.1%)500 / 1,345 (37.2%)501 / 1,345 (37.2%)502 / 1,345 (37.3%)503 / 1,345 (37.4%)504 / 1,345 (37.5%)505 / 1,345 (37.5%)506 / 1,345 (37.6%)507 / 1,345 (37.7%)508 / 1,345 (37.8%)509 / 1,345 (37.8%)510 / 1,345 (37.9%)511 / 1,345 (38.0%)512 / 1,345 (38.1%)513 / 1,345 (38.1%)514 / 1,345 (38.2%)515 / 1,345 (38.3%)516 / 1,345 (38.4%)517 / 1,345 (38.4%)518 / 1,345 (38.5%)519 / 1,345 (38.6%)520 / 1,345 (38.7%)521 / 1,345 (38.7%)522 / 1,345 (38.8%)523 / 1,345 (38.9%)524 / 1,345 (39.0%)525 / 1,345 (39.0%)526 / 1,345 (39.1%)527 / 1,345 (39.2%)528 / 1,345 (39.3%)529 / 1,345 (39.3%)530 / 1,345 (39.4%)531 / 1,345 (39.5%)532 / 1,345 (39.6%)533 / 1,345 (39.6%)534 / 1,345 (39.7%)535 / 1,345 (39.8%)536 / 1,345 (39.9%)537 / 1,345 (39.9%)538 / 1,345 (40.0%)539 / 1,345 (40.1%)540 / 1,345 (40.1%)541 / 1,345 (40.2%)542 / 1,345 (40.3%)543 / 1,345 (40.4%)544 / 1,345 (40.4%)545 / 1,345 (40.5%)546 / 1,345 (40.6%)547 / 1,345 (40.7%)548 / 1,345 (40.7%)549 / 1,345 (40.8%)550 / 1,345 (40.9%)551 / 1,345 (41.0%)552 / 1,345 (41.0%)553 / 1,345 (41.1%)554 / 1,345 (41.2%)555 / 1,345 (41.3%)556 / 1,345 (41.3%)557 / 1,345 (41.4%)558 / 1,345 (41.5%)559 / 1,345 (41.6%)560 / 1,345 (41.6%)561 / 1,345 (41.7%)562 / 1,345 (41.8%)563 / 1,345 (41.9%)564 / 1,345 (41.9%)565 / 1,345 (42.0%)566 / 1,345 (42.1%)567 / 1,345 (42.2%)568 / 1,345 (42.2%)569 / 1,345 (42.3%)570 / 1,345 (42.4%)571 / 1,345 (42.5%)572 / 1,345 (42.5%)573 / 1,345 (42.6%)574 / 1,345 (42.7%)575 / 1,345 (42.8%)576 / 1,345 (42.8%)577 / 1,345 (42.9%)578 / 1,345 (43.0%)579 / 1,345 (43.0%)580 / 1,345 (43.1%)581 / 1,345 (43.2%)582 / 1,345 (43.3%)583 / 1,345 (43.3%)584 / 1,345 (43.4%)585 / 1,345 (43.5%)586 / 1,345 (43.6%)587 / 1,345 (43.6%)588 / 1,345 (43.7%)589 / 1,345 (43.8%)590 / 1,345 (43.9%)591 / 1,345 (43.9%)592 / 1,345 (44.0%)593 / 1,345 (44.1%)594 / 1,345 (44.2%)595 / 1,345 (44.2%)596 / 1,345 (44.3%)597 / 1,345 (44.4%)598 / 1,345 (44.5%)599 / 1,345 (44.5%)600 / 1,345 (44.6%)601 / 1,345 (44.7%)602 / 1,345 (44.8%)603 / 1,345 (44.8%)604 / 1,345 (44.9%)605 / 1,345 (45.0%)606 / 1,345 (45.1%)607 / 1,345 (45.1%)608 / 1,345 (45.2%)609 / 1,345 (45.3%)610 / 1,345 (45.4%)611 / 1,345 (45.4%)612 / 1,345 (45.5%)613 / 1,345 (45.6%)614 / 1,345 (45.7%)615 / 1,345 (45.7%)616 / 1,345 (45.8%)617 / 1,345 (45.9%)618 / 1,345 (45.9%)619 / 1,345 (46.0%)620 / 1,345 (46.1%)621 / 1,345 (46.2%)622 / 1,345 (46.2%)623 / 1,345 (46.3%)624 / 1,345 (46.4%)625 / 1,345 (46.5%)626 / 1,345 (46.5%)627 / 1,345 (46.6%)628 / 1,345 (46.7%)629 / 1,345 (46.8%)630 / 1,345 (46.8%)631 / 1,345 (46.9%)632 / 1,345 (47.0%)633 / 1,345 (47.1%)634 / 1,345 (47.1%)635 / 1,345 (47.2%)636 / 1,345 (47.3%)637 / 1,345 (47.4%)638 / 1,345 (47.4%)639 / 1,345 (47.5%)640 / 1,345 (47.6%)641 / 1,345 (47.7%)642 / 1,345 (47.7%)643 / 1,345 (47.8%)644 / 1,345 (47.9%)645 / 1,345 (48.0%)646 / 1,345 (48.0%)647 / 1,345 (48.1%)648 / 1,345 (48.2%)649 / 1,345 (48.3%)650 / 1,345 (48.3%)651 / 1,345 (48.4%)652 / 1,345 (48.5%)653 / 1,345 (48.6%)654 / 1,345 (48.6%)655 / 1,345 (48.7%)656 / 1,345 (48.8%)657 / 1,345 (48.8%)658 / 1,345 (48.9%)659 / 1,345 (49.0%)660 / 1,345 (49.1%)661 / 1,345 (49.1%)662 / 1,345 (49.2%)663 / 1,345 (49.3%)664 / 1,345 (49.4%)665 / 1,345 (49.4%)666 / 1,345 (49.5%)667 / 1,345 (49.6%)668 / 1,345 (49.7%)669 / 1,345 (49.7%)670 / 1,345 (49.8%)671 / 1,345 (49.9%)672 / 1,345 (50.0%)673 / 1,345 (50.0%)674 / 1,345 (50.1%)675 / 1,345 (50.2%)676 / 1,345 (50.3%)677 / 1,345 (50.3%)678 / 1,345 (50.4%)679 / 1,345 (50.5%)680 / 1,345 (50.6%)681 / 1,345 (50.6%)682 / 1,345 (50.7%)683 / 1,345 (50.8%)684 / 1,345 (50.9%)685 / 1,345 (50.9%)686 / 1,345 (51.0%)687 / 1,345 (51.1%)688 / 1,345 (51.2%)689 / 1,345 (51.2%)690 / 1,345 (51.3%)691 / 1,345 (51.4%)692 / 1,345 (51.4%)693 / 1,345 (51.5%)694 / 1,345 (51.6%)695 / 1,345 (51.7%)696 / 1,345 (51.7%)697 / 1,345 (51.8%)698 / 1,345 (51.9%)699 / 1,345 (52.0%)700 / 1,345 (52.0%)701 / 1,345 (52.1%)702 / 1,345 (52.2%)703 / 1,345 (52.3%)704 / 1,345 (52.3%)705 / 1,345 (52.4%)706 / 1,345 (52.5%)707 / 1,345 (52.6%)708 / 1,345 (52.6%)709 / 1,345 (52.7%)710 / 1,345 (52.8%)711 / 1,345 (52.9%)712 / 1,345 (52.9%)713 / 1,345 (53.0%)714 / 1,345 (53.1%)715 / 1,345 (53.2%)716 / 1,345 (53.2%)717 / 1,345 (53.3%)718 / 1,345 (53.4%)719 / 1,345 (53.5%)720 / 1,345 (53.5%)721 / 1,345 (53.6%)722 / 1,345 (53.7%)723 / 1,345 (53.8%)724 / 1,345 (53.8%)725 / 1,345 (53.9%)726 / 1,345 (54.0%)727 / 1,345 (54.1%)728 / 1,345 (54.1%)729 / 1,345 (54.2%)730 / 1,345 (54.3%)731 / 1,345 (54.3%)732 / 1,345 (54.4%)733 / 1,345 (54.5%)734 / 1,345 (54.6%)735 / 1,345 (54.6%)736 / 1,345 (54.7%)737 / 1,345 (54.8%)738 / 1,345 (54.9%)739 / 1,345 (54.9%)740 / 1,345 (55.0%)741 / 1,345 (55.1%)742 / 1,345 (55.2%)743 / 1,345 (55.2%)744 / 1,345 (55.3%)745 / 1,345 (55.4%)746 / 1,345 (55.5%)747 / 1,345 (55.5%)748 / 1,345 (55.6%)749 / 1,345 (55.7%)750 / 1,345 (55.8%)751 / 1,345 (55.8%)752 / 1,345 (55.9%)753 / 1,345 (56.0%)754 / 1,345 (56.1%)755 / 1,345 (56.1%)756 / 1,345 (56.2%)757 / 1,345 (56.3%)758 / 1,345 (56.4%)759 / 1,345 (56.4%)760 / 1,345 (56.5%)761 / 1,345 (56.6%)762 / 1,345 (56.7%)763 / 1,345 (56.7%)764 / 1,345 (56.8%)765 / 1,345 (56.9%)766 / 1,345 (57.0%)767 / 1,345 (57.0%)768 / 1,345 (57.1%)769 / 1,345 (57.2%)770 / 1,345 (57.2%)771 / 1,345 (57.3%)772 / 1,345 (57.4%)773 / 1,345 (57.5%)774 / 1,345 (57.5%)775 / 1,345 (57.6%)776 / 1,345 (57.7%)777 / 1,345 (57.8%)778 / 1,345 (57.8%)779 / 1,345 (57.9%)780 / 1,345 (58.0%)781 / 1,345 (58.1%)782 / 1,345 (58.1%)783 / 1,345 (58.2%)784 / 1,345 (58.3%)785 / 1,345 (58.4%)786 / 1,345 (58.4%)787 / 1,345 (58.5%)788 / 1,345 (58.6%)789 / 1,345 (58.7%)790 / 1,345 (58.7%)791 / 1,345 (58.8%)792 / 1,345 (58.9%)793 / 1,345 (59.0%)794 / 1,345 (59.0%)795 / 1,345 (59.1%)796 / 1,345 (59.2%)797 / 1,345 (59.3%)798 / 1,345 (59.3%)799 / 1,345 (59.4%)800 / 1,345 (59.5%)801 / 1,345 (59.6%)802 / 1,345 (59.6%)803 / 1,345 (59.7%)804 / 1,345 (59.8%)805 / 1,345 (59.9%)806 / 1,345 (59.9%)807 / 1,345 (60.0%)808 / 1,345 (60.1%)809 / 1,345 (60.1%)810 / 1,345 (60.2%)811 / 1,345 (60.3%)812 / 1,345 (60.4%)813 / 1,345 (60.4%)814 / 1,345 (60.5%)815 / 1,345 (60.6%)816 / 1,345 (60.7%)817 / 1,345 (60.7%)818 / 1,345 (60.8%)819 / 1,345 (60.9%)820 / 1,345 (61.0%)821 / 1,345 (61.0%)822 / 1,345 (61.1%)823 / 1,345 (61.2%)824 / 1,345 (61.3%)825 / 1,345 (61.3%)826 / 1,345 (61.4%)827 / 1,345 (61.5%)828 / 1,345 (61.6%)829 / 1,345 (61.6%)830 / 1,345 (61.7%)831 / 1,345 (61.8%)832 / 1,345 (61.9%)833 / 1,345 (61.9%)834 / 1,345 (62.0%)835 / 1,345 (62.1%)836 / 1,345 (62.2%)837 / 1,345 (62.2%)838 / 1,345 (62.3%)839 / 1,345 (62.4%)840 / 1,345 (62.5%)841 / 1,345 (62.5%)842 / 1,345 (62.6%)843 / 1,345 (62.7%)844 / 1,345 (62.8%)845 / 1,345 (62.8%)846 / 1,345 (62.9%)847 / 1,345 (63.0%)848 / 1,345 (63.0%)849 / 1,345 (63.1%)850 / 1,345 (63.2%)851 / 1,345 (63.3%)852 / 1,345 (63.3%)853 / 1,345 (63.4%)854 / 1,345 (63.5%)855 / 1,345 (63.6%)856 / 1,345 (63.6%)857 / 1,345 (63.7%)858 / 1,345 (63.8%)859 / 1,345 (63.9%)860 / 1,345 (63.9%)861 / 1,345 (64.0%)862 / 1,345 (64.1%)863 / 1,345 (64.2%)864 / 1,345 (64.2%)865 / 1,345 (64.3%)866 / 1,345 (64.4%)867 / 1,345 (64.5%)868 / 1,345 (64.5%)869 / 1,345 (64.6%)870 / 1,345 (64.7%)871 / 1,345 (64.8%)872 / 1,345 (64.8%)873 / 1,345 (64.9%)874 / 1,345 (65.0%)875 / 1,345 (65.1%)876 / 1,345 (65.1%)877 / 1,345 (65.2%)878 / 1,345 (65.3%)879 / 1,345 (65.4%)880 / 1,345 (65.4%)881 / 1,345 (65.5%)882 / 1,345 (65.6%)883 / 1,345 (65.7%)884 / 1,345 (65.7%)885 / 1,345 (65.8%)886 / 1,345 (65.9%)887 / 1,345 (65.9%)888 / 1,345 (66.0%)889 / 1,345 (66.1%)890 / 1,345 (66.2%)891 / 1,345 (66.2%)892 / 1,345 (66.3%)893 / 1,345 (66.4%)894 / 1,345 (66.5%)895 / 1,345 (66.5%)896 / 1,345 (66.6%)897 / 1,345 (66.7%)898 / 1,345 (66.8%)899 / 1,345 (66.8%)900 / 1,345 (66.9%)901 / 1,345 (67.0%)902 / 1,345 (67.1%)903 / 1,345 (67.1%)904 / 1,345 (67.2%)905 / 1,345 (67.3%)906 / 1,345 (67.4%)907 / 1,345 (67.4%)908 / 1,345 (67.5%)909 / 1,345 (67.6%)910 / 1,345 (67.7%)911 / 1,345 (67.7%)912 / 1,345 (67.8%)913 / 1,345 (67.9%)914 / 1,345 (68.0%)915 / 1,345 (68.0%)916 / 1,345 (68.1%)917 / 1,345 (68.2%)918 / 1,345 (68.3%)919 / 1,345 (68.3%)920 / 1,345 (68.4%)921 / 1,345 (68.5%)922 / 1,345 (68.6%)923 / 1,345 (68.6%)924 / 1,345 (68.7%)925 / 1,345 (68.8%)926 / 1,345 (68.8%)927 / 1,345 (68.9%)928 / 1,345 (69.0%)929 / 1,345 (69.1%)930 / 1,345 (69.1%)931 / 1,345 (69.2%)932 / 1,345 (69.3%)933 / 1,345 (69.4%)934 / 1,345 (69.4%)935 / 1,345 (69.5%)936 / 1,345 (69.6%)937 / 1,345 (69.7%)938 / 1,345 (69.7%)939 / 1,345 (69.8%)940 / 1,345 (69.9%)941 / 1,345 (70.0%)942 / 1,345 (70.0%)943 / 1,345 (70.1%)944 / 1,345 (70.2%)945 / 1,345 (70.3%)946 / 1,345 (70.3%)947 / 1,345 (70.4%)948 / 1,345 (70.5%)949 / 1,345 (70.6%)950 / 1,345 (70.6%)951 / 1,345 (70.7%)952 / 1,345 (70.8%)953 / 1,345 (70.9%)954 / 1,345 (70.9%)955 / 1,345 (71.0%)956 / 1,345 (71.1%)957 / 1,345 (71.2%)958 / 1,345 (71.2%)959 / 1,345 (71.3%)960 / 1,345 (71.4%)961 / 1,345 (71.4%)962 / 1,345 (71.5%)963 / 1,345 (71.6%)964 / 1,345 (71.7%)965 / 1,345 (71.7%)966 / 1,345 (71.8%)967 / 1,345 (71.9%)968 / 1,345 (72.0%)969 / 1,345 (72.0%)970 / 1,345 (72.1%)971 / 1,345 (72.2%)972 / 1,345 (72.3%)973 / 1,345 (72.3%)974 / 1,345 (72.4%)975 / 1,345 (72.5%)976 / 1,345 (72.6%)977 / 1,345 (72.6%)978 / 1,345 (72.7%)979 / 1,345 (72.8%)980 / 1,345 (72.9%)981 / 1,345 (72.9%)982 / 1,345 (73.0%)983 / 1,345 (73.1%)984 / 1,345 (73.2%)985 / 1,345 (73.2%)986 / 1,345 (73.3%)987 / 1,345 (73.4%)988 / 1,345 (73.5%)989 / 1,345 (73.5%)990 / 1,345 (73.6%)991 / 1,345 (73.7%)992 / 1,345 (73.8%)993 / 1,345 (73.8%)994 / 1,345 (73.9%)995 / 1,345 (74.0%)996 / 1,345 (74.1%)997 / 1,345 (74.1%)998 / 1,345 (74.2%)999 / 1,345 (74.3%)1,000 / 1,345 (74.3%)1,001 / 1,345 (74.4%)1,002 / 1,345 (74.5%)1,003 / 1,345 (74.6%)1,004 / 1,345 (74.6%)1,005 / 1,345 (74.7%)1,006 / 1,345 (74.8%)1,007 / 1,345 (74.9%)1,008 / 1,345 (74.9%)1,009 / 1,345 (75.0%)1,010 / 1,345 (75.1%)1,011 / 1,345 (75.2%)1,012 / 1,345 (75.2%)1,013 / 1,345 (75.3%)1,014 / 1,345 (75.4%)1,015 / 1,345 (75.5%)1,016 / 1,345 (75.5%)1,017 / 1,345 (75.6%)1,018 / 1,345 (75.7%)1,019 / 1,345 (75.8%)1,020 / 1,345 (75.8%)1,021 / 1,345 (75.9%)1,022 / 1,345 (76.0%)1,023 / 1,345 (76.1%)1,024 / 1,345 (76.1%)1,025 / 1,345 (76.2%)1,026 / 1,345 (76.3%)1,027 / 1,345 (76.4%)1,028 / 1,345 (76.4%)1,029 / 1,345 (76.5%)1,030 / 1,345 (76.6%)1,031 / 1,345 (76.7%)1,032 / 1,345 (76.7%)1,033 / 1,345 (76.8%)1,034 / 1,345 (76.9%)1,035 / 1,345 (77.0%)1,036 / 1,345 (77.0%)1,037 / 1,345 (77.1%)1,038 / 1,345 (77.2%)1,039 / 1,345 (77.2%)1,040 / 1,345 (77.3%)1,041 / 1,345 (77.4%)1,042 / 1,345 (77.5%)1,043 / 1,345 (77.5%)1,044 / 1,345 (77.6%)1,045 / 1,345 (77.7%)1,046 / 1,345 (77.8%)1,047 / 1,345 (77.8%)1,048 / 1,345 (77.9%)1,049 / 1,345 (78.0%)1,050 / 1,345 (78.1%)1,051 / 1,345 (78.1%)1,052 / 1,345 (78.2%)1,053 / 1,345 (78.3%)1,054 / 1,345 (78.4%)1,055 / 1,345 (78.4%)1,056 / 1,345 (78.5%)1,057 / 1,345 (78.6%)1,058 / 1,345 (78.7%)1,059 / 1,345 (78.7%)1,060 / 1,345 (78.8%)1,061 / 1,345 (78.9%)1,062 / 1,345 (79.0%)1,063 / 1,345 (79.0%)1,064 / 1,345 (79.1%)1,065 / 1,345 (79.2%)1,066 / 1,345 (79.3%)1,067 / 1,345 (79.3%)1,068 / 1,345 (79.4%)1,069 / 1,345 (79.5%)1,070 / 1,345 (79.6%)1,071 / 1,345 (79.6%)1,072 / 1,345 (79.7%)1,073 / 1,345 (79.8%)1,074 / 1,345 (79.9%)1,075 / 1,345 (79.9%)1,076 / 1,345 (80.0%)1,077 / 1,345 (80.1%)1,078 / 1,345 (80.1%)1,079 / 1,345 (80.2%)1,080 / 1,345 (80.3%)1,081 / 1,345 (80.4%)1,082 / 1,345 (80.4%)1,083 / 1,345 (80.5%)1,084 / 1,345 (80.6%)1,085 / 1,345 (80.7%)1,086 / 1,345 (80.7%)1,087 / 1,345 (80.8%)1,088 / 1,345 (80.9%)1,089 / 1,345 (81.0%)1,090 / 1,345 (81.0%)1,091 / 1,345 (81.1%)1,092 / 1,345 (81.2%)1,093 / 1,345 (81.3%)1,094 / 1,345 (81.3%)1,095 / 1,345 (81.4%)1,096 / 1,345 (81.5%)1,097 / 1,345 (81.6%)1,098 / 1,345 (81.6%)1,099 / 1,345 (81.7%)1,100 / 1,345 (81.8%)1,101 / 1,345 (81.9%)1,102 / 1,345 (81.9%)1,103 / 1,345 (82.0%)1,104 / 1,345 (82.1%)1,105 / 1,345 (82.2%)1,106 / 1,345 (82.2%)1,107 / 1,345 (82.3%)1,108 / 1,345 (82.4%)1,109 / 1,345 (82.5%)1,110 / 1,345 (82.5%)1,111 / 1,345 (82.6%)1,112 / 1,345 (82.7%)1,113 / 1,345 (82.8%)1,114 / 1,345 (82.8%)1,115 / 1,345 (82.9%)1,116 / 1,345 (83.0%)1,117 / 1,345 (83.0%)1,118 / 1,345 (83.1%)1,119 / 1,345 (83.2%)1,120 / 1,345 (83.3%)1,121 / 1,345 (83.3%)1,122 / 1,345 (83.4%)1,123 / 1,345 (83.5%)1,124 / 1,345 (83.6%)1,125 / 1,345 (83.6%)1,126 / 1,345 (83.7%)1,127 / 1,345 (83.8%)1,128 / 1,345 (83.9%)1,129 / 1,345 (83.9%)1,130 / 1,345 (84.0%)1,131 / 1,345 (84.1%)1,132 / 1,345 (84.2%)1,133 / 1,345 (84.2%)1,134 / 1,345 (84.3%)1,135 / 1,345 (84.4%)1,136 / 1,345 (84.5%)1,137 / 1,345 (84.5%)1,138 / 1,345 (84.6%)1,139 / 1,345 (84.7%)1,140 / 1,345 (84.8%)1,141 / 1,345 (84.8%)1,142 / 1,345 (84.9%)1,143 / 1,345 (85.0%)1,144 / 1,345 (85.1%)1,145 / 1,345 (85.1%)1,146 / 1,345 (85.2%)1,147 / 1,345 (85.3%)1,148 / 1,345 (85.4%)1,149 / 1,345 (85.4%)1,150 / 1,345 (85.5%)1,151 / 1,345 (85.6%)1,152 / 1,345 (85.7%)1,153 / 1,345 (85.7%)1,154 / 1,345 (85.8%)1,155 / 1,345 (85.9%)1,156 / 1,345 (85.9%)1,157 / 1,345 (86.0%)1,158 / 1,345 (86.1%)1,159 / 1,345 (86.2%)1,160 / 1,345 (86.2%)1,161 / 1,345 (86.3%)1,162 / 1,345 (86.4%)1,163 / 1,345 (86.5%)1,164 / 1,345 (86.5%)1,165 / 1,345 (86.6%)1,166 / 1,345 (86.7%)1,167 / 1,345 (86.8%)1,168 / 1,345 (86.8%)1,169 / 1,345 (86.9%)1,170 / 1,345 (87.0%)1,171 / 1,345 (87.1%)1,172 / 1,345 (87.1%)1,173 / 1,345 (87.2%)1,174 / 1,345 (87.3%)1,175 / 1,345 (87.4%)1,176 / 1,345 (87.4%)1,177 / 1,345 (87.5%)1,178 / 1,345 (87.6%)1,179 / 1,345 (87.7%)1,180 / 1,345 (87.7%)1,181 / 1,345 (87.8%)1,182 / 1,345 (87.9%)1,183 / 1,345 (88.0%)1,184 / 1,345 (88.0%)1,185 / 1,345 (88.1%)1,186 / 1,345 (88.2%)1,187 / 1,345 (88.3%)1,188 / 1,345 (88.3%)1,189 / 1,345 (88.4%)1,190 / 1,345 (88.5%)1,191 / 1,345 (88.6%)1,192 / 1,345 (88.6%)1,193 / 1,345 (88.7%)1,194 / 1,345 (88.8%)1,195 / 1,345 (88.8%)1,196 / 1,345 (88.9%)1,197 / 1,345 (89.0%)1,198 / 1,345 (89.1%)1,199 / 1,345 (89.1%)1,200 / 1,345 (89.2%)1,201 / 1,345 (89.3%)1,202 / 1,345 (89.4%)1,203 / 1,345 (89.4%)1,204 / 1,345 (89.5%)1,205 / 1,345 (89.6%)1,206 / 1,345 (89.7%)1,207 / 1,345 (89.7%)1,208 / 1,345 (89.8%)1,209 / 1,345 (89.9%)1,210 / 1,345 (90.0%)1,211 / 1,345 (90.0%)1,212 / 1,345 (90.1%)1,213 / 1,345 (90.2%)1,214 / 1,345 (90.3%)1,215 / 1,345 (90.3%)1,216 / 1,345 (90.4%)1,217 / 1,345 (90.5%)1,218 / 1,345 (90.6%)1,219 / 1,345 (90.6%)1,220 / 1,345 (90.7%)1,221 / 1,345 (90.8%)1,222 / 1,345 (90.9%)1,223 / 1,345 (90.9%)1,224 / 1,345 (91.0%)1,225 / 1,345 (91.1%)1,226 / 1,345 (91.2%)1,227 / 1,345 (91.2%)1,228 / 1,345 (91.3%)1,229 / 1,345 (91.4%)1,230 / 1,345 (91.4%)1,231 / 1,345 (91.5%)1,232 / 1,345 (91.6%)1,233 / 1,345 (91.7%)1,234 / 1,345 (91.7%)1,235 / 1,345 (91.8%)1,236 / 1,345 (91.9%)1,237 / 1,345 (92.0%)1,238 / 1,345 (92.0%)1,239 / 1,345 (92.1%)1,240 / 1,345 (92.2%)1,241 / 1,345 (92.3%)1,242 / 1,345 (92.3%)1,243 / 1,345 (92.4%)1,244 / 1,345 (92.5%)1,245 / 1,345 (92.6%)1,246 / 1,345 (92.6%)1,247 / 1,345 (92.7%)1,248 / 1,345 (92.8%)1,249 / 1,345 (92.9%)1,250 / 1,345 (92.9%)1,251 / 1,345 (93.0%)1,252 / 1,345 (93.1%)1,253 / 1,345 (93.2%)1,254 / 1,345 (93.2%)1,255 / 1,345 (93.3%)1,256 / 1,345 (93.4%)1,257 / 1,345 (93.5%)1,258 / 1,345 (93.5%)1,259 / 1,345 (93.6%)1,260 / 1,345 (93.7%)1,261 / 1,345 (93.8%)1,262 / 1,345 (93.8%)1,263 / 1,345 (93.9%)1,264 / 1,345 (94.0%)1,265 / 1,345 (94.1%)1,266 / 1,345 (94.1%)1,267 / 1,345 (94.2%)1,268 / 1,345 (94.3%)1,269 / 1,345 (94.3%)1,270 / 1,345 (94.4%)1,271 / 1,345 (94.5%)1,272 / 1,345 (94.6%)1,273 / 1,345 (94.6%)1,274 / 1,345 (94.7%)1,275 / 1,345 (94.8%)1,276 / 1,345 (94.9%)1,277 / 1,345 (94.9%)1,278 / 1,345 (95.0%)1,279 / 1,345 (95.1%)1,280 / 1,345 (95.2%)1,281 / 1,345 (95.2%)1,282 / 1,345 (95.3%)1,283 / 1,345 (95.4%)1,284 / 1,345 (95.5%)1,285 / 1,345 (95.5%)1,286 / 1,345 (95.6%)1,287 / 1,345 (95.7%)1,288 / 1,345 (95.8%)1,289 / 1,345 (95.8%)1,290 / 1,345 (95.9%)1,291 / 1,345 (96.0%)1,292 / 1,345 (96.1%)1,293 / 1,345 (96.1%)1,294 / 1,345 (96.2%)1,295 / 1,345 (96.3%)1,296 / 1,345 (96.4%)1,297 / 1,345 (96.4%)1,298 / 1,345 (96.5%)1,299 / 1,345 (96.6%)1,300 / 1,345 (96.7%)1,301 / 1,345 (96.7%)1,302 / 1,345 (96.8%)1,303 / 1,345 (96.9%)1,304 / 1,345 (97.0%)1,305 / 1,345 (97.0%)1,306 / 1,345 (97.1%)1,307 / 1,345 (97.2%)1,308 / 1,345 (97.2%)1,309 / 1,345 (97.3%)1,310 / 1,345 (97.4%)1,311 / 1,345 (97.5%)1,312 / 1,345 (97.5%)1,313 / 1,345 (97.6%)1,314 / 1,345 (97.7%)1,315 / 1,345 (97.8%)1,316 / 1,345 (97.8%)1,317 / 1,345 (97.9%)1,318 / 1,345 (98.0%)1,319 / 1,345 (98.1%)1,320 / 1,345 (98.1%)1,321 / 1,345 (98.2%)1,322 / 1,345 (98.3%)1,323 / 1,345 (98.4%)1,324 / 1,345 (98.4%)1,325 / 1,345 (98.5%)1,326 / 1,345 (98.6%)1,327 / 1,345 (98.7%)1,328 / 1,345 (98.7%)1,329 / 1,345 (98.8%)1,330 / 1,345 (98.9%)1,331 / 1,345 (99.0%)1,332 / 1,345 (99.0%)1,333 / 1,345 (99.1%)1,334 / 1,345 (99.2%)1,335 / 1,345 (99.3%)1,336 / 1,345 (99.3%)1,337 / 1,345 (99.4%)1,338 / 1,345 (99.5%)1,339 / 1,345 (99.6%)1,340 / 1,345 (99.6%)1,341 / 1,345 (99.7%)1,342 / 1,345 (99.8%)1,343 / 1,345 (99.9%)1,344 / 1,345 (99.9%)1,345 / 1,345 (100.0%)1,345 / 1,345 (100.0%)
+
+
+[93m[1m[4mRead alignment summary[0m [2m(2026-12-20 13:25:45)[0m
+Total read count:             1,345
+Fully aligned reads:             16
+Partially aligned reads:      1,329
+Unaligned reads:                  0
+Total bases aligned:     43,813,838 bp
+Mean alignment identity:         99.6%
+
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/read_alignment/
+
+
+[93m[1m[4mBuilding long read bridges[0m [2m(2026-12-20 13:25:46)[0m
+[2m    Unicycler uses the long read alignments to produce bridges between anchor[0m
+[2msegments. These bridges can be formed using as few as one long read, giving[0m
+[2mUnicycler the ability to bridge the graph even when long-read depth is low.[0m
+
+[4m         Start -> end    Best path                                 Quality[0m
+  1/151   -24 -> 29      105, 79, 76, -71, -75, -78, -103, 81,      69.213
+                         -60, 96, 16                                      
+  2/151    24 -> -5      91, 28, 106, 36, 97, -114, 86, 139,        64.101
+                         -100, -163, -66, 53, -116, 66, -164,             
+                         100, 59, -86, -112, -97, -65, -106               
+  3/151    36 -> -5      97, -114, 86, 139, -100, -163, -66, 53,    63.337
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106                                        
+  4/151   -10 -> 24      44, -98, -29, -16, -96, 60, -81, 103,      64.154
+                         78, 75, 71, -76, -79, -105                       
+  5/151    36 -> -30     97, -114, 86, 139, -100, -163, -66, 53,    42.427
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98                           
+  6/151    10 -> 30      95, 95, 95, 111, 104, 90, 104, 118, 118,   65.053
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108                  
+  7/151     5 -> 10      106, 65, 97, 112, 86, -59, -100, 164,      61.856
+                         -66, 116, -53, 66, 163, 100, -139, -86,          
+                         114, -97, -36, -106, -28, -91, -24, 105,         
+                         79, 76, -71, -75, -78, -103, 81, -60,            
+                         96, 16, 29, 98, -44                              
+  8/151    30 -> -28     -98, 69, 5, 106, 65, 97, 112, 86, -59,     38.543
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106                   
+  9/151    28 -> -5      106, 36, 97, -114, 86, 139, -100, -163,    58.690
+                         -66, 53, -116, 66, -164, 100, 59, -86,           
+                         -112, -97, -65, -106                             
+ 10/151    10 -> 5       95, 95, 95, 111, 104, 90, 104, 118, 118,   67.920
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108, 30,             
+                         -98, 69                                          
+ 11/151    29 -> 30      98, -44, 10, 95, 95, 95, 111, 104, 90,     45.071
+                         104, 118, 118, -57, 105, -82, -148, -42,         
+                         -128, 150, 167, 121, 165, -142, 175,             
+                         150, -136, 160, -129, 175, 152, 117,             
+                         -142, 175, 152, 135, 131, 141, -171,             
+                         -136, 131, 141, -171, -136, 160, -129,           
+                         175, 150, -136, 160, -129, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 137, 151, 124, -149, 176, 137,         
+                         135, 131, 141, -171, 169, 121, 166, 158,         
+                         176, 140, 133, -125, 176, 140, 147, 130,         
+                         166, 158, 176, 140, 133, -125, 176, 141,         
+                         -171, 169, 121, 166, 158, 176, 141,              
+                         -171, -136, 159, -128, 150, -136, 131,           
+                         141, -171, 169, -156, -122, 134, -171,           
+                         169, -156, -122, -51, 109, -35, -108             
+ 12/151   -28 -> 29      -91, -24, 105, 79, 76, -71, -75, -78,      43.085
+                         -103, 81, -60, 96, 16                            
+ 13/151    29 -> 5       98, -44, 10, 95, 95, 95, 111, 104, 90,     41.943
+                         104, 118, 118, -57, 105, -82, -148, -42,         
+                         -128, 150, 167, 121, 165, -142, 175,             
+                         150, -136, 160, -129, 175, 152, 117,             
+                         -142, 175, 152, 135, 131, 141, -171,             
+                         -136, 131, 141, -171, -136, 160, -129,           
+                         175, 150, -136, 160, -129, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 137, 151, 124, -149, 176, 137,         
+                         135, 131, 141, -171, 169, 121, 166, 158,         
+                         176, 140, 133, -125, 176, 140, 147, 130,         
+                         166, 158, 176, 140, 133, -125, 176, 141,         
+                         -171, 169, 121, 166, 158, 176, 141,              
+                         -171, -136, 159, -128, 150, -136, 131,           
+                         141, -171, 169, -156, -122, 134, -171,           
+                         169, -156, -122, -51, 109, -35, -108,            
+                         30, -98, 69                                      
+ 14/151   -10 -> 28      44, -98, -29, -16, -96, 60, -81, 103,      39.630
+                         78, 75, 71, -76, -79, -105, 24, 91               
+ 15/151    10 -> 10      95, 95, 95, 111, 104, 90, 104, 118, 118,   64.537
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108, 30,             
+                         -98, 69, 5, 106, 65, 97, 112, 86, -59,           
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28,             
+                         -91, -24, 105, 79, 76, -71, -75, -78,            
+                         -103, 81, -60, 96, 16, 29, 98, -44               
+ 16/151    35 -> 35      -109, 51, 122, 156, -169, 171, -134,       19.317
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98, -29,          
+                         -16, -96, 60, -81, 103, 78, 75, 71, -76,         
+                         -79, -105, 24, 91, 28, 106, 36, 97,              
+                         -114, 86, 139, -100, -163, -66, 53,              
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108                 
+ 17/151     8 -> -7      -107, 43, -93, -94, 110, -123, 153, 53,    77.389
+                         -116, 11, 155, 84, -102, -67, -132, 51,          
+                         122, 156, -169, 171, -141, -176, -158,           
+                         -166, -121, -169, 171, -141, -176, 149,          
+                         -120, -162, -141, -176, 149, -120, -162,         
+                         -141, -131, 136, 171, -141, -176, 125,           
+                         136, 171, -141, -176, 149, -120, -162,           
+                         -141, -176, -158, -117, -152, -115, 157,         
+                         -162, -141, -176, 149, -120, -168, -150,         
+                         -175, 142, -165, -121, -169, 171, -141,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -162, -141, -176, 149,          
+                         -120, -162, -141, -176, 149, -120, -168,         
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, -173, 56, 143, -89, -68,           
+                         155, 84, -102, -67, -132, -50, -109, 51,         
+                         122, 156, -169, 171, -141, 113, -137,            
+                         -176, 125, 136, -150, 128, -159, 136,            
+                         171, -141, -176, -158, -166, -121, -169,         
+                         171, -141, -176, 125, 136, 171, -141,            
+                         -176, 149, -126, 146, -140, 119, 156,            
+                         -169, 171, -141, -176, 125, 136, 171,            
+                         -141, -176, -158, -166, -121, -169, 171,         
+                         -141, -176, 125, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         -158, -166, -130, -147, -140, -176,              
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         149, -126, 146, -140, -176, 149, -120,           
+                         -162, -141, -131, 136, 171, -141, -131,          
+                         136, 171, -141, -131, 136, -150, 138,            
+                         -120, -162, -141, -176, -158, -166,              
+                         -121, -167, -150, -175, 129, 42, 148,            
+                         -173, 49, 161, -41, -48, 69, 12, -52,            
+                         -174, -170, -45, 26, 132, 67, 102, -84,          
+                         -155, 68, 89, -143, 21, -170, -45, 172,          
+                         -55, -145, 116, -53, -144, -15, -39,             
+                         -83, 41                                          
+ 18/151    -5 -> 24      -69, 98, -30, 108, 35, -109, 51, 122,      40.689
+                         156, -169, 171, -134, 122, 156, -169,            
+                         171, -141, -131, 136, -150, 128, -159,           
+                         136, 171, -141, -176, -158, -166, -121,          
+                         -169, 171, -141, -176, 125, -133, -140,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -121, -169, 171, -141, -131, -135, -137,         
+                         -176, 149, -124, -151, -137, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -168, -150, -175, 129, -160, 136, -150,          
+                         -175, 129, -160, 136, 171, -141, -131,           
+                         136, 171, -141, -131, -135, -152, -175,          
+                         142, -117, -152, -175, 129, -160, 136,           
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, 82, -105, 57, -118, -118,          
+                         -104, -90, -104, -111, -95, -95, -95,            
+                         -10, 44, -98, -29, -16, -96, 60, -81,            
+                         103, 78, 75, 71, -76, -79, -105                  
+ 19/151    30 -> 30      -98, 69, 5, 106, 65, 97, 112, 86, -59,     17.874
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28,             
+                         -91, -24, 105, 79, 76, -71, -75, -78,            
+                         -103, 81, -60, 96, 16, 29, 98, -44, 10,          
+                         95, 95, 95, 111, 104, 90, 104, 118, 118,         
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108                  
+ 20/151    35 -> -10     -109, 51, 122, 156, -169, 171, -134,       45.934
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95                              
+ 21/151     5 -> 5       106, 65, 97, 112, 86, -59, -100, 164,      80.105
+                         -66, 116, -53, 66, 163, 100, -139, -86,          
+                         114, -97, -36, -106, -28, -91, -24, 105,         
+                         79, 76, -71, -75, -78, -103, 81, -60,            
+                         96, 16, 29, 98, -44, 10, 95, 95, 95,             
+                         111, 104, 90, 104, 118, 118, -57, 105,           
+                         -82, -148, -42, -128, 150, 167, 121,             
+                         165, -142, 175, 150, -136, 160, -129,            
+                         175, 152, 117, -142, 175, 152, 135, 131,         
+                         141, -171, -136, 131, 141, -171, -136,           
+                         160, -129, 175, 150, -136, 160, -129,            
+                         175, 150, 168, 120, -149, 176, 140, 147,         
+                         130, 166, 158, 176, 137, 151, 124, -149,         
+                         176, 137, 135, 131, 141, -171, 169, 121,         
+                         166, 158, 176, 140, 133, -125, 176, 140,         
+                         147, 130, 166, 158, 176, 140, 133, -125,         
+                         176, 141, -171, 169, 121, 166, 158, 176,         
+                         141, -171, -136, 159, -128, 150, -136,           
+                         131, 141, -171, 169, -156, -122, 134,            
+                         -171, 169, -156, -122, -51, 109, -35,            
+                         -108, 30, -98, 69                                
+ 22/151    21 -> 1       -170, -45, 172, -55, -145, 116, -53,       21.534
+                         -144, -15, -39, -83, 41, -7, 116, -53,           
+                         -153, 33, 2, -145, 116, -53, -153, -37,          
+                         39                                               
+ 23/151    11 -> -7      155, 84, -102, -67, -132, 51, 122, 156,    29.138
+                         -169, 171, -141, -176, -158, -166, -121,         
+                         -169, 171, -141, -176, 149, -120, -162,          
+                         -141, -176, 149, -120, -162, -141, -131,         
+                         136, 171, -141, -176, 125, 136, 171,             
+                         -141, -176, 149, -120, -162, -141, -176,         
+                         -158, -117, -152, -115, 157, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -169, 171, -141, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -162, -141, -176, 149, -120, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         -173, 56, 143, -89, -68, 155, 84, -102,          
+                         -67, -132, -50, -109, 51, 122, 156,              
+                         -169, 171, -141, 113, -137, -176, 125,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, 136, 171, -141, -176, 149,            
+                         -126, 146, -140, 119, 156, -169, 171,            
+                         -141, -176, 125, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, 136, 171, -141, -176, -158, -166,           
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -130, -147, -140, -176, -158, -166,              
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -121, -169, 171, -141, -176, 149, -126,          
+                         146, -140, -176, 149, -120, -162, -141,          
+                         -131, 136, 171, -141, -131, 136, 171,            
+                         -141, -131, 136, -150, 138, -120, -162,          
+                         -141, -176, -158, -166, -121, -167,              
+                         -150, -175, 129, 42, 148, -173, 49, 161,         
+                         -41, -48, 69, 12, -52, -174, -170, -45,          
+                         26, 132, 67, 102, -84, -155, 68, 89,             
+                         -143, 21, -170, -45, 172, -55, -145,             
+                         116, -53, -144, -15, -39, -83, 41                
+ 24/151    28 -> -10     106, 36, 97, -114, 86, 139, -100, -163,    35.089
+                         -66, 53, -116, 66, -164, 100, 59, -86,           
+                         -112, -97, -65, -106, -5, -69, 98, -30,          
+                         108, 35, -109, 51, 122, 156, -169, 171,          
+                         -134, 122, 156, -169, 171, -141, -131,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -130, -147, -140, -176, 125, -133, -140,         
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -131, -135, -137, -176, 149, -124, -151,         
+                         -137, -176, -158, -166, -130, -147,              
+                         -140, -176, 149, -120, -168, -150, -175,         
+                         129, -160, 136, -150, -175, 129, -160,           
+                         136, 171, -141, -131, 136, 171, -141,            
+                         -131, -135, -152, -175, 142, -117, -152,         
+                         -175, 129, -160, 136, -150, -175, 142,           
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         82, -105, 57, -118, -118, -104, -90,             
+                         -104, -111, -95, -95, -95                        
+ 25/151    35 -> -29     -109, 51, 122, 156, -169, 171, -134,       33.908
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98                
+ 26/151     5 -> 29      106, 65, 97, 112, 86, -59, -100, 164,      31.917
+                         -66, 116, -53, 66, 163, 100, -139, -86,          
+                         114, -97, -36, -106, -28, -91, -24, 105,         
+                         79, 76, -71, -75, -78, -103, 81, -60,            
+                         96, 16                                           
+ 27/151    29 -> 29      98, -44, 10, 95, 95, 95, 111, 104, 90,     44.939
+                         104, 118, 118, -57, 105, -82, -148, -42,         
+                         -128, 150, 167, 121, 165, -142, 175,             
+                         150, -136, 160, -129, 175, 152, 117,             
+                         -142, 175, 152, 135, 131, 141, -171,             
+                         -136, 131, 141, -171, -136, 160, -129,           
+                         175, 150, -136, 160, -129, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 137, 151, 124, -149, 176, 137,         
+                         135, 131, 141, -171, 169, 121, 166, 158,         
+                         176, 140, 133, -125, 176, 140, 147, 130,         
+                         166, 158, 176, 140, 133, -125, 176, 141,         
+                         -171, 169, 121, 166, 158, 176, 141,              
+                         -171, -136, 159, -128, 150, -136, 131,           
+                         141, -171, 169, -156, -122, 134, -171,           
+                         169, -156, -122, -51, 109, -35, -108,            
+                         30, -98, 69, 5, 106, 65, 97, 112, 86,            
+                         -59, -100, 164, -66, 116, -53, 66, 163,          
+                         100, -139, -86, 114, -97, -36, -106,             
+                         -28, -91, -24, 105, 79, 76, -71, -75,            
+                         -78, -103, 81, -60, 96, 16                       
+ 28/151    36 -> 36      97, -114, 86, 139, -100, -163, -66, 53,    52.540
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108, 35,            
+                         -109, 51, 122, 156, -169, 171, -134,             
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98, -29,          
+                         -16, -96, 60, -81, 103, 78, 75, 71, -76,         
+                         -79, -105, 24, 91, 28, 106                       
+ 29/151   -10 -> 35      44, -98, -29, -16, -96, 60, -81, 103,       [31m8.296[0m
+                         78, 75, 71, -76, -79, -105, 24, 91, 28,          
+                         106, 36, 97, 112, 86, 139, -100, -163,           
+                         -66, 53, -116, 66, -164, 100, 59, -86,           
+                         -112, -97, -65, -106, -5, -69, 98, -30,          
+                         108                                              
+ 30/151    30 -> 29      -98, 69, 5, 106, 65, 97, 112, 86, -59,     25.103
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28,             
+                         -91, -24, 105, 79, 76, -71, -75, -78,            
+                         -103, 81, -60, 96, 16                            
+ 31/151   -29 -> 36      -16, -96, 60, -81, 103, 78, 75, 71, -76,   31.030
+                         -79, -105, 24, 91, 28, 106                       
+ 32/151    14 -> 27      -145, 116, -170, -45, 172, -53, 63, 98,    15.543
+                         -44, -9, -41, -40, -33, -3, -45, -32,            
+                         44, -98, -64, -41                                
+ 33/151   -37 -> 46      39, 1, 67, 102, 68, 89, -143               13.075
+ 34/151    30 -> 10      -98, 69, 5, 106, 65, 97, 112, 86, -59,     16.947
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28,             
+                         -91, -24, 105, 79, 76, -71, -75, -78,            
+                         -103, 81, -60, 96, 16, 29, 98, -44               
+ 35/151    24 -> 24      91, 28, 106, 36, 97, -114, 86, 139,        50.399
+                         -100, -163, -66, 53, -116, 66, -164,             
+                         100, 59, -86, -112, -97, -65, -106, -5,          
+                         -69, 98, -30, 108, 35, -109, 51, 122,            
+                         156, -169, 171, -134, 122, 156, -169,            
+                         171, -141, -131, 136, -150, 128, -159,           
+                         136, 171, -141, -176, -158, -166, -121,          
+                         -169, 171, -141, -176, 125, -133, -140,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -121, -169, 171, -141, -131, -135, -137,         
+                         -176, 149, -124, -151, -137, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -168, -150, -175, 129, -160, 136, -150,          
+                         -175, 129, -160, 136, 171, -141, -131,           
+                         136, 171, -141, -131, -135, -152, -175,          
+                         142, -117, -152, -175, 129, -160, 136,           
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, 82, -105, 57, -118, -118,          
+                         -104, -90, -104, -111, -95, -95, -95,            
+                         -10, 44, -98, -29, -16, -96, 60, -81,            
+                         103, 78, 75, 71, -76, -79, -105                  
+ 36/151    28 -> 28      106, 36, 97, -114, 86, 139, -100, -163,    31.297
+                         -66, 53, -116, 66, -164, 100, 59, -86,           
+                         -112, -97, -65, -106, -5, -69, 98, -30,          
+                         108, 35, -109, 51, 122, 156, -169, 171,          
+                         -134, 122, 156, -169, 171, -141, -131,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -130, -147, -140, -176, 125, -133, -140,         
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -131, -135, -137, -176, 149, -124, -151,         
+                         -137, -176, -158, -166, -130, -147,              
+                         -140, -176, 149, -120, -168, -150, -175,         
+                         129, -160, 136, -150, -175, 129, -160,           
+                         136, 171, -141, -131, 136, 171, -141,            
+                         -131, -135, -152, -175, 142, -117, -152,         
+                         -175, 129, -160, 136, -150, -175, 142,           
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         82, -105, 57, -118, -118, -104, -90,             
+                         -104, -111, -95, -95, -95, -10, 44, -98,         
+                         -29, -16, -96, 60, -81, 103, 78, 75, 71,         
+                         -76, -79, -105, 24, 91                           
+ 37/151    30 -> -24     -98, 69, 5, 106, 65, 97, 112, 86, -59,     27.792
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28, -91         
+ 38/151   -29 -> 35      -16, -96, 60, -81, 103, 78, 75, 71, -76,   12.296
+                         -79, -105, 24, 91, 28, 106, 36, 97,              
+                         -114, 86, 139, -100, -163, -66, 53,              
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108                 
+ 39/151    24 -> -10     91, 28, 106, 36, 97, -114, 86, 139,        34.170
+                         -100, -163, -66, 53, -116, 66, -164,             
+                         100, 59, -86, -112, -97, -65, -106, -5,          
+                         -69, 98, -30, 108, 35, -109, 51, 122,            
+                         156, -169, 171, -134, 122, 156, -169,            
+                         171, -141, -131, 136, -150, 128, -159,           
+                         136, 171, -141, -176, -158, -166, -121,          
+                         -169, 171, -141, -176, 125, -133, -140,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -121, -169, 171, -141, -131, -135, -137,         
+                         -176, 149, -124, -151, -137, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -168, -150, -175, 129, -160, 136, -150,          
+                         -175, 129, -160, 136, 171, -141, -131,           
+                         136, 171, -141, -131, -135, -152, -175,          
+                         142, -117, -152, -175, 129, -160, 136,           
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, 82, -105, 57, -118, -118,          
+                         -104, -90, -104, -111, -95, -95, -95             
+ 40/151    10 -> 29      95, 95, 95, 111, 104, 90, 104, 118, 118,   25.826
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108, 30,             
+                         -98, 69, 5, 106, 65, 97, 112, 86, -59,           
+                         -100, 164, -66, 116, -53, 66, 163, 100,          
+                         -139, -86, 114, -97, -36, -106, -28,             
+                         -91, -24, 105, 79, 76, -71, -75, -78,            
+                         -103, 81, -60, 96, 16                            
+ 41/151    37 -> 15      153, 53, -116, 145, -2, -33, 153, 53,      18.297
+                         -116, 7, -41, 83, 39                             
+ 42/151     5 -> 30      106, 65, 97, 112, 86, -59, -100, 164,      16.406
+                         -66, 116, -53, 66, 163, 100, -139, -86,          
+                         114, -97, -36, -106, -28, -91, -24, 105,         
+                         79, 76, -71, -75, -78, -103, 81, -60,            
+                         96, 16, 29, 98, -44, 10, 95, 95, 95,             
+                         111, 104, 90, 104, 118, 118, -57, 105,           
+                         -82, -148, -42, -128, 150, 167, 121,             
+                         165, -142, 175, 150, -136, 160, -129,            
+                         175, 152, 117, -142, 175, 152, 135, 131,         
+                         141, -171, -136, 131, 141, -171, -136,           
+                         160, -129, 175, 150, -136, 160, -129,            
+                         175, 150, 168, 120, -149, 176, 140, 147,         
+                         130, 166, 158, 176, 137, 151, 124, -149,         
+                         176, 137, 135, 131, 141, -171, 169, 121,         
+                         166, 158, 176, 140, 133, -125, 176, 140,         
+                         147, 130, 166, 158, 176, 140, 133, -125,         
+                         176, 141, -171, 169, 121, 166, 158, 176,         
+                         141, -171, -136, 159, -128, 150, -136,           
+                         131, 141, -171, 169, -156, -122, 134,            
+                         -171, 169, -156, -122, -51, 109, -35,            
+                         -108                                             
+ 43/151     1 -> 9       67, 102, 68, 89, -143, 46, 41, -27, 41,    21.643
+                         64, 98, -44, 32, 45, 3, 33, 40, 41               
+ 44/151    32 -> -14     45, 3, 33, 40, 41, 9, 44, -98, -63, 53,    12.100
+                         -172, 45, 170, -116, 145                         
+ 45/151    43 -> 12      -93, -94, 110, -123, 153, 53, -116, 11,    24.311
+                         155, 84, -102, -67, -132, 51, 122, 156,          
+                         -169, 171, -141, -176, -158, -166, -121,         
+                         -169, 171, -141, -176, 149, -120, -162,          
+                         -141, -176, 149, -120, -162, -141, -131,         
+                         136, 171, -141, -176, 125, 136, 171,             
+                         -141, -176, 149, -120, -162, -141, -176,         
+                         -158, -117, -152, -115, 157, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -169, 171, -141, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -162, -141, -176, 149, -120, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         -173, 56, 143, -89, -68, 155, 84, -102,          
+                         -67, -132, -50, -109, 51, 122, 156,              
+                         -169, 171, -141, 113, -137, -176, 125,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, 136, 171, -141, -176, 149,            
+                         -126, 146, -140, 119, 156, -169, 171,            
+                         -141, -176, 125, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, 136, 171, -141, -176, -158, -166,           
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -130, -147, -140, -176, -158, -166,              
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -121, -169, 171, -141, -176, 149, -126,          
+                         146, -140, -176, 149, -120, -162, -141,          
+                         -131, 136, 171, -141, -131, 136, 171,            
+                         -141, -131, 136, -150, 138, -120, -162,          
+                         -141, -176, -158, -166, -121, -167,              
+                         -150, -175, 129, 42, 148, -173, 49, 161,         
+                         -41, -48, 69                                     
+ 46/151    29 -> -24     98, -44, 10, 95, 95, 95, 111, 104, 90,     25.691
+                         104, 118, 118, -57, 105, -82, -148, -42,         
+                         -128, 150, 167, 121, 165, -142, 175,             
+                         150, -136, 160, -129, 175, 152, 117,             
+                         -142, 175, 152, 135, 131, 141, -171,             
+                         -136, 131, 141, -171, -136, 160, -129,           
+                         175, 150, -136, 160, -129, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 137, 151, 124, -149, 176, 137,         
+                         135, 131, 141, -171, 169, 121, 166, 158,         
+                         176, 140, 133, -125, 176, 140, 147, 130,         
+                         166, 158, 176, 140, 133, -125, 176, 141,         
+                         -171, 169, 121, 166, 158, 176, 141,              
+                         -171, -136, 159, -128, 150, -136, 131,           
+                         141, -171, 169, -156, -122, 134, -171,           
+                         169, -156, -122, -51, 109, -35, -108,            
+                         30, -98, 69, 5, 106, 65, 97, 112, 86,            
+                         -59, -100, 164, -66, 116, -53, 66, 163,          
+                         100, -139, -86, 114, -97, -36, -106,             
+                         -28, -91                                         
+ 47/151    46 -> 40      41, -27, 41, 64, 98, -44, 32, 45, 3, 33    16.993
+ 48/151    -9 -> 27      -41, -40, -33, -3, -45, -32, 44, -98,      23.008
+                         -64, -41                                         
+ 49/151    40 -> 25      41, 9, 44, -98, -63, 53, -172, 45, 170,    17.898
+                         -116, 145, -14, -145, 116, -53, -153,            
+                         22, 41                                           
+ 50/151    29 -> -28     98, -44, 10, 95, 95, 95, 111, 104, 90,     20.998
+                         104, 118, 118, -57, 105, -82, -148, -42,         
+                         -128, 150, 167, 121, 165, -142, 175,             
+                         150, -136, 160, -129, 175, 152, 117,             
+                         -142, 175, 152, 135, 131, 141, -171,             
+                         -136, 131, 141, -171, -136, 160, -129,           
+                         175, 150, -136, 160, -129, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 137, 151, 124, -149, 176, 137,         
+                         135, 131, 141, -171, 169, 121, 166, 158,         
+                         176, 140, 133, -125, 176, 140, 147, 130,         
+                         166, 158, 176, 140, 133, -125, 176, 141,         
+                         -171, 169, 121, 166, 158, 176, 141,              
+                         -171, -136, 159, -128, 150, -136, 131,           
+                         141, -171, 169, -156, -122, 134, -171,           
+                         169, -156, -122, -51, 109, -35, -108,            
+                         30, -98, 69, 5, 106, 65, 97, 112, 86,            
+                         -59, -100, 164, -66, 116, -53, 66, 163,          
+                         100, -139, -86, 114, -97, -36, -106              
+ 51/151   -24 -> 30      105, 79, 76, -71, -75, -78, -103, 81,      26.127
+                         -60, 96, 16, 29, 98, -44, 10, 95, 95,            
+                         95, 111, 104, 90, 104, 118, 118, -57,            
+                         105, -82, -148, -42, -128, 150, 167,             
+                         121, 165, -142, 175, 150, -136, 160,             
+                         -129, 175, 152, 117, -142, 175, 152,             
+                         135, 131, 141, -171, -136, 131, 141,             
+                         -171, -136, 160, -129, 175, 150, -136,           
+                         160, -129, 175, 150, 168, 120, -149,             
+                         176, 140, 147, 130, 166, 158, 176, 137,          
+                         151, 124, -149, 176, 137, 135, 131, 141,         
+                         -171, 169, 121, 166, 158, 176, 140, 133,         
+                         -125, 176, 140, 147, 130, 166, 158, 176,         
+                         140, 133, -125, 176, 141, -171, 169,             
+                         121, 166, 158, 176, 141, -171, -136,             
+                         159, -128, 150, -136, 131, 141, -171,            
+                         169, -156, -122, 134, -171, 169, -156,           
+                         -122, -51, 109, -35, -108                        
+ 52/151    23 -> 6       -41, 99, 41, -31, 85, -87, 98, -44, -61,   16.343
+                         -91, 62, 33, -4, -145, 116, -53, -153            
+ 53/151     8 -> 12      -107, 43, -93, -94, 110, -123, 153, 53,    14.005
+                         -116, 11, 155, 84, -102, -67, -132, 51,          
+                         122, 156, -169, 171, -141, -176, -158,           
+                         -166, -121, -169, 171, -141, -176, 149,          
+                         -120, -162, -141, -176, 149, -120, -162,         
+                         -141, -131, 136, 171, -141, -176, 125,           
+                         136, 171, -141, -176, 149, -120, -162,           
+                         -141, -176, -158, -117, -152, -115, 157,         
+                         -162, -141, -176, 149, -120, -168, -150,         
+                         -175, 142, -165, -121, -169, 171, -141,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -162, -141, -176, 149,          
+                         -120, -162, -141, -176, 149, -120, -168,         
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, -173, 56, 143, -89, -68,           
+                         155, 84, -102, -67, -132, -50, -109, 51,         
+                         122, 156, -169, 171, -141, 113, -137,            
+                         -176, 125, 136, -150, 128, -159, 136,            
+                         171, -141, -176, -158, -166, -121, -169,         
+                         171, -141, -176, 125, 136, 171, -141,            
+                         -176, 149, -126, 146, -140, 119, 156,            
+                         -169, 171, -141, -176, 125, 136, 171,            
+                         -141, -176, -158, -166, -121, -169, 171,         
+                         -141, -176, 125, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         -158, -166, -130, -147, -140, -176,              
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         149, -126, 146, -140, -176, 149, -120,           
+                         -162, -141, -131, 136, 171, -141, -131,          
+                         136, 171, -141, -131, 136, -150, 138,            
+                         -120, -162, -141, -176, -158, -166,              
+                         -121, -167, -150, -175, 129, 42, 148,            
+                         -173, 49, 161, -41, -48, 69                      
+ 54/151    28 -> 35      106, 36, 97, -114, 86, 139, -100, -163,    20.221
+                         -66, 53, -116, 66, -164, 100, 59, -86,           
+                         -112, -97, -65, -106, -5, -69, 98, -30,          
+                         108                                              
+ 55/151     3 -> 22      33, 40, 41, 9, 44, -98, -63, 53, -172,     11.488
+                         45, 170, -116, 145, -14, -145, 116, -53,         
+                         -153                                             
+ 56/151    36 -> 35      97, -114, 86, 139, -100, -163, -66, 53,    19.207
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108                 
+ 57/151    12 -> -7      -52, -174, -170, -45, 26, 132, 67, 102,    27.169
+                         -84, -155, 68, 89, -143, 21, -170, -45,          
+                         172, -55, -145, 116, -53, -144, -15,             
+                         -39, -83, 41                                     
+ 58/151    21 -> 2       -170, -45, 172, -55, -145, 116, -53,       11.140
+                         -144, -15, -39, -83, 41, -7, 116, -53,           
+                         -153, 33                                         
+ 59/151   -27 -> 40      41, 64, 98, -44, 32, 45, 3, 33             13.578
+ 60/151   -30 -> 36      108, 35, -109, 51, 122, 156, -169, 171,    12.176
+                         -134, 122, 156, -169, 171, -141, -131,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -130, -147, -140, -176, 125, -133, -140,         
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -131, -135, -137, -176, 149, -124, -151,         
+                         -137, -176, -158, -166, -130, -147,              
+                         -140, -176, 149, -120, -168, -150, -175,         
+                         129, -160, 136, -150, -175, 129, -160,           
+                         136, 171, -141, -131, 136, 171, -141,            
+                         -131, -135, -152, -175, 142, -117, -152,         
+                         -175, 129, -160, 136, -150, -175, 142,           
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         82, -105, 57, -118, -118, -104, -90,             
+                         -104, -111, -95, -95, -95, -10, 44, -98,         
+                         -29, -16, -96, 60, -81, 103, 78, 75, 71,         
+                         -76, -79, -105, 24, 91, 28, 106                  
+ 61/151    -5 -> 28      -69, 98, -30, 108, 35, -109, 51, 122,      21.781
+                         156, -169, 171, -134, 122, 156, -169,            
+                         171, -141, -131, 136, -150, 128, -159,           
+                         136, 171, -141, -176, -158, -166, -121,          
+                         -169, 171, -141, -176, 125, -133, -140,          
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 125, -133, -140, -176, -158, -166,         
+                         -121, -169, 171, -141, -131, -135, -137,         
+                         -176, 149, -124, -151, -137, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -168, -150, -175, 129, -160, 136, -150,          
+                         -175, 129, -160, 136, 171, -141, -131,           
+                         136, 171, -141, -131, -135, -152, -175,          
+                         142, -117, -152, -175, 129, -160, 136,           
+                         -150, -175, 142, -165, -121, -167, -150,         
+                         128, 42, 148, 82, -105, 57, -118, -118,          
+                         -104, -90, -104, -111, -95, -95, -95,            
+                         -10, 44, -98, -29, -16, -96, 60, -81,            
+                         103, 78, 75, 71, -76, -79, -105, 24, 91          
+ 62/151     4 -> 18      -33, -62, 91, 61, 44, -98, 87, -85, 31,    20.253
+                         -41, -99, 41, -23, -52, 26, 132, 67,             
+                         102, -84, -155, 68, 89, -47, 41                  
+ 63/151    24 -> 35      91, 28, 106, 36, 97, -114, 86, 139,        11.266
+                         -100, -163, -66, 53, -116, 66, -164,             
+                         100, 59, -86, -112, -97, -65, -106, -5,          
+                         -69, 98, -30, 108                                
+ 64/151    37 -> 7       153, 53, -116, 145, -2, -33, 153, 53,      14.258
+                         -116                                             
+ 65/151     6 -> 11      39, 13, 44, -98, 38, 85, 8, -107, 43,      11.509
+                         -93, -94, 110, -123, 153, 53, -116               
+ 66/151    40 -> 22      41, 9, 44, -98, -63, 53, -172, 45, 170,    16.303
+                         -116, 145, -14, -145, 116, -53, -153             
+ 67/151    -4 -> 8       -145, 116, -53, -153, 6, 39, 13, 44,       20.445
+                         -98, 38, 85                                      
+ 68/151   -10 -> 36      44, -98, -29, -16, -96, 60, -81, 103,      15.684
+                         78, 75, 71, -76, -79, -105, 24, 91, 28,          
+                         106                                              
+ 69/151    32 -> 9       45, 3, 33, 40, 41                          21.042
+ 70/151    29 -> 10      98, -44                                    70.748
+ 71/151    36 -> -10     97, -114, 86, 139, -100, -163, -66, 53,    23.178
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108, 35,            
+                         -109, 51, 122, 156, -169, 171, -134,             
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95                              
+ 72/151    -4 -> 38      -145, 116, -53, -153, 6, 39, 13, 44, -98    [31m9.423[0m
+ 73/151    -6 -> 31      153, 53, -116, 145, 4, -33, -62, 91, 61,   14.144
+                         44, -98, 87, -85                                 
+ 74/151    32 -> 40      45, 3, 33                                  20.158
+ 75/151    14 -> -3      -145, 116, -170, -45, 172, -53, 63, 98,    21.680
+                         -44, -9, -41, -40, -33                           
+ 76/151    35 -> 36      -109, 51, 122, 156, -169, 171, -134,       11.216
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98, -29,          
+                         -16, -96, 60, -81, 103, 78, 75, 71, -76,         
+                         -79, -105, 24, 91, 28, 106                       
+ 77/151    11 -> 12      155, 84, -102, -67, -132, 51, 122, 156,    31.625
+                         -169, 171, -141, -176, -158, -166, -121,         
+                         -169, 171, -141, -176, 149, -120, -162,          
+                         -141, -176, 149, -120, -162, -141, -131,         
+                         136, 171, -141, -176, 125, 136, 171,             
+                         -141, -176, 149, -120, -162, -141, -176,         
+                         -158, -117, -152, -115, 157, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -169, 171, -141, -176, -158,         
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -162, -141, -176, 149, -120, -162, -141,         
+                         -176, 149, -120, -168, -150, -175, 142,          
+                         -165, -121, -167, -150, 128, 42, 148,            
+                         -173, 56, 143, -89, -68, 155, 84, -102,          
+                         -67, -132, -50, -109, 51, 122, 156,              
+                         -169, 171, -141, 113, -137, -176, 125,           
+                         136, -150, 128, -159, 136, 171, -141,            
+                         -176, -158, -166, -121, -169, 171, -141,         
+                         -176, 125, 136, 171, -141, -176, 149,            
+                         -126, 146, -140, 119, 156, -169, 171,            
+                         -141, -176, 125, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, 136, 171, -141, -176, -158, -166,           
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -130, -147, -140, -176, -158, -166,              
+                         -121, -169, 171, -141, -176, -158, -166,         
+                         -121, -169, 171, -141, -176, 149, -126,          
+                         146, -140, -176, 149, -120, -162, -141,          
+                         -131, 136, 171, -141, -131, 136, 171,            
+                         -141, -131, 136, -150, 138, -120, -162,          
+                         -141, -176, -158, -166, -121, -167,              
+                         -150, -175, 129, 42, 148, -173, 49, 161,         
+                         -41, -48, 69                                     
+ 78/151    24 -> 36      91, 28, 106                                46.564
+ 79/151     9 -> 25      44, -98, -63, 53, -172, 45, 170, -116,      [31m9.777[0m
+                         145, -14, -145, 116, -53, -153, 22, 41           
+ 80/151    15 -> -12     144, 53, -116, 145, 55, -172, 45, 170,     37.035
+                         -21, 143, -89, -68, 155, 84, -102, -67,          
+                         -132, -26, 45, 170, 174, 52                      
+ 81/151    31 -> 18      -41, -99, 41, -23, -52, 26, 132, 67,       18.344
+                         102, -84, -155, 68, 89, -47, 41                  
+ 82/151    21 -> -7      -170, -45, 172, -55, -145, 116, -53,       28.669
+                         -144, -15, -39, -83, 41                          
+ 83/151    -2 -> 15      -33, 153, 53, -116, 7, -41, 83, 39         20.880
+ 84/151     1 -> 3       67, 102, 68, 89, -143, 46, 41, -27, 41,    24.091
+                         64, 98, -44, 32, 45                              
+ 85/151    13 -> 11      44, -98, 38, 85, 8, -107, 43, -93, -94,    14.321
+                         110, -123, 153, 53, -116                         
+ 86/151     6 -> 8       39, 13, 44, -98, 38, 85                    33.552
+ 87/151    40 -> -14     41, 9, 44, -98, -63, 53, -172, 45, 170,    12.003
+                         -116, 145                                        
+ 88/151    35 -> 24      -109, 51, 122, 156, -169, 171, -134,       17.846
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98, -29,          
+                         -16, -96, 60, -81, 103, 78, 75, 71, -76,         
+                         -79, -105                                        
+ 89/151    36 -> -29     97, -114, 86, 139, -100, -163, -66, 53,    18.159
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108, 35,            
+                         -109, 51, 122, 156, -169, 171, -134,             
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98                
+ 90/151    34 -> -19     16, 54, -108, 72, 41, -161                 36.610
+ 91/151     6 -> 38      39, 13, 44, -98                            30.943
+ 92/151    34 -> 17      16, 54, -108, 72, 41, -161, -19, -101       [31m8.442[0m
+ 93/151    23 -> -4      -41, 99, 41, -31, 85, -87, 98, -44, -61,   28.116
+                         -91, 62, 33                                      
+ 94/151     9 -> 22      44, -98, -63, 53, -172, 45, 170, -116,     16.272
+                         145, -14, -145, 116, -53, -153                   
+ 95/151    12 -> 21      -52, -174, -170, -45, 26, 132, 67, 102,    46.652
+                         -84, -155, 68, 89, -143                          
+ 96/151    -4 -> 13      -145, 116, -53, -153, 6, 39                22.404
+ 97/151    46 -> 3       41, -27, 41, 64, 98, -44, 32, 45            [31m7.695[0m
+ 98/151    38 -> 11      85, 8, -107, 43, -93, -94, 110, -123,      16.335
+                         153, 53, -116                                    
+ 99/151    13 -> 43      44, -98, 38, 85, 8, -107                    [31m7.394[0m
+100/151     1 -> 32      67, 102, 68, 89, -143, 46, 41, -27, 41,    17.405
+                         64, 98, -44                                      
+101/151    46 -> 32      41, -27, 41, 64, 98, -44                   27.555
+102/151   -18 -> 23      -41, 47, -89, -68, 155, 84, -102, -67,     30.791
+                         -132, -26, 52                                    
+103/151    18 -> -17     -107, 74, -93, -92, 110, 58, -42, -129,    32.271
+                         154, 133, -125, 176, 140, 133, -125,             
+                         -127, 124, -149, 176, 141, -171, 169,            
+                         121, 166, 158, 176, 137, 135, 131, 141,          
+                         162, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 140, 147, 130, 166, 158, 176,          
+                         140, 133, -125, 176, 140, 133, -125,             
+                         176, 140, 133, -125, 176, 140, -146,             
+                         126, -149, 176, 140, -146, 126, -149,            
+                         176, 140, -146, 126, -149, 176, 140,             
+                         -146, 115, 152, 117, -142, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, 88, -101, 20, 144, 53, -116            
+104/151    38 -> 43      85, 8, -107                                17.925
+105/151     3 -> 9       33, 40, 41                                 40.443
+106/151    20 -> 19      144, 53, -116, -17, 101                    19.771
+107/151    25 -> 34      102, -84, 173, -148, -42, -129, 175,       31.188
+                         150, 167, 121, 165, -142, 175, 150, 167,         
+                         121, 166, 158, 176, 141, -171, 169, 121,         
+                         166, 158, 176, 140, 147, -119, 140,              
+                         -146, 126, -149, 176, 140, 147, 130,             
+                         166, 158, 176, 141, 162, 120, -149, 176,         
+                         137, 135, 131, 141, -171, 169, 121, 166,         
+                         158, 176, 141, -171, 169, 121, 166, 158,         
+                         176, 141, 162, 120, -149, 176, 141,              
+                         -171, -136, -125, 176, 137, 151, 124,            
+                         -149, 176, 141, -171, 169, 121, 166,             
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, -73, 89, -143, 76, -70, -75,           
+                         77, -103, -80, -60                               
+108/151     4 -> 31      -33, -62, 91, 61, 44, -98, 87, -85         22.096
+109/151   -14 -> 25      -145, 116, -53, -153, 22, 41               12.211
+110/151    -3 -> 27      -45, -32, 44, -98, -64, -41                27.380
+111/151    14 -> -9      -145, 116, -170, -45, 172, -53, 63, 98,    36.300
+                         -44                                              
+112/151     2 -> 1       -145, 116, -53, -153, -37, 39              38.639
+113/151    27 -> -1      -41, -46, 143, -89, -68, -102, -67         28.348
+114/151    30 -> 5       -98, 69                                    68.018
+115/151   -27 -> 32      41, 64, 98, -44                            27.458
+116/151    13 -> 8       44, -98, 38, 85                            31.004
+117/151    -5 -> 35      -69, 98, -30, 108                          26.189
+118/151     8 -> 11      -107, 43, -93, -94, 110, -123, 153, 53,    37.919
+                         -116                                             
+119/151     7 -> 15      -41, 83, 39                                30.202
+120/151    21 -> -15     -170, -45, 172, -55, -145, 116, -53,       30.594
+                         -144                                             
+121/151    31 -> -23     -41, -99, 41                               19.181
+122/151    -2 -> 7       -33, 153, 53, -116                         30.545
+123/151    -1 -> 37      -39                                        31.759
+124/151    40 -> 9       41                                         34.423
+125/151     6 -> 13      39                                         34.371
+126/151    13 -> 38      44, -98                                    26.592
+127/151    43 -> 11      -93, -94, 110, -123, 153, 53, -116         26.231
+128/151     3 -> 40      33                                         39.008
+129/151    46 -> -27     41                                         25.195
+130/151    22 -> 25      41                                         30.465
+131/151    32 -> 3       45                                         33.685
+132/151     1 -> 46      67, 102, 68, 89, -143                      28.343
+133/151    20 -> -17     144, 53, -116                              35.504
+134/151    -4 -> 6       -145, 116, -53, -153                       36.411
+135/151    24 -> 28      91                                         60.018
+136/151    28 -> 36      106                                        56.981
+137/151    38 -> 8       85                                         33.316
+138/151   -30 -> 35      108                                        45.764
+139/151   -17 -> 19      101                                        40.000
+140/151   -14 -> 22      -145, 116, -53, -153                       27.450
+141/151     8 -> 43      -107                                       28.850
+142/151    37 -> -2      153, 53, -116, 145                         30.123
+143/151    18 -> 20      -107, 74, -93, -92, 110, 58, -42, -129,    31.840
+                         154, 133, -125, 176, 140, 133, -125,             
+                         -127, 124, -149, 176, 141, -171, 169,            
+                         121, 166, 158, 176, 137, 135, 131, 141,          
+                         162, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 140, 147, 130, 166, 158, 176,          
+                         140, 133, -125, 176, 140, 133, -125,             
+                         176, 140, 133, -125, 176, 140, -146,             
+                         126, -149, 176, 140, -146, 126, -149,            
+                         176, 140, -146, 126, -149, 176, 140,             
+                         -146, 115, 152, 117, -142, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, 88, -101                               
+144/151    22 -> 34      41, 25, 102, -84, 173, -148, -42, -129,    19.155
+                         175, 150, 167, 121, 165, -142, 175, 150,         
+                         167, 121, 166, 158, 176, 141, -171, 169,         
+                         121, 166, 158, 176, 140, 147, -119, 140,         
+                         -146, 126, -149, 176, 140, 147, 130,             
+                         166, 158, 176, 141, 162, 120, -149, 176,         
+                         137, 135, 131, 141, -171, 169, 121, 166,         
+                         158, 176, 141, -171, 169, 121, 166, 158,         
+                         176, 141, 162, 120, -149, 176, 141,              
+                         -171, -136, -125, 176, 137, 151, 124,            
+                         -149, 176, 141, -171, 169, 121, 166,             
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, -73, 89, -143, 76, -70, -75,           
+                         77, -103, -80, -60                               
+145/151    25 -> -19     102, -84, 173, -148, -42, -129, 175,       17.555
+                         150, 167, 121, 165, -142, 175, 150, 167,         
+                         121, 166, 158, 176, 141, -171, 169, 121,         
+                         166, 158, 176, 140, 147, -119, 140,              
+                         -146, 126, -149, 176, 140, 147, 130,             
+                         166, 158, 176, 141, 162, 120, -149, 176,         
+                         137, 135, 131, 141, -171, 169, 121, 166,         
+                         158, 176, 141, -171, 169, 121, 166, 158,         
+                         176, 141, 162, 120, -149, 176, 141,              
+                         -171, -136, -125, 176, 137, 151, 124,            
+                         -149, 176, 141, -171, 169, 121, 166,             
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, -73, 89, -143, 76, -70, -75,           
+                         77, -103, -80, -60, 34, 16, 54, -108,            
+                         72, 41, -161                                     
+146/151    25 -> 17      102, -84, 173, -148, -42, -129, 175,       10.954
+                         150, 167, 121, 165, -142, 175, 150, 167,         
+                         121, 166, 158, 176, 141, -171, 169, 121,         
+                         166, 158, 176, 140, 147, -119, 140,              
+                         -146, 126, -149, 176, 140, 147, 130,             
+                         166, 158, 176, 141, 162, 120, -149, 176,         
+                         137, 135, 131, 141, -171, 169, 121, 166,         
+                         158, 176, 141, -171, 169, 121, 166, 158,         
+                         176, 141, 162, 120, -149, 176, 141,              
+                         -171, -136, -125, 176, 137, 151, 124,            
+                         -149, 176, 141, -171, 169, 121, 166,             
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, -73, 89, -143, 76, -70, -75,           
+                         77, -103, -80, -60, 34, 16, 54, -108,            
+                         72, 41, -161, -19, -101                          
+147/151   -28 -> 30      -91, -24, 105, 79, 76, -71, -75, -78,      12.033
+                         -103, 81, -60, 96, 16, 29, 98, -44, 10,          
+                         95, 95, 95, 111, 104, 90, 104, 118, 118,         
+                         -57, 105, -82, -148, -42, -128, 150,             
+                         167, 121, 165, -142, 175, 150, -136,             
+                         160, -129, 175, 152, 117, -142, 175,             
+                         152, 135, 131, 141, -171, -136, 131,             
+                         141, -171, -136, 160, -129, 175, 150,            
+                         -136, 160, -129, 175, 150, 168, 120,             
+                         -149, 176, 140, 147, 130, 166, 158, 176,         
+                         137, 151, 124, -149, 176, 137, 135, 131,         
+                         141, -171, 169, 121, 166, 158, 176, 140,         
+                         133, -125, 176, 140, 147, 130, 166, 158,         
+                         176, 140, 133, -125, 176, 141, -171,             
+                         169, 121, 166, 158, 176, 141, -171,              
+                         -136, 159, -128, 150, -136, 131, 141,            
+                         -171, 169, -156, -122, 134, -171, 169,           
+                         -156, -122, -51, 109, -35, -108                  
+148/151    18 -> 19      -107, 74, -93, -92, 110, 58, -42, -129,    10.230
+                         154, 133, -125, 176, 140, 133, -125,             
+                         -127, 124, -149, 176, 141, -171, 169,            
+                         121, 166, 158, 176, 137, 135, 131, 141,          
+                         162, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 140, 147, 130, 166, 158, 176,          
+                         140, 133, -125, 176, 140, 133, -125,             
+                         176, 140, 133, -125, 176, 140, -146,             
+                         126, -149, 176, 140, -146, 126, -149,            
+                         176, 140, -146, 126, -149, 176, 140,             
+                         -146, 115, 152, 117, -142, 175, 150,             
+                         168, 120, -149, 176, 140, 147, 130, 166,         
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, 88, -101, 20, 144, 53, -116,           
+                         -17, 101                                         
+149/151    22 -> -19     41, 25, 102, -84, 173, -148, -42, -129,    24.621
+                         175, 150, 167, 121, 165, -142, 175, 150,         
+                         167, 121, 166, 158, 176, 141, -171, 169,         
+                         121, 166, 158, 176, 140, 147, -119, 140,         
+                         -146, 126, -149, 176, 140, 147, 130,             
+                         166, 158, 176, 141, 162, 120, -149, 176,         
+                         137, 135, 131, 141, -171, 169, 121, 166,         
+                         158, 176, 141, -171, 169, 121, 166, 158,         
+                         176, 141, 162, 120, -149, 176, 141,              
+                         -171, -136, -125, 176, 137, 151, 124,            
+                         -149, 176, 141, -171, 169, 121, 166,             
+                         158, 176, 141, -171, 169, -156, -122,            
+                         -51, 109, -73, 89, -143, 76, -70, -75,           
+                         77, -103, -80, -60, 34, 16, 54, -108,            
+                         72, 41, -161                                     
+150/151   -20 -> 23      101, -88, -109, 51, 122, 156, -169, 171,   14.178
+                         -141, -176, -158, -166, -130, -147,              
+                         -140, -176, 149, -120, -168, -150, -175,         
+                         142, -117, -152, -115, 146, -140, -176,          
+                         149, -126, 146, -140, -176, 149, -126,           
+                         146, -140, -176, 149, -126, 146, -140,           
+                         -176, 125, -133, -140, -176, 125, -133,          
+                         -140, -176, 125, -133, -140, -176, -158,         
+                         -166, -130, -147, -140, -176, -158,              
+                         -166, -130, -147, -140, -176, 149, -120,         
+                         -162, -141, -131, -135, -137, -176,              
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         149, -124, 127, 125, -133, -140, -176,           
+                         125, -133, -154, 129, 42, -58, -110, 92,         
+                         93, -74, 107, -18, -41, 47, -89, -68,            
+                         155, 84, -102, -67, -132, -26, 52                
+151/151    36 -> 24      97, -114, 86, 139, -100, -163, -66, 53,    13.584
+                         -116, 66, -164, 100, 59, -86, -112, -97,         
+                         -65, -106, -5, -69, 98, -30, 108, 35,            
+                         -109, 51, 122, 156, -169, 171, -134,             
+                         122, 156, -169, 171, -141, -131, 136,            
+                         -150, 128, -159, 136, 171, -141, -176,           
+                         -158, -166, -121, -169, 171, -141, -176,         
+                         125, -133, -140, -176, -158, -166, -130,         
+                         -147, -140, -176, 125, -133, -140, -176,         
+                         -158, -166, -121, -169, 171, -141, -131,         
+                         -135, -137, -176, 149, -124, -151, -137,         
+                         -176, -158, -166, -130, -147, -140,              
+                         -176, 149, -120, -168, -150, -175, 129,          
+                         -160, 136, -150, -175, 129, -160, 136,           
+                         171, -141, -131, 136, 171, -141, -131,           
+                         -135, -152, -175, 142, -117, -152, -175,         
+                         129, -160, 136, -150, -175, 142, -165,           
+                         -121, -167, -150, 128, 42, 148, 82,              
+                         -105, 57, -118, -118, -104, -90, -104,           
+                         -111, -95, -95, -95, -10, 44, -98, -29,          
+                         -16, -96, 60, -81, 103, 78, 75, 71, -76,         
+                         -79, -105                                        
+
+
+[93m[1m[4mApplying bridges[0m [2m(2026-12-20 13:48:27)[0m
+[2m    Unicycler now applies to the graph in decreasing order of quality. This[0m
+[2mensures that when multiple, contradictory bridges exist, the most supported[0m
+[2moption is used.[0m
+
+[4mBridge type   Start -> end   Path                                       Quality[0m
+miniasm        -28 -> -24    -91                                         98.760
+miniasm         -8 -> -38    -85                                         98.174
+miniasm        -36 -> -28    -106                                        97.817
+miniasm        -35 -> 30     -108                                        97.747
+miniasm        -43 -> -8     107                                         97.460
+miniasm        -17 -> 19     101                                         97.075
+miniasm         30 -> 5      -98, 69                                     95.764
+miniasm         37 -> -2     153, 53, -116, 145                          92.702
+miniasm         -6 -> 4      153, 53, -116, 145                          92.659
+miniasm        -22 -> 14     153, 53, -116, 145                          92.580
+miniasm        -46 -> -1     143, -89, -68, -102, -67                    90.949
+miniasm         -9 -> -40    -41                                         90.092
+miniasm        -25 -> -22    -41                                         90.056
+miniasm         20 -> -17    144, 53, -116                               89.967
+miniasm         27 -> -46    -41                                         89.955
+miniasm         -1 -> 37     -39                                         89.652
+miniasm         29 -> 10     98, -44                                     89.362
+miniasm        -13 -> -6     -39                                         88.878
+miniasm        -38 -> -13    98, -44                                     88.419
+miniasm        -40 -> -3     -33                                         87.535
+miniasm         -3 -> -32    -45                                         86.760
+miniasm         -2 -> 7      -33, 153, 53, -116                          82.602
+miniasm        -11 -> -43    116, -53, -153, 123, -110, 94, 93           82.446
+miniasm         31 -> -23    -41, -99, 41                                81.951
+miniasm          7 -> 15     -41, 83, 39                                 81.311
+miniasm         15 -> -21    144, 53, -116, 145, 55, -172, 45, 170       80.577
+long read        5 -> -36    106, 65, 97, 112, 86, -59, -100, 164,       80.105
+                             -66, 116, -53, 66, 163, 100, -139, -86,           
+                             114, -97                                          
+long read      -24 -> 29     105, 79, 76, -71, -75, -78, -103, 81,       80.105
+                             -60, 96, 16                                       
+long read       10 -> -35    95, 95, 95, 111, 104, 90, 104, 118, 118,    80.105
+                             -57, 105, -82, -148, -42, -128, 150,              
+                             167, 121, 165, -142, 175, 150, -136,              
+                             160, -129, 175, 152, 117, -142, 175,              
+                             152, 135, 131, 141, -171, -136, 131,              
+                             141, -171, -136, 160, -129, 175, 150,             
+                             -136, 160, -129, 175, 150, 168, 120,              
+                             -149, 176, 140, 147, 130, 166, 158, 176,          
+                             137, 151, 124, -149, 176, 137, 135, 131,          
+                             141, -171, 169, 121, 166, 158, 176, 140,          
+                             133, -125, 176, 140, 147, 130, 166, 158,          
+                             176, 140, 133, -125, 176, 141, -171,              
+                             169, 121, 166, 158, 176, 141, -171,               
+                             -136, 159, -128, 150, -136, 131, 141,             
+                             -171, 169, -156, -122, 134, -171, 169,            
+                             -156, -122, -51, 109                              
+long read       11 -> 12     155, 84, -102, -67, -132, 51, 122, 156,     77.389
+                             -169, 171, -141, -176, -158, -166, -121,          
+                             -169, 171, -141, -176, 149, -120, -162,           
+                             -141, -176, 149, -120, -162, -141, -131,          
+                             136, 171, -141, -176, 125, 136, 171,              
+                             -141, -176, 149, -120, -162, -141, -176,          
+                             -158, -117, -152, -115, 157, -162, -141,          
+                             -176, 149, -120, -168, -150, -175, 142,           
+                             -165, -121, -169, 171, -141, -176, -158,          
+                             -166, -130, -147, -140, -176, 149, -120,          
+                             -162, -141, -176, 149, -120, -162, -141,          
+                             -176, 149, -120, -168, -150, -175, 142,           
+                             -165, -121, -167, -150, 128, 42, 148,             
+                             -173, 56, 143, -89, -68, 155, 84, -102,           
+                             -67, -132, -50, -109, 51, 122, 156,               
+                             -169, 171, -141, 113, -137, -176, 125,            
+                             136, -150, 128, -159, 136, 171, -141,             
+                             -176, -158, -166, -121, -169, 171, -141,          
+                             -176, 125, 136, 171, -141, -176, 149,             
+                             -126, 146, -140, 119, 156, -169, 171,             
+                             -141, -176, 125, 136, 171, -141, -176,            
+                             -158, -166, -121, -169, 171, -141, -176,          
+                             125, 136, 171, -141, -176, -158, -166,            
+                             -121, -169, 171, -141, -176, -158, -166,          
+                             -130, -147, -140, -176, -158, -166,               
+                             -121, -169, 171, -141, -176, -158, -166,          
+                             -121, -169, 171, -141, -176, 149, -126,           
+                             146, -140, -176, 149, -120, -162, -141,           
+                             -131, 136, 171, -141, -131, 136, 171,             
+                             -141, -131, 136, -150, 138, -120, -162,           
+                             -141, -176, -158, -166, -121, -167,               
+                             -150, -175, 129, 42, 148, -173, 49, 161,          
+                             -41, -48, 69                                      
+long read       12 -> 21     -52, -174, -170, -45, 26, 132, 67, 102,     77.389
+                             -84, -155, 68, 89, -143                           
+miniasm        -32 -> 27     44, -98, -64, -41                           77.369
+miniasm         14 -> -9     -145, 116, -170, -45, 172, -53, 63, 98,     76.064
+                             -44                                               
+miniasm          4 -> 31     -33, -62, 91, 61, 44, -98, 87, -85          73.291
+miniasm         18 -> 20     -107, 74, -93, -92, 110, 58, -42, -129,     67.911
+                             154, 133, -125, 176, 140, 133, -125,              
+                             -127, 124, -149, 176, 141, -171, 169,             
+                             121, 166, 158, 176, 137, 135, 131, 141,           
+                             162, 120, -149, 176, 140, 147, 130, 166,          
+                             158, 176, 140, 147, 130, 166, 158, 176,           
+                             140, 133, -125, 176, 140, 133, -125,              
+                             176, 140, 133, -125, 176, 140, -146,              
+                             126, -149, 176, 140, -146, 126, -149,             
+                             176, 140, -146, 126, -149, 176, 140,              
+                             -146, 115, 152, 117, -142, 175, 150,              
+                             168, 120, -149, 176, 140, 147, 130, 166,          
+                             158, 176, 141, -171, 169, -156, -122,             
+                             -51, 109, 88, -101                                
+miniasm        -23 -> 18     -52, 26, 132, 67, 102, -84, -155, 68,       66.408
+                             89, -47, 41                                       
+miniasm        -34 -> -25    60, 80, 103, -77, 75, 70, -76, 143, -89,    66.403
+                             73, -109, 51, 122, 156, -169, 171, -141,          
+                             -176, -158, -166, -121, -169, 171, -141,          
+                             -176, 149, -124, -151, -137, -176, 125,           
+                             136, 171, -141, -176, 149, -120, -162,            
+                             -141, -176, -158, -166, -121, -169, 171,          
+                             -141, -176, -158, -166, -121, -169, 171,          
+                             -141, -131, -135, -137, -176, 149, -120,          
+                             -162, -141, -176, -158, -166, -130,               
+                             -147, -140, -176, 149, -126, 146, -140,           
+                             119, -147, -140, -176, -158, -166, -121,          
+                             -169, 171, -141, -176, -158, -166, -121,          
+                             -167, -150, -175, 142, -165, -121, -167,          
+                             -150, -175, 129, 42, 148, -173, 84, -102          
+miniasm         19 -> -34    161, -41, -72, 108, -54, -16                65.732
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/005_bridges_applied.gfa
+
+
+[93m[1m[4mBridged assembly graph[0m [2m(2026-12-20 13:48:27)[0m
+[2m    The assembly is now mostly finished and no more structural changes will be[0m
+[2mmade. Ideally the assembly graph should now have one contig per replicon and no[0m
+[2merroneous contigs (i.e. a complete assembly). If there are more contigs, then[0m
+[2mthe assembly is not complete.[0m
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/006_final_clean.gfa
+
+[4mComponent   Segments   Links   Length    N50       Longest segment   Status  [0m
+    total          2       2   268,700   225,933           225,933           
+        1          1       1   225,933   225,933           225,933  [32m complete[0m
+        2          1       1    42,767    42,767            42,767  [32m complete[0m
+
+
+[93m[1m[4mRotating completed replicons[0m [2m(2026-12-20 13:48:27)[0m
+[2m    Any completed circular contigs (i.e. single contigs which have one link[0m
+[2mconnecting end to start) can have their start position changed without altering[0m
+[2mthe sequence. For consistency, Unicycler now searches for a starting gene (dnaA[0m
+[2mor repA) in each such contig, and if one is found, the contig is rotated to[0m
+[2mstart with that gene on the forward strand.[0m
+
+[4mSegment   Length    Depth   Starting gene     Position   Strand    Identity   Coverage[0m
+      1   225,933   1.00x   UniRef90_Q3C0A3    216,830   reverse      97.2%      99.8%
+      2    42,767   2.87x   UniRef90_H1XK68     30,874   forward      94.8%      98.3%
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/007_rotated.gfa
+
+
+[93m[1m[4mAssembly complete[0m [2m(2026-12-20 13:49:17)[0m
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/assembly.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2982/unicycler_output/assembly.fasta
+

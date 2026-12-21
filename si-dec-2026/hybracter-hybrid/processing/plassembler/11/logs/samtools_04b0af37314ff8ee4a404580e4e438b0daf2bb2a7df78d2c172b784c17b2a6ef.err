@@ -1,0 +1,3 @@
+[M::bam2fq_mainloop] discarded 12506 singletons
+[M::bam2fq_mainloop] processed 22388 reads
+Command line: samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/11/unmapped_bam_file.bam -1 hybracter-hybrid/processing/plassembler/11/unmapped_R1.fastq -2 hybracter-hybrid/processing/plassembler/11/unmapped_R2.fastq -0 /dev/null -s /dev/null -n

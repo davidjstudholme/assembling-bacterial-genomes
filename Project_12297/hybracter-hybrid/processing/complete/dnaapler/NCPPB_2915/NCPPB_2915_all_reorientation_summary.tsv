@@ -1,0 +1,2 @@
+Contig	Gene_Reoriented	Start	Strand	Top_Hit	Top_Hit_Length	Covered_Length	Coverage	Identical_AAs	Identity_Percentage	Overlapping_Contig_End
+contig_1	dnaA	4171856	forward	sp~A1JT80~DNAA_YERE8	462	466	100.87	431	92.49	False

@@ -1,0 +1,11 @@
+[M::mm_idx_gen::0.199*1.02] collected minimizers
+[M::mm_idx_gen::0.242*2.63] sorted minimizers
+[M::main::0.242*2.63] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.278*2.42] mid_occ = 14
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.295*2.34] distinct minimizers: 884515 (94.35% are singletons); average occurrences: 1.078; average spacing: 5.365; total length: 5114741
+[M::worker_pipeline::19.118*7.29] mapped 61271 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/12/flye_renamed.fasta hybracter-hybrid/processing/plassembler/12/chopper_long_reads.fastq.gz
+[M::main] Real time: 19.218 sec; CPU: 139.523 sec; Peak RSS: 1.291 GB
+Command line: minimap2 -ax map-ont -t 12 hybracter-hybrid/processing/plassembler/12/flye_renamed.fasta hybracter-hybrid/processing/plassembler/12/chopper_long_reads.fastq.gz

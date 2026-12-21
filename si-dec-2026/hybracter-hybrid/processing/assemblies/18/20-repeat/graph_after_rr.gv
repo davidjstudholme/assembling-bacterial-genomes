@@ -1,0 +1,8 @@
+digraph {
+nodesep = 0.5;
+node [shape = circle, label = "", height = 0.3];
+"0" -> "0" [label = "id 5\l5114k 78x", color = "black"] ;
+"1" -> "1" [label = "id -5\l5114k 78x", color = "black"] ;
+"2" -> "2" [label = "id 6\l96k 835x", color = "red" , penwidth = 3] ;
+"3" -> "3" [label = "id -6\l96k 835x", color = "red" , penwidth = 3] ;
+}

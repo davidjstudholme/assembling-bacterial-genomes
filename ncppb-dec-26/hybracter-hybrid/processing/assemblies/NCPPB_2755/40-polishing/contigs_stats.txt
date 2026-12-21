@@ -1,0 +1,8 @@
+#seq_name	length	coverage
+contig_7	60655	156
+contig_3	82640	116
+contig_2	91960	115
+contig_1	14089	844
+contig_4	56328	318
+contig_6	30734	663
+contig_5	6051031	65

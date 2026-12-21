@@ -1,0 +1,1 @@
+Command line: samtools view -h -@ 12 -b hybracter-hybrid/processing/plassembler/NCPPB_2371/short_read.sam

@@ -1,0 +1,2 @@
+Contig	Gene_Reoriented	Start	Strand	Top_Hit	Top_Hit_Length	Covered_Length	Coverage	Identical_AAs	Identity_Percentage	Overlapping_Contig_End
+contig_5	dnaA	2980024	forward	sp~Q48QK0~DNAA_PSE14	511	511	100.0	509	99.61	False

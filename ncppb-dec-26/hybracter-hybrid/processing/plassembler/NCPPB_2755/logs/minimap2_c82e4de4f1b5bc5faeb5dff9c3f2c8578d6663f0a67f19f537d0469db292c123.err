@@ -1,0 +1,36 @@
+[M::mm_idx_gen::0.233*1.02] collected minimizers
+[M::mm_idx_gen::0.273*2.38] sorted minimizers
+[M::main::0.273*2.38] loaded/built the index for 6 target sequence(s)
+[M::mm_mapopt_update::0.273*2.38] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 6
+[M::mm_idx_stat::0.306*2.23] distinct minimizers: 1022094 (98.13% are singletons); average occurrences: 1.041; average spacing: 6.001; total length: 6383355
+[M::worker_pipeline::5.340*2.72] mapped 351690 sequences
+[M::worker_pipeline::11.745*2.41] mapped 350218 sequences
+[M::worker_pipeline::14.523*2.88] mapped 349490 sequences
+[M::worker_pipeline::17.459*3.12] mapped 351160 sequences
+[M::worker_pipeline::21.549*3.15] mapped 350546 sequences
+[M::worker_pipeline::26.536*3.07] mapped 350070 sequences
+[M::worker_pipeline::30.402*3.11] mapped 350930 sequences
+[M::worker_pipeline::33.530*3.20] mapped 349994 sequences
+[M::worker_pipeline::37.025*3.26] mapped 349972 sequences
+[M::worker_pipeline::40.161*3.32] mapped 350406 sequences
+[M::worker_pipeline::46.637*3.14] mapped 349366 sequences
+[M::worker_pipeline::49.361*3.23] mapped 349664 sequences
+[M::worker_pipeline::52.436*3.29] mapped 349578 sequences
+[M::worker_pipeline::54.877*3.38] mapped 351788 sequences
+[M::worker_pipeline::59.193*3.36] mapped 350546 sequences
+[M::worker_pipeline::62.295*3.40] mapped 349770 sequences
+[M::worker_pipeline::66.124*3.41] mapped 351324 sequences
+[M::worker_pipeline::69.928*3.41] mapped 350946 sequences
+[M::worker_pipeline::74.292*3.38] mapped 350264 sequences
+[M::worker_pipeline::77.874*3.40] mapped 351354 sequences
+[M::worker_pipeline::81.307*3.42] mapped 350354 sequences
+[M::worker_pipeline::88.112*3.30] mapped 350192 sequences
+[M::worker_pipeline::91.193*3.34] mapped 350968 sequences
+[M::worker_pipeline::94.345*3.37] mapped 349198 sequences
+[M::worker_pipeline::98.742*3.35] mapped 349896 sequences
+[M::worker_pipeline::103.138*3.31] mapped 297934 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2755/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2755/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2755/trimmed_R2.fastq
+[M::main] Real time: 103.204 sec; CPU: 341.360 sec; Peak RSS: 0.896 GB
+Command line: minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/NCPPB_2755/combined.fasta hybracter-hybrid/processing/plassembler/NCPPB_2755/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/NCPPB_2755/trimmed_R2.fastq

@@ -1,0 +1,2 @@
+Contig	Gene_Reoriented	Start	Strand	Top_Hit	Top_Hit_Length	Covered_Length	Coverage	Identical_AAs	Identity_Percentage	Overlapping_Contig_End
+contig_1	dnaA	2182163	forward	sp~Q8Z9U7~DNAA_YERPE	462	462	100.0	431	93.29	False

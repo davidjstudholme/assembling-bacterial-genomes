@@ -1,0 +1,2 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	N50	N90
+hybracter-hybrid/processing/qc/NCPPB_2445_filt_trim.fastq.gz	FASTQ	DNA	17037	479846705	14666	28165.0	143020	29039	18812

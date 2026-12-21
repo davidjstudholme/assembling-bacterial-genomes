@@ -1,0 +1,1 @@
+Command line: freebayes -m 0 --min-coverage 3 -R 0 -p 1 -F 0.2 -E 0 -b hybracter-hybrid/processing/complete/pypolca/1/temp/temp_bwa_sorted.bam -f hybracter-hybrid/processing/complete/pypolca/1/temp/assembly.fasta -v hybracter-hybrid/processing/complete/pypolca/1/1.vcf

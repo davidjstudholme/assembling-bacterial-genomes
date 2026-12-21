@@ -1,0 +1,99 @@
+
+Starting Unicycler (2026-12-19 00:57:31)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided both short and long reads, Unicycler will perform a hybrid assembly. It will first use SPAdes to make a short-read assembly graph, and then it will use various methods to scaffold that graph with the long reads.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/bin/unicycler -1 hybracter-hybrid/processing/plassembler/11/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/11/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/11/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/11/unicycler_output
+
+Unicycler version: v0.5.1
+Using 12 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output
+
+Dependencies:
+  Program       Version   Status
+  spades.py     4.2.0     good  
+  racon         1.5.0     good  
+  makeblastdb   2.17.0+   good  
+  tblastn       2.17.0+   good  
+
+
+Choosing k-mer range for assembly (2026-12-19 00:57:32)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 35
+K-mer range: 11, 17, 21, 25, 27, 29, 31, 33
+
+
+SPAdes assemblies (2026-12-19 00:57:32)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11 --threads 12 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/short_read_concat_R1.fastq -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/short_read_concat_R2.fastq -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17 --threads 12 --gfa11 --restart-from k11 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21 --threads 12 --gfa11 --restart-from k17 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21,25 --threads 12 --gfa11 --restart-from k21 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21,25,27 --threads 12 --gfa11 --restart-from k25 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21,25,27,29 --threads 12 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21,25,27,29,31 --threads 12 --gfa11 --restart-from k29 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly -k 11,17,21,25,27,29,31,33 --threads 12 --gfa11 --restart-from k31 -m 1024
+
+K-mer   Contigs   Dead ends   Score      
+   11                         too complex
+   17       436         499      4.58e-06
+   21       242         452      9.10e-06
+   25       219         420      1.08e-05
+   27       211         406      1.16e-05
+   29       206         394      1.23e-05
+   31       197         386      1.31e-05
+   33       189         370      1.42e-05 <-best
+
+Read depth filter: removed 0 contigs totalling 0 bp
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/spades_assembly/
+
+
+Determining graph multiplicity (2026-12-19 00:57:56)
+----------------------------------------------------
+    Multiplicity is the number of times a sequence occurs in the underlying sequence. Single-copy contigs (those with a multiplicity of one, occurring only once in the underlying sequence) are particularly useful.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/002_depth_filter.gfa
+
+
+Cleaning graph (2026-12-19 00:57:56)
+------------------------------------
+    Unicycler now performs various cleaning procedures on the graph to remove overlaps and simplify the graph structure. The end result is a graph ready for bridging.
+
+Graph overlaps removed
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/unicycler_output/003_overlaps_removed.gfa
+
+    Unicycler now selects a set of anchor contigs from the single-copy contigs. These are the contigs which will be connected via bridges to form the final assembly.
+
+143 anchor segments (30,905 bp) out of 189 total segments (38,412 bp)
+
+
+Creating SPAdes contig bridges (2026-12-19 00:57:56)
+----------------------------------------------------
+    SPAdes uses paired-end information to perform repeat resolution (RR) and produce contigs from the assembly graph. SPAdes saves the graph paths corresponding to these contigs in the contigs.paths file. When one of these paths contains two or more anchor contigs, Unicycler can create a bridge from the path.
+
+No SPAdes contig bridges
+
+
+Creating loop unrolling bridges (2026-12-19 00:57:56)
+-----------------------------------------------------
+    When a SPAdes contig path connects an anchor contig with the middle contig of a simple loop, Unicycler concludes that the sequences are contiguous (i.e. the loop is not a separate piece of DNA). It then uses the read depth of the middle and repeat contigs to guess the number of times to traverse the loop and makes a bridge.
+
+No loop unrolling bridges made
+none found
+Error: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/xcc-slovenia/hybracter-hybrid/processing/plassembler/11/plasmid_long.fastq is not in either FASTA or FASTQ format

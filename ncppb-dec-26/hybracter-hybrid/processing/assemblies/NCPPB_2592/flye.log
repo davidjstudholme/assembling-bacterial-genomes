@@ -1,0 +1,510 @@
+[2026-12-19 13:48:10] root: INFO: Starting Flye 2.9.6-b1802
+[2026-12-19 13:48:10] root: DEBUG: Cmd: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/bin/flye --nano-hq hybracter-hybrid/processing/qc/NCPPB_2592_filt_trim.fastq.gz -t 12 --out-dir hybracter-hybrid/processing/assemblies/NCPPB_2592
+[2026-12-19 13:48:10] root: DEBUG: Python version: 3.12.12 | packaged by conda-forge | (main, Oct 22 2025, 23:25:55) [GCC 14.3.0]
+[2026-12-19 13:48:10] root: INFO: >>>STAGE: configure
+[2026-12-19 13:48:10] root: INFO: Configuring run
+[2026-12-19 13:48:17] root: INFO: Total read length: 479940677
+[2026-12-19 13:48:17] root: INFO: Reads N50/N90: 27489 / 16702
+[2026-12-19 13:48:17] root: INFO: Minimum overlap set to 10000
+[2026-12-19 13:48:17] root: INFO: >>>STAGE: assembly
+[2026-12-19 13:48:17] root: INFO: Assembling disjointigs
+[2026-12-19 13:48:17] root: DEBUG: -----Begin assembly log------
+[2026-12-19 13:48:17] root: DEBUG: Running: flye-modules assemble --reads /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2592_filt_trim.fastq.gz --out-asm /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/00-assembly/draft_assembly.fasta --config /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg --log /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/flye.log --threads 12 --min-ovlp 10000
+[2026-12-19 13:48:17] DEBUG: Build date: May  4 2025 23:17:52
+[2026-12-19 13:48:17] DEBUG: Total RAM: 62 Gb
+[2026-12-19 13:48:17] DEBUG: Available RAM: 57 Gb
+[2026-12-19 13:48:17] DEBUG: Total CPUs: 32
+[2026-12-19 13:48:17] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg
+[2026-12-19 13:48:17] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_defaults.cfg
+[2026-12-19 13:48:17] DEBUG: 	big_genome_threshold=29000000
+[2026-12-19 13:48:17] DEBUG: 	meta_read_filter_kmer_freq=100
+[2026-12-19 13:48:17] DEBUG: 	chain_large_gap_penalty=2
+[2026-12-19 13:48:17] DEBUG: 	chain_small_gap_penalty=0.5
+[2026-12-19 13:48:17] DEBUG: 	chain_gap_jump_threshold=100
+[2026-12-19 13:48:17] DEBUG: 	max_jump_gap=500
+[2026-12-19 13:48:17] DEBUG: 	max_coverage_drop_rate=5
+[2026-12-19 13:48:17] DEBUG: 	max_extensions_drop_rate=5
+[2026-12-19 13:48:17] DEBUG: 	chimera_window=100
+[2026-12-19 13:48:17] DEBUG: 	chimera_overhang=1000
+[2026-12-19 13:48:17] DEBUG: 	min_reads_in_disjointig=4
+[2026-12-19 13:48:17] DEBUG: 	max_inner_reads=10
+[2026-12-19 13:48:17] DEBUG: 	max_inner_fraction=0.25
+[2026-12-19 13:48:17] DEBUG: 	aggressive_dup_filter=1
+[2026-12-19 13:48:17] DEBUG: 	max_separation=500
+[2026-12-19 13:48:17] DEBUG: 	unique_edge_length=50000
+[2026-12-19 13:48:17] DEBUG: 	min_repeat_res_support=0.51
+[2026-12-19 13:48:17] DEBUG: 	out_paths_ratio=5
+[2026-12-19 13:48:17] DEBUG: 	graph_cov_drop_rate=5
+[2026-12-19 13:48:17] DEBUG: 	coverage_estimate_window=100
+[2026-12-19 13:48:17] DEBUG: 	max_bubble_length=50000
+[2026-12-19 13:48:17] DEBUG: 	loop_coverage_rate=1.5
+[2026-12-19 13:48:17] DEBUG: 	repeat_edge_cov_mult=1.75
+[2026-12-19 13:48:17] DEBUG: 	weak_detach_rate=5
+[2026-12-19 13:48:17] DEBUG: 	tip_coverage_rate=2
+[2026-12-19 13:48:17] DEBUG: 	tip_length_rate=2
+[2026-12-19 13:48:17] DEBUG: 	output_gfa_before_rr=1
+[2026-12-19 13:48:17] DEBUG: 	remove_alt_edges=0
+[2026-12-19 13:48:17] DEBUG: 	low_cutoff_warning=0
+[2026-12-19 13:48:17] DEBUG: 	kmer_size=17
+[2026-12-19 13:48:17] DEBUG: 	use_minimizers=1
+[2026-12-19 13:48:17] DEBUG: 	minimizer_window=10
+[2026-12-19 13:48:17] DEBUG: 	reads_base_alignment=1
+[2026-12-19 13:48:17] DEBUG: 	meta_read_top_kmer_rate=0.75
+[2026-12-19 13:48:17] DEBUG: 	maximum_jump=1500
+[2026-12-19 13:48:17] DEBUG: 	maximum_overhang=1500
+[2026-12-19 13:48:17] DEBUG: 	repeat_kmer_rate=100
+[2026-12-19 13:48:17] DEBUG: 	assemble_ovlp_divergence=0.03
+[2026-12-19 13:48:17] DEBUG: 	assemble_divergence_relative=1
+[2026-12-19 13:48:17] DEBUG: 	repeat_graph_ovlp_divergence=0.03
+[2026-12-19 13:48:17] DEBUG: 	read_align_ovlp_divergence=0.10
+[2026-12-19 13:48:17] DEBUG: 	hpc_scoring_on=1
+[2026-12-19 13:48:17] DEBUG: 	add_unassembled_reads=0
+[2026-12-19 13:48:17] DEBUG: 	extend_contigs_with_repeats=0
+[2026-12-19 13:48:17] DEBUG: 	min_read_cov_cutoff=3
+[2026-12-19 13:48:17] DEBUG: 	short_tip_length=20000
+[2026-12-19 13:48:17] DEBUG: 	long_tip_length=100000
+[2026-12-19 13:48:17] DEBUG: Running with k-mer size: 17
+[2026-12-19 13:48:17] DEBUG: Running with minimum overlap 10000
+[2026-12-19 13:48:17] DEBUG: Metagenome mode: N
+[2026-12-19 13:48:17] DEBUG: Short mode: N
+[2026-12-19 13:48:17] INFO: Reading sequences
+[2026-12-19 13:48:23] DEBUG: Building positional index
+[2026-12-19 13:48:23] DEBUG: Total sequence: 479940677 bp
+[2026-12-19 13:48:23] INFO: Building minimizer index
+[2026-12-19 13:48:23] INFO: Pre-calculating index storage
+[2026-12-19 13:48:27] DEBUG: Mean k-mer frequency: 28.5773
+[2026-12-19 13:48:27] DEBUG: Repetitive k-mer frequency: 2857
+[2026-12-19 13:48:27] DEBUG: Filtered 4752 repetitive k-mers (5.44659e-05)
+[2026-12-19 13:48:27] INFO: Filling index
+[2026-12-19 13:48:32] DEBUG: Sorting k-mer index
+[2026-12-19 13:48:33] DEBUG: Selected k-mers: 3053022
+[2026-12-19 13:48:33] DEBUG: K-mer index size: 87242437
+[2026-12-19 13:48:33] DEBUG: Mean k-mer frequency: 28.5758
+[2026-12-19 13:48:33] DEBUG: Minimizer rate: 5.50123
+[2026-12-19 13:48:33] DEBUG: Peak RAM usage: 0 Gb
+[2026-12-19 13:48:33] DEBUG: Estimating k-mer identity bias
+[2026-12-19 13:48:49] DEBUG: Initial divergence estimate : 0.00488273
+[2026-12-19 13:48:49] DEBUG: Relative threshold: Y
+[2026-12-19 13:48:49] DEBUG: Max divergence threshold set to 0.0348827
+[2026-12-19 13:48:49] INFO: Extending reads
+[2026-12-19 13:48:49] DEBUG: Estimating overlap coverage
+[2026-12-19 13:51:50] INFO: Overlap-based coverage: 98
+[2026-12-19 13:51:50] INFO: Median overlap divergence: 0.00479721
+[2026-12-19 13:51:50] DEBUG: Sequence divergence distribution: 
+
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |**    |                                                                                             
+    |***   |                                                                                             
+    |***   |                                                                                             
+    |*********                                                                                           
+    ----------------------------------------------------------------------------------------------------
+    0%        5%        10%       15%       20%       25%       30%       35%       40%       45%       
+
+    Q25 = 0.0034, Q50 = 0.0048, Q75 = 0.0068
+
+[2026-12-19 13:52:28] DEBUG: Assembled disjointig 1
+	With 395 reads
+	Start read: +e6372e85-e89f-49fe-93b6-9db07efa1deb
+	At position: 388
+	leftTip: 0 rightTip: 0
+	Suspicious: 1
+	Short ext: 1
+	Mean extensions: 87
+	Avg overlap len: 50996
+	Min overlap len: 1351
+	Inner reads: 0
+	Length: 4999884
+[2026-12-19 13:52:29] DEBUG: Inner: 36570 covered: 36612 total: 36640
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 390 reads and 388 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 199 reads and 197 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 395 reads and 393 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 86 reads and 84 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 301 reads and 299 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 252 reads and 250 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 391 reads and 389 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 392 reads and 390 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 132 reads and 130 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 380 reads and 378 inner overlaps
+[2026-12-19 13:52:29] DEBUG: Discarded disjointig with 395 reads and 393 inner overlaps
+[2026-12-19 13:52:30] INFO: Assembled 1 disjointigs
+[2026-12-19 13:52:30] INFO: Generating sequence
+[2026-12-19 13:52:30] DEBUG: Building positional index
+[2026-12-19 13:52:30] DEBUG: Total sequence: 4999872 bp
+[2026-12-19 13:52:30] DEBUG: Mean k-mer frequency: 1.03622
+[2026-12-19 13:52:30] DEBUG: Repetitive k-mer frequency: 103
+[2026-12-19 13:52:30] DEBUG: Filtered 0 repetitive k-mers (0)
+[2026-12-19 13:52:31] DEBUG: Sorting k-mer index
+[2026-12-19 13:52:31] DEBUG: Selected k-mers: 877458
+[2026-12-19 13:52:31] DEBUG: K-mer index size: 909239
+[2026-12-19 13:52:31] DEBUG: Mean k-mer frequency: 1.03622
+[2026-12-19 13:52:31] DEBUG: Minimizer rate: 5.49896
+[2026-12-19 13:52:31] INFO: Filtering contained disjointigs
+[2026-12-19 13:52:32] DEBUG: Computing transitive closure for overlaps
+[2026-12-19 13:52:32] DEBUG: Found 4 overlaps
+[2026-12-19 13:52:32] DEBUG: Left 4 overlaps after filtering
+[2026-12-19 13:52:32] INFO: Contained seqs: 0
+[2026-12-19 13:52:32] DEBUG: Writing FASTA
+[2026-12-19 13:52:32] DEBUG: Peak RAM usage: 1 Gb
+-----------End assembly log------------
+[2026-12-19 13:52:32] root: DEBUG: Disjointigs length: 4999872, N50: 4999872
+[2026-12-19 13:52:32] root: INFO: >>>STAGE: consensus
+[2026-12-19 13:52:32] root: INFO: Running Minimap2
+[2026-12-19 13:53:00] root: INFO: Computing consensus
+[2026-12-19 13:53:59] root: INFO: Alignment error rate: 0.007069
+[2026-12-19 13:53:59] root: INFO: >>>STAGE: repeat
+[2026-12-19 13:53:59] root: INFO: Building and resolving repeat graph
+[2026-12-19 13:53:59] root: DEBUG: -----Begin repeat analyser log------
+[2026-12-19 13:53:59] root: DEBUG: Running: flye-modules repeat --disjointigs /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/10-consensus/consensus.fasta --reads /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2592_filt_trim.fastq.gz --out-dir /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/20-repeat --config /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg --log /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/flye.log --threads 12 --min-ovlp 10000
+[2026-12-19 13:53:59] DEBUG: Build date: May  4 2025 23:18:08
+[2026-12-19 13:53:59] DEBUG: Total RAM: 62 Gb
+[2026-12-19 13:53:59] DEBUG: Available RAM: 57 Gb
+[2026-12-19 13:53:59] DEBUG: Total CPUs: 32
+[2026-12-19 13:53:59] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg
+[2026-12-19 13:53:59] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_defaults.cfg
+[2026-12-19 13:53:59] DEBUG: 	big_genome_threshold=29000000
+[2026-12-19 13:53:59] DEBUG: 	meta_read_filter_kmer_freq=100
+[2026-12-19 13:53:59] DEBUG: 	chain_large_gap_penalty=2
+[2026-12-19 13:53:59] DEBUG: 	chain_small_gap_penalty=0.5
+[2026-12-19 13:53:59] DEBUG: 	chain_gap_jump_threshold=100
+[2026-12-19 13:53:59] DEBUG: 	max_jump_gap=500
+[2026-12-19 13:53:59] DEBUG: 	max_coverage_drop_rate=5
+[2026-12-19 13:53:59] DEBUG: 	max_extensions_drop_rate=5
+[2026-12-19 13:53:59] DEBUG: 	chimera_window=100
+[2026-12-19 13:53:59] DEBUG: 	chimera_overhang=1000
+[2026-12-19 13:53:59] DEBUG: 	min_reads_in_disjointig=4
+[2026-12-19 13:53:59] DEBUG: 	max_inner_reads=10
+[2026-12-19 13:53:59] DEBUG: 	max_inner_fraction=0.25
+[2026-12-19 13:53:59] DEBUG: 	aggressive_dup_filter=1
+[2026-12-19 13:53:59] DEBUG: 	max_separation=500
+[2026-12-19 13:53:59] DEBUG: 	unique_edge_length=50000
+[2026-12-19 13:53:59] DEBUG: 	min_repeat_res_support=0.51
+[2026-12-19 13:53:59] DEBUG: 	out_paths_ratio=5
+[2026-12-19 13:53:59] DEBUG: 	graph_cov_drop_rate=5
+[2026-12-19 13:53:59] DEBUG: 	coverage_estimate_window=100
+[2026-12-19 13:53:59] DEBUG: 	max_bubble_length=50000
+[2026-12-19 13:53:59] DEBUG: 	loop_coverage_rate=1.5
+[2026-12-19 13:53:59] DEBUG: 	repeat_edge_cov_mult=1.75
+[2026-12-19 13:53:59] DEBUG: 	weak_detach_rate=5
+[2026-12-19 13:53:59] DEBUG: 	tip_coverage_rate=2
+[2026-12-19 13:53:59] DEBUG: 	tip_length_rate=2
+[2026-12-19 13:53:59] DEBUG: 	output_gfa_before_rr=1
+[2026-12-19 13:53:59] DEBUG: 	remove_alt_edges=0
+[2026-12-19 13:53:59] DEBUG: 	low_cutoff_warning=0
+[2026-12-19 13:53:59] DEBUG: 	kmer_size=17
+[2026-12-19 13:53:59] DEBUG: 	use_minimizers=1
+[2026-12-19 13:53:59] DEBUG: 	minimizer_window=10
+[2026-12-19 13:53:59] DEBUG: 	reads_base_alignment=1
+[2026-12-19 13:53:59] DEBUG: 	meta_read_top_kmer_rate=0.75
+[2026-12-19 13:53:59] DEBUG: 	maximum_jump=1500
+[2026-12-19 13:53:59] DEBUG: 	maximum_overhang=1500
+[2026-12-19 13:53:59] DEBUG: 	repeat_kmer_rate=100
+[2026-12-19 13:53:59] DEBUG: 	assemble_ovlp_divergence=0.03
+[2026-12-19 13:53:59] DEBUG: 	assemble_divergence_relative=1
+[2026-12-19 13:53:59] DEBUG: 	repeat_graph_ovlp_divergence=0.03
+[2026-12-19 13:53:59] DEBUG: 	read_align_ovlp_divergence=0.10
+[2026-12-19 13:53:59] DEBUG: 	hpc_scoring_on=1
+[2026-12-19 13:53:59] DEBUG: 	add_unassembled_reads=0
+[2026-12-19 13:53:59] DEBUG: 	extend_contigs_with_repeats=0
+[2026-12-19 13:53:59] DEBUG: 	min_read_cov_cutoff=3
+[2026-12-19 13:53:59] DEBUG: 	short_tip_length=20000
+[2026-12-19 13:53:59] DEBUG: 	long_tip_length=100000
+[2026-12-19 13:53:59] DEBUG: Running with k-mer size: 17
+[2026-12-19 13:53:59] DEBUG: Selected minimum overlap 10000
+[2026-12-19 13:53:59] DEBUG: Metagenome mode: N
+[2026-12-19 13:53:59] INFO: Parsing disjointigs
+[2026-12-19 13:53:59] DEBUG: Building positional index
+[2026-12-19 13:53:59] DEBUG: Total sequence: 5001534 bp
+[2026-12-19 13:53:59] INFO: Building repeat graph
+[2026-12-19 13:53:59] DEBUG: Mean k-mer frequency: 1.03699
+[2026-12-19 13:53:59] DEBUG: Repetitive k-mer frequency: 103
+[2026-12-19 13:53:59] DEBUG: Filtered 0 repetitive k-mers (0)
+[2026-12-19 13:54:00] DEBUG: Sorting k-mer index
+[2026-12-19 13:54:00] DEBUG: Selected k-mers: 877078
+[2026-12-19 13:54:00] DEBUG: K-mer index size: 909520
+[2026-12-19 13:54:00] DEBUG: Mean k-mer frequency: 1.03699
+[2026-12-19 13:54:00] DEBUG: Minimizer rate: 5.49909
+[2026-12-19 13:54:01] DEBUG: Computing transitive closure for overlaps
+[2026-12-19 13:54:01] DEBUG: Found 8 overlaps
+[2026-12-19 13:54:01] DEBUG: Left 4 overlaps after filtering
+[2026-12-19 13:54:01] INFO: Median overlap divergence: 0.00141198
+[2026-12-19 13:54:01] DEBUG: Sequence divergence distribution: 
+
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    |*     |                                                                                             
+    ----------------------------------------------------------------------------------------------------
+    0%        5%        10%       15%       20%       25%       30%       35%       40%       45%       
+
+    Q25 = 0.0014, Q50 = 0.0014, Q75 = 0.0014
+
+[2026-12-19 13:54:01] DEBUG: Computing gluepoints
+[2026-12-19 13:54:01] DEBUG: Added 0 gluepoint projections
+[2026-12-19 13:54:01] DEBUG: Created 8 gluepoints
+[2026-12-19 13:54:01] DEBUG: Artificial loops removed: 0 left, 0 right, 0 both
+[2026-12-19 13:54:01] DEBUG: Initializing edges
+[2026-12-19 13:54:01] DEBUG: Edges length checksum: 18446744072208184717
+[2026-12-19 13:54:01] DEBUG: Filtered 0 singleton segments
+[2026-12-19 13:54:01] DEBUG: Removed 0 simple and 0 double chimeric junctions
+[2026-12-19 13:54:01] DEBUG: Collapsed 1 edges
+[2026-12-19 13:54:01] DEBUG: *	3	+disjointig_1	112813	5001528	4888715	
+[2026-12-19 13:54:01] DEBUG: Total edges: 3
+[2026-12-19 13:54:01] INFO: Parsing reads
+[2026-12-19 13:54:07] DEBUG: Building positional index
+[2026-12-19 13:54:07] DEBUG: Total sequence: 479940677 bp
+[2026-12-19 13:54:07] DEBUG: Building positional index
+[2026-12-19 13:54:07] DEBUG: Total sequence: 4888715 bp
+[2026-12-19 13:54:07] INFO: Aligning reads to the graph
+[2026-12-19 13:54:07] DEBUG: Mean k-mer frequency: 1.01387
+[2026-12-19 13:54:07] DEBUG: Repetitive k-mer frequency: 101
+[2026-12-19 13:54:07] DEBUG: Filtered 0 repetitive k-mers (0)
+[2026-12-19 13:54:08] DEBUG: Sorting k-mer index
+[2026-12-19 13:54:08] DEBUG: Selected k-mers: 876790
+[2026-12-19 13:54:08] DEBUG: K-mer index size: 888956
+[2026-12-19 13:54:08] DEBUG: Mean k-mer frequency: 1.01388
+[2026-12-19 13:54:08] DEBUG: Minimizer rate: 5.49939
+[2026-12-19 13:54:20] DEBUG: Total reads : 18320
+[2026-12-19 13:54:20] DEBUG: Read with aligned parts : 18314
+[2026-12-19 13:54:20] DEBUG: Aligned in one piece : 18293
+[2026-12-19 13:54:20] INFO: Aligned read sequence: 479461017 / 479940677 (0.999001)
+[2026-12-19 13:54:20] INFO: Median overlap divergence: 0.00218529
+[2026-12-19 13:54:20] DEBUG: Sequence divergence distribution: 
+
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |*                   |                                                                               
+    |**                  |                                                                               
+    |***********         |  * *         * *                                                              
+    ----------------------------------------------------------------------------------------------------
+    0%        5%        10%       15%       20%       25%       30%       35%       40%       45%       
+
+    Q25 = 0.0016, Q50 = 0.0022, Q75 = 0.0032
+
+[2026-12-19 13:54:20] INFO: Mean edge coverage: 97
+[2026-12-19 13:54:20] DEBUG: 3	len:4888715	cov:97	mult:1
+[2026-12-19 13:54:20] DEBUG: -3	len:4888715	cov:97	mult:1
+[2026-12-19 13:54:20] DEBUG: Unique coverage threshold 169
+[2026-12-19 13:54:20] INFO: Simplifying the graph
+[2026-12-19 13:54:20] DEBUG: Read coverage cutoff: 19
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Removed 0 paths with low coverage
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Masked 0 heterozygous loops
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Masked 0 simple bubbles
+[2026-12-19 13:54:20] DEBUG: Finding repeats
+[2026-12-19 13:54:20] DEBUG: Read coverage cutoff: 19
+[2026-12-19 13:54:20] DEBUG: Repeat detection iteration 1
+[2026-12-19 13:54:20] DEBUG: Writing Dot
+[2026-12-19 13:54:20] DEBUG: Writing FASTA
+[2026-12-19 13:54:20] DEBUG: Writing Gfa
+[2026-12-19 13:54:20] DEBUG: [SIMPL] == Iteration 1 ==
+[2026-12-19 13:54:20] DEBUG: Splitting nodes
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Split 0 nodes
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Clipped 0 short and 0 long tips
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Masked 0 heterozygous loops
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Masked 0 simple bubbles
+[2026-12-19 13:54:20] DEBUG: Finding repeats
+[2026-12-19 13:54:20] DEBUG: Read coverage cutoff: 19
+[2026-12-19 13:54:20] DEBUG: Repeat detection iteration 1
+[2026-12-19 13:54:20] DEBUG: Total unique edges: 1
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Resolved repeats: 0
+[2026-12-19 13:54:20] DEBUG: RR links: 0
+[2026-12-19 13:54:20] DEBUG: Unresolved: 0
+[2026-12-19 13:54:20] DEBUG: Removed 0 simple and 0 double chimeric junctions
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Collapsed 0 haplotypes
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Resolved 0 simple repeats
+[2026-12-19 13:54:20] DEBUG: Read coverage cutoff: 19
+[2026-12-19 13:54:20] DEBUG: [SIMPL] Removed 0 paths with low coverage
+[2026-12-19 13:54:20] DEBUG: Finding repeats
+[2026-12-19 13:54:20] DEBUG: Read coverage cutoff: 19
+[2026-12-19 13:54:20] DEBUG: Repeat detection iteration 1
+[2026-12-19 13:54:20] DEBUG: Writing Dot
+[2026-12-19 13:54:20] DEBUG: Writing FASTA
+[2026-12-19 13:54:20] DEBUG: Peak RAM usage: 0 Gb
+-----------End assembly log------------
+[2026-12-19 13:54:20] root: INFO: >>>STAGE: contigger
+[2026-12-19 13:54:20] root: INFO: Generating contigs
+[2026-12-19 13:54:20] root: DEBUG: -----Begin contigger analyser log------
+[2026-12-19 13:54:20] root: DEBUG: Running: flye-modules contigger --graph-edges /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/20-repeat/repeat_graph_edges.fasta --reads /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2592_filt_trim.fastq.gz --out-dir /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/30-contigger --config /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg --repeat-graph /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/20-repeat/repeat_graph_dump --graph-aln /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/20-repeat/read_alignment_dump --log /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/flye.log --threads 12 --min-ovlp 10000
+[2026-12-19 13:54:20] DEBUG: Build date: May  4 2025 23:18:25
+[2026-12-19 13:54:20] DEBUG: Total RAM: 62 Gb
+[2026-12-19 13:54:20] DEBUG: Available RAM: 57 Gb
+[2026-12-19 13:54:20] DEBUG: Total CPUs: 32
+[2026-12-19 13:54:20] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_nano_hq.cfg
+[2026-12-19 13:54:20] DEBUG: Loading /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/867e79b85cea33b7804e36b625a69929_/lib/python3.12/site-packages/flye/config/bin_cfg/asm_defaults.cfg
+[2026-12-19 13:54:20] DEBUG: 	big_genome_threshold=29000000
+[2026-12-19 13:54:20] DEBUG: 	meta_read_filter_kmer_freq=100
+[2026-12-19 13:54:20] DEBUG: 	chain_large_gap_penalty=2
+[2026-12-19 13:54:20] DEBUG: 	chain_small_gap_penalty=0.5
+[2026-12-19 13:54:20] DEBUG: 	chain_gap_jump_threshold=100
+[2026-12-19 13:54:20] DEBUG: 	max_jump_gap=500
+[2026-12-19 13:54:20] DEBUG: 	max_coverage_drop_rate=5
+[2026-12-19 13:54:20] DEBUG: 	max_extensions_drop_rate=5
+[2026-12-19 13:54:20] DEBUG: 	chimera_window=100
+[2026-12-19 13:54:20] DEBUG: 	chimera_overhang=1000
+[2026-12-19 13:54:20] DEBUG: 	min_reads_in_disjointig=4
+[2026-12-19 13:54:20] DEBUG: 	max_inner_reads=10
+[2026-12-19 13:54:20] DEBUG: 	max_inner_fraction=0.25
+[2026-12-19 13:54:20] DEBUG: 	aggressive_dup_filter=1
+[2026-12-19 13:54:20] DEBUG: 	max_separation=500
+[2026-12-19 13:54:20] DEBUG: 	unique_edge_length=50000
+[2026-12-19 13:54:20] DEBUG: 	min_repeat_res_support=0.51
+[2026-12-19 13:54:20] DEBUG: 	out_paths_ratio=5
+[2026-12-19 13:54:20] DEBUG: 	graph_cov_drop_rate=5
+[2026-12-19 13:54:20] DEBUG: 	coverage_estimate_window=100
+[2026-12-19 13:54:20] DEBUG: 	max_bubble_length=50000
+[2026-12-19 13:54:20] DEBUG: 	loop_coverage_rate=1.5
+[2026-12-19 13:54:20] DEBUG: 	repeat_edge_cov_mult=1.75
+[2026-12-19 13:54:20] DEBUG: 	weak_detach_rate=5
+[2026-12-19 13:54:20] DEBUG: 	tip_coverage_rate=2
+[2026-12-19 13:54:20] DEBUG: 	tip_length_rate=2
+[2026-12-19 13:54:20] DEBUG: 	output_gfa_before_rr=1
+[2026-12-19 13:54:20] DEBUG: 	remove_alt_edges=0
+[2026-12-19 13:54:20] DEBUG: 	low_cutoff_warning=0
+[2026-12-19 13:54:20] DEBUG: 	kmer_size=17
+[2026-12-19 13:54:20] DEBUG: 	use_minimizers=1
+[2026-12-19 13:54:20] DEBUG: 	minimizer_window=10
+[2026-12-19 13:54:20] DEBUG: 	reads_base_alignment=1
+[2026-12-19 13:54:20] DEBUG: 	meta_read_top_kmer_rate=0.75
+[2026-12-19 13:54:20] DEBUG: 	maximum_jump=1500
+[2026-12-19 13:54:20] DEBUG: 	maximum_overhang=1500
+[2026-12-19 13:54:20] DEBUG: 	repeat_kmer_rate=100
+[2026-12-19 13:54:20] DEBUG: 	assemble_ovlp_divergence=0.03
+[2026-12-19 13:54:20] DEBUG: 	assemble_divergence_relative=1
+[2026-12-19 13:54:20] DEBUG: 	repeat_graph_ovlp_divergence=0.03
+[2026-12-19 13:54:20] DEBUG: 	read_align_ovlp_divergence=0.10
+[2026-12-19 13:54:20] DEBUG: 	hpc_scoring_on=1
+[2026-12-19 13:54:20] DEBUG: 	add_unassembled_reads=0
+[2026-12-19 13:54:20] DEBUG: 	extend_contigs_with_repeats=0
+[2026-12-19 13:54:20] DEBUG: 	min_read_cov_cutoff=3
+[2026-12-19 13:54:20] DEBUG: 	short_tip_length=20000
+[2026-12-19 13:54:20] DEBUG: 	long_tip_length=100000
+[2026-12-19 13:54:20] DEBUG: Running with k-mer size: 17
+[2026-12-19 13:54:20] DEBUG: Selected minimum overlap 10000
+[2026-12-19 13:54:20] INFO: Reading sequences
+[2026-12-19 13:54:26] DEBUG: Building positional index
+[2026-12-19 13:54:26] DEBUG: Total sequence: 479940677 bp
+[2026-12-19 13:54:26] DEBUG: Flipped 0
+[2026-12-19 13:54:26] DEBUG: UPath 1: 3
+[2026-12-19 13:54:26] DEBUG: Final graph contains 1 egdes
+[2026-12-19 13:54:26] DEBUG: Extending contigs into repeats
+[2026-12-19 13:54:26] DEBUG: Covered 0 repetitive contigs
+[2026-12-19 13:54:26] INFO: Generated 1 contigs
+[2026-12-19 13:54:26] DEBUG: Writing FASTA
+[2026-12-19 13:54:26] DEBUG: Generating scaffold connections
+[2026-12-19 13:54:26] INFO: Added 0 scaffold connections
+[2026-12-19 13:54:26] DEBUG: Writing Dot
+[2026-12-19 13:54:26] DEBUG: Writing FASTA
+[2026-12-19 13:54:26] DEBUG: Writing Gfa
+[2026-12-19 13:54:26] DEBUG: Peak RAM usage: 0 Gb
+-----------End assembly log------------
+[2026-12-19 13:54:26] root: INFO: >>>STAGE: polishing
+[2026-12-19 13:54:26] root: INFO: Polishing genome (1/1)
+[2026-12-19 13:54:26] root: INFO: Running minimap2
+[2026-12-19 13:54:53] root: INFO: Separating alignment into bubbles
+[2026-12-19 13:56:10] root: DEBUG: Generated 342158 bubbles
+[2026-12-19 13:56:10] root: DEBUG: Split 0 long bubbles
+[2026-12-19 13:56:10] root: DEBUG: Skipped 0 empty bubbles
+[2026-12-19 13:56:10] root: DEBUG: Skipped 0 bubbles with long branches
+[2026-12-19 13:56:10] root: INFO: Alignment error rate: 0.003236
+[2026-12-19 13:56:10] root: INFO: Correcting bubbles
+[2026-12-19 13:56:27] root: DEBUG: Mean contig coverage: 99, selected threshold: 20
+[2026-12-19 13:56:27] root: DEBUG: Filtered 0 contigs of total length 0
+[2026-12-19 13:56:27] root: DEBUG: Generating polished GFA
+[2026-12-19 13:56:31] root: DEBUG: 0 sequences remained unpolished
+[2026-12-19 13:56:31] root: INFO: >>>STAGE: finalize
+[2026-12-19 13:56:31] root: DEBUG: ---Output dir contents:----
+[2026-12-19 13:56:31] root: DEBUG: NCPPB_2592/
+[2026-12-19 13:56:31] root: DEBUG:     31.0 K      flye.log
+[2026-12-19 13:56:31] root: DEBUG:     4.0 M       assembly.fasta
+[2026-12-19 13:56:31] root: DEBUG:     93.0 B      params.json
+[2026-12-19 13:56:31] root: DEBUG:     193.0 B     assembly_graph.gv
+[2026-12-19 13:56:31] root: DEBUG:     4.0 M       assembly_graph.gfa
+[2026-12-19 13:56:31] root: DEBUG:     30-contigger/
+[2026-12-19 13:56:31] root: DEBUG:         193.0 B     graph_final.gv
+[2026-12-19 13:56:31] root: DEBUG:         0.0 B       scaffolds_links.txt
+[2026-12-19 13:56:31] root: DEBUG:         26.0 B      contigs.fasta.fai
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       graph_final.fasta
+[2026-12-19 13:56:31] root: DEBUG:         112.0 B     contigs_stats.txt
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       graph_final.gfa
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       contigs.fasta
+[2026-12-19 13:56:31] root: DEBUG:     20-repeat/
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       repeat_graph_edges.fasta
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       graph_before_rr.fasta
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       graph_before_rr.gfa
+[2026-12-19 13:56:31] root: DEBUG:         193.0 B     graph_before_rr.gv
+[2026-12-19 13:56:31] root: DEBUG:         193.0 B     graph_after_rr.gv
+[2026-12-19 13:56:31] root: DEBUG:         206.0 B     repeat_graph_dump
+[2026-12-19 13:56:31] root: DEBUG:         5.0 M       read_alignment_dump
+[2026-12-19 13:56:31] root: DEBUG:     40-polishing/
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       polished_edges.gfa
+[2026-12-19 13:56:31] root: DEBUG:         46.0 B      filtered_stats.txt
+[2026-12-19 13:56:31] root: DEBUG:         26.0 B      filtered_contigs.fasta.fai
+[2026-12-19 13:56:31] root: DEBUG:         46.0 B      contigs_stats.txt
+[2026-12-19 13:56:31] root: DEBUG:         1.0 M       base_coverage.bed.gz
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       filtered_contigs.fasta
+[2026-12-19 13:56:31] root: DEBUG:         96.0 B      edges_aln.bam.csi
+[2026-12-19 13:56:31] root: DEBUG:         1.0 K       minimap.stderr
+[2026-12-19 13:56:31] root: DEBUG:         7.0 K       minimap_1.bam.csi
+[2026-12-19 13:56:31] root: DEBUG:     10-consensus/
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       consensus.fasta
+[2026-12-19 13:56:31] root: DEBUG:         8.0 K       minimap.bam.csi
+[2026-12-19 13:56:31] root: DEBUG:         1.0 K       minimap.stderr
+[2026-12-19 13:56:31] root: DEBUG:     00-assembly/
+[2026-12-19 13:56:31] root: DEBUG:         4.0 M       draft_assembly.fasta
+[2026-12-19 13:56:31] root: DEBUG:         30.0 B      draft_assembly.fasta.fai
+[2026-12-19 13:56:31] root: DEBUG: --------------------------
+[2026-12-19 13:56:31] root: INFO: Assembly statistics:
+
+	Total length:	4888727
+	Fragments:	1
+	Fragments N50:	4888727
+	Largest frg:	4888727
+	Scaffolds:	0
+	Mean coverage:	99
+
+[2026-12-19 13:56:31] root: INFO: Final assembly: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2592/assembly.fasta

@@ -1,0 +1,1 @@
+Command line: samtools view -b -h -@ 12 -L hybracter-hybrid/processing/plassembler/12/non_chromosome.bed hybracter-hybrid/processing/plassembler/12/short_read.bam

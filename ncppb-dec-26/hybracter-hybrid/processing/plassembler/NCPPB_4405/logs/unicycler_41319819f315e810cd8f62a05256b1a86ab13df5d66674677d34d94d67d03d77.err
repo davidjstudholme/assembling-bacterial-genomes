@@ -1,0 +1,2 @@
+Error: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_4405/plasmid_long.fastq is not in either FASTA or FASTQ format
+Command line: unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_4405/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_4405/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_4405/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_4405/unicycler_output

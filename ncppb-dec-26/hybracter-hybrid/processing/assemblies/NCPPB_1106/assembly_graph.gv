@@ -1,0 +1,36 @@
+digraph {
+nodesep = 0.5;
+node [shape = circle, label = "", height = 0.3];
+"0" [style = "filled", fillcolor = "grey"];
+"1" [style = "filled", fillcolor = "grey"];
+"2" [style = "filled", fillcolor = "grey"];
+"3" [style = "filled", fillcolor = "grey"];
+"4" [style = "filled", fillcolor = "grey"];
+"5" [style = "filled", fillcolor = "grey"];
+"6" [style = "filled", fillcolor = "grey"];
+"7" [style = "filled", fillcolor = "grey"];
+"8" [style = "filled", fillcolor = "grey"];
+"9" [style = "filled", fillcolor = "grey"];
+"10" [style = "filled", fillcolor = "grey"];
+"11" [style = "filled", fillcolor = "grey"];
+"12" [style = "filled", fillcolor = "grey"];
+"13" [style = "filled", fillcolor = "grey"];
+"14" [style = "filled", fillcolor = "grey"];
+"15" [style = "filled", fillcolor = "grey"];
+"16" [style = "filled", fillcolor = "grey"];
+"17" [style = "filled", fillcolor = "grey"];
+"18" [style = "filled", fillcolor = "grey"];
+"19" [style = "filled", fillcolor = "grey"];
+"8" -> "4" [label = "id 1\l42k 3x", color = "goldenrod" , penwidth = 3] ;
+"18" -> "11" [label = "id -1\l42k 3x", color = "goldenrod" , penwidth = 3] ;
+"12" -> "5" [label = "id 2\l23k 3x", color = "cadetblue1" , penwidth = 3] ;
+"14" -> "19" [label = "id -2\l23k 3x", color = "cadetblue1" , penwidth = 3] ;
+"7" -> "7" [label = "id 3\l14k 1x", color = "red" , penwidth = 3] ;
+"15" -> "15" [label = "id -3\l14k 1x", color = "red" , penwidth = 3] ;
+"13" -> "9" [label = "id 4\l8k 3x", color = "blue" , penwidth = 3] ;
+"16" -> "3" [label = "id -4\l8k 3x", color = "blue" , penwidth = 3] ;
+"2" -> "10" [label = "id 5\l45k 3x", color = "darkgreen" , penwidth = 3] ;
+"1" -> "17" [label = "id -5\l45k 3x", color = "darkgreen" , penwidth = 3] ;
+"6" -> "7" [label = "id 6\l38k 3x", color = "red" , penwidth = 3] ;
+"15" -> "0" [label = "id -6\l38k 3x", color = "red" , penwidth = 3] ;
+}

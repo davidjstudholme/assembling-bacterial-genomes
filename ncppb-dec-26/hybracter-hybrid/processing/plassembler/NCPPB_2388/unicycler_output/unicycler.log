@@ -1,0 +1,450 @@
+
+Starting Unicycler (2026-12-20 10:47:01)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided both short and long reads, Unicycler will perform a hybrid assembly. It will first use SPAdes to make a short-read assembly graph, and then it will use various methods to scaffold that graph with the long reads.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/bin/unicycler -1 hybracter-hybrid/processing/plassembler/NCPPB_2388/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_2388/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/NCPPB_2388/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output
+
+Unicycler version: v0.5.1
+Using 12 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output
+
+Dependencies:
+  Program       Version   Status
+  spades.py     4.2.0     good  
+  racon         1.5.0     good  
+  makeblastdb   2.17.0+   good  
+  tblastn       2.17.0+   good  
+
+
+Choosing k-mer range for assembly (2026-12-20 10:47:03)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 150
+K-mer range: 27, 53, 71, 87, 99, 111, 119, 127
+
+
+SPAdes assemblies (2026-12-20 10:47:04)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27 --threads 12 --gfa11 --isolate -1 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/short_read_concat_R1.fastq -2 /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/short_read_concat_R2.fastq -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53 --threads 12 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71 --threads 12 --gfa11 --restart-from k53 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71,87 --threads 12 --gfa11 --restart-from k71 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71,87,99 --threads 12 --gfa11 --restart-from k87 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71,87,99,111 --threads 12 --gfa11 --restart-from k99 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71,87,99,111,119 --threads 12 --gfa11 --restart-from k111 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly -k 27,53,71,87,99,111,119,127 --threads 12 --gfa11 --restart-from k119 -m 1024
+
+K-mer   Contigs   Dead ends   Score   
+   27       361           2   6.93e-04
+   53       167           0   2.99e-03
+   71       141           0   3.55e-03
+   87       121           0   4.13e-03
+   99        85           0   5.88e-03
+  111        73           0   6.85e-03 <-best
+  119       102           0   4.90e-03
+  127        90           0   5.56e-03
+
+Read depth filter: removed 25 contigs totalling 6808 bp
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/spades_assembly/
+
+
+Determining graph multiplicity (2026-12-20 10:51:04)
+----------------------------------------------------
+    Multiplicity is the number of times a sequence occurs in the underlying sequence. Single-copy contigs (those with a multiplicity of one, occurring only once in the underlying sequence) are particularly useful.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/002_depth_filter.gfa
+
+
+Cleaning graph (2026-12-20 10:51:04)
+------------------------------------
+    Unicycler now performs various cleaning procedures on the graph to remove overlaps and simplify the graph structure. The end result is a graph ready for bridging.
+
+Graph overlaps removed
+
+Removed zero-length segments:
+    51, 56, 60, 65
+
+Removed zero-length segments:
+    49
+
+Merged small segments:
+    69, 70, 71, 72, 73
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/003_overlaps_removed.gfa
+
+    Unicycler now selects a set of anchor contigs from the single-copy contigs. These are the contigs which will be connected via bridges to form the final assembly.
+
+22 anchor segments (144,893 bp) out of 63 total segments (171,452 bp)
+
+
+Creating SPAdes contig bridges (2026-12-20 10:51:04)
+----------------------------------------------------
+    SPAdes uses paired-end information to perform repeat resolution (RR) and produce contigs from the assembly graph. SPAdes saves the graph paths corresponding to these contigs in the contigs.paths file. When one of these paths contains two or more anchor contigs, Unicycler can create a bridge from the path.
+
+                                                             Bridge
+Start                      Path                     End     quality
+    2                       54                      4          62.8
+    8   44 -> -41 -> -47 -> -27 -> 55 -> 42 -> 54   10         14.6
+   10                       51                      16         61.9
+
+
+Creating loop unrolling bridges (2026-12-20 10:51:04)
+-----------------------------------------------------
+    When a SPAdes contig path connects an anchor contig with the middle contig of a simple loop, Unicycler concludes that the sequences are contiguous (i.e. the loop is not a separate piece of DNA). It then uses the read depth of the middle and repeat contigs to guess the number of times to traverse the loop and makes a bridge.
+
+No loop unrolling bridges made
+
+
+Loading reads (2026-12-20 10:51:04)
+-----------------------------------
+2,544 / 2,544 (100.0%) - 87,185,069 bp
+
+
+Assembling contigs and long reads with miniasm (2026-12-20 10:51:04)
+--------------------------------------------------------------------
+    Unicycler uses miniasm to construct a string graph assembly using both the short read contigs and the long reads. It will then use the resulting string graph to produce bridges between contigs. This method requires decent coverage of long reads and therefore may not be fruitful if long reads are sparse. However, it does not rely on the short read assembly graph having good connectivity and is able to bridge an assembly graph even when it contains many dead ends.
+    Unicycler uses two types of "reads" as assembly input: anchor contigs from the short-read assembly and actual long reads which overlap two or more of these contigs. It then assembles them with miniasm.
+
+Aligning long reads to graph using minimap
+
+Saving to /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/01_assembly_reads.fastq:
+  21 short-read contigs
+  2,544 long reads
+
+Finding overlaps with minimap... 
+success
+  3,434,180 overlaps
+
+Assembling reads with miniasm... 
+success
+  1,130 segments, 1,130 links
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/11_branching_paths_removed.gfa
+Merging segments into unitigs:
+  4 circular unitigs
+  total size = 171,857 bp
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/12_unitig_graph.gfa
+
+
+Polishing miniasm assembly with Racon (2026-12-20 10:53:23)
+-----------------------------------------------------------
+    Unicycler now uses Racon to polish the miniasm assembly. It does multiple rounds of polishing to get the best consensus. Circular unitigs are rotated between rounds such that all parts (including the ends) are polished well.
+
+Saving to /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/racon_polish/polishing_reads.fastq:
+  21 short-read contigs
+  2,544 long reads
+
+Polish       Assembly          Mapping
+round            size          quality
+begin         171,857         4,473.22
+1             172,009         4,370.57
+
+Best polish: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/racon_polish/001_unpolished_unitigs.fasta
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/13_racon_polished.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/004_long_read_assembly.gfa
+
+    Contigs in the short-read assembly graph which end in dead ends may contain bogus sequence near the dead end. Unicycler therefore uses the read clipping values from the miniasm assembly to trim these dead ends to only the parts which aligned well to long reads.
+
+No dead ends required trimming.
+
+    Unicycler now places the single copy contigs back into the unitig graph. This serves two purposes: a) it replaces long read assembly sequences (which may be error prone) with Illumina assembly sequence (which is probably quite accurate), improving the assembly quality, and b) it defines inter-contig sequences for use in building bridges.
+
+Searching for contigs using 5,000 bp of contig ends.
+
+Contig   Result              Start pos   End pos   Strand
+     1   found in unitig 1       -2447     16910        +
+     2   found in unitig 2       23685     42055        -
+     3   found in unitig 3         218     16993        +
+     4   found in unitig 2       13220     23568        -
+     5   not found                                       
+     6   found in unitig 4       14637     23680        +
+     7   found in unitig 4       -1407      6177        +
+     8   found in unitig 2        3535     10385        -
+     9   not found                                       
+    10   found in unitig 2       -5123      1629        -
+    12   found in unitig 3       17606     22525        +
+    13   found in unitig 1       33354     37398        -
+    16   found in unitig 2       42668     46226        -
+    17   found in unitig 1       21760     25190        +
+    18   found in unitig 3       28722     31983        +
+    19   found in unitig 1       45885     48917        -
+    21   not found                                       
+    22   found in unitig 4        8710     10905        +
+    23   found in unitig 1       39931     42121        -
+    24   found in unitig 1       27487     29572        +
+    25   found in unitig 1       19424     21250        +
+
+Searching for contigs using 2,500 bp of contig ends.
+
+Contig   Result      Start pos   End pos   Strand
+     5   not found                               
+     9   not found                               
+    21   not found                               
+
+Searching for contigs using 1,000 bp of contig ends.
+
+Contig   Result      Start pos   End pos   Strand
+     5   not found                               
+     9   not found                               
+    21   not found                               
+
+Searching for contigs using 500 bp of contig ends.
+
+Contig   Result      Start pos   End pos   Strand
+     5   not found                               
+     9   not found                               
+    21   not found                               
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/miniasm_assembly/14_contigs_placed.gfa
+
+
+Creating miniasm/Racon bridges (2026-12-20 10:53:44)
+----------------------------------------------------
+    Now that the miniasm/Racon string graph is complete, Unicycler will use it to build bridges between anchor segments.
+
+       Start -> end   Best path                                 Quality
+ 1/18     1 -> 25                                                68.239
+ 2/18    -4 -> -2     -54                                        98.122
+ 3/18    -2 -> -16    -35, -45, -61                              93.857
+ 4/18   -16 -> -10    -51                                        96.704
+ 5/18     3 -> 12     -35, -45, 60                               93.746
+ 6/18    12 -> 18     -35, 11, -63, -45, -61                     66.614
+ 7/18    18 -> 3      61, 45, 35                                 94.320
+ 8/18     7 -> 22     20                                         80.724
+ 9/18    22 -> 6      -15                                        75.522
+10/18     6 -> 7      36, 31, 50, 33, 49, -37, 14                66.831
+11/18    25 -> 17     -34                                        93.879
+12/18    17 -> 24     -48, 36, -30, 50, 32, 49, -40              78.882
+13/18    24 -> -13    14                                         74.348
+14/18   -13 -> -23    20                                         81.363
+15/18   -23 -> -19    -15                                        74.994
+16/18   -19 -> 1      11                                         68.660
+17/18   -10 -> -8     -54, -42, -55, 27, 47, 41, -44             83.804
+18/18    -8 -> -4     -56, -56, 62, 38, -56, -56, 62, 38, -56,   78.367
+                      -56, 62, -46, -59, -46, -59, -46, -26,           
+                      44                                               
+
+
+Creating simple long read bridges (2026-12-20 10:53:46)
+-------------------------------------------------------
+    Unicycler uses long read alignments (from minimap) to resolve simple repeat structures in the graph. This takes care of some "low-hanging fruit" of the graph simplification.
+
+Aligning long reads to graph using minimap
+
+    Two-way junctions are defined as cases where two graph contigs (A and B) join together (C) and then split apart again (D and E). This usually represents a simple 2-copy repeat, and there are two possible options for its resolution: (A->C->D and B->C->E) or (A->C->E and B->C->D). Each read which spans such a junction gets to "vote" for option 1, option 2 or neither. Unicycler creates a bridge at each junction for the most voted for option.
+
+                                                  Op. 1   Op. 2   Neither   Final    Bridge
+Junction        Option 1           Option 2       votes   votes     votes     op.   quality
+      20   -13 -> 20 -> -23,   -13 -> 20 -> 22,    1028       0         2       1      98.9
+             7 -> 20 -> 22      7 -> 20 -> -23                                             
+      15    -6 -> 15 -> -22,   -6 -> 15 -> 23,      937       0         5       1      98.8
+             19 -> 15 -> 23    19 -> 15 -> -22                                             
+
+    Simple loops are parts of the graph where two contigs (A and B) are connected via a repeat (C) which loops back to itself (via D). It is possible to traverse the loop zero times (A->C->B), one time (A->C->D->C->B), two times (A->C->D->C->D->C->B), etc. Long reads which span the loop inform which is the correct number of times through. In this step, such reads are found and each is aligned against alternative loop counts. A reads casts its "vote" for the loop count it agrees best with, and Unicycler creates a bridge using the most voted for count.
+
+No suitable simple loops present
+
+
+Determining low score threshold (2026-12-20 10:53:48)
+-----------------------------------------------------
+    Before conducting semi-global alignment of the long reads to the assembly graph, Unicycler must determine a minimum alignment score threshold such that nonsense alignments are excluded. To choose a threshold automatically, it examines alignments between random sequences and selects a score a few standard deviations above the mean.
+
+Automatically choosing a threshold using random alignment scores.
+
+Random alignment mean score: 61.66
+         standard deviation:  1.31
+        Low score threshold: 61.66 + (7 x 1.31) = 70.86
+
+
+Aligning reads (2026-12-20 10:53:49)
+------------------------------------
+2,544 / 2,544 (100.0%)
+
+
+Read alignment summary (2026-12-20 11:11:20)
+--------------------------------------------
+Total read count:             2,544
+Fully aligned reads:            950
+Partially aligned reads:      1,594
+Unaligned reads:                  0
+Total bases aligned:     86,544,450 bp
+Mean alignment identity:         99.6%
+
+Deleting /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/read_alignment/
+
+
+Building long read bridges (2026-12-20 11:11:20)
+------------------------------------------------
+    Unicycler uses the long read alignments to produce bridges between anchor segments. These bridges can be formed using as few as one long read, giving Unicycler the ability to bridge the graph even when long-read depth is low.
+
+       Start -> end   Best path                                 Quality
+ 1/58     7 -> 22     20                                         72.208
+ 2/58    22 -> 6      -15                                        73.021
+ 3/58    12 -> 18     -35, 11, -63, -45, -61                     75.055
+ 4/58     6 -> 7      36, 31, 50, 33, 49, -37, 14                78.844
+ 5/58     7 -> 6      20, 22, -15                                79.193
+ 6/58    12 -> 3      -35, 11, -63, -45, -61, 18, 61, 45, 35     78.143
+ 7/58     8 -> 2      44, -41, -47, -27, 55, 42, 54, 10, 51,     79.793
+                      16, 61, 45, 35                                   
+ 8/58     3 -> 3      -35, -45, 60, 12, -35, 11, -63, -45,       82.071
+                      -61, 18, 61, 45, 35                              
+ 9/58     7 -> 7      20, 22, -15, 6, 36, 31, 50, 33, 49, -37,   79.706
+                      14                                               
+10/58     6 -> 6      36, 31, 50, 33, 49, -37, 14, 7, 20, 22,    80.385
+                      -15                                              
+11/58    10 -> 2      51, 16, 61, 45, 35                         79.513
+12/58     4 -> 8      -44, 26, 46, 59, 46, 59, 46, -62, 56,      71.776
+                      56, -38, -62, 56, 56, -38, -62, 56, 56           
+13/58    22 -> 22     -15, 6, 36, 31, 50, 33, 49, -37, 14, 7,    70.438
+                      20                                               
+14/58    13 -> -1     -14, 37, -49, -32, -50, -31, -36, 48,       0.685
+                      -17, 34, -57, 55, 42, 54, 10, 51                 
+15/58    17 -> -13    -48, 36, -30, 50, 32, 49, -40, 24, 14      67.979
+16/58    19 -> 13     15, 23, -20                                70.509
+17/58    -1 -> 13     -11, 19, 15, 23, -20                       73.683
+18/58    -1 -> 19     -11                                        75.915
+19/58     4 -> 2      -44, 26, 46, 59, 46, 59, 46, -62, 56,      79.420
+                      56, -38, -62, 56, 56, 56, -38, -62, 56,          
+                      8, 44, -41, -47, -27, 55, 42, 54, 10,            
+                      51, 16, 61, 45, 35                               
+20/58     8 -> 10     44, -41, -47, -27, 55, 42, 54              78.172
+21/58    25 -> 25                                                 6.415
+22/58    18 -> 18     61, 45, 35, 3, -35, -45, 60, 12, -35,      73.816
+                      11, -63, -45, -61                                
+23/58     2 -> 2      54, 4, -44, 26, 46, 59, 46, -62, 56, 56,   79.385
+                      -38, -62, 56, 56, 56, -38, -62, 56, 8,           
+                      44, -41, -47, -27, 55, 42, 54, 10, 51,           
+                      16, 61, 45, 35                                   
+24/58     1 -> 17                                                21.817
+25/58    24 -> -13    14                                         57.540
+26/58    19 -> 23     15                                         61.890
+27/58    18 -> 3      61, 45, 35                                 76.411
+28/58     3 -> 12     -35, -45, 60                               78.211
+29/58     4 -> 4      -44, 26, 46, 59, 46, 59, 46, -62, 56,      80.152
+                      56, -38, -62, 56, 56, 56, -38, -62, 56,          
+                      8, 44, -41, -47, -27, 55, 42, 54, 10,            
+                      51, 16, 61, 45, 35, 2, 54                        
+30/58    23 -> 13     -20                                        71.919
+31/58     1 -> 25                                                25.350
+32/58    17 -> 24     -48, 36, -30, 50, 32, 49, -40              65.486
+33/58    16 -> 2      61, 45, 35                                 75.514
+34/58     5 -> 5      -35, -45, 60, -9, 11                        8.049
+35/58    -1 -> 23     -11, 19, 15                                 7.106
+36/58    21 -> 7      -48, 36, 31, 50, 33, 49, -37, 14            0.799
+37/58    -5 -> 9      -11                                         6.927
+38/58    -6 -> 23     15                                          0.574
+39/58     6 -> 21     36, 31, 50, 32, 49, -40, -39, -11, -29,     0.918
+                      -55, 57, -34, 43, 47                             
+40/58    23 -> -7     -20                                         0.621
+41/58   -13 -> 22     20                                          0.746
+42/58    25 -> 17     -34                                        67.770
+43/58    23 -> 23     -20, 13, -14, -24, 40, -49, -32, -50,      37.283
+                      30, -36, 48, -17, 34, -57, 55, 42, 54,           
+                      10, 51, -1, -11, 19, 15                          
+44/58     2 -> 4      54                                         80.687
+45/58    10 -> 16     51                                         74.745
+46/58     9 -> -5     -60, 45, 35                                 6.639
+47/58     2 -> 10     54                                          9.214
+48/58   -25 -> 58                                                 0.385
+49/58    58 -> -1                                                 0.371
+50/58    19 -> 19     15, 23, -20, 13, -14, -24, 40, -49, -32,   37.307
+                      -50, 30, -36, 48, -17, 34, -57, 55, 42,          
+                      54, 10, 51, -1, -11                              
+51/58     1 -> 1                                                  9.831
+52/58    24 -> 24     14, -13, 20, -23, -15, -19, 11, 1, -51,    35.237
+                      -10, -54, -42, -55, 57, -34, 17, -48,            
+                      36, -30, 50, 32, 49, -40                         
+53/58    13 -> 13                                                 7.659
+54/58    17 -> 17                                                 7.503
+55/58    16 -> 16     61, 45, 35, 2, 54, 4, -44, 26, 46, 59,     74.612
+                      46, 59, 46, -62, 56, 56, -38, -62, 56,           
+                      56, -38, -62, 56, 56, 8, 44, -41, -47,           
+                      -27, 55, 42, 54, 10, 51                          
+56/58    10 -> 10     51, 16, 61, 45, 35, 2, 54, 4, -44, 26,     79.039
+                      46, 59, 46, 59, 46, -62, 56, 56, -38,            
+                      -62, 56, 56, -38, -62, 56, 56, 8, 44,            
+                      -41, -47, -27, 55, 42, 54                        
+57/58     8 -> 8      44, -41, -47, -27, 55, 42, 54, 10, 51,     78.924
+                      16, 61, 45, 35, 2, 54, 4, -44, 26, 46,           
+                      59, 46, 59, 46, -62, 56, 56, -38, -62,           
+                      56, 56, -38, -62, 56, 56                         
+58/58    12 -> 12     -35, 11, -63, -45, -61, 18, 61, 45, 35,    77.585
+                      3, -35, -45, 60                                  
+
+
+Applying bridges (2026-12-20 11:15:33)
+--------------------------------------
+    Unicycler now applies to the graph in decreasing order of quality. This ensures that when multiple, contradictory bridges exist, the most supported option is used.
+
+Bridge type        Start -> end   Path                                       Quality
+simple long read    -13 -> -23    20                                          99.680
+simple long read     -6 -> -22    15                                          99.466
+simple long read      7 -> 22     20                                          98.898
+simple long read     19 -> 23     15                                          98.771
+miniasm              -4 -> -2     -54                                         98.122
+miniasm             -16 -> -10    -51                                         96.704
+miniasm              18 -> 3      61, 45, 35                                  94.320
+miniasm              25 -> 17     -34                                         93.879
+miniasm              -2 -> -16    -35, -45, -61                               93.857
+miniasm               3 -> 12     -35, -45, 60                                93.746
+miniasm             -10 -> -8     -54, -42, -55, 27, 47, 41, -44              83.804
+long read            12 -> 18     -35, 11, -63, -45, -61                      82.071
+long read             6 -> 7      36, 31, 50, 33, 49, -37, 14                 80.385
+long read             4 -> 8      -44, 26, 46, 59, 46, 59, 46, -62, 56,       80.152
+                                  56, -38, -62, 56, 56, 56, -38, -62, 56            
+miniasm              17 -> 24     -48, 36, -30, 50, 32, 49, -40               78.882
+long read            -1 -> 19     -11                                         75.915
+miniasm              24 -> -13    14                                          74.348
+miniasm               1 -> 25                                                 68.239
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/005_bridges_applied.gfa
+
+
+Bridged assembly graph (2026-12-20 11:15:33)
+--------------------------------------------
+    The assembly is now mostly finished and no more structural changes will be made. Ideally the assembly graph should now have one contig per replicon and no erroneous contigs (i.e. a complete assembly). If there are more contigs, then the assembly is not complete.
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/006_final_clean.gfa
+
+Component   Segments   Links   Length    N50      Longest segment   Status    
+    total         18      20   201,756   51,522            56,996             
+        1          1       1    56,996   56,996            56,996     complete
+        2          1       1    51,522   51,522            51,522     complete
+        3          1       1    32,386   32,386            32,386     complete
+        4          1       1    31,100   31,100            31,100     complete
+        5         14      16    29,752    6,842            10,471   incomplete
+
+
+Rotating completed replicons (2026-12-20 11:15:33)
+--------------------------------------------------
+    Any completed circular contigs (i.e. single contigs which have one link connecting end to start) can have their start position changed without altering the sequence. For consistency, Unicycler now searches for a starting gene (dnaA or repA) in each such contig, and if one is found, the contig is rotated to start with that gene on the forward strand.
+
+Segment   Length   Depth   Starting gene     Position   Strand    Identity   Coverage
+      1   56,996   0.57x   none found                                                
+      2   51,522   1.00x   none found                                                
+      3   32,386   2.03x   none found                                                
+      4   31,100   2.21x   UniRef90_H1XK68      5,836   reverse      99.8%      98.3%
+
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/007_rotated.gfa
+
+
+Assembly complete (2026-12-20 11:16:56)
+---------------------------------------
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/assembly.gfa
+Saving /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2388/unicycler_output/assembly.fasta
+

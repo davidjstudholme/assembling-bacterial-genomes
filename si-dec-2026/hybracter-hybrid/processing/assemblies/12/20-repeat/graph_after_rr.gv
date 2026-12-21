@@ -1,0 +1,14 @@
+digraph {
+nodesep = 0.5;
+node [shape = circle, label = "", height = 0.3];
+"0" -> "1" [label = "id 5\l17k 59x", color = "black"] ;
+"2" -> "3" [label = "id -5\l17k 59x", color = "black"] ;
+"4" -> "5" [label = "id 6\l3094k 80x", color = "black"] ;
+"6" -> "7" [label = "id -6\l3094k 80x", color = "black"] ;
+"5" -> "8" [label = "id 7\l1986k 76x", color = "black"] ;
+"9" -> "6" [label = "id -7\l1986k 76x", color = "black"] ;
+"7" -> "2" [label = "id 8\l8k 69x", color = "black"] ;
+"1" -> "4" [label = "id -8\l8k 69x", color = "black"] ;
+"8" -> "0" [label = "id 9\l8k 67x", color = "black"] ;
+"3" -> "9" [label = "id -9\l8k 67x", color = "black"] ;
+}

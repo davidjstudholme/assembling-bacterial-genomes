@@ -1,0 +1,35 @@
+Command line: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/78019da34467f1ccbd2a1e2321558605_/bin/spades.py	-o	/data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly	-k	11	--threads	12	--gfa11	--isolate	-1	/data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R1.fastq	-2	/data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R2.fastq	-m	1024	-k	11,17	--threads	12	--gfa11	-m	1024	-k	11,17,21	--threads	12	--gfa11	-m	1024	-k	11,17,21,25	--threads	12	--gfa11	-m	1024
+Restart-from=k21
+with updated parameters: -k	11,17,21,25	--threads	12	--gfa11	-m	1024
+
+System information:
+  SPAdes version: 4.2.0
+  Python version: 3.12.12
+  OS: Linux-6.8.0-137-generic-x86_64-with-glibc2.39
+
+Output dir: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly
+Mode: ONLY assembling (without read error correction)
+Debug mode is turned OFF
+
+Dataset parameters:
+  Isolate mode
+  Reads:
+    Library number: 1, library type: paired-end
+      orientation: fr
+      left reads: ['/data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R1.fastq']
+      right reads: ['/data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/short_read_concat_R2.fastq']
+      interlaced reads: not specified
+      single reads: not specified
+      merged reads: not specified
+Assembly parameters:
+  k: [11, 17, 21, 25]
+  Repeat resolution is enabled
+  Mismatch careful mode is turned OFF
+  MismatchCorrector will be SKIPPED
+  Coverage cutoff is turned OFF
+  Assembly graph output will use GFA v1.1 format
+Other parameters:
+  Dir for temp files: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2445/unicycler_output/spades_assembly/tmp
+  Threads: 12
+  Memory limit (in Gb): 1024
+

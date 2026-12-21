@@ -1,0 +1,2 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len
+hybracter-hybrid/processing/qc/fastp/25_2.fastq.gz	FASTQ	DNA	6703979	949425725	16	141.6	150

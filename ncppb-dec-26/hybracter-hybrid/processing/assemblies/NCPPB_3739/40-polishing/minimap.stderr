@@ -1,0 +1,11 @@
+[samfaipath] build FASTA index...
+[M::mm_idx_gen::0.215*1.02] collected minimizers
+[M::mm_idx_gen::0.251*2.38] sorted minimizers
+[M::main::0.251*2.38] loaded/built the index for 12 target sequence(s)
+[M::mm_mapopt_update::0.289*2.20] mid_occ = 90
+[M::mm_idx_stat] kmer size: 17; skip: 10; is_hpc: 0; #seq: 12
+[M::mm_idx_stat::0.302*2.15] distinct minimizers: 1065586 (98.43% are singletons); average occurrences: 1.108; average spacing: 5.496; total length: 6491099
+[M::worker_pipeline::26.953*1.02] mapped 25 sequences
+[M::main] Version: 2.24-r1155-dirty
+[M::main] CMD: flye-minimap2 -x map-ont -t 12 -k 17 -a -p 0.5 -N 10 --sam-hit-only -L -K 1G -z 1000 -Q --secondary-seq -I 64G /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_3739/40-polishing/filtered_contigs.fasta /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_3739/30-contigger/graph_final.fasta
+[M::main] Real time: 26.970 sec; CPU: 27.607 sec; Peak RSS: 0.506 GB

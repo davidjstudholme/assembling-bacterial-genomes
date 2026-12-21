@@ -1,0 +1,10 @@
+[bwa_index] Pack FASTA... 0.07 sec
+[bwa_index] Construct BWT for the packed sequence...
+[bwa_index] 1.77 seconds elapse.
+[bwa_index] Update BWT... 0.05 sec
+[bwa_index] Pack forward-only FASTA... 0.05 sec
+[bwa_index] Construct SA from BWT and Occ... 0.86 sec
+[main] Version: 0.7.19-r1273
+[main] CMD: bwa index hybracter-hybrid/processing/complete/pypolca/NCPPB_2755/temp/assembly.fasta
+[main] Real time: 3.224 sec; CPU: 2.804 sec
+Command line: bwa index hybracter-hybrid/processing/complete/pypolca/NCPPB_2755/temp/assembly.fasta

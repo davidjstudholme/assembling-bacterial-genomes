@@ -1,0 +1,2 @@
+Contig	Gene_Reoriented	Start	Strand	Top_Hit	Top_Hit_Length	Covered_Length	Coverage	Identical_AAs	Identity_Percentage	Overlapping_Contig_End
+contig_2	dnaA	4578333	reverse	sp~Q8PRG2~DNAA_XANAC	442	442	100.0	440	99.55	False

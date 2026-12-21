@@ -1,0 +1,1 @@
+Command line: unicycler -1 hybracter-hybrid/processing/plassembler/25/short_read_concat_R1.fastq -2 hybracter-hybrid/processing/plassembler/25/short_read_concat_R2.fastq -l hybracter-hybrid/processing/plassembler/25/plasmid_long.fastq -t 12 -o hybracter-hybrid/processing/plassembler/25/unicycler_output

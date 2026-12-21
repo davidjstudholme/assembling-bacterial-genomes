@@ -1,0 +1,3 @@
+[M::bam2fq_mainloop] discarded 1303 singletons
+[M::bam2fq_mainloop] processed 209641 reads
+Command line: samtools fastq -@ 12 hybracter-hybrid/processing/plassembler/NCPPB_3739/non_chromosome.bam -1 hybracter-hybrid/processing/plassembler/NCPPB_3739/mapped_non_chromosome_R1.fastq -2 hybracter-hybrid/processing/plassembler/NCPPB_3739/mapped_non_chromosome_R2.fastq -0 /dev/null -s /dev/null -n

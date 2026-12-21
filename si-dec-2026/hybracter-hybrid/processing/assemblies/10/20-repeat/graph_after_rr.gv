@@ -1,0 +1,26 @@
+digraph {
+nodesep = 0.5;
+node [shape = circle, label = "", height = 0.3];
+"0" -> "1" [label = "id 4\l6k 343x", color = "cadetblue1" , penwidth = 3] ;
+"2" -> "3" [label = "id -4\l6k 343x", color = "cadetblue1" , penwidth = 3] ;
+"4" -> "5" [label = "id 13\l385k 93x", color = "black"] ;
+"6" -> "7" [label = "id -13\l385k 93x", color = "black"] ;
+"8" -> "8" [label = "id 15\l46k 363x", color = "darkorchid" , penwidth = 3] ;
+"9" -> "9" [label = "id -15\l46k 363x", color = "darkorchid" , penwidth = 3] ;
+"1" -> "0" [label = "id 16\l45k 224x", color = "cadetblue1" , penwidth = 3] ;
+"3" -> "2" [label = "id -16\l45k 224x", color = "cadetblue1" , penwidth = 3] ;
+"10" -> "11" [label = "id 17\l82k 119x", color = "black"] ;
+"12" -> "13" [label = "id -17\l82k 119x", color = "black"] ;
+"11" -> "14" [label = "id 18\l95k 116x", color = "black"] ;
+"15" -> "12" [label = "id -18\l95k 116x", color = "black"] ;
+"16" -> "17" [label = "id 19\l2143k 86x", color = "black"] ;
+"18" -> "19" [label = "id -19\l2143k 86x", color = "black"] ;
+"17" -> "20" [label = "id 20\l2429k 74x", color = "black"] ;
+"21" -> "18" [label = "id -20\l2429k 74x", color = "black"] ;
+"14" -> "10" [label = "id 21\l6k 117x", color = "black"] ;
+"13" -> "15" [label = "id -21\l6k 117x", color = "black"] ;
+"5" -> "21" [label = "id 22\l5k 83x", color = "black"] ;
+"20" -> "6" [label = "id -22\l5k 83x", color = "black"] ;
+"19" -> "4" [label = "id 23\l5k 89x", color = "black"] ;
+"7" -> "16" [label = "id -23\l5k 89x", color = "black"] ;
+}

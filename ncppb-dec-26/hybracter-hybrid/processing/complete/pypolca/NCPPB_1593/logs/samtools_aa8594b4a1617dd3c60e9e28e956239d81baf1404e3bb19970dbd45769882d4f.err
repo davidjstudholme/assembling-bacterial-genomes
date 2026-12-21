@@ -1,0 +1,1 @@
+Command line: samtools view -h -@ 8 -b hybracter-hybrid/processing/complete/pypolca/NCPPB_1593/temp/temp_bwa.sam -o hybracter-hybrid/processing/complete/pypolca/NCPPB_1593/temp/temp_bwa.bam

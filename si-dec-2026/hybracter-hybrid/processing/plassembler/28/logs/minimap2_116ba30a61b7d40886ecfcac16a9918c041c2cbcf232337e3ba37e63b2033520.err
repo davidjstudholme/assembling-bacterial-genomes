@@ -1,0 +1,45 @@
+[M::mm_idx_gen::0.141*1.03] collected minimizers
+[M::mm_idx_gen::0.173*2.63] sorted minimizers
+[M::main::0.173*2.63] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.173*2.63] mid_occ = 1000
+[M::mm_idx_stat] kmer size: 21; skip: 11; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.215*2.20] distinct minimizers: 836520 (99.08% are singletons); average occurrences: 1.019; average spacing: 6.000; total length: 5114798
+[M::worker_pipeline::1.704*9.41] mapped 353896 sequences
+[M::worker_pipeline::2.440*10.48] mapped 352514 sequences
+[M::worker_pipeline::3.115*11.04] mapped 352160 sequences
+[M::worker_pipeline::3.846*11.41] mapped 351388 sequences
+[M::worker_pipeline::4.529*11.67] mapped 353452 sequences
+[M::worker_pipeline::5.180*11.85] mapped 352868 sequences
+[M::worker_pipeline::5.982*12.00] mapped 352488 sequences
+[M::worker_pipeline::6.714*12.12] mapped 352258 sequences
+[M::worker_pipeline::7.334*12.21] mapped 352686 sequences
+[M::worker_pipeline::8.090*12.29] mapped 353326 sequences
+[M::worker_pipeline::8.659*12.35] mapped 351956 sequences
+[M::worker_pipeline::9.315*12.40] mapped 352326 sequences
+[M::worker_pipeline::10.029*12.45] mapped 351828 sequences
+[M::worker_pipeline::10.688*12.49] mapped 354006 sequences
+[M::worker_pipeline::11.312*12.53] mapped 350100 sequences
+[M::worker_pipeline::11.990*12.56] mapped 352150 sequences
+[M::worker_pipeline::12.596*12.59] mapped 351790 sequences
+[M::worker_pipeline::13.253*12.61] mapped 353590 sequences
+[M::worker_pipeline::13.928*12.64] mapped 353316 sequences
+[M::worker_pipeline::14.636*12.65] mapped 352858 sequences
+[M::worker_pipeline::15.177*12.68] mapped 352072 sequences
+[M::worker_pipeline::16.006*12.66] mapped 352666 sequences
+[M::worker_pipeline::16.684*12.66] mapped 353910 sequences
+[M::worker_pipeline::17.236*12.69] mapped 352996 sequences
+[M::worker_pipeline::17.858*12.71] mapped 352582 sequences
+[M::worker_pipeline::18.604*12.71] mapped 351950 sequences
+[M::worker_pipeline::19.244*12.73] mapped 354398 sequences
+[M::worker_pipeline::19.824*12.74] mapped 352328 sequences
+[M::worker_pipeline::20.657*12.75] mapped 352524 sequences
+[M::worker_pipeline::21.307*12.77] mapped 351814 sequences
+[M::worker_pipeline::21.937*12.78] mapped 353794 sequences
+[M::worker_pipeline::22.826*12.77] mapped 351180 sequences
+[M::worker_pipeline::23.680*12.76] mapped 351800 sequences
+[M::worker_pipeline::24.220*12.65] mapped 351788 sequences
+[M::worker_pipeline::24.635*12.45] mapped 226374 sequences
+[M::main] Version: 2.30-r1287
+[M::main] CMD: minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/28/flye_renamed.fasta hybracter-hybrid/processing/plassembler/28/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/28/trimmed_R2.fastq
+[M::main] Real time: 24.681 sec; CPU: 306.834 sec; Peak RSS: 0.605 GB
+Command line: minimap2 -ax sr -t 12 hybracter-hybrid/processing/plassembler/28/flye_renamed.fasta hybracter-hybrid/processing/plassembler/28/trimmed_R1.fastq hybracter-hybrid/processing/plassembler/28/trimmed_R2.fastq

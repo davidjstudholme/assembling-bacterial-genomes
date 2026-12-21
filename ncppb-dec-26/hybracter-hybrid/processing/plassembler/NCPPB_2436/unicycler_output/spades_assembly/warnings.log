@@ -1,0 +1,5 @@
+
+=== Error correction and assembling warnings:
+ * 0:00:00.660    10M / 37M   WARN    General                 (kmer_coverage_model.cpp   : 219)   Too many erroneous kmers, the estimates might be unreliable
+ * 0:00:02.251    24M / 262M  WARN    General                 (pair_info_count.cpp       : 203)   Estimated mean insert size 33.4335 is very small compared to read length 150
+======= Warnings saved to /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2436/unicycler_output/spades_assembly/warnings.log
