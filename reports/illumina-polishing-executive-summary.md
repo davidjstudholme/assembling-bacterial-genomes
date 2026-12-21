@@ -21,6 +21,17 @@ We use **single-nucleotide difference (SND)** rather than *single-nucleotide pol
 
 **Illumina also provides a plan B when ONT sequencing fails or yields too little usable data.** Even if a complete hybrid assembly cannot be produced, sufficient Illumina reads can often support a useful short-read-only draft assembly, preserving much of the scientific value of the sample without requiring immediate resequencing. Such assemblies will generally be more fragmented and less reliable for resolving repeats, plasmid structure and chromosome closure than a successful long-read/hybrid assembly. This contingency benefit is **separate from**, and not captured by, the nucleotide-polishing comparisons above.
 
+### Batch sequencing and a short-read-first rescue workflow
+
+When many isolates can be submitted together, **including Illumina for the whole batch can be more efficient than requesting additional sequencing piecemeal after individual ONT failures**. This pre-emptive fallback reduces the risk of losing time to a second submission or sequencing round. It is especially attractive when samples are valuable or time-sensitive, although the overall economics depend on batch pricing and failure rates.
+
+A pragmatic **two-track assembly strategy** is:
+
+1. **Adequate ONT data:** proceed with the standard ONT-first hybrid assembly and assess Illumina polishing.
+2. **Failed or inadequate ONT data, but adequate Illumina data:** proceed **short-read-first**, producing and quality-checking an Illumina-only draft assembly without waiting for repeat ONT sequencing. Revisit long-read sequencing later only if assembly completeness, repeat resolution or plasmid structure is essential.
+
+For a sequencing facility, this contingency should be considered alongside polishing benefits. The present study does not quantify failure-recovery cost savings or establish a universal ONT-yield threshold.
+
 ### Practical interpretation
 
 **Illumina often adds relatively little polishing for a successfully assembled isolate, but for some isolates it changes many bases; it also offers a short-read assembly fallback if ONT sequencing fails.** Reasons to retain it include possible base-level refinement and gene-prediction integrity, **plus its contingency value when ONT reads are inadequate**.
