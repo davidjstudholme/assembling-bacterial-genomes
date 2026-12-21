@@ -101,3 +101,51 @@ The NCPPB retained-ONT-bases versus gross-block correlation is moderately negati
 **What is still needed:** Original pre-filter ONT yield and read-level Phred Q-score information from the Sequencing Facility; net sequence alignments for the NCPPB chromosome assemblies; plots with individual samples/outliers; and a controlled ONT downsampling experiment with independent validation to establish whether more/better ONT reads materially reduce the value of additional Illumina sequencing. Do not compare the 23 NCPPB gross difference-block counts directly with the 23 Slovenian net-edit counts as if the metrics were interchangeable.
 
 Command: `python3 scripts/ont_polishing_covariates.py ncppb-dec-26 si-dec-2026 --counts polishing-analysis/stage_counts.tsv --out polishing-analysis/ont_vs_polishing.tsv`. The source TSV is currently on the local server; commit the small derived TSV when reviewed if it is to become part of the permanent analysis record.
+
+## Outlier review of Hybracter comparison blocks (21 December 2026)
+
+The project-level stage summary was sorted by reported Illumina comparison
+blocks, with filtered ONT yield and read N50 taken from each Hybracter
+seqkit output. All 23 NCPPB samples had approximately 479.59-479.98 Mb
+of ONT data retained. In Slovenian isolates this was approximately
+479.14-479.86 Mb. These exceptionally narrow ranges further support
+the interpretation that the assembler uses an approximately fixed
+post-filtering ONT read budget, not varying original sequencing yield.
+
+| NCPPB isolate | Gross Illumina difference blocks | Retained ONT (Mb) | ONT read N50 (bp) |
+|---|---:|---:|---:|
+| NCPPB_2436 | 301 | 479.59 | 12,965 |
+| NCPPB_2755 | 141 | 479.87 | 29,493 |
+| NCPPB_2982 | 110 | 479.84 | 30,257 |
+| NCPPB_2388 | 87 | 479.84 | 34,813 |
+| NCPPB_761 | 66 | 479.98 | 33,744 |
+| NCPPB_1593 | 0 | 479.93 | 32,915 |
+
+Five isolates contributed **705 of the 765** gross reported Illumina
+difference blocks (92.2%) across the 23 NCPPB isolates. NCPPB_2436
+alone contributed 301 (39.3%). In contrast, the largest Slovenian count
+was eight blocks in sample 20. **These are not net variant counts** and
+cannot be compared directly with net alignment edits.
+
+Because retained ONT read volume varies by less than 1 Mb around a
+480 Mb target, the negative NCPPB Spearman coefficient (rho=-0.450,
+based on the unrounded source TSV) does not provide convincing
+evidence that additional original ONT sequencing yield reduces
+Illumina polishing. The exceptionally high counts in a few NCPPB
+assemblies may arise from unusual genomic context, sequencing quality,
+alignment behaviour or batch effects, and warrant direct inspection.
+
+**New priorities:** inspect the Polypolish and Pypolca comparison
+reports for NCPPB_2436, NCPPB_2755, NCPPB_2982, NCPPB_2388
+and NCPPB_761; classify exact edits by genomic location, repetitive
+sequence and coding context; compare the Medaka-2 and final
+chromosomes to distinguish net corrections from reversals; retrieve
+**unfiltered** ONT yield and Phred Q-score statistics from the
+Sequencing Facility. If the sequencing runs were drawn from
+different taxonomic groups, stratify by genome attributes before
+attributing associations to the sequencing technology.
+
+The comparison output was printed from the locally generated
+`polishing-analysis/ont_vs_polishing.tsv` file. To preserve an auditable
+record, this small TSV should be committed to GitHub after reviewing
+the local working-tree state.
