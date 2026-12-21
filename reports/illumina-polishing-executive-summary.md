@@ -4,10 +4,14 @@
 
 **Short answer:** **Yes, Illumina polishing changes the ONT/Medaka consensus, sometimes substantially, and can affect predicted genes.** For many isolates the changes are few or absent. Our results support keeping Illumina available when accurate individual nucleotides and coding sequences are important, but **do not yet establish that every change is correct, or that Illumina is necessary for every sample**.
 
+### Terminology
+
+We use **single-nucleotide difference (SND)** rather than *single-nucleotide polymorphism (SNP)* because the comparisons concern successive assemblies of the **same isolate**, not biological polymorphism. An SND or indel in this report is an assembly difference, **not necessarily a confirmed sequencing error or correction**. MUMmer's source output field remains named `TotalSNPs`.
+
 ### What we observed
 
 - **46 completed bacterial hybrid assemblies** were assessed across two December 2026 projects (23 NCPPB and 23 Slovenian). These are retrospective comparisons of Hybracter's **Medaka-round-2** assembly against its final **Polypolish/Pypolca** assembly, not independently validated ONT-only and hybrid assemblies.
-- **NCPPB isolates:** 21/23 final assemblies differ from their Medaka-2 versions. Whole-assembly alignments identify **675 SNPs and 124 indel bases**, totalling **799 aligned nucleotide differences**. Changes are heavily concentrated in five isolates (**724/799; 90.6%**). NCPPB_2436 has **227 SNPs and 74 indel bases**, but its unusually large signal needs additional sequence-context inspection.
+- **NCPPB isolates:** 21/23 final assemblies differ from their Medaka-2 versions. Whole-assembly alignments identify **675 single-nucleotide differences (SNDs) and 124 bases involved in insertions or deletions**, totalling **799 aligned nucleotide-level differences**. Changes are heavily concentrated in five isolates (**724/799; 90.6%**). NCPPB_2436 has **227 SNDs and 74 indel bases**, but its unusually large signal needs additional sequence-context inspection.
 - **Slovenian isolates:** 18/23 chromosomes differ after Illumina polishing, with **32 net edit events**: seven substitutions, one insertion and 24 deletion events (43 deleted bases). An Illumina-read agreement metric (ALE) improves in 17/23, worsens in one and is unchanged in five. These results predominantly concern chromosomes; plasmids were not fully assessed.
 - **Predicted genes:** In the Slovenian collection, Prodigal CDS counts changed in 14/23 assemblies. This indicates possible annotation consequences; it does **not** prove that a coding-sequence error or frameshift was repaired.
 - **ONT yield and quality:** In NCPPB, fewer final aligned differences are associated with longer *original* pass reads (Spearman rho **−0.517** for read N50) and a higher fraction of bases in reads with mean Q≥20 (rho **−0.515**). Total original ONT yield shows essentially no association (rho **−0.037**). The Slovenian dataset does not show comparable strong patterns. These are exploratory associations, not predictors validated for routine use.
