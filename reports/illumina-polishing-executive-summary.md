@@ -16,9 +16,14 @@ We use **single-nucleotide difference (SND)** rather than *single-nucleotide pol
 - **Predicted genes:** In the Slovenian collection, Prodigal CDS counts changed in 14/23 assemblies. This indicates possible annotation consequences; it does **not** prove that a coding-sequence error or frameshift was repaired.
 - **ONT yield and quality:** In NCPPB, fewer final aligned differences are associated with longer *original* pass reads (Spearman rho **−0.517** for read N50) and a higher fraction of bases in reads with mean Q≥20 (rho **−0.515**). Total original ONT yield shows essentially no association (rho **−0.037**). The Slovenian dataset does not show comparable strong patterns. These are exploratory associations, not predictors validated for routine use.
 
+
+### An additional benefit: Illumina as a contingency
+
+**Illumina also provides a plan B when ONT sequencing fails or yields too little usable data.** Even if a complete hybrid assembly cannot be produced, sufficient Illumina reads can often support a useful short-read-only draft assembly, preserving much of the scientific value of the sample without requiring immediate resequencing. Such assemblies will generally be more fragmented and less reliable for resolving repeats, plasmid structure and chromosome closure than a successful long-read/hybrid assembly. This contingency benefit is **separate from**, and not captured by, the nucleotide-polishing comparisons above.
+
 ### Practical interpretation
 
-**Illumina often adds relatively little, but for some isolates it changes many bases.** The strongest current reason to retain it is as a safeguard for base-level accuracy and the integrity of gene predictions, particularly for assemblies intended for comparative genomics or public release.
+**Illumina often adds relatively little polishing for a successfully assembled isolate, but for some isolates it changes many bases; it also offers a short-read assembly fallback if ONT sequencing fails.** Reasons to retain it include possible base-level refinement and gene-prediction integrity, **plus its contingency value when ONT reads are inadequate**.
 
 **What we cannot yet say:** How many differences are verified error corrections, whether longer or higher-Q reads *cause* lower error rates, which isolates can safely omit Illumina, or whether its benefit justifies the additional cost and turnaround time. Addressing those questions requires independent evidence (for example, held-out reads, validated loci or trusted reference sequences) and controlled ONT-only/hybrid comparisons.
 
