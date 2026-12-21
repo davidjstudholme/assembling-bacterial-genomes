@@ -34,3 +34,40 @@ Illumina does contribute additional, usually small modifications to the chromoso
 A rigorous decision on whether to sequence Illumina reads routinely requires paired ONT-only versus hybrid runs (same isolates and comparable computational workflows), an independent high-confidence reference or validation, plus accuracy, gene-frame integrity, plasmid recovery, sequencing cost and turnaround time. In the meantime, the current data support retaining Illumina for applications where small base-level errors matter, while evaluating which isolates might need it.
 
 **Reproducibility:** docs/hybracter-polishing-qc.md and the existing si-dec-2026/polishing-qc/results-all QC outputs.
+
+
+## Follow-up: predicted gene consequences (21 December 2026)
+
+We additionally compared Prodigal gene predictions made on the Medaka-2 and
+final Pypolca chromosomes (same annotation program and the existing stage
+metrics). **14 of the 23 chromosomes had different numbers of predicted
+coding sequences** after Illumina polishing: 10 had fewer CDS, four had more,
+and nine had unchanged CDS counts. Across chromosomes, the total declined by
+20 predicted CDS. Eight chromosomes had fewer predicted proteins under 100
+amino acids, two had more, and 13 were unchanged.
+
+This matters because even one small indel may affect several gene predictions.
+However, a changed CDS count does **not** demonstrate the rescue of a
+frameshift or improved biological annotation: matching loci and short-read
+evidence need to be examined before making that conclusion.
+
+Cases prioritised for local validation: sample 17 (one deletion, five fewer
+predicted CDS); sample 13 (two deletions, six more CDS); sample 20 (seven
+substitutions plus one insertion, unchanged CDS count); and sample 28 (one
+deletion, one additional CDS, and slightly worse ALE support). The existing
+Prodigal outputs can be compared by coordinates, with care about sequence
+rotations and changed reading frames.
+
+The derived per-sample data are in
+[gene_prediction_changes.tsv](../si-dec-2026/polishing-qc/results-all/gene_prediction_changes.tsv),
+produced with
+[compare_polishing_gene_predictions.py](../scripts/compare_polishing_gene_predictions.py).
+Methods and limitations:
+[hybracter-polishing-gene-effects.md](../docs/hybracter-polishing-gene-effects.md).
+
+**Updated interpretation:** The facility's hybrid sequencing provides
+measurable post-ONT sequence refinement that sometimes alters predicted
+genes. We still cannot infer how many actual errors were corrected, whether
+the changed gene calls are more accurate, or whether the incremental
+benefit justifies the additional sequencing cost without an independent
+ONT-only versus hybrid benchmark.
