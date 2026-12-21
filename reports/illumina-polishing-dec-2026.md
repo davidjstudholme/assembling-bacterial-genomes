@@ -40,6 +40,18 @@ The comparisons above evaluate **polishing after a successful ONT-based assembly
 
 An Illumina-only assembly is typically more fragmented than a successful ONT/hybrid assembly and may not resolve long repeats, chromosome circularisation or plasmid topology. Adequate Illumina data are not guaranteed to rescue every sample; contamination or poor DNA quality may affect both technologies. For the Facility's decision, the **failure/low-yield frequency, cost of resequencing, and value of a usable draft** should be considered alongside the measurable nucleotide-refinement benefit. Two incomplete NCPPB hybrid assemblies were omitted from the completed-isolate comparisons; this is a reason to examine their underlying QC and potential Illumina-only recoverability, **not evidence yet that they were rescued**.
 
+## Batch-level sequencing economics and assembly triage
+
+For moderate-to-large sample batches, the relevant cost comparison is **pre-emptive dual-platform sequencing of all samples** versus sequencing ONT first and requesting Illumina later on a case-by-case basis. Batching may reduce handling, scheduling and per-sample costs, and pre-emptive Illumina avoids a second submission or run when ONT output is inadequate. This is a practical argument for Illumina that is independent of how many SNDs its polishing stages introduce. It is not a measured cost-effectiveness result: actual run prices, batch composition, turnaround times, ONT failure frequencies, sequencing repeat costs and downstream requirements must be considered.
+
+A suggested triage scheme is:
+
+1. **ONT dataset adequate:** assemble using the ONT-first Hybracter workflow and use available Illumina reads for polishing; review completeness, read support, contamination and plasmid recovery.
+2. **ONT run failed or too little usable ONT data, Illumina adequate:** initiate an **Illumina-only short-read-first draft assembly** (e.g. a documented SPAdes or Unicycler short-read workflow), rather than forcing a low-coverage long-read assembly. Evaluate read coverage, contamination, assembly fragmentation, completeness and likely plasmid recovery. The draft may suffice for species identification, gene-content surveys and some comparative genomics; it will not necessarily support complete-genome claims or fine-scale structural inferences.
+3. **Neither dataset adequate:** flag the isolate for sample/QC review and possible resequencing, rather than reporting a low-confidence genome.
+
+The **short-read-first rescue path** is not equivalent to ONT-first hybrid polishing, and the two outputs should be labelled accordingly in metadata and any manuscript. In the NCPPB batch, the two incomplete Hybracter samples are candidates for assessing this strategy; the existing evidence does not establish that Illumina-only assemblies of them have already succeeded.
+
 ## Interpretation and recommendation
 
 Illumina does contribute additional, usually small modifications to the chromosome consensus after ONT/Medaka polishing, and most observed Slovenian edits coincide with improved ALE read-support scores. This is evidence of added sequence refinement, especially involving small indels, **not proof of the actual error rate or of the cost-effectiveness of hybrid sequencing for every isolate**.
