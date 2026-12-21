@@ -192,3 +192,26 @@ Exploratory Spearman rank correlations (rho, n=23 per nonmissing outcome):
 The equality of reported total-yield and pass-yield coefficients is worth checking against the underlying TSV: it might reflect identical ranks across these particular samples and is not itself evidence of a bug. We should also confirm how many ONT sequencing-summary rows fail filtering, and ensure sample-to-barcode and pass/fail aggregation are correct. Q20-based fractions refer to the **mean Q of each read**, not individual base Q values.
 
 **Immediate next work:** publish the derived sample-level aggregate QC TSV; inspect NCPPB_2436 and comparator sample QC values; run a leave-one-out rank-correlation sensitivity check for the NCPPB results and plot polishing blocks against pass-read N50 and high-Q read fractions. Complete NCPPB net sequence comparisons, then revisit the report to Paul.
+
+## Sensitivity analysis and individual ONT QC comparisons (21 December 2026)
+
+The committed leave-one-out analysis script was run against the 48 Dorado-summary sample records. For the 23 NCPPB genomes with reported Illumina comparison counts, **pass-read N50 versus gross Illumina comparison blocks** had Spearman rho=-0.5325. Removing any one sample yielded rho between -0.59587 and -0.46487 (minimum after removing NCPPB_1786; maximum after removing NCPPB_2436). Thus, the negative rank association is not solely a consequence of the NCPPB_2436 outlier, but could still reflect heterogeneous taxa, sample characteristics, chromosomal context or other confounders. The corresponding fraction of pass bases carried by reads with mean Q>=20 had rho=-0.38414 and leave-one-out range -0.57752 to -0.33164.
+
+In Slovenian isolates the analogous associations were weak. Gross blocks versus pass-read N50: rho=-0.14003 (leave-one-out -0.24587 to -0.03041); versus fraction of pass bases in reads with mean Q>=20: rho=-0.00308 (leave-one-out -0.12423 to +0.10509). Slovenian **net edit events** versus pass-read N50: rho=-0.03133; versus Q20-read-base fraction: +0.02843 (both close to zero).
+
+Representative original Dorado pass-read quality metrics:
+
+| NCPPB sample | Gross Illumina blocks | Median mean-read Q | Pass bases in mean-Q>=20 reads | Pass-read N50 (bp) |
+|---|---:|---:|---:|---:|
+| NCPPB_2436 | 301 | 23.3097 | 83.327% | 11531 |
+| NCPPB_2755 | 141 | 23.2160 | 81.712% | 12288 |
+| NCPPB_2982 | 110 | 23.0265 | 81.864% | 11863 |
+| NCPPB_2388 | 87 | 22.4784 | 78.976% | 14165 |
+| NCPPB_761 | 66 | 22.8295 | 80.445% | 13130 |
+| NCPPB_1593 | 0 | 23.1796 | 82.685% | 15098 |
+
+NCPPB_2436 has **higher** median mean-read Q and high-Q-read-base percentage than NCPPB_1593, despite exhibiting 301 versus zero reported polishing blocks. Hence mean read Q alone is not a plausible general explanation for the striking difference. Differences in original pass-read N50 remain a possible contributor, but correlations cannot identify a cause.
+
+**Critical remaining measurement:** NCPPB outcomes are *gross reported differences*, not net SNP/indel events. Polypolish reports include multiple substitutions and indels per displayed context block, and NCPPB_2436 has unusually dense context regions in its first 20 kb. A complete independent Medaka-2 versus final Pypolca chromosome alignment, with locus-level and genome-wide change classification, is needed before drawing strong conclusions for Paul's sequencing-strategy question.
+
+The generated `polishing-analysis/dorado_read_quality.tsv` and `polishing-analysis/dorado_outlier_sensitivity.tsv` remain on the server until explicitly committed; the script and interpretation methods are already versioned.
