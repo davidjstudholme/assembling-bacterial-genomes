@@ -1,5 +1,0 @@
-file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	Q1	Q2	Q3	sum_gap	N50	Q20(%)	Q30(%)	GC(%)
-polishing-qc/results/prodigal/10/medaka_rd_1.faa	FASTA	Protein	4165	1413309	30	339.3	3948	171.0	284.0	432.0	0	427	0.00	0.00	9.12
-polishing-qc/results/prodigal/10/medaka_rd_2.faa	FASTA	Protein	4162	1413264	30	339.6	3948	172.0	284.5	433.0	0	428	0.00	0.00	9.12
-polishing-qc/results/prodigal/10/polypolish.faa	FASTA	Protein	4162	1413264	30	339.6	3948	172.0	284.5	433.0	0	428	0.00	0.00	9.12
-polishing-qc/results/prodigal/10/pypolca.faa	FASTA	Protein	4162	1413264	30	339.6	3948	172.0	284.5	433.0	0	428	0.00	0.00	9.12

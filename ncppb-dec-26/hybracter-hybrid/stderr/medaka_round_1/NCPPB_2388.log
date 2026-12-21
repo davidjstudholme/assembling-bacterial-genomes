@@ -1,0 +1,143 @@
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[11:31:42 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmp0d49t8ar.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[11:31:44 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmp3q5z0ep4.
+Creating fai index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/pre_polish/NCPPB_2388_chromosome_plus_plasmids.fasta.fai
+Creating mmi index file /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/pre_polish/NCPPB_2388_chromosome_plus_plasmids.fasta.map-ont.mmi
+[M::mm_idx_gen::0.202*1.02] collected minimizers
+[M::mm_idx_gen::0.260*1.44] sorted minimizers
+[M::main::0.329*1.35] loaded/built the index for 16 target sequence(s)
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 16
+[M::mm_idx_stat::0.345*1.33] distinct minimizers: 916835 (94.45% are singletons); average occurrences: 1.093; average spacing: 5.355; total length: 5367085
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -I 16G -x map-ont -d /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/pre_polish/NCPPB_2388_chromosome_plus_plasmids.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/pre_polish/NCPPB_2388_chromosome_plus_plasmids.fasta
+[M::main] Real time: 0.353 sec; CPU: 0.467 sec; Peak RSS: 0.051 GB
+[M::main::0.067*1.02] loaded/built the index for 16 target sequence(s)
+[M::mm_mapopt_update::0.088*1.02] mid_occ = 44
+[M::mm_idx_stat] kmer size: 15; skip: 10; is_hpc: 0; #seq: 16
+[M::mm_idx_stat::0.102*1.01] distinct minimizers: 916835 (94.45% are singletons); average occurrences: 1.093; average spacing: 5.355; total length: 5367085
+[M::worker_pipeline::24.930*8.08] mapped 13444 sequences
+[M::main] Version: 2.31-r1302
+[M::main] CMD: minimap2 -x map-ont --secondary=no -L --MD -A 2 -B 4 -O 4,24 -E 2,1 -t 12 -a /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/pre_polish/NCPPB_2388_chromosome_plus_plasmids.fasta.map-ont.mmi /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2388_filt_trim.fastq.gz
+[M::main] Real time: 24.946 sec; CPU: 201.427 sec; Peak RSS: 1.191 GB
+[bam_sort_core] merging from 0 files and 12 in-memory blocks...
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[11:32:17 - Predict] Processing region(s): contig_2:0-5165745 1:0-56996 2:0-51522 3:0-32386 4:0-31100 5:0-10471 6:0-6842 7:0-5579 8:0-2401 9:0-894 10:0-824 11:0-680 12:0-570 13:0-557 14:0-380 16:0-138
+[11:32:17 - Predict] Using model: /data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/data/r1041_e82_400bps_sup_v5.0.0_model_pt.tar.gz.
+[11:32:17 - Predict] Using minimum mapQ threshold of 1 for read filtering.
+[11:32:17 - MdlStrTGZ] Model GRUModel(
+  (gru): GRU(10, 128, num_layers=2, batch_first=True, bidirectional=True)
+  (linear): Linear(in_features=256, out_features=5, bias=True)
+)
+[11:32:17 - MdlStrTGZ] loading weights from /data/djs217/tmp/tmpvhplag4k/model/weights.pt
+[11:32:17 - MdlStrTGZ] Successfully removed temporary files from /data/djs217/tmp/tmpvhplag4k.
+[11:32:17 - Predict] Model device: cpu
+[11:32:17 - Predict] Running prediction at full precision
+[11:32:17 - BAMFile] Creating pool of 16 BAM file sets.
+[11:32:17 - Predict] Processing 11 long region(s) with batching.
+[11:32:17 - Sampler] Initializing sampler for consensus of region contig_2:0-1000000.
+[11:32:17 - Sampler] Initializing sampler for consensus of region contig_2:999000-1999000.
+[11:32:17 - PWorker] Running inference for 5.4M draft bases.
+[11:32:18 - Feature] Processed contig_2:999000.0-1998999.0 (median depth 72.0)
+[11:32:18 - Sampler] Took 1.45s to make features.
+[11:32:18 - Sampler] Initializing sampler for consensus of region contig_2:1998000-2998000.
+[11:32:19 - Feature] Processed contig_2:0.0-999999.0 (median depth 78.0)
+[11:32:19 - Sampler] Took 1.65s to make features.
+[11:32:19 - Sampler] Initializing sampler for consensus of region contig_2:2997000-3997000.
+[11:32:20 - Feature] Processed contig_2:1998000.0-2997999.0 (median depth 70.0)
+[11:32:20 - Sampler] Took 1.12s to make features.
+[11:32:20 - Sampler] Initializing sampler for consensus of region contig_2:3996000-4996000.
+[11:32:20 - Feature] Processed contig_2:2997000.0-3996999.0 (median depth 76.0)
+[11:32:20 - Sampler] Took 1.21s to make features.
+[11:32:20 - Sampler] Initializing sampler for consensus of region contig_2:4995000-5165745.
+[11:32:20 - Feature] Processed contig_2:4995000.0-5165744.0 (median depth 78.0)
+[11:32:20 - Sampler] Took 0.59s to make features.
+[11:32:20 - Sampler] Initializing sampler for consensus of region 1:0-56996.
+[11:32:21 - Feature] Processed contig_2:3996000.0-4995999.0 (median depth 81.0)
+[11:32:21 - Sampler] Took 1.15s to make features.
+[11:32:21 - Sampler] Initializing sampler for consensus of region 2:0-51522.
+[11:32:21 - Feature] Processed 1:0.0-56995.0 (median depth 143.0)
+[11:32:21 - Sampler] Took 0.28s to make features.
+[11:32:21 - Sampler] Initializing sampler for consensus of region 3:0-32386.
+[11:32:21 - Feature] Processed 2:0.0-51521.0 (median depth 342.0)
+[11:32:21 - Sampler] Took 0.71s to make features.
+[11:32:21 - Sampler] Initializing sampler for consensus of region 4:0-31100.
+[11:32:21 - Feature] Processed 3:0.0-32385.0 (median depth 585.0)
+[11:32:21 - Sampler] Took 0.76s to make features.
+[11:32:21 - Sampler] Initializing sampler for consensus of region 5:0-10471.
+[11:32:22 - Feature] Pileup counts do not span requested region, requested 5:0-10471, received 0-8178.
+[11:32:22 - Feature] Processed 5:0.0-8178.0 (median depth 1.0)
+[11:32:22 - Sampler] Took 0.15s to make features.
+[11:32:22 - Sampler] Region 5:0.0-8178.0 (8182 positions) is smaller than inference chunk length 10000, quarantining.
+[11:32:22 - Feature] Processed 4:0.0-31099.0 (median depth 725.0)
+[11:32:22 - Sampler] Took 0.93s to make features.
+[11:32:28 - PWorker] Batches in cache: 7.
+[11:32:28 - PWorker] 16.0% Done (0.9/5.4 Mbases) in 11.2s
+[11:32:35 - PWorker] Batches in cache: 6.
+[11:32:43 - PWorker] Batches in cache: 5.
+[11:32:43 - PWorker] 48.1% Done (2.6/5.4 Mbases) in 25.9s
+[11:32:50 - PWorker] Batches in cache: 4.
+[11:32:57 - PWorker] Batches in cache: 3.
+[11:32:57 - PWorker] 80.1% Done (4.3/5.4 Mbases) in 40.5s
+[11:33:04 - PWorker] Batches in cache: 2.
+[11:33:07 - PWorker] Processed 7 batches
+[11:33:07 - PWorker] All done, 1 remainder regions.
+[11:33:07 - Predict] Processing 11 short region(s).
+[11:33:07 - Sampler] Initializing sampler for consensus of region 6:0-6842.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 7:0-5579.
+[11:33:07 - PWorker] Running inference for 0.0M draft bases.
+[11:33:07 - Sampler] Took 0.05s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 8:0-2401.
+[11:33:07 - Sampler] Took 0.07s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 9:0-894.
+[11:33:07 - Sampler] Took 0.05s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 10:0-824.
+[11:33:07 - Sampler] Took 0.10s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 11:0-680.
+[11:33:07 - Sampler] Took 0.07s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 12:0-570.
+[11:33:07 - Sampler] Took 0.05s to make features.
+[11:33:07 - Sampler] Took 0.05s to make features.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 13:0-557.
+[11:33:07 - Sampler] Initializing sampler for consensus of region 14:0-380.
+[11:33:08 - Sampler] Took 0.04s to make features.
+[11:33:08 - Sampler] Initializing sampler for consensus of region 16:0-138.
+[11:33:08 - Sampler] Took 0.06s to make features.
+[11:33:08 - Sampler] Initializing sampler for consensus of region 5:0-8179.
+[11:33:08 - Sampler] Took 0.17s to make features.
+[11:33:08 - Feature] Processed 5:0.0-8178.0 (median depth 1.0)
+[11:33:08 - Sampler] Took 0.28s to make features.
+[11:33:09 - PWorker] Processed 1 batches
+[11:33:09 - PWorker] All done, 0 remainder regions.
+[11:33:09 - Predict] Finished processing all regions.
+/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/lib/python3.11/site-packages/medaka/common.py:16: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:11 - DataIndx] Loaded 1/1 (100.00%) sample files.
+[11:33:12 - Stitcher] Copying contig '11' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '6' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '10' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '8' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '13' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '14' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '7' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '12' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '9' verbatim from input.
+[11:33:12 - Stitcher] Copying contig '16' verbatim from input.

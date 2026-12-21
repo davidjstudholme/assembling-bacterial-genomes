@@ -1,0 +1,46 @@
+Read1 before filtering:
+total reads: 6707287
+total bases: 939291512
+Q20 bases: 934431461(99.4826%)
+Q30 bases: 914928280(97.4062%)
+Q40 bases: 914928280(97.4062%)
+
+Read2 before filtering:
+total reads: 6707287
+total bases: 940559263
+Q20 bases: 924991502(98.3448%)
+Q30 bases: 886300139(94.2312%)
+Q40 bases: 886300139(94.2312%)
+
+Read1 after filtering:
+total reads: 6595605
+total bases: 923092485
+Q20 bases: 919396083(99.5996%)
+Q30 bases: 902432456(97.7619%)
+Q40 bases: 902432456(97.7619%)
+
+Read2 after filtering:
+total reads: 6595605
+total bases: 922596491
+Q20 bases: 912836157(98.9421%)
+Q30 bases: 881092639(95.5014%)
+Q40 bases: 881092639(95.5014%)
+
+Filtering result:
+reads passed filter: 13191210
+reads failed due to low quality: 114130
+reads failed due to too many N: 5104
+reads failed due to too short: 104102
+reads failed due to adapter dimer: 28
+reads with adapter trimmed: 83748
+bases trimmed due to adapters: 1788597
+
+Duplication rate: 5.68198%
+
+Insert size peak (evaluated by paired-end reads): 0
+
+JSON report: hybracter-hybrid/processing/qc/fastp/527.json
+HTML report: hybracter-hybrid/processing/qc/fastp/527.html
+
+fastp --in1 12388_527_2_S633_R1_001.fastq.gz --in2 12388_527_2_S633_R2_001.fastq.gz --out1 hybracter-hybrid/processing/qc/fastp/527_1.fastq.gz --out2 hybracter-hybrid/processing/qc/fastp/527_2.fastq.gz --html hybracter-hybrid/processing/qc/fastp/527.html --json hybracter-hybrid/processing/qc/fastp/527.json --thread 1 
+fastp v1.1.0, time used: 63 seconds

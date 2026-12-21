@@ -1,0 +1,64 @@
+[2026-12-20 12:49:09] INFO: Starting Flye 2.9.6-b1802
+[2026-12-20 12:49:09] INFO: >>>STAGE: configure
+[2026-12-20 12:49:09] INFO: Configuring run
+[2026-12-20 12:49:16] INFO: Total read length: 479842645
+[2026-12-20 12:49:16] INFO: Reads N50/N90: 30257 / 22298
+[2026-12-20 12:49:16] INFO: Minimum overlap set to 10000
+[2026-12-20 12:49:16] INFO: >>>STAGE: assembly
+[2026-12-20 12:49:16] INFO: Assembling disjointigs
+[2026-12-20 12:49:16] INFO: Reading sequences
+[2026-12-20 12:49:22] INFO: Building minimizer index
+[2026-12-20 12:49:22] INFO: Pre-calculating index storage
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% 
+[2026-12-20 12:49:26] INFO: Filling index
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% 
+[2026-12-20 12:49:57] INFO: Extending reads
+[2026-12-20 12:55:01] INFO: Overlap-based coverage: 82
+[2026-12-20 12:55:01] INFO: Median overlap divergence: 0.00455647
+0% 90% 100% 
+[2026-12-20 12:56:24] INFO: Assembled 3 disjointigs
+[2026-12-20 12:56:24] INFO: Generating sequence
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% 
+[2026-12-20 12:56:25] INFO: Filtering contained disjointigs
+0% 30% 60% 100% 
+[2026-12-20 12:56:27] INFO: Contained seqs: 0
+[2026-12-20 12:56:28] INFO: >>>STAGE: consensus
+[2026-12-20 12:56:28] INFO: Running Minimap2
+[2026-12-20 12:57:05] INFO: Computing consensus
+[2026-12-20 12:57:44] INFO: Alignment error rate: 0.006306
+[2026-12-20 12:57:44] INFO: >>>STAGE: repeat
+[2026-12-20 12:57:44] INFO: Building and resolving repeat graph
+[2026-12-20 12:57:44] INFO: Parsing disjointigs
+[2026-12-20 12:57:44] INFO: Building repeat graph
+0% 30% 60% 100% 
+[2026-12-20 12:57:47] INFO: Median overlap divergence: 0.00118597
+[2026-12-20 12:57:47] INFO: Parsing reads
+[2026-12-20 12:57:53] INFO: Aligning reads to the graph
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% 
+[2026-12-20 12:58:10] INFO: Aligned read sequence: 479515575 / 479842645 (0.999318)
+[2026-12-20 12:58:10] INFO: Median overlap divergence: 0.0022282
+[2026-12-20 12:58:10] INFO: Mean edge coverage: 85
+[2026-12-20 12:58:10] INFO: Simplifying the graph
+[2026-12-20 12:58:10] INFO: >>>STAGE: contigger
+[2026-12-20 12:58:10] INFO: Generating contigs
+[2026-12-20 12:58:10] INFO: Reading sequences
+[2026-12-20 12:58:15] INFO: Generated 3 contigs
+[2026-12-20 12:58:16] INFO: Added 0 scaffold connections
+[2026-12-20 12:58:16] INFO: >>>STAGE: polishing
+[2026-12-20 12:58:16] INFO: Polishing genome (1/1)
+[2026-12-20 12:58:16] INFO: Running minimap2
+[2026-12-20 12:58:51] INFO: Separating alignment into bubbles
+[2026-12-20 12:59:42] INFO: Alignment error rate: 0.003151
+[2026-12-20 12:59:42] INFO: Correcting bubbles
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100% 
+[2026-12-20 13:00:13] INFO: >>>STAGE: finalize
+[2026-12-20 13:00:13] INFO: Assembly statistics:
+
+	Total length:	5571767
+	Fragments:	3
+	Fragments N50:	5303067
+	Largest frg:	5303067
+	Scaffolds:	0
+	Mean coverage:	85
+
+[2026-12-20 13:00:13] INFO: Final assembly: /data/djs217/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2982/assembly.fasta

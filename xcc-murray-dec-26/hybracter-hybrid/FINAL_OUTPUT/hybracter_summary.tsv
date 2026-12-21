@@ -1,0 +1,5 @@
+Sample	Complete	Total_assembly_length	Number_of_contigs	Most_accurate_polishing_round	Longest_contig_length	Longest_contig_coverage	Number_circular_plasmids
+527	True	10765102	2	pypolca	5692979	34	0
+HA14_2	False	1119466	19	pypolca	127379	3	Unknown
+HA14_1	False	3911561	12	pypolca	1014749	4	Unknown
+LPO1_4	False	64529	2	pypolca	53174	5	Unknown

@@ -1,5 +1,0 @@
-sample	before	after	ale_delta	ale_delta_per_mb	length_delta	status	substitutions	insertion_events	deletion_events	inserted_bp	deleted_bp	nontriplet_indels
-10	medaka_rd_1	medaka_rd_2	-103464.91162700206	-20815.77039178749	0	unresolved_alignment						
-10	medaka_rd_2	polypolish	0.0	0.0	0	identical	0	0	0	0	0	0
-10	polypolish	pypolca	0.0	0.0	0	identical	0	0	0	0	0	0
-10	medaka_rd_2	pypolca	0.0	0.0	0	identical	0	0	0	0	0	0

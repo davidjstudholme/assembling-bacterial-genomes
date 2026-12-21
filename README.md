@@ -138,6 +138,12 @@ Alternative assemblies of the same isolate are retained where available, providi
 
 Software versions, assembly parameters and other workflow details are recorded in project-specific output files and logs where available.
 
+### Disk-space management
+
+- [Hybracter ALE SAM cleanup utility](scripts/README_cleanup_hybracter_ale_sams.md):
+  safely identify and remove redundant alignment files
+  from completed or interrupted Hybracter runs.
+
 ## Relationship to NCBI deposits
 
 Many of the genome sequences represented in this repository have been deposited in GenBank.
