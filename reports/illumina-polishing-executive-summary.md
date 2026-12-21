@@ -1,0 +1,27 @@
+# Executive summary: does Illumina polishing help after ONT sequencing?
+
+**For Paul — Exeter Sequencing Facility | Preliminary findings, 21 December 2026**
+
+**Short answer:** **Yes, Illumina polishing changes the ONT/Medaka consensus, sometimes substantially, and can affect predicted genes.** For many isolates the changes are few or absent. Our results support keeping Illumina available when accurate individual nucleotides and coding sequences are important, but **do not yet establish that every change is correct, or that Illumina is necessary for every sample**.
+
+### What we observed
+
+- **46 completed bacterial hybrid assemblies** were assessed across two December 2026 projects (23 NCPPB and 23 Slovenian). These are retrospective comparisons of Hybracter's **Medaka-round-2** assembly against its final **Polypolish/Pypolca** assembly, not independently validated ONT-only and hybrid assemblies.
+- **NCPPB isolates:** 21/23 final assemblies differ from their Medaka-2 versions. Whole-assembly alignments identify **675 SNPs and 124 indel bases**, totalling **799 aligned nucleotide differences**. Changes are heavily concentrated in five isolates (**724/799; 90.6%**). NCPPB_2436 has **227 SNPs and 74 indel bases**, but its unusually large signal needs additional sequence-context inspection.
+- **Slovenian isolates:** 18/23 chromosomes differ after Illumina polishing, with **32 net edit events**: seven substitutions, one insertion and 24 deletion events (43 deleted bases). An Illumina-read agreement metric (ALE) improves in 17/23, worsens in one and is unchanged in five. These results predominantly concern chromosomes; plasmids were not fully assessed.
+- **Predicted genes:** In the Slovenian collection, Prodigal CDS counts changed in 14/23 assemblies. This indicates possible annotation consequences; it does **not** prove that a coding-sequence error or frameshift was repaired.
+- **ONT yield and quality:** In NCPPB, fewer final aligned differences are associated with longer *original* pass reads (Spearman rho **−0.517** for read N50) and a higher fraction of bases in reads with mean Q≥20 (rho **−0.515**). Total original ONT yield shows essentially no association (rho **−0.037**). The Slovenian dataset does not show comparable strong patterns. These are exploratory associations, not predictors validated for routine use.
+
+### Practical interpretation
+
+**Illumina often adds relatively little, but for some isolates it changes many bases.** The strongest current reason to retain it is as a safeguard for base-level accuracy and the integrity of gene predictions, particularly for assemblies intended for comparative genomics or public release.
+
+**What we cannot yet say:** How many differences are verified error corrections, whether longer or higher-Q reads *cause* lower error rates, which isolates can safely omit Illumina, or whether its benefit justifies the additional cost and turnaround time. Addressing those questions requires independent evidence (for example, held-out reads, validated loci or trusted reference sequences) and controlled ONT-only/hybrid comparisons.
+
+### Specific outstanding observation
+
+In NCPPB_2436, **60 of 187** extracted Polypolish comparison-context regions (32.1%) fall in the first 20 kb—just **0.37%** of its 5.34-Mb chromosome. These approximate *stagewise* positions must not be mistaken for exact positions of the 301 *net* aligned differences. Circularisation, origin placement, local repeats, and alignment behaviour need review.
+
+**Detailed technical report and reproducible methods:** [Illumina polishing investigation](illumina-polishing-dec-2026.md), [Dorado QC metrics](../polishing-analysis/dorado_read_quality.tsv), [NCPPB whole-assembly differences](../polishing-analysis/ncppb_net_dnadiff.tsv), [slovenian results](../si-dec-2026/polishing-qc/results-all/pairwise_changes.tsv).
+
+*Interpret all numbers as changes **between assemblies**, not independently verified corrections.*
