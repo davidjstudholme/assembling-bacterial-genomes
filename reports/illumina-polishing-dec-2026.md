@@ -215,3 +215,22 @@ NCPPB_2436 has **higher** median mean-read Q and high-Q-read-base percentage tha
 **Critical remaining measurement:** NCPPB outcomes are *gross reported differences*, not net SNP/indel events. Polypolish reports include multiple substitutions and indels per displayed context block, and NCPPB_2436 has unusually dense context regions in its first 20 kb. A complete independent Medaka-2 versus final Pypolca chromosome alignment, with locus-level and genome-wide change classification, is needed before drawing strong conclusions for Paul's sequencing-strategy question.
 
 The generated `polishing-analysis/dorado_read_quality.tsv` and `polishing-analysis/dorado_outlier_sensitivity.tsv` remain on the server until explicitly committed; the script and interpretation methods are already versioned.
+
+## NCPPB whole-assembly net SNP/indel results and ONT QC associations (21 December 2026)
+
+MUMmer `dnadiff` successfully compared ONT Medaka2 with hybrid Pypolca assemblies for all 23 complete NCPPB isolates (output on the bio-xanthomonas server: `polishing-analysis/ncppb_net_dnadiff.tsv`). Every sample reported 100.0% alignment coverage in both directions. Review detailed reports before assuming every alignment is unambiguous. Two isolates had zero aligned differences; 21 had at least one.
+
+Across 23 samples, the resulting differences totalled **675 aligned SNPs and 124 indel bases (799 in aggregate)**, not 799 independently validated error corrections. The five largest totals were NCPPB_2436 (227 SNPs + 74 indel bases = 301), NCPPB_2755 (142 + 0 = 142), NCPPB_2982 (110 + 2 = 112), NCPPB_2388 (97 + 6 = 103), and NCPPB_761 (64 + 2 = 66). Together these five account for 724/799=90.6% of the aligned differences. This is substantially stronger than relying on stagewise reported comparison-block counts. NCPPB_2436's 301 net differences coincide numerically with its 301 reported stagewise blocks, but an exact match of totals is not evidence of positional concordance or true corrections.
+
+To explore relationships to original ONT sequencing QC, the net total per isolate (SNPs + indel bases) was joined by sample ID to the **committed** `polishing-analysis/dorado_read_quality.tsv` and tie-aware Spearman correlations recomputed for the 23 complete NCPPB isolates. Preliminary results (descriptive, no p-values) are:
+
+| Original ONT QC predictor | Spearman rho versus NCPPB net differences | Leave-one-out rho range | rho after excluding NCPPB_2436 |
+|---|---:|---:|---:|
+| Pass-read N50 | -0.5167 | -0.5861 to -0.4469 | -0.4469 |
+| Pass bases in reads with mean Q >=20 (%) | -0.5152 | -0.7261 to -0.4818 | -0.7261 |
+| Median pass-read mean Q | -0.3122 | -0.4549 to -0.2631 | -0.4549 |
+| Original total yield (bp) | -0.0369 | -0.1199 to +0.1022 | +0.1022 |
+
+The original **pass yield** has the same observed Spearman rho as total yield (-0.0369) for this set. These correlations were computed from the user-supplied `dnadiff` per-sample results and repository Dorado metrics; the NCPPB summary TSV is **not yet committed**. Importantly, a greater proportion of high-mean-Q reads and longer original reads both associate with fewer net polishing differences; total yield shows essentially no association. This remains observational: association with *amount of changes*, not independently verified correctness. Potential confounding includes taxonomic differences, GC, repeats, chromosome architecture, alignment ambiguities and sequencing batch.
+
+**Next:** commit the small NCPPB `dnadiff` summary TSV after review. Exclude the full `polishing-analysis/dnadiff-work/` directory from Git. Compare SNP-versus-indel distributions and loci (especially the first 20 kb in NCPPB_2436) against independent Illumina/ONT mapped-read evidence and gene predictions; check 100% coverage and one-to-one alignments explicitly. The final message to Paul should distinguish quantitative changes from validated improvements.
