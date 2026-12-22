@@ -113,6 +113,11 @@ Seven WHRI isolates are subject to precautionary research exclusion pending reso
 | [isolate_identity_issues.tsv](isolate_identity_issues.tsv) | Historical sample identity concerns and corrective sequencing |
 | [assembly_improvement_priorities.tsv](assembly_improvement_priorities.tsv) | Priorities for improved sequencing and assembly |
 
+
+### December 2026 BioSample registrations
+
+The [22 December BioSample registration inventory](ncbi_biosample_registrations_2026-12-22.tsv) records 51 BioSamples from three NCBI acknowledgments and two new BioProject acknowledgments: PRJNA1582795 (4 Murray Xcc samples), PRJNA1582809 (30 Slovenian Xcc samples), and PRJNA1437458 (17 NCPPB strains). It includes the submitted identifiers and candidate local sequencing-label crosswalk. The two Murray spelling discrepancies (S27/527 and LP01/LPO1) remain unresolved. These registrations are not evidence of SRA or assembly deposition; public visibility and sequence associations have not been independently verified. Keep new NCPPB 2182 registration SAMN66384706 distinct from the historical candidate SAMN42488057 (PRJNA742925); do not assign the new BioSample to an older assembly without verifying read provenance. The consolidated submission summary above remains a historical assembly-catalogue snapshot.
+
 ### Public deposits and submission evidence
 
 | File | Description |
