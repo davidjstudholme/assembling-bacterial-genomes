@@ -71,3 +71,13 @@ The facility also assessed sequence composition using BLASTN v2.11.0+ against th
 - EXSQ SOP034 v3 workbook, visible Half Reaction <50ng sheet dated 2 December 2026. It records Omega MagBind beads, index set 5 and five amplification cycles. Other reaction sheets are hidden templates.
 - Project 12388 short-read DRAGEN note, flow cell 25FWHTLT4. The facility explicitly limits fastp to QC and insert-size estimation. Adapter removal took place in DRAGEN.
 - X0146 MultiQC and Krona HTML reports, facility delivery notice and download instructions. Private access details and original reports are omitted.
+
+## NCBI registration acknowledgments received on 22 December 2026
+
+The [registration inventory and candidate local label crosswalk](../ncbi_biosample_registrations_2026-12-22.tsv) records 51 BioSamples across the following BioProjects:
+
+- PRJNA1582795 (SUB16731987): four Murray Xcc samples; HA14 (1) and HA14 (2) match facility labels HA14_1 and HA14_2. S27 (2) versus 527_2 and LP01 (4) versus LPO1_4 require confirmation of the original labels before assigning reads or assemblies.
+- PRJNA1582809 (SUB16732054): 30 Slovenian Xcc samples, numbered 1–32 excluding 7 and 9, matching the number range and omissions in the facility inventory. Preserve the original NCBI and facility labels separately.
+- PRJNA1437458 (SUB16732187): 17 of the 25 NCPPB labels in the facility inventory. The other eight are not covered by these acknowledgments; do not infer that they have no BioSamples. NCPPB 2182 has a separate older candidate BioSample (SAMN42488057) and the new registration SAMN66384706; retain both until dataset-specific provenance is established.
+
+BioProject links for the first two groups follow from matching submission IDs in separate emails. BioSample registration and a request for release after processing do not establish SRA ingestion, genome deposition, or verified public visibility. No WGS, GCA or SRR numbers were provided by these acknowledgments.
