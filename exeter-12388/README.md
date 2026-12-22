@@ -76,7 +76,7 @@ The facility also assessed sequence composition using BLASTN v2.11.0+ against th
 
 The [registration inventory and candidate local label crosswalk](../ncbi_biosample_registrations_2026-12-22.tsv) records 51 BioSamples across the following BioProjects:
 
-- PRJNA1582795 (SUB16731987): four Murray Xcc samples; HA14 (1) and HA14 (2) match facility labels HA14_1 and HA14_2. S27 (2) versus 527_2 and LP01 (4) versus LPO1_4 require confirmation of the original labels before assigning reads or assemblies.
+- PRJNA1582795 (SUB16731987): four Murray Xcc samples; HA14 (1) and HA14 (2) match facility labels HA14_1 and HA14_2. The submitter confirmed on 22 December 2026 that S27 (2) versus 527_2 (local assembly identifier 527) and LP01 (4) versus LPO1_4 are transcription errors in the labels supplied for sequencing. The NCBI isolate names S27 (2) and LP01 (4) are authoritative; keep the original facility labels and filenames unchanged for traceability. A further acknowledgment confirms the same BioProject and submission identifiers; public visibility remains unverified.
 - PRJNA1582809 (SUB16732054): 30 Slovenian Xcc samples, numbered 1–32 excluding 7 and 9, matching the number range and omissions in the facility inventory. Preserve the original NCBI and facility labels separately.
 - PRJNA1437458 (SUB16732187): 17 of the 25 NCPPB labels in the facility inventory. The other eight are not covered by these acknowledgments; do not infer that they have no BioSamples. NCPPB 2182 has a separate older candidate BioSample (SAMN42488057) and the new registration SAMN66384706; retain both until dataset-specific provenance is established.
 
