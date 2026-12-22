@@ -1,0 +1,6 @@
+{"time": "2026-12-21T17:30:03.516132+00:00", "event": "intent", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/22_pypolca.sam", "bytes": 4896022633}
+{"time": "2026-12-21T17:30:04.114065+00:00", "event": "deleted", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/22_pypolca.sam", "bytes": 4896022633}
+{"time": "2026-12-21T17:30:04.240480+00:00", "event": "intent", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/26_chrom_pre_polish_1.sam", "bytes": 5714074968}
+{"time": "2026-12-21T17:30:04.735027+00:00", "event": "deleted", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/26_chrom_pre_polish_1.sam", "bytes": 5714074968}
+{"time": "2026-12-21T17:30:04.884286+00:00", "event": "intent", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/26_medaka_rd_1.sam", "bytes": 5714076838}
+{"time": "2026-12-21T17:30:05.225819+00:00", "event": "deleted", "path": "/data/djs217/PROJECTS/02_assembling-bacterial-genomes/si-dec-2026/hybracter-hybrid/processing/ale_sams/26_medaka_rd_1.sam", "bytes": 5714076838}

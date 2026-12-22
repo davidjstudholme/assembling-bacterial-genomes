@@ -1,0 +1,9 @@
+{
+    "version": "2.8.0",
+    "command_line": "gtdbtk ani_rep --genome_dir short-read-first/gtdbtk-input --out_dir short-read-first/gtdbtk-NCPPB_1106-ani --extension fasta --cpus 8",
+    "database_version": "r232",
+    "database_path": "/data/djs217/databases/gtdbtk/release232",
+    "steps": [],
+    "output_dir": "short-read-first/gtdbtk-NCPPB_1106-ani",
+    "path": "short-read-first/gtdbtk-NCPPB_1106-ani/gtdbtk.json"
+}

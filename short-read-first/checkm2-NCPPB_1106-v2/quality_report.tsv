@@ -1,0 +1,2 @@
+Name	Completeness	Contamination	Completeness_Model_Used	Translation_Table_Used	Coding_Density	Contig_N50	Average_Gene_Length	Genome_Size	GC_Content	Total_Coding_Sequences	Total_Contigs	Max_Contig_Length	Additional_Notes
+NCPPB_1106	100.0	0.56	Neural Network (Specific Model)	11	0.879	76771	320.70190127332984	6264407	0.58	5733	303	238113	None

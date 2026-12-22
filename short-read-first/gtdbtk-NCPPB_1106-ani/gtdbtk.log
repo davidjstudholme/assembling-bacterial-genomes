@@ -1,0 +1,8 @@
+[2026-12-21 17:16:28] INFO: GTDB-Tk v2.8.0
+[2026-12-21 17:16:28] INFO: gtdbtk ani_rep --genome_dir short-read-first/gtdbtk-input --out_dir short-read-first/gtdbtk-NCPPB_1106-ani --extension fasta --cpus 8
+[2026-12-21 17:16:28] INFO: Using GTDB-Tk reference data version r232: /data/djs217/databases/gtdbtk/release232
+[2026-12-21 17:16:29] INFO: Calculating all vs all ANI with skani v0.4.0.
+[2026-12-21 17:21:09] INFO: Capturing skani results.
+[2026-12-21 17:21:10] INFO: Summary of results saved to: short-read-first/gtdbtk-NCPPB_1106-ani/gtdbtk.ani_summary.tsv
+[2026-12-21 17:21:10] INFO: Closest representative hits saved to: short-read-first/gtdbtk-NCPPB_1106-ani/gtdbtk.ani_closest.tsv
+[2026-12-21 17:21:10] INFO: Done.

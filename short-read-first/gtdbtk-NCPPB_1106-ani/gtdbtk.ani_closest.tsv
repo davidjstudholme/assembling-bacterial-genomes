@@ -1,0 +1,2 @@
+user_genome	reference_genome	skani_ani	skani_af	reference_taxonomy	satisfies_gtdb_circumscription_criteria
+NCPPB_1106	GCF_000444135.1	95.64	0.7832	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Pseudomonadales;f__Pseudomonadaceae;g__Aquipseudomonas;s__Aquipseudomonas avellanae	True
