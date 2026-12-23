@@ -1,0 +1,23 @@
+genome_acc	status	messages	biosample_accession	assembly_date	assembly_name	assembly_methods	genome_coverage	sequencing_technologies	reference_genome	update_for	bacteria_available_from	filename
+	Queued		SAMN66383381			"[[""Hybracter"",""0.12.0""]]"	391x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_1.fsa
+	Queued		SAMN66383388			"[[""Hybracter"",""0.12.0""]]"	369x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_10.fsa
+	Queued		SAMN66383389			"[[""Hybracter"",""0.12.0""]]"	401x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_11.fsa
+	Queued		SAMN66383390			"[[""Hybracter"",""0.12.0""]]"	426x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_12.fsa
+	Queued		SAMN66383391			"[[""Hybracter"",""0.12.0""]]"	389x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_13.fsa
+	Queued		SAMN66383392			"[[""Hybracter"",""0.12.0""]]"	504x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_14.fsa
+	Queued		SAMN66383393			"[[""Hybracter"",""0.12.0""]]"	383x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_15.fsa
+	Queued		SAMN66383394			"[[""Hybracter"",""0.12.0""]]"	400x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_16.fsa
+	Queued		SAMN66383395			"[[""Hybracter"",""0.12.0""]]"	383x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_17.fsa
+	Queued		SAMN66383396			"[[""Hybracter"",""0.12.0""]]"	386x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_18.fsa
+	Queued		SAMN66383397			"[[""Hybracter"",""0.12.0""]]"	459x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_19.fsa
+	Queued		SAMN66383382			"[[""Hybracter"",""0.12.0""]]"	467x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_2.fsa
+	Queued		SAMN66383399			"[[""Hybracter"",""0.12.0""]]"	418x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_21.fsa
+	Queued		SAMN66383400			"[[""Hybracter"",""0.12.0""]]"	408x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_22.fsa
+	Queued		SAMN66383401			"[[""Hybracter"",""0.12.0""]]"	402x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_23.fsa
+	Queued		SAMN66383402			"[[""Hybracter"",""0.12.0""]]"	454x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_24.fsa
+	Queued		SAMN66383403			"[[""Hybracter"",""0.12.0""]]"	465x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_25.fsa
+	Queued		SAMN66383404			"[[""Hybracter"",""0.12.0""]]"	451x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_26.fsa
+	Queued		SAMN66383405			"[[""Hybracter"",""0.12.0""]]"	426x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_27.fsa
+	Queued		SAMN66383406			"[[""Hybracter"",""0.12.0""]]"	432x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_28.fsa
+	Queued		SAMN66383407			"[[""Hybracter"",""0.12.0""]]"	455x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_29.fsa
+	Queued		SAMN66383384			"[[""Hybracter"",""0.12.0""]]"	371x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"				si-dec-2026_4.fsa
