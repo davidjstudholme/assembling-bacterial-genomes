@@ -1,0 +1,12 @@
+genome_acc	status	messages	biosample_accession	assembly_date	assembly_name	assembly_methods	genome_coverage	sequencing_technologies	reference_genome	update_for	bacteria_available_from	filename
+	Queued		SAMN66384711			"[[""Hybracter"",""0.12.0""]]"	404x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_1593.fsa
+	Queued		SAMN66384713			"[[""Hybracter"",""0.12.0""]]"	367x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_1786.fsa
+	Queued		SAMN66384715			"[[""Hybracter"",""0.12.0""]]"	360x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_1833.fsa
+	Queued		SAMN66384712			"[[""Hybracter"",""0.12.0""]]"	427x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_2592.fsa
+	Queued		SAMN66384709			"[[""Hybracter"",""0.12.0""]]"	378x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_2982.fsa
+	Queued		SAMN66384701			"[[""Hybracter"",""0.12.0""]]"	386x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_4343.fsa
+	Queued		SAMN66384702			"[[""Hybracter"",""0.12.0""]]"	392x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_4405.fsa
+	Queued		SAMN66384705			"[[""Hybracter"",""0.12.0""]]"	446x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_571.fsa
+	Queued		SAMN66384714			"[[""Hybracter"",""0.12.0""]]"	387x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_578.fsa
+	Queued		SAMN66384707			"[[""Hybracter"",""0.12.0""]]"	425x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_761.fsa
+	Queued		SAMN66384700			"[[""Hybracter"",""0.12.0""]]"	451x	"[[""Illumina NovaSeq""],[""Oxford Nanopore PromethION""]]"			National Collection of Plant Pathogenic Bacteria, York, UK.	ncppb-dec-26_NCPPB_994.fsa
