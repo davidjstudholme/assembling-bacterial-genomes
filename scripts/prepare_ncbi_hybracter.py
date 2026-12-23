@@ -128,7 +128,56 @@ def duplicate_replicon_issues(output, audit):
     return issues
 
 
-def prepare(path, summary, source, complete):
+def load_curation(root):
+    """Explicit curator-approved duplicate-plasmid removals, bound to input evidence."""
+    decisions = defaultdict(list)
+    for row in rows(root / "assembly_curation" / "replicon_curation.tsv"):
+        if row["project"] not in PROJECTS or not SAFE_SAMPLE.fullmatch(row["sample"]):
+            raise ValueError("invalid curation project or sample")
+        if not row["reason"].strip() or not row["approval_date"].strip():
+            raise ValueError("curation requires a reason and approval date")
+        decisions[row["project"], row["sample"]].append(row)
+    return decisions
+
+
+def apply_curation(output, audit, decisions, complete):
+    """Remove only explicitly reviewed, checksum-matching exact circular duplicates."""
+    if not decisions:
+        return output, audit
+    if not complete:
+        raise ValueError("duplicate-plasmid curation requires complete Hybracter output")
+    indexed = {a["seqid"]: (seq, a) for (_, seq), a in zip(output, audit)}
+    drops = {d["drop_seqid"] for d in decisions}
+    keeps = {d["keep_seqid"] for d in decisions}
+    if len(drops) != len(decisions) or drops & keeps:
+        raise ValueError("conflicting duplicate-plasmid curation decisions")
+    # Verify every decision before changing any output or audit row.
+    for d in decisions:
+        drop, keep = d["drop_seqid"], d["keep_seqid"]
+        if drop not in indexed or keep not in indexed:
+            raise ValueError("curation SeqID missing from assembly")
+        first, a = indexed[drop]
+        second, b = indexed[keep]
+        for rec, expected in ((a, d["drop_sha256"]), (b, d["keep_sha256"])):
+            if (rec["contig_type"] != "plasmid" or rec["circular"] != "true"
+                    or rec["terminal_ns_removed"] or rec["input_sequence_sha256"] != expected):
+                raise ValueError("curation type/topology/checksum mismatch: " + rec["seqid"])
+        if not sequence_equivalence(first, second, True):
+            raise ValueError("curation plasmids no longer exactly circular-equivalent")
+    retained = []
+    retained_audit = []
+    for record, a in zip(output, audit):
+        if a["seqid"] not in drops:
+            retained.append(record)
+            retained_audit.append(a)
+    for d in decisions:
+        a = indexed[d["drop_seqid"]][1]
+        a.update(output_bp=0, output_sequence_sha256="", curation_action="removed_exact_duplicate",
+                 curation_kept_seqid=d["keep_seqid"], curation_reason=d["reason"])
+    return retained, retained_audit
+
+
+def prepare(path, summary, source, complete, decisions=()):
     sample = path.name.removesuffix("_final.fasta")
     stats = keyed(rows(path.with_name(sample + "_per_contig_stats.tsv")), "contig_name")
     if not stats:
@@ -192,12 +241,14 @@ def prepare(path, summary, source, complete):
         audit.append(dict(seqid=seqid, contig_type=kind or "unassigned",
                           circular=flag or "unknown", input_bp=len(seq), output_bp=len(trimmed),
                           terminal_ns_removed=removed, input_sequence_sha256=hashlib.sha256(seq.encode()).hexdigest(),
-                          output_sequence_sha256=hashlib.sha256(trimmed.encode()).hexdigest()))
-    issues.extend(duplicate_replicon_issues(output, audit))
+                          output_sequence_sha256=hashlib.sha256(trimmed.encode()).hexdigest(),
+                          curation_action="retained", curation_kept_seqid="", curation_reason=""))
     if seen != set(stats):
         raise ValueError("stats contain contigs absent from final FASTA")
     if original_total != int(summary["Total_assembly_length"]) or len(records) != int(summary["Number_of_contigs"]):
         raise ValueError("final FASTA disagrees with Hybracter assembly summary")
+    output, retained_audit = apply_curation(output, audit, decisions, complete)
+    issues.extend(duplicate_replicon_issues(output, retained_audit))
     if complete and num_chromosomes != 1:
         issues.append(f"{num_chromosomes} chromosome assignments: review possible mixed culture")
     # Project-specific review gates, NOT general NCBI length or coverage requirements.
@@ -228,6 +279,7 @@ def main():
     if release <= date.today():
         parser.error("Slovenian release date must be in the future")
     meta = metadata(root)
+    curation = load_curation(root)
     deferrals = {r["isolate_key"]: r["reason"] for r in rows(root / "submission_deferrals.tsv")}
     exclusions = {(r["run_directory"], r["sample_id"]): r["exclusion_reason"]
                   for r in rows(root / "assembly_exclusions.tsv")}
@@ -251,7 +303,8 @@ def main():
             entry = dict(project=project, sample=sample, bioproject=m[0], biosample=m[1],
                          organism=m[2], strain_or_isolate=m[3], release_plan=plan,
                          assembly_type="", status="HOLD", reason="", input_path="", output_path="",
-                         input_bp="", output_bp="", longest_contig_coverage="", fasta_sha256="")
+                         input_bp="", output_bp="", longest_contig_coverage="", fasta_sha256="",
+                         curation_removed_bp="", curation_actions="")
             issues = []
             try:
                 if not SAFE_SAMPLE.fullmatch(sample):
@@ -268,7 +321,14 @@ def main():
                 entry["longest_contig_coverage"] = summary["Longest_contig_coverage"]
                 entry["input_bp"] = summary["Total_assembly_length"]
                 source = source_qualifiers(m, args.qualifier)
-                output, audit, problems = prepare(path, summary, source, complete)
+                decisions = curation.get((project, sample), [])
+                for d in decisions:
+                    if d["input_path"] != entry["input_path"] or d["biosample"] != m[1]:
+                        raise ValueError("curation input path or BioSample mismatch")
+                output, audit, problems = prepare(path, summary, source, complete, decisions)
+                removed = [a for a in audit if a["curation_action"] == "removed_exact_duplicate"]
+                entry["curation_removed_bp"] = sum(a["input_bp"] for a in removed)
+                entry["curation_actions"] = "; ".join(a["seqid"] + " redundant with " + a["curation_kept_seqid"] for a in removed)
                 issues.extend(problems)
                 if sample in deferrals:
                     issues.append("recorded submission deferral: " + deferrals[sample])
@@ -310,11 +370,12 @@ def main():
             report.append(entry)
     fields = ["project", "sample", "bioproject", "biosample", "organism", "strain_or_isolate",
               "release_plan", "assembly_type", "status", "reason", "input_path", "output_path",
-              "input_bp", "output_bp", "longest_contig_coverage", "fasta_sha256"]
+              "input_bp", "output_bp", "longest_contig_coverage", "fasta_sha256",
+              "curation_removed_bp", "curation_actions"]
     write_tsv(out / "assembly_audit.tsv", fields, report)
     write_tsv(out / "contig_audit.tsv", ["project", "sample", "seqid", "contig_type", "circular",
               "input_bp", "output_bp", "terminal_ns_removed", "input_sequence_sha256",
-              "output_sequence_sha256"], contigs)
+              "output_sequence_sha256", "curation_action", "curation_kept_seqid", "curation_reason"], contigs)
     for batch, records in batches.items():
         write_tsv(batch / "genome-info-draft.tsv", list(records[0]), records)
     for status in ("PASS_CHECK", "PREPARED", "HOLD"):

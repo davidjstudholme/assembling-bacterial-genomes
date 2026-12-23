@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -76,6 +77,45 @@ class PreparationTests(unittest.TestCase):
         _, _, issues = prep.prepare(self.path, summary, "source", True)
         self.assertTrue(any("same-length plasmids" in i for i in issues))
         self.assertFalse(any("duplicate sequence" in i for i in issues))
+
+    def test_approved_curation(self):
+        first = "ACGTCCTAGGA" * 30 + "TAC"
+        reverse = first.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+        second = reverse[19:] + reverse[:19]
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", first, "plasmid", "True"),
+                                ("p2", second, "plasmid", "True")])
+        d = dict(drop_seqid="p2", keep_seqid="p1",
+                 drop_sha256=hashlib.sha256(second.encode()).hexdigest(),
+                 keep_sha256=hashlib.sha256(first.encode()).hexdigest(),
+                 reason="approved identical circular plasmid")
+        raw = self.path.read_bytes()
+        output, audit, issues = prep.prepare(self.path, summary, "source", True, [d])
+        self.assertFalse(issues)
+        self.assertEqual(len(output), 2)
+        self.assertEqual(output[1][1], first)
+        self.assertEqual(audit[2]["curation_action"], "removed_exact_duplicate")
+        self.assertEqual(audit[2]["output_bp"], 0)
+        self.assertEqual(audit[2]["curation_kept_seqid"], "p1")
+        self.assertEqual(self.path.read_bytes(), raw)
+        self.assertEqual(len(audit), 3)
+        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            prep.prepare(self.path, summary, "source", True, [dict(d, drop_sha256="wrong")])
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            prep.prepare(self.path, summary, "source", True, [d, d])
+
+    def test_curate_non_equivalent_rejected(self):
+        first = "ACGT"*100
+        second = first[:-1] + "A"
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", first, "plasmid", "True"),
+                                ("p2", second, "plasmid", "True")])
+        d = dict(drop_seqid="p2", keep_seqid="p1",
+                 drop_sha256=hashlib.sha256(second.encode()).hexdigest(),
+                 keep_sha256=hashlib.sha256(first.encode()).hexdigest(),
+                 reason="test")
+        with self.assertRaisesRegex(ValueError, "no longer exactly circular-equivalent"):
+            prep.prepare(self.path, summary, "source", True, [d])
 
     def test_corrupted_stats(self):
         summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True")])

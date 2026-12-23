@@ -43,10 +43,16 @@ The extra QC gates (3–9 Mb total assembly length, longest-contig coverage at l
 * NCPPB 1106 is only ~158 kb, with 3x longest-contig coverage.
 * NCPPB 2182 has a recorded historical contamination/identity-related deferral. The new assembly is much more plausible, but resolve the earlier concern explicitly before clearing it.
 * NCPPB 2388 contains a 138 nt contig and many non-circular putative plasmids. NCPPB 631 and 2598 contain non-circular putative plasmids; NCPPB 2371 and 2436 have non-circular chromosome calls.
-* Slovenian sample 4 (21-912-11, SAMN66383384) contains two 51,937 bp circular plasmid calls. Direct comparison of the tracked plasmid FASTA shows that plasmid00001 and plasmid00002 are reverse complements with a circular rotation; their sequence SHA256 hashes match the local audit. Treat as one distinct plasmid sequence, pending review of the duplication and a provenance-preserving correction to a submission copy. The original Hybracter files are retained. The workflow will now hold this assembly rather than silently drop either sequence.
+* Slovenian sample 4 (21-912-11, SAMN66383384) contains two 51,937 bp circular plasmid calls. Direct comparison of the tracked plasmid FASTA shows that plasmid00001 and plasmid00002 are reverse complements with a circular rotation; their sequence SHA256 hashes match the local audit. Treat as one distinct plasmid sequence, pending review of the duplication and a provenance-preserving correction to a submission copy. The original Hybracter files are retained. A curator-approved correction is now in `assembly_curation/replicon_curation.tsv`: retain plasmid00001 and omit plasmid00002 only from the NCBI submission copy. Expected raw size 5,194,173 bp; corrected size 5,142,236 bp (two sequences).
 * Slovenian sample 20 is reported as non-circular. Some additional registered Slovenian samples were not yet in the tracked FINAL_OUTPUT at the time of checking; rerun once available.
 
 These observations are from the tracked Hybracter summary/statistics, not independent biological QC. Perform contamination screening (e.g. NCBI FCS), taxonomy/identity and assembly quality checks and resolve possible prior deposits before upload. Passing local checks is not equivalent to NCBI validation.
+
+### Documented replicon curation
+
+The versioned [replicon curation table](../assembly_curation/replicon_curation.tsv) records approved exact circular plasmid omissions, including sample, BioSample, source path, retained and omitted SeqIDs, both input sequence SHA256 checksums, date and rationale. The raw assembly, statistics and original FASTA are not modified. Each decision is revalidated against the input sequence data and topology before a submission copy is generated; the retained and omitted records must be exactly equivalent after rotation and/or reverse complementation. If anything changes or is inconsistent, the assembly is held.
+
+The assembly audit reports `curation_removed_bp` and `curation_actions`; the contig audit retains an entry (including input checksum and length) for each omitted replicon, with zero output bases and explicit retained SeqID/reason. A missing or unapproved duplicate remains a HOLD. Other checks are still enforced. This table is a source of curation decisions, not a replacement for the existing curated assembly catalogue; downstream users must explicitly use the curated submission copy or implement the same approved decision, rather than assume raw Hybracter files have been changed.
 
 ## 3. Upload each batch separately
 

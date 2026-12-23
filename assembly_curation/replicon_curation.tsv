@@ -1,0 +1,2 @@
+project	sample	biosample	input_path	drop_seqid	keep_seqid	drop_sha256	keep_sha256	approval_date	reason
+si-dec-2026	4	SAMN66383384	si-dec-2026/hybracter-hybrid/FINAL_OUTPUT/complete/4_final.fasta	plasmid00002	plasmid00001	748b54d20194031ac4ee0e9e7611e7055e69256f7ba2947a877c2ef5ad24b3d2	4d418b14d0a3ff77b1d9e3e22eb23ff03ae6d5f095dd0cdc8390ee6775b1e429	2026-12-23	Exact circular equivalence by reverse complement and rotation; retain first record as representative
