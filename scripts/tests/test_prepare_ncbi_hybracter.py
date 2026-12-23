@@ -1,0 +1,69 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location("prep", Path(__file__).parents[1] / "prepare_ncbi_hybracter.py")
+prep = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(prep)
+
+
+class PreparationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "test_final.fasta"
+        self.stats = self.path.with_name("test_per_contig_stats.tsv")
+
+    def fixture(self, records, complete=True):
+        self.path.write_text("".join(f">{i} len={len(s)}\n{s}\n" for i, s, _, _ in records))
+        self.stats.write_text("contig_name\tlength\tcontig_type\tcircular\n" + "".join(
+            f"{i}\t{len(s)}\t{k}\t{c}\n" for i, s, k, c in records))
+        return {"Total_assembly_length": str(sum(len(s) for _, s, _, _ in records)),
+                "Number_of_contigs": str(len(records)), "Longest_contig_coverage": "50"}
+
+    def test_complete_with_plasmid(self):
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", "ACGT"*100, "plasmid", "True")])
+        output, audit, issues = prep.prepare(self.path, summary, "[organism=Example species] [strain=X]", True)
+        self.assertFalse(issues)
+        self.assertIn("[location=chromosome] [topology=circular] [completeness=complete]", output[0][0])
+        self.assertIn("[plasmid-name=unnamed1]", output[1][0])
+        self.assertEqual(audit[0]["input_sequence_sha256"], audit[0]["output_sequence_sha256"])
+
+    def test_incomplete_and_trim(self):
+        summary = self.fixture([("contig1", "NN" + "ACGT"*1000000 + "N", "", "")])
+        output, audit, issues = prep.prepare(self.path, summary, "[organism=Example species] [strain=X]", False)
+        self.assertFalse(issues)
+        self.assertNotIn("topology", output[0][0])
+        self.assertEqual(audit[0]["terminal_ns_removed"], 3)
+        self.assertEqual(len(output[0][1]), 4000000)
+
+    def test_short_and_ambiguous(self):
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", "ACGT"*30+"N", "plasmid", "False")])
+        _, _, issues = prep.prepare(self.path, summary, "source", True)
+        self.assertTrue(any("under 200" in i for i in issues))
+        self.assertTrue(any("non-circular" in i for i in issues))
+
+    def test_multiple_chromosomes(self):
+        summary = self.fixture([("chr1", "ACGT"*600000, "chromosome", "True"),
+                                ("chr2", "ACGT"*600000, "chromosome", "True")])
+        _, _, issues = prep.prepare(self.path, summary, "source", True)
+        self.assertTrue(any("2 chromosome assignments" in i for i in issues))
+
+    def test_corrupted_stats(self):
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True")])
+        self.stats.write_text("contig_name\tlength\tcontig_type\tcircular\nchr\t5\tchromosome\tTrue\n")
+        with self.assertRaisesRegex(ValueError, "length disagreement"):
+            prep.prepare(self.path, summary, "source", True)
+
+    def test_metadata(self):
+        self.assertEqual(prep.source_qualifiers(("PRJNA123", "SAMN123", "Example species", "A (1)"), "strain"),
+                         "[organism=Example species] [strain=A (1)]")
+        with self.assertRaises(ValueError):
+            prep.source_qualifiers(("", "", "", ""), "strain")
+
+
+if __name__ == "__main__":
+    unittest.main()
