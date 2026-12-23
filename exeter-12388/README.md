@@ -14,7 +14,15 @@ The identifier `SI_4` has a capital I in both technologies. Keep the facility sp
 
 The Exeter Sequencing Facility generated paired-end Illumina reads for 30 samples on a NovaSeq X (2 × 150 bp). The facility used Online DRAGEN v4.4.12 for demultiplexing and adapter removal. Oxford Nanopore read files were also listed for 23 of these samples. See the [short-read methods](#suggested-short-read-methods) and [long-read evidence](#long-read-evidence) for the facility records.
 
-Hybracter hybrid assembly was proposed. No execution or assembly results are documented by this inventory. For the final manuscript, record the actual software version, input provenance, run date, analysis settings, polishing history and outcome per sample from the completed run records. Keep sample counts for sequencing, assembly and deposition separate.
+The [Hybracter summary](../si-dec-2026/hybracter-hybrid/FINAL_OUTPUT/hybracter_summary.tsv) records 23 assemblies. The [portal report for SUB16735262](../submitted-assemblies/portal-reports/genome-info-16735262.tsv) lists 22 queued assemblies on 23 December 2026. The difference is **SI-20** (CZ-AB-23-16, SAMN66383398). Hybracter reports a single 5,126,392 bp contig. Check for a separate submission or deliberate hold before any further deposit. SI-4 is in the queued batch.
+
+The seven Illumina-only labels (SI-3, SI-5, SI-6, SI-8, SI-30, SI-31 and SI-32) are outside both that summary and the [short-read run log](../short-read-first/rescue-run.log). Local assembly status remains unconfirmed.
+
+## December assembly review
+
+**S27 (2)** (local 527, facility 527_2, SAMN66375276) is the likely mixed sample. The [assembly plan](../short-read-first/assembly_plan.tsv) records two contigs totalling 10,765,102 bp. The investigator reports apparent Xanthomonas and Pseudomonas sequences. This interpretation remains provisional. Keep the combined output out of single-isolate analyses and deposits pending review. The source of the apparent mixture is unknown.
+
+The [Unicycler log](../short-read-first/rescue-run.log) records HA14_1, HA14_2, LPO1_4 and NCPPB_4353 as assembled and NCPPB_1106 as already assembled. The last also has a [CheckM2 report](../short-read-first/checkm2-NCPPB_1106-v2/quality_report.tsv). These statuses establish output generation only. They do not identify which version was submitted. In particular, reconcile the submitted sequence for NCPPB 4353 (SUB16735238) before considering a replacement.
 
 ## Long-read evidence
 
