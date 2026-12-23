@@ -88,10 +88,10 @@ The [23 December registration inventory](../ncbi_biosample_registrations_2026-12
 
 ## SRA acknowledgment received on 23 December 2026
 
-The [SRA acknowledgment inventory](../ncbi_sra_acknowledgments_2026-12-23.tsv) records three successfully processed submissions, not independently verified public releases:
+The [SRA acknowledgment inventory](../ncbi_sra_acknowledgments_2026-12-23.tsv) records four successfully processed submissions, not independently verified public releases:
 
 - PRJNA1582795, SUB16731987 (Murray Xcc): scheduled release 23 December 2026. The email provides the BioProject citation accession but no individual run list.
 - PRJNA1582809, SUB16732054 (Slovenian Xcc): 30 distinct run objects; scheduled release 1 January 2028.
 - PRJNA1582809, SUB16732139 (Slovenian Xcc): 23 distinct run objects; scheduled release 1 January 2028.
 
-The two Slovenian batch counts match the 30 Illumina paired-end and 23 Nanopore datasets in the facility inventory; this is a count-based inference, not verification of the platforms or individual run-to-BioSample associations. Internal SRA object identifiers are not SRR accessions. Individual embargoed run object identifiers are not reproduced here. Preserve the scheduled release dates; no change to release settings was requested. NCBI recommends citing the BioProject accession for the SRA data. No new NCPPB SRA or genome assembly acknowledgment was received in this correspondence.
+The two Slovenian batch counts match the 30 Illumina paired-end and 23 Nanopore datasets in the facility inventory; this is a count-based inference, not verification of the platforms or individual run-to-BioSample associations. Internal SRA object identifiers are not SRR accessions. Individual embargoed run object identifiers are not reproduced here. Preserve the scheduled release dates; no change to release settings was requested. NCBI recommends citing the BioProject accession for the SRA data. A further acknowledgment at 13:00 on 23 December confirms PRJNA1437458, SUB16732187 (17 NCPPB Xanthomonas strains), processed with scheduled release on 23 December 2026. Objects.txt lists 34 distinct internal run objects, consistent with 17 Illumina and 17 Nanopore datasets, but not proof of individual platform or BioSample mappings. No SRA acknowledgment for the eight NCPPB Pseudomonas strains or genome assembly acknowledgment is recorded in these SRA emails.
