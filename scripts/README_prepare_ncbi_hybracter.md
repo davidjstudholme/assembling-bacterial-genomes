@@ -54,6 +54,16 @@ The versioned [replicon curation table](../assembly_curation/replicon_curation.t
 
 The assembly audit reports `curation_removed_bp` and `curation_actions`; the contig audit retains an entry (including input checksum and length) for each omitted replicon, with zero output bases and explicit retained SeqID/reason. A missing or unapproved duplicate remains a HOLD. Other checks are still enforced. This table is a source of curation decisions, not a replacement for the existing curated assembly catalogue; downstream users must explicitly use the curated submission copy or implement the same approved decision, rather than assume raw Hybracter files have been changed.
 
+### Complete the Genome Info coverage fields
+
+After FASTA preparation, use the exact post-processing input read statistics retained under Hybracter's `processing/qc/seqkit/` (not raw facility yields or longest-contig mapped depth):
+
+```bash
+python3 scripts/complete_ncbi_genome_info.py --prepared "$HOME/ncbi-dec26-prepared"
+```
+
+This creates a separate `genome-info-completed.tsv` beside each draft, and `genome-coverage-provenance.tsv` in the prepared directory. Coverage is the sum of filtered long read bases and trimmed R1 + R2 bases divided by actual prepared assembly bp (including plasmids and after approved curation), rounded to the nearest integer in x units. This is nominal processed-read depth, not mapping-derived coverage; excess contamination, uneven coverage or incomplete assembly may affect it. Inspect the separate ONT and Illumina estimates in the provenance file. The project 12388 facility records support Illumina NovaSeq X and Oxford Nanopore; the method/version is verified against the draft. The tool verifies batch names/BioSamples against PREPARED audit entries, checks FASTA SHA256, requires paired mate counts and exact sample-specific input filenames, refuses overwrites and fails on missing or inconsistent statistics. Archive contents are unchanged. Before upload, compare the completed header and fields with the current NCBI Genome Info template and finish biological QC.
+
 ## 3. Upload each batch separately
 
 Prepared FASTAs are separated by project, BioProject, WGS/non-WGS status and release plan. This keeps the Slovenian embargo separate and also avoids mixing the NCPPB Xanthomonas and Pseudomonas BioProjects.
