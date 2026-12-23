@@ -52,6 +52,31 @@ class PreparationTests(unittest.TestCase):
         _, _, issues = prep.prepare(self.path, summary, "source", True)
         self.assertTrue(any("2 chromosome assignments" in i for i in issues))
 
+    def test_reverse_complement_rotation_duplicate(self):
+        first = "ACGTCCTAGGA" * 30 + "TAC"
+        reverse = first.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+        second = reverse[19:] + reverse[:19]
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", first, "plasmid", "True"),
+                                ("p2", second, "plasmid", "True")])
+        output, audit, issues = prep.prepare(self.path, summary, "source", True)
+        self.assertEqual(len(output), 3)
+        self.assertNotEqual(audit[1]["input_sequence_sha256"], audit[2]["input_sequence_sha256"])
+        self.assertTrue(any("duplicate sequence" in i and "reverse complement and circular rotation" in i
+                            for i in issues))
+        self.assertIsNone(prep.sequence_equivalence(first, second, False))
+
+    def test_identical_and_distinct_same_length_plasmids(self):
+        first = "ACGTCCTAGGA" * 30 + "TAC"
+        self.assertEqual(prep.sequence_equivalence(first, first, False), "identical")
+        second = first[:-1] + "G"
+        summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True"),
+                                ("p1", first, "plasmid", "True"),
+                                ("p2", second, "plasmid", "True")])
+        _, _, issues = prep.prepare(self.path, summary, "source", True)
+        self.assertTrue(any("same-length plasmids" in i for i in issues))
+        self.assertFalse(any("duplicate sequence" in i for i in issues))
+
     def test_corrupted_stats(self):
         summary = self.fixture([("chr", "ACGT"*1000000, "chromosome", "True")])
         self.stats.write_text("contig_name\tlength\tcontig_type\tcircular\nchr\t5\tchromosome\tTrue\n")

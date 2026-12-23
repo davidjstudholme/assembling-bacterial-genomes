@@ -90,6 +90,44 @@ def source_qualifiers(meta, qualifier):
     return f"[organism={organism}] [{qualifier}={strain}]"
 
 
+def sequence_equivalence(first, second, circular=False):
+    """Exact equivalence, allowing reverse complement and (if circular) rotation."""
+    if not first or len(first) != len(second):
+        return None
+    if first == second:
+        return "identical"
+    reverse = second.translate(str.maketrans("ACGTRYSWKMBDHVN", "TGCAYRSWMKVHDBN"))[::-1]
+    if first == reverse:
+        return "reverse complement"
+    if circular:
+        doubled = first + first
+        if second in doubled:
+            return "circular rotation"
+        if reverse in doubled:
+            return "reverse complement and circular rotation"
+    return None
+
+
+def duplicate_replicon_issues(output, audit):
+    """Review within-genome redundancy without deleting any sequence."""
+    by_length = defaultdict(list)
+    for (_, seq), rec in zip(output, audit):
+        if seq:
+            by_length[len(seq)].append((seq, rec))
+    issues = []
+    for length, group in by_length.items():
+        for i, (first, a) in enumerate(group):
+            for second, b in group[i+1:]:
+                circular = a["circular"] == b["circular"] == "true"
+                relation = sequence_equivalence(first, second, circular)
+                pair = f'{a["seqid"]} and {b["seqid"]} ({length} bp)'
+                if relation:
+                    issues.append(f"duplicate sequence: {pair}; {relation}")
+                elif a["contig_type"] == b["contig_type"] == "plasmid":
+                    issues.append(f"same-length plasmids: {pair}; not exactly equivalent; review alignment")
+    return issues
+
+
 def prepare(path, summary, source, complete):
     sample = path.name.removesuffix("_final.fasta")
     stats = keyed(rows(path.with_name(sample + "_per_contig_stats.tsv")), "contig_name")
@@ -155,6 +193,7 @@ def prepare(path, summary, source, complete):
                           circular=flag or "unknown", input_bp=len(seq), output_bp=len(trimmed),
                           terminal_ns_removed=removed, input_sequence_sha256=hashlib.sha256(seq.encode()).hexdigest(),
                           output_sequence_sha256=hashlib.sha256(trimmed.encode()).hexdigest()))
+    issues.extend(duplicate_replicon_issues(output, audit))
     if seen != set(stats):
         raise ValueError("stats contain contigs absent from final FASTA")
     if original_total != int(summary["Total_assembly_length"]) or len(records) != int(summary["Number_of_contigs"]):
