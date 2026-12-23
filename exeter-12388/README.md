@@ -37,7 +37,7 @@ The facility requested Illumina polishing statistics. Record per-sample changes 
 
 ## Short-read upload reported on 17 December 2026
 
-The [NCBI FTP manifest](ftp_manifest.tsv) records the supplied filename listing. **SRA submission had not been initiated.** All 61 facility identifiers match the QC inventory, each with one R1 and one R2 file. The 122 filenames cover 60 samples and the NTC. The control is recorded separately by role. Its inclusion in the upload does not determine whether it will be submitted.
+The [NCBI FTP manifest](ftp_manifest.tsv) records the supplied filename listing. **SRA submission had not been initiated as of 17 December 2026.** All 61 facility identifiers match the QC inventory, each with one R1 and one R2 file. The 122 filenames cover 60 samples and the NTC. The control is recorded separately by role. Its inclusion in the upload does not determine whether it will be submitted.
 
 This check covers filenames only. FTP contents, file sizes and checksums have not been independently verified.
 
@@ -85,3 +85,13 @@ BioProject links for the first two groups follow from matching submission IDs in
 ## NCBI registration acknowledgment received on 23 December 2026
 
 The [23 December registration inventory](../ncbi_biosample_registrations_2026-12-23.tsv) records eight additional BioSamples under PRJNA1437286 (SUB16733183), SAMN66395161–SAMN66395168, for NCPPB 1106, 2445, 2598, 2755, 3374, 3739, 4273 and 667. All eight match the facility NCPPB labels exactly. Together with the 17 Xanthomonas registrations on 22 December, all 25 NCPPB labels in project 12388 are accounted for. The two dated inventories cover 59 bacterial samples (25 NCPPB, 30 Slovenia, 4 Murray); the fungal C_fab sample and NTC are outside this registration tally. No genome or SRA run accessions were provided; public visibility and read/assembly links remain unverified.
+
+## SRA acknowledgment received on 23 December 2026
+
+The [SRA acknowledgment inventory](../ncbi_sra_acknowledgments_2026-12-23.tsv) records three successfully processed submissions, not independently verified public releases:
+
+- PRJNA1582795, SUB16731987 (Murray Xcc): scheduled release 23 December 2026. The email provides the BioProject citation accession but no individual run list.
+- PRJNA1582809, SUB16732054 (Slovenian Xcc): 30 distinct run objects; scheduled release 1 January 2028.
+- PRJNA1582809, SUB16732139 (Slovenian Xcc): 23 distinct run objects; scheduled release 1 January 2028.
+
+The two Slovenian batch counts match the 30 Illumina paired-end and 23 Nanopore datasets in the facility inventory; this is a count-based inference, not verification of the platforms or individual run-to-BioSample associations. Internal SRA object identifiers are not SRR accessions. Individual embargoed run object identifiers are not reproduced here. Preserve the scheduled release dates; no change to release settings was requested. NCBI recommends citing the BioProject accession for the SRA data. No new NCPPB SRA or genome assembly acknowledgment was received in this correspondence.
