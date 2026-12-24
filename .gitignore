@@ -108,3 +108,6 @@ __pycache__/
 
 # Illumina-only Unicycler outputs (large assemblies and intermediates)
 **/unicycler-short-reads/
+
+# Machine-specific verified FASTA availability and QC reports
+/short-read-first/local-reports/
