@@ -239,6 +239,100 @@ def collect_spades(root, paths, tracked):
     return records
 
 
+
+def collect_manifest_unicycler(root, tracked, existing):
+    """Register local-only Unicycler runs from tracked, immutable QC metadata.
+
+    assembly_fasta is deliberately blank: the original FASTA is untracked,
+    and a clean clone cannot use it as a preferred sequence. The actual
+    path and file checksum are kept in the supplementary inventory TSV.
+    """
+    relative = "short-read-first/results/dec26_unicycler_inventory.tsv"
+    if relative not in tracked:
+        return []
+    required = {
+        "project_directory", "sample_id", "record_type", "parent_assembly",
+        "fasta_path", "file_sha256", "assembly_length_bp", "contig_count",
+        "n50_bp", "l50", "longest_contig_bp", "gc_percent",
+        "ambiguous_bases", "circular_contigs",
+    }
+    found = set(existing)
+    new = []
+    with (root / relative).open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\\t")
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError(f"{relative}: missing required columns")
+        for row in reader:
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"{relative}:{reader.line_num}: malformed manifest row")
+            if row["record_type"] == "curated_filtered_variant":
+                continue  # A curated derivative is NOT an assembly run.
+            if row["record_type"] != "original_unicycler_run":
+                raise ValueError(f"{relative}:{reader.line_num}: unknown record type")
+            project, sample = row["project_directory"], row["sample_id"]
+            path = Path(row["fasta_path"])
+            if (not project or not sample or path.is_absolute()
+                or ".." in path.parts
+                or path.as_posix() !=
+                f"{project}/unicycler-short-reads/{sample}/assembly.fasta"):
+                raise ValueError(f"{relative}:{reader.line_num}: unexpected FASTA path")
+            run = path.parent.as_posix()
+            key = (run, sample)
+            if key in found:
+                raise ValueError(f"{relative}:{reader.line_num}: duplicate run/sample")
+            found.add(key)
+            hashval = row["file_sha256"]
+            if not re.fullmatch(r"[0-9a-f]{64}", hashval):
+                raise ValueError(f"{relative}:{reader.line_num}: invalid SHA-256")
+            for metric in ("assembly_length_bp", "contig_count",
+                           "n50_bp", "l50", "longest_contig_bp"):
+                if not row[metric].isdigit() or int(row[metric]) <= 0:
+                    raise ValueError(f"{relative}:{reader.line_num}: invalid {metric}")
+            if int(row["longest_contig_bp"]) > int(row["assembly_length_bp"]):
+                raise ValueError(f"{relative}:{reader.line_num}: longest contig exceeds total")
+            if int(row["n50_bp"]) > int(row["longest_contig_bp"]):
+                raise ValueError(f"{relative}:{reader.line_num}: N50 exceeds longest contig")
+            if not row["ambiguous_bases"].isdigit():
+                raise ValueError(f"{relative}:{reader.line_num}: invalid ambiguity count")
+            if not row["circular_contigs"].isdigit():
+                raise ValueError(f"{relative}:{reader.line_num}: invalid circular contig count")
+            if int(row["circular_contigs"]) > int(row["contig_count"]):
+                raise ValueError(f"{relative}:{reader.line_num}: circular contigs exceed total")
+            try:
+                gc = float(row["gc_percent"])
+            except ValueError:
+                raise ValueError(f"{relative}:{reader.line_num}: invalid GC percentage")
+            if not (0 <= gc <= 100):
+                raise ValueError(f"{relative}:{reader.line_num}: GC out of range")
+            # The inventory is trusted as a historical snapshot, NOT silently
+            # recomputed from optional local working files.
+            new.append({
+                "project_directory": project,
+                "bioproject": "",
+                "run_directory": run,
+                "historical_name_flag": "no",
+                "sample_id": sample,
+                "source_summary": relative,
+                "assembly_method": "Unicycler",
+                "assembly_fasta": "",
+                "assembly_variant": "external_untracked",
+                "n50_bp": row["n50_bp"],
+                "l50": row["l50"],
+                "gc_percent": row["gc_percent"],
+                "ambiguous_bases": row["ambiguous_bases"],
+                "n_bases": "",
+                "circular_contigs": row["circular_contigs"],
+                "source_log": "",
+                "read_mode": "short_only",
+                "assembly_length_bp": row["assembly_length_bp"],
+                "contig_count": row["contig_count"],
+                "longest_contig_bp": row["longest_contig_bp"],
+            })
+    if len(new) != 12:
+        raise ValueError(f"{relative}: expected 12 original Unicycler runs, got {len(new)}")
+    return new
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path,
@@ -264,8 +358,11 @@ def main():
         hybrid_count = len(records)
         records.extend(collect_unicycler(root, unicycler, tracked))
         records.extend(collect_spades(root, spades, tracked))
+        existing = {(r["run_directory"], r["sample_id"]) for r in records}
+        records.extend(collect_manifest_unicycler(root, tracked, existing))
         for row in records:
-            row['read_mode'] = read_mode(root, row)
+            if row.get("assembly_variant") != "external_untracked":
+                row['read_mode'] = read_mode(root, row)
         records.sort(key=lambda r: (r['project_directory'], r['run_directory'], r['sample_id']))
         if not records:
             raise ValueError("No assembly records found")
