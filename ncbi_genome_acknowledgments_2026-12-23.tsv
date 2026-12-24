@@ -1,2 +1,3 @@
 submission_id	local_project	local_sample	organism_from_biosample	bioproject_from_biosample	biosample_accession	filename	acknowledgment_date	status	genbank_accession	link_evidence
 SUB16735238	ncppb-dec-26	NCPPB_4353	Xanthomonas theicola	PRJNA1437458	SAMN66384716	ncppb-dec-26_NCPPB_4353.fsa	2026-12-23	received_review_pending		filename matched to 22 December BioSample inventory; genome acknowledgment does not state BioProject or BioSample
+SUB16735906	ncppb-dec-26	NCPPB_1106	Pseudomonas syringae pv. tomato	PRJNA1437286	SAMN66395161	ncppb-dec-26_NCPPB_1106_shortread.fsa	2026-12-23	received_review_pending		filename matched to 23 December BioSample inventory; genome acknowledgment does not state BioProject or BioSample
