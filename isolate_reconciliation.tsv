@@ -4,7 +4,7 @@ NCPPB_1061	approved_alias;collection_identifier	NCPPB_1061;NCPPB_1061_plantagini
 NCPPB_1062	collection_identifier	NCPPB_1062	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
 NCPPB_1063	collection_identifier	NCPPB_1063	PRJNA1129907-ricini	PRJNA1129907	1	Hybracter	1	0
 NCPPB_1068	collection_identifier	NCPPB_1068	PRJNA1129555-Xsp	PRJNA1129555	1	Hybracter	1	0
-NCPPB_1106	collection_identifier	NCPPB_1106	ncppb-dec-26		1	Hybracter	1	0
+NCPPB_1106	collection_identifier	NCPPB_1106	ncppb-dec-26		2	Hybracter;Unicycler	1	0
 NCPPB_113	collection_identifier	NCPPB_113	PRJNA1129907-ricini;Project_12297	PRJNA1129907	4	Hybracter;Unicycler	4	1
 NCPPB_1131	collection_identifier	NCPPB_1131	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
 NCPPB_1132	collection_identifier	NCPPB_1132	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
@@ -123,7 +123,7 @@ NCPPB_4273	collection_identifier	NCPPB_4273	ncppb-dec-26		1	Hybracter	1	0
 NCPPB_4343	collection_identifier	NCPPB_4343	ncppb-dec-26		1	Hybracter	1	0
 NCPPB_4347	collection_identifier	NCPPB_4347	PRJNA742925	PRJNA742925	1	Unicycler	1	0
 NCPPB_4350	approved_alias	NCPPB_4350_codiaei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
-NCPPB_4353	collection_identifier	NCPPB_4353	ncppb-dec-26		1	Hybracter	1	0
+NCPPB_4353	collection_identifier	NCPPB_4353	ncppb-dec-26		2	Hybracter;Unicycler	1	0
 NCPPB_4363	approved_alias;collection_identifier	NCPPB_4363;NCPPB_4363_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
 NCPPB_4364	approved_alias;collection_identifier	NCPPB_4364;NCPPB_4364_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	2	Hybracter	2	0
 NCPPB_4367	approved_alias	NCPPB_4367_dyei	PRJNA1437458-xanthomonas	PRJNA1437458	1	Hybracter	1	0
@@ -221,8 +221,15 @@ local:si-dec-2026:26	retained_local	26	si-dec-2026		1	Hybracter	1	0
 local:si-dec-2026:27	retained_local	27	si-dec-2026		1	Hybracter	1	0
 local:si-dec-2026:28	retained_local	28	si-dec-2026		1	Hybracter	1	0
 local:si-dec-2026:29	retained_local	29	si-dec-2026		1	Hybracter	1	0
+local:si-dec-2026:3	retained_local	3	si-dec-2026		1	Unicycler	0	0
+local:si-dec-2026:30	retained_local	30	si-dec-2026		1	Unicycler	0	0
+local:si-dec-2026:31	retained_local	31	si-dec-2026		1	Unicycler	0	0
+local:si-dec-2026:32	retained_local	32	si-dec-2026		1	Unicycler	0	0
 local:si-dec-2026:4	retained_local	4	si-dec-2026		1	Hybracter	1	0
+local:si-dec-2026:5	retained_local	5	si-dec-2026		1	Unicycler	0	0
+local:si-dec-2026:6	retained_local	6	si-dec-2026		1	Unicycler	0	0
+local:si-dec-2026:8	retained_local	8	si-dec-2026		1	Unicycler	0	0
 local:xcc-murray-dec-26:527	retained_local	527	xcc-murray-dec-26		1	Hybracter	1	0
-local:xcc-murray-dec-26:HA14_1	retained_local	HA14_1	xcc-murray-dec-26		1	Hybracter	1	0
-local:xcc-murray-dec-26:HA14_2	retained_local	HA14_2	xcc-murray-dec-26		1	Hybracter	1	0
-local:xcc-murray-dec-26:LPO1_4	retained_local	LPO1_4	xcc-murray-dec-26		1	Hybracter	1	0
+local:xcc-murray-dec-26:HA14_1	retained_local	HA14_1	xcc-murray-dec-26		2	Hybracter;Unicycler	1	0
+local:xcc-murray-dec-26:HA14_2	retained_local	HA14_2	xcc-murray-dec-26		2	Hybracter;Unicycler	1	0
+local:xcc-murray-dec-26:LPO1_4	retained_local	LPO1_4	xcc-murray-dec-26		2	Hybracter;Unicycler	1	0
