@@ -1,0 +1,2 @@
+submission_id	local_project	local_sample	organism_from_biosample	bioproject_from_biosample	biosample_accession	filename	acknowledgment_date	status	genbank_accession	link_evidence
+SUB16738035	si-dec-2026	20	Xanthomonas campestris pv. campestris	PRJNA1582809	SAMN66383398	si-dec-2026_20_hybrid.fsa	2026-12-24	received_review_pending		NCBI GenBank automatic acknowledgment received 15:50:08 UTC; filename matched to prepared SI-20 and BioSample inventory; email does not specify either accession, release setting, or validation outcome
