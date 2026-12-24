@@ -259,7 +259,7 @@ def collect_manifest_unicycler(root, tracked, existing):
     found = set(existing)
     new = []
     with (root / relative).open(encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\\t")
+        reader = csv.DictReader(handle, delimiter="\t")
         if not required.issubset(reader.fieldnames or []):
             raise ValueError(f"{relative}: missing required columns")
         for row in reader:
