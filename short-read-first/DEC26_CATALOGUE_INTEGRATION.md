@@ -48,9 +48,12 @@ python3 scripts/recommend_preferred_assemblies.py
 ```
 
 Expected catalogue after manifest integration: **302 assembly-run records**,
-consisting of 209 Hybracter, 84 Unicycler and 9 SPAdes. The 227 provisional
-isolate groups should remain unchanged because these twelve runs correspond
-to existing isolates. A further 7 filtered variants are recorded *only* in
+consisting of 209 Hybracter, 84 Unicycler and 9 SPAdes. The catalogue should contain **234 isolate groups**. Five NCPPB/Murray
+rescue runs correspond to previously catalogued isolates; the seven
+Illumina-only Slovenian runs add seven previously absent, project-local
+isolates (S3, S5, S6, S8, S30, S31 and S32). These seven identifiers
+are explicitly retained in `strain_aliases.tsv`, avoiding unsupported
+collection-level identity assignments. A further 7 filtered variants are recorded *only* in
 the supplementary manifest.
 
 Validate with TSV-aware code, not by interpreting trailing tabs as corrupted
