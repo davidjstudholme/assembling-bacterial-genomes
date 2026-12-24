@@ -1,0 +1,6 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	Q1	Q2	Q3	sum_gap	N50	Q20(%)	Q30(%)	GC(%)
+ncppb-dec-26/unicycler-short-reads/NCPPB_1106/assembly.fasta	FASTA	DNA	303	6264407	108	20674.6	238113	274.5	1919.0	22991.5	0	76771	0.00	0.00	58.49
+ncppb-dec-26/unicycler-short-reads/NCPPB_4353/assembly.fasta	FASTA	DNA	582	4420321	100	7595.1	101805	179.0	703.5	8565.0	0	30673	0.00	0.00	68.58
+xcc-murray-dec-26/unicycler-short-reads/HA14_1/assembly.fasta	FASTA	DNA	118	4969898	105	42117.8	456351	201.0	1578.5	41697.0	0	161925	0.00	0.00	65.15
+xcc-murray-dec-26/unicycler-short-reads/HA14_2/assembly.fasta	FASTA	DNA	122	5096449	103	41774.2	431621	170.0	917.5	38433.0	0	184809	0.00	0.00	65.02
+xcc-murray-dec-26/unicycler-short-reads/LPO1_4/assembly.fasta	FASTA	DNA	154	5071937	101	32934.7	639714	231.0	957.5	32817.0	0	140678	0.00	0.00	65.04
