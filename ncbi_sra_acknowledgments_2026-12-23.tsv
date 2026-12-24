@@ -3,3 +3,4 @@ SUB16731987	PRJNA1582795	xcc-murray-dec-26	2026-12-23	2026-12-23		not specified	
 SUB16732054	PRJNA1582809	xcc-slovenia	2026-12-23	2028-01-01	30	Illumina paired-end (inferred from facility count)	NCBI acknowledgment and Objects.txt	processed_release_scheduled_public_visibility_unverified
 SUB16732139	PRJNA1582809	xcc-slovenia	2026-12-23	2028-01-01	23	Nanopore (inferred from facility count)	NCBI acknowledgment and Objects.txt	processed_release_scheduled_public_visibility_unverified
 SUB16732187	PRJNA1437458	ncppb-dec-26	2026-12-23	2026-12-23	34	Illumina and Nanopore (inferred from 17 strains x 2 datasets)	NCBI acknowledgment and Objects.txt	processed_release_scheduled_public_visibility_unverified
+SUB16733183	PRJNA1437286	ncppb-dec-26	2026-12-23	2026-12-23	16	Illumina and Nanopore (inferred from 8 strains x 2 datasets)	NCBI acknowledgment and Objects.txt	processed_release_scheduled_public_visibility_unverified
