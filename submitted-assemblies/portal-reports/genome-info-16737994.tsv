@@ -1,0 +1,8 @@
+biosample_accession	assembly_date	assembly_name	assembly_methods	genome_coverage	sequencing_technologies	reference_genome	update_for	bacteria_available_from	filename
+SAMN66383383			"[[""Unicycler"",""0.5.1""]]"	249x	"[[""Illumina NovaSeq""]]"				si-dec-2026_3_shortread.fsa
+SAMN66383385			"[[""Unicycler"",""0.5.1""]]"	328x	"[[""Illumina NovaSeq""]]"				si-dec-2026_5_shortread.fsa
+SAMN66383386			"[[""Unicycler"",""0.5.1""]]"	334x	"[[""Illumina NovaSeq""]]"				si-dec-2026_6_shortread.fsa
+SAMN66383387			"[[""Unicycler"",""0.5.1""]]"	320x	"[[""Illumina NovaSeq""]]"				si-dec-2026_8_shortread.fsa
+SAMN66383408			"[[""Unicycler"",""0.5.1""]]"	348x	"[[""Illumina NovaSeq""]]"				si-dec-2026_30_shortread.fsa
+SAMN66383409			"[[""Unicycler"",""0.5.1""]]"	310x	"[[""Illumina NovaSeq""]]"				si-dec-2026_31_shortread.fsa
+SAMN66383410			"[[""Unicycler"",""0.5.1""]]"	316x	"[[""Illumina NovaSeq""]]"				si-dec-2026_32_shortread.fsa
