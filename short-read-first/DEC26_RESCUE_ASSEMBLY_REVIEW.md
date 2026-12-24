@@ -86,3 +86,34 @@ need evaluation.
 long-read support for these intervals with the local ONT filtered
 reads, preferably reporting stratified Illumina and ONT depth and
 breakpoint support before recommending a preferred assembly.
+
+### ONT read support for NCPPB_4353 unaligned intervals
+
+The user independently mapped 17,659 filtered/trimmed ONT reads with
+`minimap2 2.31-r1302 -ax map-ont`, then sorted and indexed the BAM using
+`samtools 1.25`. All primary reads mapped; three Hybracter contigs each had
+100% positions covered at >=1 read in unfiltered `samtools coverage`.
+Mean ONT depth was 1,213.6x on `contig00001`, 86.9x on
+`contig00002`, and 90.8x on `contig00003`.
+
+Using `samtools depth -aa -q 10 -Q 20 -G 0x900` and the same primary
+PAF intervals (not an independent definition of absence):
+
+| Hybracter region | Positions | ONT mean depth | ONT zero-depth | ONT <10x |
+|---|---:|---:|---:|---:|
+| Aligned to Unicycler | 4,408,721 | 97.4x | 0.00% | 0.00% |
+| Unaligned to Unicycler | 376,855 | 88.1x | 0.00% | 0.00% |
+| Chromosome-sized `contig00003`, aligned | 4,123,402 | 90.0x | 0.00% | 0.00% |
+| Chromosome-sized `contig00003`, unaligned | 355,061 | 87.9x | 0.00% | 0.00% |
+
+In contrast, filtered Illumina coverage on `contig00003` fell from
+341.9x in aligned regions to 134.8x in unaligned regions. This supports
+the presence of the Hybracter-only reference sequence in the ONT
+dataset; it argues against a wholesale lack of read support, but
+**does not demonstrate correctly assembled junctions, copy number,
+or sequence accuracy**. The ONT reads were themselves assembly input,
+so they are not independent evidence of the Hybracter workflow.
+NEXT: count well-mapped ONT alignments spanning the major unaligned
+intervals with sufficient sequence on both flanks, and inspect
+Illumina mismatches, soft clipping and coverage at their boundaries.
+No preference change is justified by depth alone.
