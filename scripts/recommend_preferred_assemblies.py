@@ -50,7 +50,13 @@ def choose(rows):
     if not available:
         return None, "review", "no_available_fasta"
     if len(available) == 1:
-        return available[0], "provisional", "only_available_fasta"
+        sole = available[0]
+        # An incomplete Hybracter output must not become a preferred genome
+        # simply because its rescue assembly is not yet catalogued.
+        # Preserve the run in assembly_runs.tsv for provenance and review.
+        if sole["assembly_method"] == "Hybracter" and sole["hybracter_complete"] == "False":
+            return None, "review", "only_available_hybracter_incomplete"
+        return sole, "provisional", "only_available_fasta"
     maximum = max(number(r, "assembly_length_bp") for r in available)
     # Relative length is a triage heuristic, not a completeness estimate.
     # A failed Hybracter assembly much shorter than an alternative is a
