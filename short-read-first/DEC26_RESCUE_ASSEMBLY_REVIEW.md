@@ -43,3 +43,46 @@ Important caveats:
 **Next decision:** implement an explicitly approved, separate local
 selection layer for the four strongly supported Unicycler rescue
 candidates, and obtain further evidence for NCPPB_4353 before selection.
+
+## NCPPB_4353 genome alignment and Illumina mapping (2026-12-24)
+
+The user performed `minimap2 2.31-r1302 -x asm5` with Hybracter
+as reference and Unicycler as query (1,431 PAF lines; 583 primary
+alignment records). Union of primary aligned intervals covered
+4,408,874 / 4,420,321 bp of Unicycler (99.74%) and
+4,408,721 / 4,785,576 bp of Hybracter (92.13%). The Hybracter-only
+unaligned interval total was 376,855 bp, spread across 584 intervals;
+the largest was 7,467 bp. These are **unmapped-by-this-alignment**
+intervals, not proven biological absences.
+
+Fastp paired-end Illumina reads were aligned to the Hybracter assembly
+with `minimap2 -ax sr` and `samtools 1.25`. BAM:
+`short-read-first/local-reports/NCPPB_4353/illumina_vs_hybracter.bam`
+(local, deliberately not tracked). Primary read mapping was 99.78%;
+99.35% of paired read records were properly paired. All three reference
+contigs had 100% coverage at >=1 read by unfiltered
+`samtools coverage`; mean reference depths were 685.1x (40,955 bp),
+339.5x (266,158 bp), and 354.2x (4,478,463 bp).
+
+Per-base depth was calculated with
+`samtools depth -aa -q 20 -Q 20 -G 0x800` and binned using the union
+of primary PAF alignment intervals on the Hybracter reference:
+
+| Reference regions | Bases | Mean Illumina depth | Depth zero | Depth <20x |
+|---|---:|---:|---:|---:|
+| Aligned to Unicycler | 4,408,721 | 344.3x | 0.49% | 0.96% |
+| Not aligned to Unicycler | 376,855 | 133.9x | 8.00% | 32.31% |
+
+On `contig00003`, aligned segments averaged 341.9x versus 134.8x
+in unaligned segments. This substantial depth discrepancy means the
+extra Hybracter sequence is **not yet substantiated** merely by its
+presence in the assembly. Filtered depth zero does not equal absence
+of any read: low mapping/base quality and repetitive sequence can
+create apparent deficits. The unaligned set is also not necessarily
+absent from Unicycler: alignment sensitivity and repeat resolution
+need evaluation.
+
+**Decision unchanged:** NCPPB_4353 remains in review. Next assess
+long-read support for these intervals with the local ONT filtered
+reads, preferably reporting stratified Illumina and ONT depth and
+breakpoint support before recommending a preferred assembly.
