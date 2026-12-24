@@ -99,7 +99,7 @@ Seven WHRI isolates are subject to precautionary research exclusion pending reso
 
 ## Catalogue and supporting tables
 
-[Slovenian Xcc short-read rescue handover](short-read-first/SLOVENIAN_RESCUE.md): seven draft WGS candidates prepared on 24 December 2026, final QC, SI-20 investigation and remaining submission checks.
+[Slovenian Xcc short-read rescue handover](short-read-first/SLOVENIAN_RESCUE.md): all 30 Slovenian genomes submitted: 22 hybrid genomes queued under SUB16735262, seven Illumina-only WGS drafts queued under SUB16737994, and single-contig hybrid draft SI-20 submitted under SUB16738035 (GenBank receipt acknowledged 24 December 2026, review pending). The SI-20 release setting still requires confirmation. See [24 December GenBank acknowledgment inventory](ncbi_genome_acknowledgments_2026-12-24.tsv) and [submission tracker](ncbi_submission_status.tsv).
 
 ### Assembly inventory and selection
 
