@@ -117,3 +117,33 @@ NEXT: count well-mapped ONT alignments spanning the major unaligned
 intervals with sufficient sequence on both flanks, and inspect
 Illumina mismatches, soft clipping and coverage at their boundaries.
 No preference change is justified by depth alone.
+
+### NCPPB_4353: ONT alignment spanning support for major Hybracter-only regions
+
+The user examined the 20 largest reference intervals not covered by
+primary `minimap2 -x asm5` Unicycler alignments. The spanning test
+used primary, MAPQ >=20 ONT alignments (`samtools view -F 2304 -q 20`),
+required at least 500 reference bp on either side of each interval,
+and rejected alignments containing reference deletions/skips of
+>=100 bp overlapping the interval. (The test does not exclude all
+small indels, poor local sequence identity, or breakpoint artefacts.)
+
+**All 19 internal intervals passed**, each with 59–83 qualifying
+spanning ONT alignments. The largest interval, on `contig00003`
+at 2,750,475–2,757,942 (zero-based half-open, 7,467 bp), was
+spanned by 59 alignments. The interval at the contig start
+(`contig00003:0–6,772`) returned zero by construction: there is
+no upstream reference flank for the 500 bp requirement. This
+is **not** evidence of missing ONT support. A separate terminal-region
+or circular-boundary analysis would be required.
+
+**Interpretation:** substantial ONT depth and multiple long-read
+alignments extending across the largest internal regions strengthen
+the case that the Hybracter-only reference sequence is biologically
+represented. The low Illumina mapping-quality-filtered depth in
+these regions remains unresolved. Hybracter is now a **strong
+candidate** for NCPPB_4353, despite `Complete=False`, but this
+does not prove correctness of every nucleotide, circularity, or
+all possible rearrangements. Continue to retain both assemblies and
+do **not** silently promote this run in `assembly_preferences.tsv`
+without a documented preference decision.
