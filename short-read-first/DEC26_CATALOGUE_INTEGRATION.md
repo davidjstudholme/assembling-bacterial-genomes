@@ -63,3 +63,38 @@ Murray 527, and all five incomplete Hybracter rescue cases.
 
 This is a metadata integration, not a signal that the local FASTAs are
 published, downloadable or automatically eligible as preferred assemblies.
+
+
+## Checksum-verified local FASTA availability (December 24, 2026)
+
+The script `scripts/check_dec26_local_availability.py` independently checks
+each of the **19** manifest entries against the original file-byte SHA-256
+and recomputed FASTA statistics (length, contigs, N50, L50, longest contig,
+GC content, ambiguity count, plus circular tags for original Unicycler outputs).
+
+```bash
+python3 scripts/check_dec26_local_availability.py --self-test
+python3 scripts/check_dec26_local_availability.py
+column -t -s $'\t' short-read-first/local-reports/dec26_sequence_availability.tsv
+```
+
+Results are intentionally local and ignored by Git:
+`short-read-first/local-reports/dec26_sequence_availability.tsv`.
+Missing FASTAs receive `missing`, changed files receive
+`checksum_mismatch`, metric inconsistencies receive `stats_mismatch`,
+and files passing both checks receive `verified`.
+
+The five NCPPB/Murray rescues are cross-checked against the committed
+CheckM2 record (genome length, contig count, N50, completeness and
+contamination). If locally verified, they are marked
+`candidate_for_manual_review`, **not** automatically selected.
+Do not confuse CheckM2 predicted completeness with closure or absence
+of strain/sequence contamination. This report does not change
+`assembly_runs.tsv`, `isolate_reconciliation.tsv`,
+`assembly_recommendations.tsv`, or any NCBI files. It does not
+download FASTAs or make them available to a fresh clone. Curated
+Slovenian variants remain derivatives, not independent assembly runs.
+
+The next potential improvement is a separate, explicitly approved
+selection layer for choosing locally verified rescue FASTAs. Keep
+the version-controlled main catalogue deterministic across machines.
