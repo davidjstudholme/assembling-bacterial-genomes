@@ -1,6 +1,6 @@
 # December 2026 rescue assembly comparison
 
-**Status:** technical triage only; preferred-sequence selections are unchanged.
+**Status (2026-12-24):** technical triage and evidence review; preferred-sequence selections are unchanged. For NCPPB_4353, Hybracter is provisionally favoured as a **non-closed, three-contig draft**, not as a complete/circular genome. NCBI submission SUB16735238 is already recorded as queued; do not submit a duplicate without checking its uploaded sequence and current status.
 
 The 12 December Unicycler runs and seven curated Slovenian variants passed
 the locally executed SHA-256 and FASTA-statistics checks on 2026-12-24,
@@ -147,3 +147,71 @@ does not prove correctness of every nucleotide, circularity, or
 all possible rearrangements. Continue to retain both assemblies and
 do **not** silently promote this run in `assembly_preferences.tsv`
 without a documented preference decision.
+
+### NCPPB_4353: terminal junction screen and NCBI submission decision (2026-12-24)
+
+FASTA header inspection of the polished Hybracter file gave only
+`>contig00001 len=40955`, `>contig00002 len=266158`, and
+`>contig00003 len=4478463`. **No header explicitly calls any contig
+circular.** FASTA headers lacking circularity annotations do not alone
+establish linear topology.
+
+A screening script inspected the existing ONT BAM for read names with
+primary/supplementary (excluding secondary, `samtools view -F 0x100`)
+alignments within 10,000 reference bases of both ends of the
+4,478,463-bp `contig00003`. It found **zero** reads with alignments
+near both termini. This result supplies no evidence for an end-to-start
+junction and is **not proof of a linear chromosome**: it is a limited
+window-based read-name screen, not a thorough test of orientation,
+repeat structure or junction sequences. The 6,772-bp terminal region
+from the earlier interval analysis was untestable by the two-flank
+spanning criterion because it starts at coordinate zero; zero
+two-flank spanning reads there are expected by construction.
+
+**Current synthesis:** Hybracter 4,785,576 bp / 3 contigs is a
+provisionally stronger sequence representation than Unicycler
+4,420,321 bp / 582 contigs, largely because all 19 largest *internal*
+regions not aligned to Unicycler had 59–83 long-read alignments spanning
+them and ONT coverage was ~90x across both aligned and unaligned parts
+of the main contig. Caveats: ONT reads were inputs to Hybracter; good
+depth/spanning alignments do not independently certify base accuracy
+or correct large-scale structure, Illumina high-quality depth is lower
+in Hybracter-only regions, and neither circularity nor chromosome
+closure has been established. The Hybracter workflow's `Complete=False`
+flag and any other reasons for its incomplete classification remain
+to be investigated. **Do not label the large contig complete or circular.**
+Retain the alternative Unicycler result, unchanged catalogue
+recommendations, and untracked BAM/PAF data under
+`short-read-first/local-reports/NCPPB_4353/`.
+
+**Submission check is essential:** The version-controlled
+`ncbi_submission_status.tsv` already records NCPPB_4353 as
+**SUB16735238**, BioProject **PRJNA1437458**, BioSample
+**SAMN66384716**, FASTA `ncppb-dec-26_NCPPB_4353.fsa`, **queued**
+as observed **2026-12-23**. This identifies a *submission*, not
+confirmed accessioning/acceptance or sequence identity. Do not initiate
+a second independent submission. Verify in the NCBI portal the current
+status and that the uploaded FASTA exactly matches the intended
+three-contig Hybracter assembly (allowing header rewrites and order)
+before making changes. If it does, a **WGS / contig-level draft**
+description is scientifically defensible, subject to assembly QC,
+plasmid/replicon assignment where justified, contamination screening,
+and confirmation that NCBI does not mark the assembly as complete.
+If the submitted FASTA instead corresponds to the Unicycler assembly,
+decide whether an in-place correction/update is warranted through
+NCBI, not a duplicate submission.
+
+NCBI guidance:
+- https://www.ncbi.nlm.nih.gov/genbank/genomesubmit/
+- https://www.ncbi.nlm.nih.gov/genbank/wgs/
+- https://submit.ncbi.nlm.nih.gov/about/genome/
+
+**Follow-up checks before final submission endorsement:** Verify the
+exact submitted FASTA against source sequence digests; inspect the
+Hybracter processing log/summary for its specific incomplete reason;
+check NCBI foreign-contamination screen results; review contig-level
+taxonomy and topology and the anomalously high depth of contig00001;
+if feasible, review Illumina mapping-quality/soft-clipping and
+sequence disagreement on the 584 Hybracter-only regions. Do not
+misrepresent CheckM2 completeness of the **Unicycler** assembly as
+a CheckM2 quality result for the Hybracter assembly.
