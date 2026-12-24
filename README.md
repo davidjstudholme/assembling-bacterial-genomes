@@ -99,6 +99,8 @@ Seven WHRI isolates are subject to precautionary research exclusion pending reso
 
 ## Catalogue and supporting tables
 
+[Slovenian Xcc short-read rescue handover](short-read-first/SLOVENIAN_RESCUE.md): seven draft WGS candidates prepared on 24 December 2026, final QC, SI-20 investigation and remaining submission checks.
+
 ### Assembly inventory and selection
 
 | File | Description |
