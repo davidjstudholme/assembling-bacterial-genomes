@@ -40,3 +40,30 @@ PRJNA485808-ornamentals	10303-A_S47	WHRI_10303A	approved	BioSample SAMN53688593 
 PRJNA485808-ornamentals	10304-A_S48	WHRI_10304A	approved	BioSample SAMN53688594 under PRJNA485808; sample name and strain metadata match local identifier (reviewed 2026-12-11)
 PRJNA485808-ornamentals	2023027163	WHRI_10269	approved	BioSample SAMN53688592 under PRJNA485808; sample name and strain metadata match local identifier (reviewed 2026-12-11)
 PRJNA485808-ornamentals-april-2026	20901016_WHRI_8524	WHRI_8524	approved	Confirmed by David Studholme on 2026-12-11: compound identifier refers to WHRI 8524
+si-dec-2026	1		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	10		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	11		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	12		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	13		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	14		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	15		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	16		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	17		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	18		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	19		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	2		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	20		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	21		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	22		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	23		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	24		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	25		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	26		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	27		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	28		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	29		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+si-dec-2026	4		retain	Retain Slovenian project-local sample number. Sequencing provenance and BioSample registration are documented separately; no collection alias inferred.
+xcc-murray-dec-26	527		retain	Retain original Murray sequencing identifier. BioSample strain-label correspondence is documented in ncbi_biosample_registrations_2026-12-22.tsv; no NCPPB or WHRI alias inferred.
+xcc-murray-dec-26	HA14_1		retain	Retain original Murray sequencing identifier. BioSample strain-label correspondence is documented in ncbi_biosample_registrations_2026-12-22.tsv; no NCPPB or WHRI alias inferred.
+xcc-murray-dec-26	HA14_2		retain	Retain original Murray sequencing identifier. BioSample strain-label correspondence is documented in ncbi_biosample_registrations_2026-12-22.tsv; no NCPPB or WHRI alias inferred.
+xcc-murray-dec-26	LPO1_4		retain	Retain original Murray sequencing identifier. BioSample strain-label correspondence is documented in ncbi_biosample_registrations_2026-12-22.tsv; no NCPPB or WHRI alias inferred.
