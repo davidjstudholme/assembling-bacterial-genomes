@@ -378,8 +378,11 @@ def main():
     except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
+    manifest_count = sum(r.get("assembly_variant") == "external_untracked" for r in records)
     print(f"Wrote {len(records)} assembly records: {hybrid_count} Hybracter "
-          f"({len(paths)} summaries), {len(unicycler)} Unicycler, {len(spades)} SPAdes: {output}")
+          f"({len(paths)} summaries), {len(unicycler) + manifest_count} Unicycler "
+          f"({len(unicycler)} tracked FASTAs, {manifest_count} manifest-only), "
+          f"{len(spades)} SPAdes: {output}")
     return 0
 
 
