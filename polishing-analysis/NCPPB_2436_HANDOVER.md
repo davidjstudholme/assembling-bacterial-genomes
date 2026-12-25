@@ -1249,3 +1249,80 @@ this, assess graph repeat multiplicity/alternate
 adjacencies with long reads and the remaining
 188bp omitted-prefix unaligned sequence, before
 circular-aware repolishing and final QC.
+
+## Update: large Flye graph edge maps contiguously across rotated gap10 FASTA boundary (25 Dec 2026)
+
+The user extracted `edge_1` (5,279,094 bp) directly from the original
+Flye `assembly_graph.gfa`, aligned it to
+`NCPPB_2436_trial_gap10_rotated.fasta` (5,328,449 bp)
+using `minimap2 -x asm5 -c`, and obtained exactly
+two primary PAF alignment records:
+
+```
+edge_1 Query=86269-5279094 Target=1-5192827 Strand=+ Identity=0.99998 MAPQ=60
+edge_1 Query=0-86269 Target=5242181-5328449 Strand=+ Identity=0.99998 MAPQ=60
+```
+
+PAF query intervals above are **0-based half open**; target
+coordinates have been printed as **1-based inclusive**.
+Together, they account for all **5,279,094 bp**
+of edge_1, whose query wraps around the artificial
+linear reference break (end 5,328,449 -> start 1).
+No query part is missing; the query split is precisely
+at base 86,269. This is a clean sequence-level
+correspondence consistent with rotated circular
+representation, **not independently confirmed
+physical circular topology**.
+
+Combined with prior graph edge mappings:
+- edge_1: gap10 bases **5,242,181–5,328,449**
+  and **1–5,192,827**;
+- edge_2, first (+): **5,192,828–5,206,551**,
+  13,723bp, PAF identity 0.9999;
+- edge_3 (+): **5,206,552–5,228,439**,
+  21,888bp, identity 1.0000;
+- recovered 10 bp **5,228,440–5,228,449**
+  (`GTGGCGCATA`);
+- edge_2, second (-): **5,228,457–5,242,181**,
+  13,723bp query length mapped to 13,725bp
+  reference interval, identity 0.9996.
+Note ~7 bases between end of insertion and edge_2
+aligned start (5,228,450–5,228,456) and an
+alignment overlap at base 5,242,181 between
+edge_1 and reversed edge_2. These reflect
+alignment/graph sequence representation and
+must not be silently asserted to be exact graph
+edge joins without a basewise comparison.
+
+**Interpretation:** All three original Flye graph
+segment sequences are now represented in the
+gap10 candidate, and the dominant edge_1 spans
+the candidate's linear breakpoint. The original
+Flye path was `-3,-2,1,2,3`, `circ=N`;
+the mapping makes the reconstruction intelligible
+but does not prove uniqueness of the genomic
+traversal. Independent raw ONT spanning evidence
+is still needed at the candidate's current FASTA
+breakpoint, in addition to prior independent
+ONT/Illumina support for the repaired 10bp junction.
+Further remaining work: examine alternative
+graph-supported adjacencies/long reads, assess
+the original 188 bp omitted-prefix-only query
+segments, repolish circular-aware, and perform
+submission-level QC. Do not replace NCBI record yet.
+
+### Proposed independent breakpoint test
+
+Construct a **synthetic 20kb breakpoint reference**
+from the final 10kb and initial 10kb of the gap10
+candidate, aligning raw ONT FASTQ to it and counting
+long-read alignments spanning the midpoint with at
+least 2kb on each side. Treat this as a *targeted
+screen*, not independent validation of genome-wide
+uniqueness: verify that the two unique 10kb anchors
+do not have comparably good alignments elsewhere
+in the candidate. Alternatively remap ONT reads
+to a second full-chromosome rotation with the
+breakpoint internal, which controls repeat mapping
+against the whole genome. Prefer the second method
+for definitive assessment.
