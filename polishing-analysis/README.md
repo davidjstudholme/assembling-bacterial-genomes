@@ -599,3 +599,51 @@ Next milestones: reconcile SNP support with VCF audit and investigate
 the 44 indels using local realignment and repeat/homopolymer context,
 then compare read support against the final Pypolca reference for
 reference-bias sensitivity.
+
+## NCPPB 2436: direct SNP pileup outcome and BAQ sensitivity test
+
+The user ran `scripts/pileup_polishing_snps.py` against the indexed
+Illumina-vs-Medaka2 BAM. All **234 substitution positions** yielded
+pileup lines, with the following classification under samtools
+`mpileup` default BAQ, MAPQ>=20, baseQ>=20 and default overlapping-
+pair handling:
+
+| Category | Number |
+|---|---:|
+| >=90% Pypolca allele among >=10 usable A/C/G/T bases | **126** |
+| >=90% Medaka allele among >=10 usable bases | **0** |
+| Mixed/other among >=10 usable bases | **0** |
+| <10 usable A/C/G/T bases | **108** |
+
+These results reconcile the **126 higher-depth haploid VCF calls**
+with strong direct support but do not, by themselves, prove what
+happened at the other 108 positions. Their low filtered depth
+despite the genome-wide 99.77% mapping rate warrants investigation;
+**BAQ suppression near clusters/indels is one hypothesis**.
+The 131 exact-match VCF SNP calls include seven low-depth records
+and may not match the 126 high-depth sites one-for-one without
+joining the two local per-site outputs.
+
+Next run the existing script with BAQ disabled **solely as a
+sensitivity analysis**, writing a separate file. BAQ can
+appropriately downweight misaligned bases, so a jump in apparent
+alternate-allele support is not itself independent verification:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+python3 scripts/pileup_polishing_snps.py \
+  --events "$OUT/illumina_net.variants.tsv" \
+  --reference "$REF" \
+  --bam "$OUT/illumina_vs_medaka2.bam" \
+  --no-baq \
+  --out "$OUT/illumina_net.snp_read_support.no_baq.tsv"
+```
+
+Compare categories and raw depths with and without BAQ, investigate
+sites that change category, then inspect local indel/repeat context
+and remap to the Pypolca reference to check mapping-reference bias.
+Do not describe 126/234 as a measured polishing accuracy.
