@@ -1615,3 +1615,72 @@ the 10-bp unaligned split-junction sequence. Any corrected
 circular candidate must be saved as **a distinct local
 trial assembly**, not used to overwrite or resubmit the
 existing sequence without read-backed validation.
+
+## NCPPB 2436: Flye graph confirms repeated inverted terminal edge traversals
+
+On 25 December 2026 the user inspected the original Flye
+`assembly_graph.gfa`, `assembly_graph.gv` and `assembly.fasta`.
+The GFA segment lengths were:
+
+| Edge | Length (bp) | DOT graph coverage | Occurrences in the selected Flye contig path |
+|---|---:|---:|---|
+| edge_1 | 5,279,094 | 78x | once (+) |
+| edge_2 | 13,723 | 142x | twice (- and +) |
+| edge_3 | 21,888 | 71x | twice (- and +) |
+
+The GFA explicitly records
+`P contig_1 edge_3-,edge_2-,edge_1+,edge_2+,edge_3+ *`.
+Its links include `edge_1+ -> edge_2+`,
+`edge_1- -> edge_2+`,
+and `edge_2+ -> edge_3+` / `edge_2+ -> edge_3-`
+(all with `0M` overlap in the GFA).
+The DOT graph has only three edges. The final Flye
+`assembly.fasta` is one 5,344,263-bp sequence, reported
+non-circular (`circ. N`) in `assembly_info.txt`.
+Summing the raw GFA segment lengths across the contig
+path does not reproduce the FASTA length; do not assume
+simple concatenation without examining graph/consensus
+overlap and sequence generation. The terminal graph path
+is **self-repeating in inverted orientation**, which strongly
+supports a graph-resolution/terminal-extension explanation
+for the reverse-complement chromosome-end similarity and
+abnormal polishing behavior.
+
+The coverage of graph edge_2 is about 1.8-fold edge_1,
+whereas edge_3 has *lower* coverage than edge_1 despite
+being traversed twice in the final path. Coverage is a
+graph-derived measure, not a direct per-copy molecule count;
+these data are suggestive, not sufficient to infer exact
+copy number or correct path.
+
+**Priority**: validate the inferred physical read-supported
+junction: 18 ONT molecules join the contig end to
+reference position 15,823 with 10–13 bp of sequence left
+unaligned between the segments. Determine whether these
+short query gaps carry a consistent sequence before
+constructing a separate trial assembly. Added
+[`scripts/extract_ont_split_gap_sequences.py`](../scripts/extract_ont_split_gap_sequences.py)
+to extract the gap sequence from the primary read's
+SAM sequence, normalize orientation to reference-plus
+contig-end -> 15,823, and count distinct sequences.
+It uses the existing 18-read split-chain TSV and ONT BAM
+without new mapping and preserves originals:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/extract_ont_split_gap_sequences.py
+OUT=short-read-first/local-reports/NCPPB_2436
+python3 scripts/extract_ont_split_gap_sequences.py \
+  --bam "$OUT/ont_vs_medaka2.bam" \
+  --chains "$OUT/ont_15823_split_chains.tsv" \
+  --out "$OUT/ont_15823_gap_sequences.tsv"
+```
+
+The sequence gap might reflect local minimap2 clipping/indel
+placement rather than a biological insertion. Even a strong
+gap consensus should be tested by remapping reads against
+a *separate, unsubmitted* structurally corrected candidate,
+and compared to both Flye graph topology and raw reads
+before any deposition/replacement decision.
