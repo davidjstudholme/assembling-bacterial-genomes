@@ -2398,3 +2398,40 @@ A high-depth retained homolog and low-depth excluded
 prefix would be consistent with erroneous terminal
 graph extension; it would not by itself distinguish
 a genuine but hard-to-map repeat from an error.
+
+## NCPPB 2436 — paused 25 December 2026; handover and next steps
+
+**Handover:** [NCPPB_2436_HANDOVER.md](NCPPB_2436_HANDOVER.md).
+The user is taking a break, and all analysis should pause here until
+they choose to resume. Do **not** change existing submitted assemblies.
+
+The latest original-Medaka2 read-depth control compared the suspect
+original 15,822-bp prefix, a 15,788-bp interval of its inverted retained
+homolog, and a 15,787-bp unrelated chromosome core region, using
+primary alignments only, minimum baseQ 20, and minimum mapping quality
+20 (Illumina) or 10 (ONT):
+
+| Original Medaka2 interval | Illumina mean depth | Illumina zero depth | ONT mean depth | ONT zero depth |
+|---|---:|---:|---:|---:|
+| Original 1–15,822 | **0.63x** | **68.9%** | **1.58x** | **10.8%** |
+| Homolog 5,322,381–5,338,168 | **126.00x** | **6.9%** | **67.76x** | **0.0%** |
+| Core 1,000,000–1,015,786 | **282.22x** | **0.0%** | **71.25x** | **0.0%** |
+
+The extremely low depth of the omitted prefix and the homolog's
+much stronger coverage reinforce the current interpretation of
+an incorrectly assembled terminal graph repeat. Nevertheless,
+the homolog's Illumina coverage is lower than the core, and
+read-placement ambiguity means exact copy structure still requires
+validation. The **5,328,449-bp gap10 trial remains the leading
+experimental reconstruction**: its junction is strongly supported
+by both sequencing platforms (42 exact Illumina 10-bp insertion
+calls against the direct-join reference; 151–157 matching Illumina
+observations per position against gap10; 60/61 anchored ONT reads
+perfectly match gap10). It is not approved for NCBI replacement.
+
+**Resume with:** assess distinguishing alleles of omitted vs retained
+inverted sequence (including 188 bp outside mapped blocks),
+fine-scale retained-homolog depth and candidate whole-genome QC,
+then evaluate circular-aware final polishing and accession update.
+All raw data, BAMs, and experimental FASTAs stay local; only
+scripts, summaries and this handover are committed.
