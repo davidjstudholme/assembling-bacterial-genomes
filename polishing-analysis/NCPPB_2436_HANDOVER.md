@@ -1655,3 +1655,105 @@ rotation/flanking procedure, checking both repaired
 base-level discrepancies and complete QC. Do not
 upload raw FASTQ, local trial assemblies, or BAM
 into GitHub; do not replace NCBI yet.
+
+## Update: final 188 bp of original prefix show zero diagnostic Illumina 31-mers (25 December 2026)
+
+The user ran committed `scripts/audit_ncppb2436_unaligned_fragments.py`,
+streaming both original fastp Illumina FASTQs (**5,467,969 reads
+per mate; 10,935,938 read records total**) and comparing
+canonical **31-mers entirely within each of the three short
+unaligned fragments** against the entire 5,328,449-bp gap10
+candidate. Results:
+
+| Original Medaka2 prefix (1-based inclusive) | Length | Distinct canonical 31mers | Absent from gap10 candidate | Zero Illumina support | 1-2 | 3-9 | >=10 | Total occurrences |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1–56 | 56 bp | 26 | 26 | **26** | 0 | 0 | 0 | **0** |
+| 4,523–4,567 | 45 bp | 15 | 15 | **15** | 0 | 0 | 0 | **0** |
+| 5,930–6,016 | 87 bp | 57 | 57 | **57** | 0 | 0 | 0 | **0** |
+| **Total** | **188 bp** | **98** | **98** | **98** | **0** | **0** | **0** | **0** |
+
+All 98 distinct 31-mers specific to these fragments are
+absent from **both** Illumina read sets; none occurs
+even once. Every fragment previously also had **zero
+exact full-length matches**, forward or reverse-complement,
+to the gap10 candidate.
+
+This specifically addresses the last 188bp not covered
+by the three inverted homolog alignment blocks in the
+old 15,822bp prefix and reinforces the previous whole-prefix
+strand-invariant 31mer result (**2,308/2,369
+prefix-only markers absent; remaining 61 had one
+occurrence each; zero >=10**).
+**Interpretation:** Extremely strong case that all
+three residual fragments represent unsupported
+assembly-specific sequence, not an authentic
+missing locus. The 98 overlapping 31mers are
+correlated, so cannot be treated as 98 independent
+reads/mutations; exact kmer absence cannot rule
+out every very divergent or very rare biological
+sequence. Our conclusion relies on the
+substantial combined homologous read support,
+two independently verified chromosome junctions,
+and full placement of Flye edges, not exact
+kmer absence in isolation.
+
+The **structural candidate is ready to ENTER
+final consensus-polishing and whole-genome QC**.
+This does **not** mean a final assembly has yet
+been created, verified, or submitted. Do not
+overwrite original polished stages or deposited
+NCBI records while assessing corrections.
+
+The local output is
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/unaligned_188bp_illumina_31mer.tsv`.
+
+### Revised roadmap: polishing and release QC
+
+1. **Inventory available polishing tools/versions and inputs**
+   before deciding a reproducible non-destructive workflow:
+   corrected gap10 FASTA (and alternative rotation),
+   filtered ONT FASTQ, fastp Illumina paired reads,
+   `medaka`, `polypolish`, `pypolca`
+   (if installed), and existing Hybracter polishing
+   method and outputs. Record software versions.
+2. **Consensus polish**, using a copy under a new
+   local `final_polishing/` subdirectory, retaining
+   a candidate with both circular joins away from
+   its artificial ends during each analysis. The
+   previous Medaka2 consensus forms the majority
+   of gap10 but the modified joins may need
+   targeted circular-aware polishing. Avoid
+   duplicated terminal bases, reference-rotation
+   artefacts, repeat collapse, and unreviewed
+   large structural changes.
+3. **Difference audit** between trial and polished
+   FASTAs: SNP/indel counts and coordinates,
+   especially both junctions, both 13.7kb repeat
+   arms and all low-Illumina-MAPQ repeat regions.
+   Independently remap ONT and paired Illumina.
+   Use explicit read and variant-quality filters;
+   ambiguity in inverted repeats is not
+   resolved by blindly accepting consensus
+   substitutions.
+4. **Whole-genome QC** (length, one chromosome,
+   completeness/contamination, coverage/mappability,
+   structural read consistency, concordance,
+   problematic bases, circular topology flag,
+   comparison against existing NCBI assembly).
+5. Only **after** documented QC decide whether
+   to replace the deposited assembly, recording
+   accession/version and updated methods.
+
+**Immediate next shell action (lightweight, no files altered):**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+for prog in medaka_consensus medaka polypolish pypolca bwa samtools minimap2; do
+  printf '%-18s ' "$prog"
+  command -v "$prog" || true
+done
+find ncppb-dec-26/hybracter-hybrid/processing/complete \
+  -maxdepth 3 -path '*NCPPB_2436*' -print | head -40
+```
+This inventory avoids making an unsupported
+assumption about locally available tools and
+the appropriate final-polishing input stage.
