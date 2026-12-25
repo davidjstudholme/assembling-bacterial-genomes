@@ -1256,3 +1256,55 @@ joined to start) and the Flye graph, plus the precise read
 alignments and their multi-mapping alternatives. Do not classify
 a repeat as biologically real or an assembly artefact from this
 single screen alone.
+
+## NCPPB 2436: initial ONT junction-spanner counts (25 December 2026)
+
+The user executed `scripts/count_ont_junction_spanners.py`
+successfully after the indentation fix (`81282f24`). With
+300 bp of aligned M/= /X sequence on each side of the tested
+1-based boundary-after-base coordinates, excluding secondary
+alignments and deduplicating read IDs, the observed results were:
+
+| Boundary after reference base | Primary, any MAPQ | Primary, MAPQ>=20 | Supplementary |
+|---|---:|---:|---:|
+| 5,929 | 1 | 1 | 0 |
+| 6,016 | 1 | 1 | 0 |
+| 23,942 | 54 | 26 | 1 |
+| 5,314,262 | 101 | 50 | 2 |
+| 5,332,199 | 68 | 68 | 2 |
+| 5,332,285 | 68 | 68 | 3 |
+| 5,338,187 | 68 | 68 | 9 |
+
+**Strong asymmetry:** there is only one qualifying primary
+read near ~5.9–6.0 kb at the beginning, versus tens of reads
+at most tested sites toward the opposite end. This is
+consistent with the asymmetric Illumina depth/breadth, but
+does not by itself establish assembly error, repeat copy
+number, or a correctly supported chromosome structure.
+The 5,929 and 6,016 sites correspond to ends of distinct
+alignment blocks in the start-to-end similarity, not
+necessarily independently verified biological repeat
+junctions. Individual ONT molecules must be checked for
+their unique flanking sequence and alternative placements.
+
+**Important implementation limitation:** the current
+`count_ont_junction_spanners.py` requires accumulated
+aligned match bases on both sides; it does *not* yet
+strictly demand that a single uninterrupted CIGAR match
+block cross the coordinate. A long deletion/reference skip
+can in principle be counted as spanning if enough match
+sequence occurs on both sides. All figures above are
+therefore a preliminary screen requiring CIGAR-level
+validation. Also, even high MAPQ does not alone establish
+unique chromosomal placement for ~99%-identical inverted
+copies. The BAM used ONT reads from Flye's input set.
+
+**Next step**: inspect CIGARs and read IDs supporting
+the 5.9–6.0-kb region, contrast them with the 23.9-kb
+boundary and a representative well-supported end boundary,
+and validate whether their aligned segments really
+bridge the coordinates without large reference gaps.
+Inspect Flye's assembly graph and consider ONT alignment
+to a correctly rotated/circularized reference for
+the linearization junction. The final Pypolca assembly
+has not yet been structurally validated.
