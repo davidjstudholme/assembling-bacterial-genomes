@@ -2233,3 +2233,79 @@ their query intervals before drawing conclusions.
 Further validation should include raw-read support
 for unique portions, coverage across the candidate
 whole genome, and bacterial chromosome circularity.
+
+## NCPPB 2436: 98.8% of omitted 15,822-bp prefix aligns to an inverted retained homolog
+
+The user extracted the original Medaka2 bases 1–15,822
+as a *separate local diagnostic FASTA* and mapped them
+to `NCPPB_2436_trial_gap10_rotated.fasta` with
+minimap2 2.31 `-x asm5 -c -N 20`. Three reverse-
+strand PAF alignments were reported:
+
+| Omitted-prefix query [0-based start,end) | Aligned query interval (bp) | Target [0-based start,end), rotated gap10 candidate | Approx matches/block | Strand |
+|---|---:|---|---:|---|
+| 56–4,522 | 4,466 | 5,217,876–5,222,345 | 98.44% | − |
+| 4,567–5,929 | 1,362 | 5,216,462–5,217,826 | 99.41% | − |
+| 6,016–15,822 | 9,806 | 5,206,558–5,216,376 | 98.89% | − |
+
+Thus 15,634 / 15,822 = **98.8% of the omitted
+query bases occur within reported alignment intervals**;
+188 bp are outside the three intervals (prefix 0–55,
+gaps 4,522–4,566 and 5,929–6,015). This is *not*
+99% exact redundancy: the matched blocks are
+98.4–99.4% identical, and the omitted prefix may
+include copy-specific variants and small unaligned
+intervals. This strong inverted-homology signal
+fits Flye's `-3,-2,1,2,3` graph path and
+the original terminal-reverse-similarity observation.
+**Working interpretation:** the original Flye assembly
+probably extends incorrectly into inverted graph
+edges. **Important alternative:** some part of
+the divergent inverted repeat is genuine biological
+sequence. The gap10 trial's end-to-position-15,823
+junction is strongly ONT- and Illumina-supported,
+but this does **not alone prove that no distinctive
+prefix sequence should be retained elsewhere**.
+
+Next examine primary alignments to the **original
+Medaka2** reference, comparing depth of the suspect
+original prefix with the terminal homolog at the
+opposite end. Examine ONT and Illumina separately
+and exclude secondary and supplementary alignments
+to avoid double counting. The following short
+summary provides 1-kb bins (or the shorter final
+bin) of coverage within the original prefix,
+with MAPQ>=20:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+D=short-read-first/local-reports/NCPPB_2436
+for DATA in illumina ont; do
+  BAM="$D/${DATA}_vs_medaka2.bam"
+  echo "=== $DATA: original Medaka2 bases 1-15822 ==="
+  if [ "$DATA" = illumina ]; then Q=20; else Q=10; fi
+  samtools depth -aa -G 0x900 -q 20 -Q "$Q" \
+    -r contig_1:1-15822 "$BAM" |
+    awk 'BEGIN{OFS="\t";print "bin_start","bin_end","mean_depth","zero_depth_pct"}
+      {bin=int(($2-1)/1000); n[bin]++;sum[bin]+=$3;if($3==0)z[bin]++}
+      END{for(i=0;i<=15;i++) if(n[i]) {
+        end=(i==15?15822:(i+1)*1000)
+        printf "%d\t%d\t%.2f\t%.1f%%\n",i*1000+1,end,
+          sum[i]/n[i],100*z[i]/n[i]
+      }}'
+done
+```
+
+Important: the original reference's nonunique inverted
+copies may attract reads to one copy preferentially;
+even MAPQ-filtered depth is *not* absolute biological
+copy-number proof. If depth is exceptionally low
+over the omitted region while the retained homolog
+is well supported, this strengthens the trimming
+hypothesis. A stronger final check will analyse
+copy-distinguishing SNPs/k-mers against original
+reads, potentially including unmapped ONT reads,
+and validate genome-wide coverage and structural
+consistency before considering NCBI replacement.
