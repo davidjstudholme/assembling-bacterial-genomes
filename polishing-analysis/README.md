@@ -53,3 +53,50 @@ commit local FASTAs or intermediate alignments. Comparisons quantify
 **sequence changes**, not independently established improvements in
 accuracy. Validation against the source reads and investigation of
 sequencing covariates remain outstanding.
+
+## December 25 NCPPB net-comparison batch: first pass and multicontig extension
+
+First local execution of `scripts/measure_net_illumina_polishing.py`
+compared Medaka round 2 versus final Pypolca for 23 NCPPB
+assemblies: **13** passed the original single-contig, full-length
+alignment requirement and **10** were conservatively marked
+`review: multiple_contigs_requires_individual_matching`. This is a
+software limitation, *not* evidence of an assembly failure or zero edits.
+Reported net **changed bases** from the 13 validated, full-length
+comparisons were:
+
+| NCPPB isolate | Changed bases |
+|---|---:|
+| 2436 | 318 |
+| 761 | 66 |
+| 2182 | 17 |
+| 667 | 8 |
+| 4343 | 6 |
+| 571 | 5 |
+| 1833 | 3 |
+| 2445 | 2 |
+| 2592 | 2 |
+| 4405 | 2 |
+| 1786 | 1 |
+| 994 | 1 |
+| 3374 | 0 |
+
+The script has now been extended to accept multiple contigs **only
+when** every pre- and post-polishing contig has a unique, full-length
+PAF alignment; contig order and reverse-complementation may differ.
+It rejects partial/split/missing/duplicate alignments and leaves such
+samples under review. Run the updated script locally, then examine its
+full output; this multicontig extension has **not yet been executed**
+against the server FASTAs. In particular, circular rotations and
+structural differences may require separate alignment logic.
+
+```bash
+git pull --ff-only
+conda activate genome-alignment
+python3 scripts/measure_net_illumina_polishing.py
+column -t -s $'\t' short-read-first/local-reports/net_illumina_polishing.tsv
+```
+
+The numbers are net sequence differences between stages, not
+validated increases in accuracy. The resulting local TSV is ignored by
+Git until scientifically checked and explicitly approved for inclusion.
