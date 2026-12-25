@@ -496,3 +496,45 @@ A read-backed VCF based on polishing reads provides internal
 evidence, not an independent ground truth; low-depth calls may
 reflect local mapping/coverage filters and should be classified
 as uncertain.
+
+## NCPPB 2436: haploid VCF and SNP reconciliation (25 December 2026)
+
+The user reran `bcftools mpileup -R` on the 180 variant-associated
+regions and called variants using `bcftools call --ploidy 1 -mv`.
+The haploid VCF still contains **133 variant records**, including
+**seven calls with FORMAT/DP=1**, identical in record count to the
+earlier diploid-default analysis. The first high-depth calls include
+Medaka coordinates 35,420 (DP=146), 91,712 (DP=158), 165,347
+(DP=196), each reporting exclusive ALT allele depth. This does not
+mean all 278 net polishing events are supported: a called variant is
+not the same unit as a `cs` alignment event, indels can be represented
+differently, and `bcftools call -mv` does not report negative
+evidence at every event. Low-depth calls warrant special scrutiny.
+
+A new script
+[`scripts/audit_polishing_snp_calls.py`](../scripts/audit_polishing_snp_calls.py)
+performs a conservative **exact SNP** comparison between the
+validated 234 substitution events and the targeted haploid VCF. It
+reports exact REF/ALT calls, other/complex calls at that position,
+and positions without variant calls **as unclassified, not as
+Medaka-supporting sites**. It also summarizes VCF DP distribution.
+It deliberately does not attempt to classify 44 indel events.
+Output is local and not committed.
+
+```bash
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+python3 scripts/audit_polishing_snp_calls.py \
+  --events "$OUT/illumina_net.variants.tsv" \
+  --vcf "$OUT/illumina_vs_medaka2.polishing_regions.haploid.vcf.gz" \
+  --out "$OUT/illumina_net.snp_audit.tsv"
+```
+
+Pending: examine whether DP=1 calls arise from true local coverage
+deficits or stringent alignment/base filters; quantify support at all
+known alleles directly (including positions without VCF calls);
+normalize and inspect indels separately; check mapping-reference
+bias by mapping the same Illumina reads against Pypolca; assess
+coding frames without treating same-data confirmation as independent
+validation.
