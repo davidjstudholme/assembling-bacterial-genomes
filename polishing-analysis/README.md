@@ -452,3 +452,47 @@ Calling an alternative against Medaka2 indicates support from the
 Illumina dataset used for polishing, not independent confirmation
 of sequence accuracy. The next stage will reconcile the variants
 against the event table using normalization and per-site read support.
+
+## NCPPB 2436: first bcftools calls; ploidy correction required
+
+The user completed the first targeted bcftools mpileup/call over
+the 180 Medaka2-coordinate BED windows. The resulting VCF contains
+**133 variant records** but `bcftools call` printed:
+`assuming all sites are diploid`. That was a pipeline-default
+mistake for this bacterial haploid assembly; **these calls must be
+regenerated using `--ploidy 1` before interpretation**. The first
+seven reported calls had FORMAT/DP=1 and low QUAL (~10.8–18.5);
+the next three included calls at Medaka2 positions 35,420 (DP=146),
+91,712 (DP=158) and 165,347 (DP=196), all ALT-supported with
+AD=0,DP. The many low-DP entries require separate read-level
+and mapping-quality examination rather than equating all VCF
+records to polished corrections. The variants may also be clustered,
+representation-different, or filtered by pileup rules.
+
+### Corrected haploid call
+
+```bash
+OUT=short-read-first/local-reports/NCPPB_2436
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+BAM="$OUT/illumina_vs_medaka2.bam"
+BED="$OUT/illumina_net.windows.bed"
+VCF="$OUT/illumina_vs_medaka2.polishing_regions.haploid.vcf.gz"
+bcftools mpileup -f "$REF" -R "$BED" -q 20 -Q 20 \
+  -d 10000 --ff UNMAP,SECONDARY,QCFAIL,DUP,SUPPLEMENTARY \
+  -a FORMAT/AD,FORMAT/DP -Ou "$BAM" \
+  | bcftools call --ploidy 1 -mv -Oz -o "$VCF"
+bcftools index -t "$VCF"
+echo "=== Haploid variant record count ==="
+bcftools view -H "$VCF" | wc -l
+echo "=== Depth-1 records ==="
+bcftools query -f '[%DP\n]' "$VCF" | awk '$1==1{n++} END{print n+0}'
+echo "=== Haploid calls (first 15) ==="
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL[\t%DP\t%AD]\n' "$VCF" | head -15
+```
+
+The haploid VCF must then be reconciled to the 278 pre/post
+variant events rather than compared only by total record count.
+A read-backed VCF based on polishing reads provides internal
+evidence, not an independent ground truth; low-depth calls may
+reflect local mapping/coverage filters and should be classified
+as uncertain.
