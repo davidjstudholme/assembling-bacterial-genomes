@@ -164,3 +164,39 @@ Next priorities: resolve the unmapped NCPPB 2388 contig, examine the
 22 validated event-level output in the local TSV, replicate compatible
 net sequence measurements for Slovenian isolates, and assess accuracy
 with evidence independent of the reads used for polishing.
+
+## NCPPB 2388: repeat-mediated alignment ambiguity diagnosed
+
+The user inspected the Medaka 2 and Pypolca FASTAs: both contain 16
+contigs with matching identifiers. Minimap2 reports 15 PAF alignments.
+In particular, the **5,579-bp final contig `7`** was aligned to
+positions **51,422–57,001 of pre-polishing contig `1`**, even though
+pre-polishing contig `7` exists. The full contig `1` also aligns.
+This is consistent with a duplicated/repeated sequence confusing
+the minimap2 target selection; sequence identity of contig `7`
+between stages is **not established by the PAF alone**.
+
+To resolve this safely, the script now first identifies contigs whose
+names and **entire nucleotide sequences** are identical between the
+two FASTAs and excludes them from further alignment. It then aligns
+only the remaining, changed contigs, requiring unique end-to-end
+matches and complete accounting of both assemblies. This avoids
+spuriously mapping a verified unchanged repeated contig to a different
+locus. The revised method does not assume that `7` is identical:
+if it differs, it remains in the alignment and must still pass all
+checks. This update is **not yet verified against the user's local
+NCPPB 2388 FASTAs**.
+
+From the repository root run:
+
+```bash
+git pull --ff-only
+conda activate genome-alignment
+python3 scripts/measure_net_illumina_polishing.py --sample NCPPB_2388
+python3 scripts/measure_net_illumina_polishing.py
+```
+
+The batch command overwrites the prior ignored local output; retain
+the published 22-sample observed summary for provenance. Compare
+the new counts with the earlier 22 values before treating the
+23-sample data as final.
