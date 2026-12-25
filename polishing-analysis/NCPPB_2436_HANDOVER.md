@@ -116,3 +116,20 @@ python3 scripts/summarize_minimap2_cs_paf.py \
 ```
 
 Continue investigating distinguishing bases and alignment gaps with raw ONT and Illumina reads. All candidate assemblies remain experimental; no NCBI action.
+
+## Update: 98 SNPs and 45 indel events distinguish omitted prefix from retained inverted homolog
+
+The user ran `scripts/summarize_minimap2_cs_paf.py` on
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/omitted_prefix_vs_gap10_cs.paf`
+and obtained:
+
+| Omitted query interval [0-based) | SNPs | Query-specific inserted bp (events) | Target-specific inserted bp (events) |
+|---|---:|---:|---:|
+| 6,016–15,822 | 63 | 17 (12) | 29 (16) |
+| 56–4,522 | 31 | 18 (6) | 21 (8) |
+| 4,567–5,929 | 4 | 1 (1) | 3 (2) |
+| **Total, three homologous blocks** | **98** | **36 (19)** | **53 (26)** |
+
+These are alignment differences, not independently confirmed biological alleles. **188 query bases outside the three aligned query intervals** remain to be characterised. The 98 SNPs are the most useful first-pass targets for verifying whether the removed prefix contains unique, truly supported bases. In the minimap2 cs notation, `+` is query-specific sequence and `-` is target-specific sequence; here the query is the *discarded prefix*. The target is the retained inverted homolog in the trial gap10 assembly. All three alignments are reverse-strand.
+
+**Recommended next action:** Generate and count exact canonical 31-mers that distinguish the omitted prefix from the gap10 chromosome using **raw Illumina FASTQs**, rather than relying exclusively on read mappings that may be ambiguous in a nearly identical inversion. Prioritise 31-mers centred on SNPs and exclude any that have further matches elsewhere in the candidate genome. Compare support for the homologous reference-specific k-mers; document sequencing error, coverage, low-complexity, and k-mer placement caveats. If no k-mer counter is installed, identify tool availability on the server before deciding how to implement this efficiently. Following this, inspect the 188 unaligned query bases with longer unique-flank evidence and assess structural ONT-read support. The experimental gap10 candidate is still **not approved for NCBI replacement**.
