@@ -647,3 +647,59 @@ Compare categories and raw depths with and without BAQ, investigate
 sites that change category, then inspect local indel/repeat context
 and remap to the Pypolca reference to check mapping-reference bias.
 Do not describe 126/234 as a measured polishing accuracy.
+
+## NCPPB 2436: disabling BAQ did not change SNP support classifications
+
+The user executed `scripts/pileup_polishing_snps.py --no-baq`
+against the same Illumina-versus-Medaka2 BAM and all 234
+substitution sites. The output classification was **identical**
+to the default BAQ-enabled analysis:
+
+| Class | BAQ on | BAQ off |
+|---|---:|---:|
+| Pypolca allele >=90% with >=10 A/C/G/T bases | 126 | 126 |
+| Medaka allele >=90% with >=10 A/C/G/T bases | 0 | 0 |
+| Mixed/other with >=10 A/C/G/T bases | 0 | 0 |
+| Insufficient depth (<10 usable A/C/G/T bases) | 108 | 108 |
+
+This only establishes identical category **counts**; the individual
+per-position read counts may have changed and should be compared
+before claiming there was no BAQ effect whatsoever.
+
+The next diagnostic is to isolate **MAPQ filtering** without changing
+base-quality filtering: run `--min-mapq 0 --min-baseq 20` with BAQ
+on, and save as a distinct sensitivity output. Separately run
+`--min-mapq 0 --min-baseq 0 --no-baq` to reveal raw pileup base
+observations. These permissive runs are diagnostic only; low-MAPQ
+reads may map ambiguously in repeats and may artificially favour
+a particular allele. Assess site-specific depth differences, not
+only aggregate class counts.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+python3 scripts/pileup_polishing_snps.py \
+  --events "$OUT/illumina_net.variants.tsv" \
+  --reference "$REF" \
+  --bam "$OUT/illumina_vs_medaka2.bam" \
+  --min-mapq 0 --min-baseq 20 \
+  --out "$OUT/illumina_net.snp_read_support.mapq0.tsv"
+python3 scripts/pileup_polishing_snps.py \
+  --events "$OUT/illumina_net.variants.tsv" \
+  --reference "$REF" \
+  --bam "$OUT/illumina_vs_medaka2.bam" \
+  --min-mapq 0 --min-baseq 0 --no-baq \
+  --out "$OUT/illumina_net.snp_read_support.permissive.tsv"
+```
+
+Compare against the baseline and no-BAQ tables. If the MAPQ
+relaxation resolves most of the 108 sites, examine repeat/mappability
+and the possibility of reference-biased mapping. If only the
+no-base-quality filter resolves them, investigate low base qualities,
+read-edge and clustered indel alignment artifacts. A read with
+MAPQ=0 cannot reliably distinguish an allele from a paralogous copy.
+The eventual assessment of indels and of the final assembly should
+include repeat context and orthogonal validation whenever available.
