@@ -18,7 +18,7 @@ Run:
  python3 scripts/count_ont_junction_spanners.py \
    --bam short-read-first/local-reports/NCPPB_2436/ont_vs_medaka2.bam \
    --chrom contig_1 --flank 300 \
-   --boundary 37 --boundary 5929 --boundary 6016 --boundary 23942 \
+   --boundary 5929 --boundary 6016 --boundary 23942 \
    --boundary 5314262 --boundary 5332199 --boundary 5332285 --boundary 5338187 \
    --out short-read-first/local-reports/NCPPB_2436/ont_junction_spanners.tsv
 """
@@ -69,8 +69,7 @@ def main():
         data = subprocess.run(["samtools", "view", str(a.bam), region],
                               check=True, capture_output=True, text=True).stdout
         supports = collections.defaultdict(set)
-        primary_mapqs = {}
-        n_align = 0
+            n_align = 0
         for line in data.splitlines():
             fields = line.split("\t")
             name, flag, chrom, pos, mapq, cigar = (fields[0], int(fields[1]),
@@ -85,7 +84,6 @@ def main():
                 supports["supplementary"].add(name)
             else:
                 supports["primary_any_mapq"].add(name)
-                primary_mapqs[name] = max(primary_mapqs.get(name, -1), mapq)
                 if mapq >= 20:
                     supports["primary_mapq20"].add(name)
         result.append({
