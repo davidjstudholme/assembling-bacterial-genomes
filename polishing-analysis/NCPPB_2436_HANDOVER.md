@@ -657,3 +657,80 @@ original Flye graph and long read placements; examine
 the remaining 188 omitted-prefix bases; circular-aware
 repolishing, comprehensive reference QC, and accession
 review before any NCBI replacement.
+
+## Update: ONT primary spans persist with 5-kb flanks (25 December 2026)
+
+The user reran `scripts/audit_ncppb2436_ont_repeat_spans.py`
+with `--flank 5000` against the existing gap10 ONT BAM.
+Results (spanning counts involve **one primary alignment** per read
+covering the full hotspot and >=5 kb on *both* sides):
+
+| Locus | Overlapping primaries | 5-kb spanning primary | MAPQ>=20 spanning | Spanning without >100-bp deletion or skip | Earlier 2-kb spanning |
+|---|---:|---:|---:|---:|---:|
+| Terminal junction flank 5,228,922–5,233,415 | 197 | **9** | **9** | **6** | 20 |
+| Other terminal flank 5,202,219–5,206,002 | 227 | **12** | **12** | **9** | 29 |
+| Internal 1.21 Mb | 175 | **21** | **21** | **18** | 49 |
+| Internal 1.73 Mb | 210 | **19** | **19** | **15** | 34 |
+| Internal 2.78 Mb | 223 | **25** | **25** | **19** | 55 |
+| Internal 4.03 Mb | 206 | **17** | **17** | **13** | 40 |
+| Unique core control | 254 | **17** | **17** | **16** | 36 |
+
+Across six hotspot intervals there are **103 spanning alignment
+records, all MAPQ>=20**; the 5.23-Mb region requires coverage of
+~14,494 bp, and the 5.20-Mb region of ~13,784 bp. Counts across
+different windows are not necessarily distinct molecules. The
+long-read evidence is compatible with local continuity over
+all six repeat-associated regions even with much longer anchors,
+but this is **not independent proof of copy number or exclusion
+of alternate long-range genome structures**.
+
+Output saved locally at
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_repeat_spans_flank5000.tsv`.
+
+**Revised priority:** Rather than increasing the required flanks
+again, determine whether the sequences 5 kb outside each terminal
+repeat are *unique* to their genomic locus. Extract ~1-kb
+outer-flank anchors from the two terminal repeat intervals and
+self-align against the whole candidate; evaluate whether unique
+anchors lie within the observed primary ONT spans. Then audit
+read IDs, clipping, secondary/supplementary alignment, and
+possible competing split-read/alternative junction evidence;
+cross-reference Flye repeat graph paths. Independently verify
+the 188 omitted-query bases outside PAF blocks. These steps
+precede circular-aware consensus polishing and any change
+to deposited records.
+
+Suggested reference self-alignment prep (non-destructive;
+the first and last 1kb of the **5kb flanks** for each terminal
+hotspot, 1-based inclusive):
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_trial_gap10_rotated.fasta"
+CHR=NCPPB_2436_trial_gap10_rotated
+for REGION in \
+  left_523:5223922-5224921 \
+  right_523:5237416-5238415 \
+  left_520:5197219-5198218 \
+  right_520:5210003-5211002; do
+  LABEL=${REGION%%:*}
+  SPAN=${REGION#*:}
+  echo "=== $LABEL $SPAN ==="
+  samtools faidx "$REF" "$CHR:$SPAN" |
+    minimap2 -x asm5 -c -N 20 "$REF" - 2>/dev/null |
+    awk -F '\t' '{printf "target=%d-%d strand=%s aligned=%d/%d identity=%.4f MAPQ=%d\n", $8+1,$9,$5,$4-$3,$2,($11?$10/$11:0),$12}'
+done
+```
+
+**Note:** the selected anchors are the *outermost* 1-kb of
+each 5-kb flank, not a guarantee that all 5 kb between
+anchor and repeat are unique. For the 5.23-Mb right
+anchor, the calculated position starts at 5,237,416
+(5,233,415 + 4,001). Some flanks may have sequence
+similarity too high for unique short-read mapping.
+Do not interpret an absence of secondary minimap2
+hits as proof of complete uniqueness without
+considering alignment sensitivity.
