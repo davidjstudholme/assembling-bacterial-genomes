@@ -1601,3 +1601,57 @@ move to circular-aware final polishing and
 whole-genome QC with a tracked consensus
 difference report. Avoid repeatedly spending
 effort on already validated joins.
+
+## Update: 188bp unaligned original terminal prefix fragments have no full-length match to gap10 (25 Dec 2026)
+
+The user extracted three parts of the original 15,822-bp Medaka2
+prefix not covered by the earlier three PAF homologous blocks:
+- original **1–56** (56 bp): `CACGCTCGTTGCGGCTGCGCTGAGGCCGGAGTGAGTATGACGCGGACGCTGGGTCA`;
+- original **4,523–4,567** (45 bp): `ATCAGCGTGCGGATTCATGCGCACGCGTTTGCGCGGCTTCATCCA`;
+- original **5,930–6,016** (87 bp): `GAGCCGTCCTGGTTCGGCGCACCGGCCTGGCTTTGCAGCTCGGCAGCCTGGAATCCGCCGTGCACGTGCGGCCGACGACCTGCATCG`.
+
+For **all three**, exact forward and exact reverse-complement
+full-length counts in `NCPPB_2436_trial_gap10_rotated.fasta`
+were **zero**. This confirms no *exact contiguous* copy
+of any full fragment exists in the corrected candidate.
+It is NOT independent evidence that these fragments are
+biologically absent; a divergent homolog, misassembly,
+or authentic low-abundance/missing sequence remains possible.
+Previously obtained Illumina 31-mer data across the
+entire excluded prefix strongly favored absence:
+2,308/2,369 prefix-specific canonical 31mers were unobserved;
+none were present >=10 times (61 were observed once each).
+
+Added [`scripts/audit_ncppb2436_unaligned_fragments.py`](../scripts/audit_ncppb2436_unaligned_fragments.py),
+to produce **per-fragment** canonical exact Illumina 31-mer
+support counts, excluding any k-mers present anywhere in
+the corrected candidate and streaming original fastp paired reads.
+The remaining critical question is raw-read support of
+those three very short unique segments in the context of
+adjacent sequences; absence/very low counts will provide
+another helpful negative-control observation, albeit
+overlapping 31-mers are not independent evidence.
+Suggested reproducible next command:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+OLD=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+READS=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+python3 scripts/audit_ncppb2436_unaligned_fragments.py \
+  --old "$OLD" \
+  --candidate "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+  --r1 "$READS/NCPPB_2436_1.fastq.gz" \
+  --r2 "$READS/NCPPB_2436_2.fastq.gz" \
+  --out "$OUT/unaligned_188bp_illumina_31mer.tsv"
+```
+
+If fragment-specific evidence confirms lack of support,
+shift to final polishing with a circular-aware
+rotation/flanking procedure, checking both repaired
+10bp join and old FASTA join, genome-wide mapping,
+base-level discrepancies and complete QC. Do not
+upload raw FASTQ, local trial assemblies, or BAM
+into GitHub; do not replace NCBI yet.
