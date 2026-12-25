@@ -296,3 +296,92 @@ No changes to the deposited or original assembly are
 authorized. The trial gap10 remains the leading
 reconstruction, supported by the detailed junction
 and diagnostic 31-mer analyses documented above.
+
+## Update: Illumina coverage gaps are clustered, including near junction (25 Dec 2026)
+
+User ran `scripts/report_coverage_hotspots.py` on
+`illumina_trial_gap10.bam` (5,328,449 bp), `samtools depth`
+primary alignments, minimum baseQ 20, MAPQ 20.
+Confirmed totals: **50,760 zero-depth bases (0.9526%)**,
+**126,301 bases below 10x (2.3703%)**; global mean
+**270.72x**. The diagnostic generated two local files
+`illumina_gap10_hotspots_bins.tsv` and
+`illumina_gap10_hotspots_runs.tsv` under
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/`.
+
+Longest contiguous zero-depth intervals (1-based inclusive):
+- 5,228,922–5,233,415 (**4,494 bp**), beginning 483 bp after the
+  proposed junction (after 5,228,439).
+- 5,202,219–5,206,002 (**3,784 bp**), directly before the
+  previously tested retained inverted homolog starting at 5,206,559.
+- 2,783,786–2,786,607 (**2,822 bp**).
+- 1,728,983–1,731,721 (**2,739 bp**).
+- 4,032,813–4,034,514 (**1,702 bp**).
+- 1,212,888–1,214,338 (**1,451 bp**).
+- 1,211,338–1,212,565 (**1,228 bp**).
+- 4,036,748–4,037,775 (**1,028 bp**).
+
+Longest below-10x runs:
+1,206,568–1,214,469 (**7,902 bp**);
+4,030,271–4,038,010 (**7,740 bp**);
+5,228,749–5,235,963 (**7,215 bp**);
+5,193,125–5,200,265 (**7,141 bp**);
+5,236,104–5,241,748 (**5,645 bp**);
+5,200,802–5,206,182 (**5,381 bp**);
+1,669,381–1,674,373 (**4,993 bp**);
+2,317,600–2,322,539 (**4,940 bp**).
+
+**Important scientific qualification:** The **junction sequence itself**
+has strong ONT and Illumina nucleotide-level support.
+That does NOT establish the correct topology of the nearby
+highly repetitive terminal sequence. Two long low-depth
+intervals flank the retained inverted region, and several
+independent internal low-depth clusters exist. These could
+represent repetitive elements with ambiguous alignment,
+quality-filter artifacts, or genuine unresolved assembly
+issues; avoid calling them sequencing gaps based only on
+MAPQ-filtered depth. ONT had 100% of the candidate above
+10x under a separate quality-filtered depth screen.
+
+**Next, priority diagnostic:** compare short-read depth in
+a few representative hotspot and control regions under
+MAPQ thresholds 0 and 20, retaining minimum base quality
+20 and primary alignments only. This separates
+reads omitted for ambiguous MAPQ from genuinely absent
+short-read alignments. For example:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+BAM="$OUT/illumina_trial_gap10.bam"
+CHR=NCPPB_2436_trial_gap10_rotated
+for REGION in \
+  junction_flank:5228922-5233415 \
+  other_terminal_flank:5202219-5206002 \
+  hotspot_1213k:1212888-1214338 \
+  hotspot_1730k:1728983-1731721 \
+  hotspot_2785k:2783786-2786607 \
+  hotspot_4033k:4032813-4034514 \
+  core_control:1000000-1004999; do
+  LABEL=${REGION%%:*}
+  SPAN=${REGION#*:}
+  for MQ in 0 20; do
+    samtools depth -aa -G 0x900 -q 20 -Q "$MQ" \
+      -r "$CHR:$SPAN" "$BAM" |
+      awk -v label="$LABEL" -v mq="$MQ" '
+        {n++;sum+=$3;if($3==0)z++;if($3<10)lo++}
+        END{printf "%s\tMAPQ>=%d\tmean=%.2fx\tzero=%.1f%%\tbelow10=%.1f%%\n",
+                   label,mq,(n?sum/n:0),(n?100*z/n:0),(n?100*lo/n:0)}'
+  done
+done
+```
+
+If raw MAPQ>=0 depth is restored, examine MAPQ distributions,
+secondary alignment patterns, and repetitiveness of the
+candidate windows. If not restored, compare ONT depth
+and read composition and investigate whether the
+particular regions appear elsewhere in the chromosome.
+Preserve experiment files and original submission;
+no NCBI replacement at this stage.
