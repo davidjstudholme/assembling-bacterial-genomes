@@ -2,10 +2,11 @@
 """Measure net sequence differences from Medaka round 2 to final Pypolca.
 
 Uses minimap2 PAF with cs tags. Counts SNPs, insertion/deletion events and
-bases ONLY when a sample has exactly one full-length, forward-strand alignment
-of a single pre-polishing contig to a single post-polishing contig.
+bases only when every pre-polishing and post-polishing contig has one unique,
+full-length alignment, permitting contig reordering and reverse complements.
 
-More complex assembly relationships are explicitly marked review, not zero.
+Split/partial alignments, circular rotations, duplicated/extra contigs and
+other complex relationships are explicitly marked review, not zero.
 This deliberately conservative first-pass analysis does not measure the
 accuracy of the edits, or stage-specific edits and reversions.
 
@@ -26,7 +27,7 @@ CS_TOKEN = re.compile(
     r"~[a-z]{2}[0-9]+[a-z]{2}|=[a-z]+", re.I
 )
 FIELDS = [
-    "project", "sample", "status", "pre_bp", "post_bp", "alignment_count",
+    "project", "sample", "status", "pre_bp", "post_bp", "pre_contigs", "post_contigs", "alignment_count",
     "substitutions", "insertions", "inserted_bases", "deletions",
     "deleted_bases", "net_variant_events", "changed_bases",
     "net_length_change_bp", "changed_bases_per_mb", "note"
@@ -43,57 +44,99 @@ def count_fasta_records(path):
 
 
 def measure(pre, post, threads):
-    if count_fasta_records(pre) != 1 or count_fasta_records(post) != 1:
-        raise ValueError("multiple_contigs_requires_individual_matching")
+    pre_contigs = count_fasta_records(pre)
+    post_contigs = count_fasta_records(post)
+    if pre_contigs == 0 or post_contigs == 0:
+        raise ValueError("empty_fasta")
     p = subprocess.run(
         ["minimap2", "-x", "asm5", "-c", "--cs=short",
          "--secondary=no", "-t", str(threads), str(pre), str(post)],
         check=True, capture_output=True, text=True
     )
     records = [line.split("\t") for line in p.stdout.splitlines() if line]
-    if len(records) != 1:
-        raise ValueError(f"expected_one_alignment_got_{len(records)}")
-    f = records[0]
-    qlen, qs, qe = map(int, f[1:4])
-    tlen, ts, te = map(int, f[6:9])
-    if f[4] != "+" or (qs, qe, ts, te) != (0, qlen, 0, tlen):
-        raise ValueError("not_a_full_length_forward_alignment")
-    cs = [s[5:] for s in f[12:] if s.startswith("cs:Z:")]
-    if len(cs) != 1:
-        raise ValueError("missing_or_duplicate_cs_tag")
-    tokens = CS_TOKEN.findall(cs[0])
-    if "".join(tokens).lower() != cs[0].lower():
-        raise ValueError("unrecognized_cs_operation")
+    if len(records) != pre_contigs or len(records) != post_contigs:
+        raise ValueError(
+            f"expected_one_to_one_contigs_pre_{pre_contigs}_post_{post_contigs}"
+            f"_alignments_{len(records)}"
+        )
 
-    m = snps = ins = insbp = dels = delbp = 0
-    for tok in tokens:
-        op = tok[0]
-        if op == ":":
-            m += int(tok[1:])
-        elif op == "=":
-            m += len(tok) - 1
-        elif op == "*":
-            snps += 1
-        elif op == "+":
-            ins += 1
-            insbp += len(tok) - 1
-        elif op == "-":
-            dels += 1
-            delbp += len(tok) - 1
-        else:
-            raise ValueError("cs_intron_not_supported_for_assembly")
-    if m + snps + delbp != tlen or m + snps + insbp != qlen:
-        raise ValueError("cs_lengths_do_not_match_PAF")
-    if int(f[9]) != m:
-        raise ValueError("PAF_matching_bases_disagree_with_cs")
+    totals = dict(
+        substitutions=0, insertions=0, inserted_bases=0,
+        deletions=0, deleted_bases=0
+    )
+    seen_queries = set()
+    seen_targets = set()
+    ref_bp = query_bp = 0
+    for f in records:
+        if len(f) < 12:
+            raise ValueError("invalid_paf_record")
+        qname, tname = f[0], f[5]
+        if qname in seen_queries or tname in seen_targets:
+            raise ValueError("duplicate_contig_mapping")
+        seen_queries.add(qname)
+        seen_targets.add(tname)
+        qlen, qs, qe = map(int, f[1:4])
+        tlen, ts, te = map(int, f[6:9])
+        if f[4] not in ("+", "-"):
+            raise ValueError("invalid_strand")
+        if (qs, qe, ts, te) != (0, qlen, 0, tlen):
+            raise ValueError("partial_or_split_alignment_requires_review")
+        if "tp:A:S" in f[12:]:
+            raise ValueError("secondary_alignment_requires_review")
+        cs = [s[5:] for s in f[12:] if s.startswith("cs:Z:")]
+        if len(cs) != 1:
+            raise ValueError("missing_or_duplicate_cs_tag")
+        tokens = CS_TOKEN.findall(cs[0])
+        if "".join(tokens).lower() != cs[0].lower():
+            raise ValueError("unrecognized_cs_operation")
+
+        m = snps = ins = insbp = dels = delbp = 0
+        for tok in tokens:
+            op = tok[0]
+            if op == ":":
+                m += int(tok[1:])
+            elif op == "=":
+                m += len(tok) - 1
+            elif op == "*":
+                snps += 1
+            elif op == "+":
+                ins += 1
+                insbp += len(tok) - 1
+            elif op == "-":
+                dels += 1
+                delbp += len(tok) - 1
+            else:
+                raise ValueError("cs_intron_not_supported_for_assembly")
+        if m + snps + delbp != tlen or m + snps + insbp != qlen:
+            raise ValueError("cs_lengths_do_not_match_PAF")
+        if int(f[9]) != m:
+            raise ValueError("PAF_matching_bases_disagree_with_cs")
+
+        ref_bp += tlen
+        query_bp += qlen
+        totals["substitutions"] += snps
+        totals["insertions"] += ins
+        totals["inserted_bases"] += insbp
+        totals["deletions"] += dels
+        totals["deleted_bases"] += delbp
+
+    assert len(seen_queries) == post_contigs
+    assert len(seen_targets) == pre_contigs
+    snps = totals["substitutions"]
+    ins = totals["insertions"]
+    insbp = totals["inserted_bases"]
+    dels = totals["deletions"]
+    delbp = totals["deleted_bases"]
+    if query_bp - ref_bp != insbp - delbp:
+        raise ValueError("net_length_change_inconsistent")
     changes = snps + insbp + delbp
     return {
-        "pre_bp": tlen, "post_bp": qlen, "alignment_count": len(records),
-        "substitutions": snps, "insertions": ins, "inserted_bases": insbp,
-        "deletions": dels, "deleted_bases": delbp,
+        "pre_bp": ref_bp, "post_bp": query_bp,
+        "pre_contigs": pre_contigs, "post_contigs": post_contigs,
+        "alignment_count": len(records), **totals,
         "net_variant_events": snps + ins + dels,
-        "changed_bases": changes, "net_length_change_bp": qlen - tlen,
-        "changed_bases_per_mb": f"{changes * 1_000_000 / tlen:.2f}"
+        "changed_bases": changes, "net_length_change_bp": query_bp - ref_bp,
+        "changed_bases_per_mb": f"{changes * 1_000_000 / ref_bp:.2f}"
     }
 
 
