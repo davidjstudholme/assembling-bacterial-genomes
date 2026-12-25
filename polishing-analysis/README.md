@@ -2349,7 +2349,7 @@ divergent reverse-oriented homolog, and aligner
 read-placement preferences and stringent MAPQ filters
 can artificially reduce depth in one copy.
 Comparing the original contig's *retained homolog*
-(near 5,306–5,322 kb, corresponding to the rotated
+(near 5,322–5,338 kb, corresponding to the rotated
 trial target 5,206–5,222 kb) and an unrelated
 well-supported chromosome interval is the immediate
 control. Assess whole-candidate depth with Illumina
@@ -2367,9 +2367,9 @@ trial reference has been circularly rotated by
 100,000 bp; to compare to the **original** BAM,
 the trial target positions of the omitted-prefix
 homolog map approximately to original positions
-**5,306,559–5,322,345** (rotated trial coordinates
-5,206,558–5,222,345 plus 100,000, with
-different coordinate origins).
+**5,322,381–5,338,168** (rotated trial 0-based
+positions 5,206,558–5,222,345, plus an offset
+of 115,823 to convert to original 1-based coordinates).
 
 ```bash
 cd ~/PROJECTS/02_assembling-bacterial-genomes
@@ -2380,7 +2380,7 @@ for DATA in illumina ont; do
   BAM="$D/${DATA}_vs_medaka2.bam"
   if [ "$DATA" = illumina ]; then MQ=20; else MQ=10; fi
   echo "=== $DATA ==="
-  for ENTRY in "discarded:1-15822" "homolog:5306559-5322345" "core:1000000-1015786"; do
+  for ENTRY in "discarded:1-15822" "homolog:5322381-5338168" "core:1000000-1015786"; do
     LABEL=${ENTRY%%:*}; RANGE=${ENTRY#*:}
     samtools depth -aa -G 0x900 -q 20 -Q "$MQ" \
       -r "contig_1:$RANGE" "$BAM" |
