@@ -914,3 +914,53 @@ but may be limited to scattered blocks.
 Still outstanding: ONT read evidence across repeat
 boundaries, alternative graph paths, and unaligned
 188-bp omitted-prefix fragments; no deposit replacement.
+
+## Update: direct left-vs-right alignment resolves ~13.7 kb inverted repeat
+
+The user aligned extracted `terminal_left_arm_27kb.fasta` (gap10
+candidate 1-based 5,185,000–5,212,000) against
+`terminal_right_arm_30kb.fasta` (gap10 candidate
+5,220,000–5,250,000), using
+`minimap2 -x asm5 -c --secondary=yes -N 50`.
+The **single reported reverse-strand alignment**:
+
+```
+Query=7822-21559 Target=8450-22188 Strand=- Aligned=13737 Identity=0.9996 MAPQ=60
+```
+
+The PAF query and target coordinates are 0-based half-open
+relative to their respective extracted sequences. On the
+5,328,449-bp candidate chromosome (1-based inclusive):
+- **Left arm:** 5,192,822–5,206,558
+  (13,737 query bp)
+- **Right arm:** 5,228,450–5,242,187
+  (13,738 target bp)
+- **Relative orientation:** inverted (`-`).
+- **Approximate alignment identity:** 99.96%, as calculated
+  from matching bases / alignment block length in PAF.
+- The 1-bp reference span difference is compatible with a
+  small indel but CIGAR is needed to locate and interpret it.
+  MAPQ 60 is *relative to the isolated right-arm reference*,
+  not proof of sequence uniqueness in the full chromosome.
+
+The inverted left-arm endpoint 5,206,558 immediately precedes
+the retained homolog interval beginning 5,206,559 in prior
+analysis. The inverted right-arm beginning at 5,228,450
+lies immediately after the **10-bp inserted junction sequence**
+at 5,228,440–5,228,449. These are intriguing exact
+adjacencies. Avoid asserting a resolved Flye graph or
+biological structural mechanism solely from this self-comparison.
+
+**Priority next:** independent ONT structural evidence
+at all **four** inverted-arm boundaries, 5,192,821/822,
+5,206,558/559, 5,228,449/450, 5,242,187/188.
+For each boundary, count primary ONT alignments covering
+at least **1–2 kb of reference on each side**, group by
+MAPQ, assess large deletions and clipping; critically,
+determine whether the flanks anchor in distinct sequences
+rather than repeated copies. For the two interior-facing
+boundaries, investigate conflicting alternative split-read
+adjacencies in the original ONT reads and Flye graph.
+Retain the 188 omitted-prefix unaligned bases on roadmap.
+Next candidate should be circular-aware polished only
+after structural and graph checks; do not replace NCBI yet.
