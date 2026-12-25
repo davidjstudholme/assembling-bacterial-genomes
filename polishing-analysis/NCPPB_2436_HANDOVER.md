@@ -133,3 +133,56 @@ and obtained:
 These are alignment differences, not independently confirmed biological alleles. **188 query bases outside the three aligned query intervals** remain to be characterised. The 98 SNPs are the most useful first-pass targets for verifying whether the removed prefix contains unique, truly supported bases. In the minimap2 cs notation, `+` is query-specific sequence and `-` is target-specific sequence; here the query is the *discarded prefix*. The target is the retained inverted homolog in the trial gap10 assembly. All three alignments are reverse-strand.
 
 **Recommended next action:** Generate and count exact canonical 31-mers that distinguish the omitted prefix from the gap10 chromosome using **raw Illumina FASTQs**, rather than relying exclusively on read mappings that may be ambiguous in a nearly identical inversion. Prioritise 31-mers centred on SNPs and exclude any that have further matches elsewhere in the candidate genome. Compare support for the homologous reference-specific k-mers; document sequencing error, coverage, low-complexity, and k-mer placement caveats. If no k-mer counter is installed, identify tool availability on the server before deciding how to implement this efficiently. Following this, inspect the 188 unaligned query bases with longer unique-flank evidence and assess structural ONT-read support. The experimental gap10 candidate is still **not approved for NCBI replacement**.
+
+## Update: targeted Illumina k-mer comparison without additional software
+
+The user's active `genome-alignment` environment on
+`bio-xanthomonas` does not expose `jellyfish`, `kmc`,
+`meryl` or `bbduk.sh`. To avoid tool installation, added
+[`scripts/count_ncppb2436_diagnostic_kmers.py`](../scripts/count_ncppb2436_diagnostic_kmers.py).
+It streams the same original fastp Illumina paired FASTQs,
+counts canonical (strand-invariant) **31-mers** and writes
+only a concise TSV summary. It uses:
+- **omitted-prefix-only:** unique canonical k-mers in the
+  original 15,822 bp that occur nowhere in the full
+  5,328,449-bp gap10 candidate;
+- **retained-homolog-only:** unique canonical k-mers of the
+  candidate occurring in the three PAF-aligned target
+  intervals but nowhere in the omitted prefix.
+
+These marker classes are *not* strictly paired
+homologous alleles. Neighbouring k-mers from a variant
+are correlated, so no significance tests or copy-number
+inference should count them as independent observations.
+K-mer counts are also influenced by sequencing errors
+and low-complexity sequence; zero/low prefix-specific
+support across many locations would reinforce the
+assembly-artifact hypothesis but not prove it alone.
+
+Run on `bio-xanthomonas`, with previously generated
+FASTA/PAF files:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/count_ncppb2436_diagnostic_kmers.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+QC=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+python3 scripts/count_ncppb2436_diagnostic_kmers.py \
+  --prefix "$OUT/omitted_prefix_15822.fasta" \
+  --candidate "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+  --paf "$OUT/omitted_prefix_vs_gap10_cs.paf" \
+  --r1 "$QC/NCPPB_2436_1.fastq.gz" \
+  --r2 "$QC/NCPPB_2436_2.fastq.gz" \
+  --out "$OUT/diagnostic_31mers_illumina_summary.tsv"
+cat "$OUT/diagnostic_31mers_illumina_summary.tsv"
+```
+
+No published assemblies or genome FASTAs are changed.
+This diagnostic may use appreciable CPU/RAM because it
+enumerates canonical 31-mers in the 5.3-Mb candidate
+and streams all Illumina reads. After its summary is
+available, prioritise any prefix-only k-mers supported
+at multiple counts and inspect their sequence positions,
+quality and ONT corroboration.
