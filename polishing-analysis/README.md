@@ -738,3 +738,54 @@ Neither the absence of a Medaka-dominant site among *informative*
 loci nor 127 Pypolca-dominant sites proves all 234 substitutions
 are biologically correct. The same Illumina data were used for
 polishing, and variant coordinate consistency needs to be retained.
+
+## NCPPB 2436: unresolved substitutions all confined to first 21.8 kb
+
+On 25 December 2026, the user ran
+`scripts/summarize_polishing_low_depth.py` using the most
+permissive SNP pileup (`--min-mapq 0 --min-baseq 0 --no-baq`).
+Of the 234 known substitutions, **107** remained under ten
+usable A/C/G/T observations. All 107 occurred between
+**1-based Medaka2 contig_1 positions 56 and 21,867** (21,812 bp,
+~0.41% of the 5,344,261-bp chromosome), as a single cluster
+under the script's 10,000-bp gap threshold. Among these
+unresolved substitutions: **91 had zero usable base observations**,
+**12 had one or two**, and **four had three to five**.
+The other 127 substitutions had >=90% Illumina support for
+the Pypolca base at >=10 usable observations in the permissive run.
+
+This is a strongly **localized shortage of usable Illumina
+evidence**, not a genome-wide issue, but does not yet prove
+whether the region is genuinely uncovered, difficult to align,
+repeated/rearranged, or different between samples. Its proximity
+to the chromosome start means circularization/rotation and the
+assembly junction are reasonable hypotheses to test, **not
+established causes**. All coordinates refer to the pre-Illumina
+Medaka2 assembly.
+
+### Immediate targeted depth check (no new alignments)
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+OUT=short-read-first/local-reports/NCPPB_2436
+BAM="$OUT/illumina_vs_medaka2.bam"
+echo '=== 1-kb depth bins across first 30 kb ==='
+samtools depth -aa -q 0 -Q 0 -r contig_1:1-30000 "$BAM" |
+awk '{b=int(($2-1)/1000);sum[b]+=$3;n[b]++}
+END {for (b=0;b<30;b++) printf "%d-%d\t%.2f\n",b*1000+1,(b+1)*1000,n[b]?sum[b]/n[b]:0}'
+echo '=== Breadth and mean depth by diagnostic interval ==='
+for region in contig_1:1-21867 contig_1:21868-50000 contig_1:50001-100000 contig_1:1000001-1050000; do
+  samtools depth -aa -q 0 -Q 0 -r "$region" "$BAM" |
+    awk -v r="$region" '{n++;sum+=$3;if($3>0)covered++}
+    END {printf "%s\tmean_depth=%.2f\tcovered=%.2f%%\n",r,n?sum/n:0,n?100*covered/n:0}'
+done
+```
+
+Note: samtools **depth** uses `-q` for minimum base
+quality and `-Q` for minimum mapping quality (unlike
+samtools **mpileup**, where `-q` specifies mapping quality
+and `-Q` specifies base quality). The zero thresholds here
+are intentionally permissive. Examine regional mapped
+read counts, secondary/supplementary evidence and local
+repeat structure next, before claiming the polishing changes
+in that 21.8-kb region are correct or incorrect.
