@@ -854,3 +854,63 @@ only whole-query alignment may obscure exact repeat
 endpoints. If informative, create a reproducible
 boundary mapping script and use it with ONT bridging reads.
 No NCBI replacement pending complete structural QC.
+
+## Update: broad 27-kb self-alignment only reports perfect self-match; revise method
+
+User extracted gap10 candidate interval **5,185,000–5,212,000
+(27,001 bp)**, mapped this query against the *full*
+5,328,449-bp gap10 chromosome using
+`minimap2 -x asm5 -c -N 20`, and received **only
+one PAF alignment**:
+`query 0–27001 -> target 5185000–5212000 (+),
+27,001 bp, 100% identity, MAPQ 60`.
+
+**Crucial qualification:** This is not evidence *against*
+the already-confirmed exact 1-kb inverted duplicated
+anchors at ~5.197/5.237 Mb. When a long composite
+query includes unique and repeat sections, its perfect
+full-length self-match can suppress shorter alternate
+chains. A single minimap2 self-hit does not establish
+global uniqueness across every subinterval.
+
+**Revised repeat-boundary test:** isolate the right-hand
+region as the *only reference*, thus removing the
+self-match competitor. Align the 27-kb left-hand query
+to the right-arm reference; inspect the target
+coordinates, orientation, percent matched and
+all secondary/shorter matches. This is an assembly
+self-comparison, not independent read confirmation.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_trial_gap10_rotated.fasta"
+CHR=NCPPB_2436_trial_gap10_rotated
+samtools faidx "$REF" "$CHR:5220000-5250000" \
+  > "$OUT/terminal_right_arm_30kb.fasta"
+minimap2 -x asm5 -c --secondary=yes -N 50 \
+  "$OUT/terminal_right_arm_30kb.fasta" \
+  "$OUT/terminal_left_arm_27kb.fasta" \
+  > "$OUT/terminal_left_vs_right_arm.paf"
+awk -F '\t' '{
+  printf "Query(left,0based)=%d-%d Target(right,0based)=%d-%d Strand=%s Aligned=%d Identity=%.4f MAPQ=%d\n",
+  $3,$4,$8,$9,$5,$4-$3,($11?$10/$11:0),$12
+}' "$OUT/terminal_left_vs_right_arm.paf"
+```
+
+**Coordinate interpretation:** the PAF target coordinates
+are **relative to** the extracted right-arm sequence
+starting at candidate position **5,220,000 (1-based)**;
+to convert a PAF 0-based target start `tstart` to
+gap10 chromosome 1-based, add **5,220,000**. The
+inclusive chromosome end equals **5,219,999 + tend**.
+The PAF query coordinates are 0-based relative
+to left-arm position 5,185,000. A reverse-strand
+alignment is expected between parts of the arms,
+but may be limited to scattered blocks.
+
+Still outstanding: ONT read evidence across repeat
+boundaries, alternative graph paths, and unaligned
+188-bp omitted-prefix fragments; no deposit replacement.
