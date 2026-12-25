@@ -1757,3 +1757,69 @@ find ncppb-dec-26/hybracter-hybrid/processing/complete \
 This inventory avoids making an unsupported
 assumption about locally available tools and
 the appropriate final-polishing input stage.
+
+## Update: available polishing stages and current environment inventory (25 December 2026)
+
+The user ran `command -v` in active `genome-alignment`
+environment and searched previously generated Hybracter
+`processing/complete` files under the NCPPB 2436 sample.
+Results:
+- `medaka_consensus`, `medaka`, `polypolish`,
+  `pypolca`: **not on PATH in currently activated
+  genome-alignment environment**; they may exist
+  in other Conda environments, not yet checked.
+- `bwa`: `/usr/bin/bwa`.
+- `samtools`: `/data/djs217/miniconda3/envs/genome-alignment/bin/samtools`.
+- `minimap2`: `/data/djs217/miniconda3/envs/genome-alignment/bin/minimap2`.
+- Existing NCPPB 2436 historical outputs at:
+  `processing/complete/pypolca/NCPPB_2436/NCPPB_2436_corrected.fasta`,
+  `NCPPB_2436.vcf`, `NCPPB_2436.report`, `logs/`;
+  `processing/complete/medaka_rd_1/NCPPB_2436/consensus.fasta`;
+  `processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta`
+  (known original misassembled 5,344,261-bp reference);
+  `processing/complete/polypolish/` files and
+  `processing/complete/dnaapler/` outputs including
+  `NCPPB_2436_reoriented.fasta` and logs.
+- Initial `find ... | head -40` is only an
+  **incomplete sample** of file paths; it does
+  not establish all historical files or stage order.
+
+**Recommendation:** Begin fresh polishing of the
+structurally supported trial gap10 assembly,
+without modifying any previous stages or
+deposited records. The candidate was built from
+Medaka2 consensus except for removal of the
+unsupported terminal prefix, addition of the
+10-bp junction, and rotation. It is reasonable
+to evaluate Illumina-based polishing before
+automatically repeating ONT-based Medaka, but
+the actual workflow and masking/coordinate
+handling must be chosen after reading existing
+Pypolca report, VCF, historic logs and installed
+environments. Ensure both joins are internal
+to reference during mapping/polishing or use
+validated circular-aware read alignment and
+rotate back appropriately. Independently
+review any SNP/indel calls within near-identical
+inverted repeats; do not blindly accept changes
+from ambiguously mapped short reads.
+
+**Next lightweight read-only inventory:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+echo '=== Conda environments ==='
+conda env list
+echo '=== Hybracter Pypolca report ==='
+cat ncppb-dec-26/hybracter-hybrid/processing/complete/pypolca/NCPPB_2436/NCPPB_2436.report
+echo '=== Pypolca run log excerpts ==='
+find ncppb-dec-26/hybracter-hybrid/processing/complete/pypolca/NCPPB_2436 \
+  -type f -name '*.log' -print | head -8
+echo '=== Available stage files ==='
+find ncppb-dec-26/hybracter-hybrid/processing/complete \
+  -type f -path '*NCPPB_2436*' \
+  \( -name '*.fasta' -o -name '*.vcf' -o -name '*.report' \) \
+  | head -65
+```
+
+No new polishing has yet been performed on
+the corrected gap10 chromosome.
