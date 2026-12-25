@@ -1308,3 +1308,38 @@ Inspect Flye's assembly graph and consider ONT alignment
 to a correctly rotated/circularized reference for
 the linearization junction. The final Pypolca assembly
 has not yet been structurally validated.
+
+## NCPPB 2436: read-level ONT CIGAR inspection suggests candidate breakpoint at position 15,823
+
+The user examined up to 25 non-secondary ONT SAM alignments in
+each of three regions against Medaka2:
+`contig_1:5500-6500`, `23500-24500` and
+`5331800-5332800`. The first region yielded only
+one displayed alignment, read
+`e48bbff3-9898-446f-b079-2e77d21cdaf4`,
+primary MAPQ 60 starting at position 1, with a lengthy
+gapped alignment across the poorly supported first region.
+The sample from 23.5–24.5 kb includes numerous primary
+alignments that begin at **exactly position 15,823**,
+some with substantial leading soft clips, for example
+`3259S`, `3961S`, `7232S`, `15623S`.
+The end-region sample includes many MAPQ 60
+alignments with more varied reference start positions.
+
+**Candidate interpretation**: clustered reference alignment starts
+at 15,823, overlapping the rise in Illumina coverage around
+15–18 kb, may represent an alignment breakpoint or repeated
+sequence boundary, not necessarily a genuine structural breakpoint.
+The output was limited to first 25 alignments in each region
+and cannot measure frequencies without a systematic count.
+Soft-clipped read prefixes alone do not establish rearrangements
+or misassembly; inspect the supplementary alignment chains for
+these molecules and assess Flye's repeat graph.
+
+**Next diagnostic**: systematically count nonsecondary ONT alignment
+start coordinates within the first 30 kb, strand, MAPQ and leading
+soft clips (and compare a control interval). Use the existing
+indexed ONT BAM. Then inspect the read names and supplementary
+alignments for starts at 15,823 and the single long alignment
+starting at position 1, rather than printing enormous CIGARs.
+The first 22 kb remains an unresolved structural-validation region.
