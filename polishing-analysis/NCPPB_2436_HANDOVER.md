@@ -785,3 +785,72 @@ of *actual ONT read flanking segments* from mere
 high alignment MAPQ; extend to read-level alternative
 paths using original Flye graph. Do not replace
 deposited genome yet.
+
+## Update: four distal terminal-region 1-kb probes map uniquely (25 December 2026)
+
+The user extended the self-alignment search from previously
+duplicated 1-kb anchors at ~5.197 Mb and ~5.237 Mb. All four
+new 1-kb probes have a **single reported full-length
+100%-identity self match with MAPQ 60**, using
+`samtools faidx` piped to `minimap2 -x asm5 -c -N 20`:
+
+| Distal probe, 1-based inclusive | Reported match | Alignment | MAPQ |
+|---|---|---|---:|
+| 5,192,219–5,193,218 | self only, + | 1,000/1,000 at 100% | 60 |
+| 5,187,219–5,188,218 | self only, + | 1,000/1,000 at 100% | 60 |
+| 5,242,416–5,243,415 | self only, + | 1,000/1,000 at 100% | 60 |
+| 5,247,416–5,248,415 | self only, + | 1,000/1,000 at 100% | 60 |
+
+Contrast previous anchor probes:
+- 5,197,219–5,198,218 was an exact reverse-strand repeat
+  of 5,236,791–5,237,790;
+- 5,237,416–5,238,415 was an exact reverse-strand repeat
+  of 5,196,594–5,197,593.
+
+**Consequence:** The outward repeat-to-unique transitions
+fall somewhere between the duplicated 5.197–5.198 Mb
+anchor and unique 5.192–5.193 Mb probe on one side,
+and between the duplicated 5.237–5.238 Mb anchor
+and unique 5.242–5.243 Mb probe on the other.
+These observations do not establish that the ~40-kb
+separation is a single uninterrupted inverted repeat:
+the repeats may be composite/patchy. A single
+reported minimap2 match indicates apparent uniqueness
+at the alignment sensitivity used, not formal proof
+of uniqueness at all mismatch thresholds.
+
+**Next priority:** map precise extent of outer inverted
+repeat arm via a larger 10–15 kb self-alignment
+along 5.19–5.21 Mb to identify longest inverted
+alignment blocks and endpoints. Independently
+investigate long ONT molecule evidence spanning each
+repeat-to-unique boundary. For structural integrity,
+inspect original Flye GFA/path and any alternate
+read-supported repeat connections. Do not require
+any read to span the entire ~40kb repeat-separated region
+given ONT read N50 ~13kb.
+
+Suggested preliminary detailed self-alignment:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_trial_gap10_rotated.fasta"
+CHR=NCPPB_2436_trial_gap10_rotated
+samtools faidx "$REF" "$CHR:5185000-5212000" > "$OUT/terminal_left_arm_27kb.fasta"
+minimap2 -x asm5 -c -N 20 "$REF" "$OUT/terminal_left_arm_27kb.fasta" \
+  > "$OUT/terminal_left_arm_vs_gap10.paf"
+awk -F '\t' 'BEGIN{OFS="\t"} {print "query",$3,$4,
+  "target",$8+1,$9,"strand",$5,
+  "aligned_bp",$4-$3,"identity",($11?$10/$11:0),"mapq",$12}' \
+  "$OUT/terminal_left_arm_vs_gap10.paf"
+```
+
+Interpret with caution: query 27kb can contain blocks
+that map elsewhere including unique self hits; reporting
+only whole-query alignment may obscure exact repeat
+endpoints. If informative, create a reproducible
+boundary mapping script and use it with ONT bridging reads.
+No NCBI replacement pending complete structural QC.
