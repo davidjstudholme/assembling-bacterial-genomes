@@ -69,7 +69,7 @@ def main():
         data = subprocess.run(["samtools", "view", str(a.bam), region],
                               check=True, capture_output=True, text=True).stdout
         supports = collections.defaultdict(set)
-            n_align = 0
+        n_align = 0
         for line in data.splitlines():
             fields = line.split("\t")
             name, flag, chrom, pos, mapq, cigar = (fields[0], int(fields[1]),
