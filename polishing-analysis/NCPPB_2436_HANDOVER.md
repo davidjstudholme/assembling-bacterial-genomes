@@ -1326,3 +1326,68 @@ to a second full-chromosome rotation with the
 breakpoint internal, which controls repeat mapping
 against the whole genome. Prefer the second method
 for definitive assessment.
+
+## Update: 72 ONT read identifiers occur near both ends of the gap10 rotated FASTA
+
+The user compared read identifiers from the first 5,000 bp and
+last 5,000 bp of the **5,328,449-bp rotated gap10
+candidate** in `ont_trial_gap10.bam`. Command used
+`samtools view -F 0x100` (excluding secondary alignments
+but **retaining supplementary alignments**), `sort -u`
+and `comm -12`; **72 read IDs** were shared.
+
+This is consistent with molecules spanning the candidate's
+artificial FASTA linearisation boundary, but the shared
+names may be represented by separate supplementary alignments,
+and this initial screen does **not** prove single contiguous,
+accurate long-read bridging.
+
+Two reproducible scripts were added to the repo:
+- [`scripts/rotate_single_fasta_for_junction_test.py`](../scripts/rotate_single_fasta_for_junction_test.py)
+  — non-destructive single-contig rotation, reports where
+  the old FASTA boundary maps in the new reference;
+- [`scripts/audit_ont_arbitrary_junction.py`](../scripts/audit_ont_arbitrary_junction.py)
+  — counts distinct ONT read IDs whose single **primary
+  reference alignment** spans a configurable boundary
+  plus 2 kb on each side, with MAPQ and CIGAR screens.
+
+**Next experiment:** rotate at original candidate position
+**2,500,001** (1-based). In the newly rotated 5,328,449bp
+reference, the OLD FASTA boundary is between positions
+**2,828,449 and 2,828,450**. Remap original filtered
+ONT reads **against the entire chromosome** so the
+join is internal and all competing loci remain available.
+Outputs stay local (not Git tracked). Example:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/rotate_single_fasta_for_junction_test.py \
+  --input "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+  --output "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --start1 2500001
+minimap2 -t 8 -ax map-ont \
+  "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2436_filt_trim.fastq.gz |
+  samtools sort -@ 4 -o "$OUT/ont_gap10_rerotated_2500001.bam" -
+samtools index "$OUT/ont_gap10_rerotated_2500001.bam"
+python3 scripts/audit_ont_arbitrary_junction.py \
+  --bam "$OUT/ont_gap10_rerotated_2500001.bam" \
+  --contig NCPPB_2436_gap10_rerotated_2500001 \
+  --boundary 2828449 --flank 2000
+```
+
+**Scientific safeguards:** A 2kb flank screen
+is a first pass. Check high-confidence reads
+against alternative arrangements and
+base-level mismatch/indel patterns if supported.
+This tests the old FASTA breakpoint, **not** the
+already independently validated internal 10bp
+junction. Cross-reference Flye edge_1 wrap mapping,
+and do not assume that any full-length chromosome
+rotation proves circularity. Original Flye `circ=N`.
+Keep replacement/deposition paused pending
+structural review, remaining 188 omitted-prefix
+unaligned bases, final consensus polishing and QC.
