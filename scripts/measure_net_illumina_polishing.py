@@ -84,8 +84,8 @@ def measure(pre, post, threads):
             raise ValueError("cs_intron_not_supported_for_assembly")
     if m + snps + delbp != tlen or m + snps + insbp != qlen:
         raise ValueError("cs_lengths_do_not_match_PAF")
-    if int(f[9]) != m + snps:  # PAF nmatch can differ from cs in ambiguous bases
-        raise ValueError("PAF_match_count_disagrees_with_cs")
+    if int(f[9]) != m:
+        raise ValueError("PAF_matching_bases_disagree_with_cs")
     changes = snps + insbp + delbp
     return {
         "pre_bp": tlen, "post_bp": qlen, "alignment_count": len(records),
