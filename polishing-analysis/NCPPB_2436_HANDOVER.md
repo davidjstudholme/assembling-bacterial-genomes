@@ -1391,3 +1391,37 @@ rotation proves circularity. Original Flye `circ=N`.
 Keep replacement/deposition paused pending
 structural review, remaining 188 omitted-prefix
 unaligned bases, final consensus polishing and QC.
+
+## Update: independent ONT bridging of ORIGINAL FASTA breakpoint after second rotation (25 December 2026)
+
+The user successfully:
+1. Rotated the **5,328,449 bp** gap10 candidate so new position 1 corresponds to old position **2,500,001**, using `scripts/rotate_single_fasta_for_junction_test.py`.
+2. The *old artificial FASTA breakpoint* is now internal, **between new positions 2,828,449 and 2,828,450**.
+3. Remapped **48,322 filtered ONT sequences** from `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2436_filt_trim.fastq.gz` to the complete rerotated candidate using `minimap2 v2.31 -ax map-ont`, sorted/indexed the BAM.
+4. Ran `scripts/audit_ont_arbitrary_junction.py --boundary 2828449 --flank 2000`.
+
+Output:
+```
+Contig: NCPPB_2436_gap10_rerotated_2500001
+Reference junction: between 2828449 and 2828450
+Required spanning interval: 2826450-2830449, 2000 bp each side
+Primary overlapping read identifiers: 109
+Primary spanning read identifiers: 49
+Spanning MAPQ0: 0
+Spanning MAPQ1-19: 0
+Spanning MAPQ20+: 49
+Spanning without >100-bp total deletion or reference skip: 45
+Spanning MAPQ20+ and without large deletion/skip: 45
+```
+
+Previous preliminary screen found **72 read identifiers** with records in the terminal 5kb of both ends of the *unrotated* candidate, but this could include supplementary alignments; new result is much stronger because **49 distinct primary alignments** individually cover >=2kb on both sides of the old artificial FASTA break, and **45** have no aggregate deletions >100bp or reference skips.
+
+**Interpretation:** Strong independent long-read support for chromosome continuity at the old FASTA breakpoint, complementary to the extensive ONT and Illumina evidence for the separate corrected 10-bp `GTGGCGCATA` junction. Along with all three Flye graph edges placed in the candidate, this makes the circular representation highly plausible. But a primary alignment spanning the reference junction is still a reference-guided placement; we have not assessed base-level errors/indels within +/-100bp, possible alternate adjacencies, or phasing of repeats. No claim yet of submission-ready fully corrected consensus or exclusive unique assembly topology.
+
+**Next targeted QC:** Examine `samtools mpileup` across a short (e.g. 101 bp) interval surrounding the old FASTA break in the new BAM; summarise reference allele consistency and high-quality indels, then move to circular-aware re-polishing and genome-wide QC. Also retain roadmap to test the 188 query bases omitted from original terminal prefix outside homology blocks and review potential alternative graph traversals.
+
+Local files:
+```
+short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/NCPPB_2436_gap10_rerotated_2500001.fasta
+short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_gap10_rerotated_2500001.bam
+```
