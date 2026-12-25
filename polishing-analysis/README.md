@@ -200,3 +200,61 @@ The batch command overwrites the prior ignored local output; retain
 the published 22-sample observed summary for provenance. Compare
 the new counts with the earlier 22 values before treating the
 23-sample data as final.
+
+## Final NCPPB net-polishing batch (23/23 comparisons complete)
+
+On 25 December 2026 the user reran the updated script against the
+server-side Hybracter stage FASTAs. All **23/23 complete NCPPB hybrid
+assemblies** passed the audited full-length comparison, including
+**NCPPB 2388 (104 changed bases)** after exact unchanged contigs
+were separated before minimap2 mapping. All earlier 22 reported
+changed-base counts were unchanged. The confirmed terminal outputs
+are archived in
+[`ncppb_net_illumina_polishing_observed_2026-12-25.tsv`](ncppb_net_illumina_polishing_observed_2026-12-25.tsv).
+
+Aggregate: **817 net changed bases** over the 23 genomes; median
+**3 bases** per genome. Two had zero changes, twelve had 1–5,
+and the four highest NCPPB 2436 (318), 2755 (142), 2982 (112),
+2388 (104) contributed **676/817 (82.7%)**.
+
+Exploratory Spearman correlations calculated from this complete
+23-genome changed-base table joined to
+`polishing-analysis/ont_vs_polishing.tsv`:
+
+| Quantity vs net changed bases | Spearman rho |
+|---|---:|
+| Nominal filtered ONT depth (`ont_filtered_bp / assembly_bp`) | -0.212 |
+| ONT read N50 | -0.287 |
+
+No significance claim or causal interpretation is justified here.
+The nominal depth metric is not empirical mapped depth, and
+genome length/read length/batch/error characteristics may confound
+association. Stage-level difference blocks and net changed bases
+remain distinct quantities. These comparisons **do not establish
+which edits improve biological accuracy**.
+
+### Next: replicate on Slovenian hybrid assemblies
+
+The script takes a project directory and independent output location.
+Assuming the retained FASTAs use the corresponding Hybracter
+`processing/complete` layout, run:
+
+```bash
+python3 scripts/measure_net_illumina_polishing.py \
+  --project si-dec-2026 \
+  --out short-read-first/local-reports/si_net_illumina_polishing.tsv
+```
+
+Review all sample statuses and compare against the earlier Slovenian
+net-edit estimates (32 across 23 complete assemblies). Differences
+between published previous `net_illumina_edits` and new
+`changed_bases` can reflect different units (events vs bases) or
+comparison methods. Do not overwrite the NCPPB local output when
+running the Slovenian batch.
+
+Further roadmap: combine per-genome net changed bases and aligned
+event counts with uncapped ONT depth/N50; explore models accounting
+for genome size and sequencing batch; independently evaluate the
+correctness of edits with read-alignment/consensus evidence and
+coding-sequence checks rather than equating every edit with an error
+correction.
