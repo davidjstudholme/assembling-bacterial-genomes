@@ -1457,3 +1457,80 @@ structural test; consider repeating with a wider
 window and checking suspicious pileups with Illumina
 afterwards. Prior 49 primary ONT reads spanning
 2kb on each side already provide structural support.
+
+## Update: base-level ONT pileup across the old FASTA breakpoint (25 Dec 2026)
+
+The user ran `scripts/audit_ncppb2436_junction_pileup.py`
+with `--window 20` at boundary **2,828,449/2,828,450**
+of `NCPPB_2436_gap10_rerotated_2500001.fasta`;
+filtered ONT BAM `ont_gap10_rerotated_2500001.bam`,
+`samtools mpileup -q 20 -Q 10`. Local output:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_old_fasta_boundary_pileup_40bp.tsv`.
+
+**Results:** All 40 reference bases from
+2,828,430 through 2,828,469 have pileup depth **64–67×**,
+with no zero-coverage positions. **38/40 positions**
+have zero mismatching bases; only **one mismatch
+each** at **2,828,441** (C, 63/64 reference-matching)
+and **2,828,448** (T, 64/65 reference-matching).
+No insertion starts or deletion placeholders in this
+window. **Three deletion-start observations** were
+reported: one at **2,828,431** (T) and two at
+**2,828,437** (G); the deletion lengths and precise
+placement were not printed, and deletion placeholders
+were zero within the displayed interval. The
+immediately adjoining bases of the artificial join:
+`2,828,449=G`: **65/65 reference matches**;
+`2,828,450=A`: **66/66 reference matches**.
+Coverage and matching remain smooth across the
+join.
+
+Paired with earlier **49 primary ONT molecules**
+spanning 2kb on each side, all MAPQ>=20
+(45 without >100 bp aggregate deletions or
+reference skips), plus prior ONT and independent
+Illumina evidence for the separate 10bp recovered
+junction, these results provide **strong
+independent evidence for both chromosome joins**.
+All three original Flye GFA edges have been
+mapped onto the 5,328,449 bp candidate, including
+the major edge_1 wrapping around the FASTA
+linearisation boundary. Biological circularity
+is strongly supported, subject to usual
+uncertainty in repeat-resolved graph paths.
+
+**Assessment:** Candidate is sufficiently supported
+structurally to move on to final consensus-polishing
+and whole-genome QC planning; *not yet submission-ready*.
+The 40bp pileup is a local ONT-based QC screen,
+not genome-wide nucleotide certification or
+a separate read-level haplotype analysis. Do not
+interpret isolated mismatch and deletion-start
+events as bona fide variants without inspection.
+
+**Remaining critical work / priority order:**
+1. Check **Illumina high-quality pileup** at the
+   artificial old FASTA join in the rerotated
+   candidate, to independently confirm local bases
+   (the existing Illumina BAM against the earlier
+   rotated candidate will not align across this
+   artificially broken join). Use raw paired fastp
+   reads aligned to the new rotated reference.
+2. Assess the **188 bp of original omitted terminal
+   prefix outside its homologous alignment blocks**,
+   using exact 31-mers and raw-read support,
+   to exclude an omitted authentic locus.
+3. Perform **circular-aware consensus polishing**,
+   preserving rotation and avoiding adding
+   duplicated bases at the new terminal ends,
+   then track nucleotide corrections and QC
+   (both junctions, both repeat arms, genome-wide
+   Illumina/ONT mapping, QUAST/CheckM, graph
+   alternate-path assessment).
+4. Only after quality review, decide whether
+   the current NCBI deposition should be replaced.
+
+Do **not** silently equate the 49 read spans with
+49 distinct raw molecular library molecules in
+the presence of potential raw-read duplicates,
+although read identifiers themselves were deduplicated.
