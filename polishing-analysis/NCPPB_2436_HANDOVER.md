@@ -385,3 +385,68 @@ and read composition and investigate whether the
 particular regions appear elsewhere in the chromosome.
 Preserve experiment files and original submission;
 no NCBI replacement at this stage.
+
+## Update: MAPQ sensitivity resolves apparent Illumina coverage gaps (25 Dec 2026)
+
+The user compared original paired Illumina alignments to the **5,328,449-bp
+gap10 trial reference**, retaining baseQ>=20, primary alignments only,
+at mapping-quality thresholds MAPQ>=0 and MAPQ>=20.
+
+| Region (gap10 1-based interval) | MAPQ>=0 mean depth | MAPQ>=0 zero fraction | MAPQ>=20 mean depth | MAPQ>=20 zero fraction |
+|---|---:|---:|---:|---:|
+| Junction flank 5,228,922–5,233,415 | **248.20x** | 0.2% | **0.00x** | 100% |
+| Other terminal flank 5,202,219–5,206,002 | **298.08x** | 0% | **0.00x** | 100% |
+| Internal 1.21 Mb 1,212,888–1,214,338 | **274.75x** | 0% | **0.00x** | 100% |
+| Internal 1.73 Mb 1,728,983–1,731,721 | **300.91x** | 0% | **0.00x** | 100% |
+| Internal 2.78 Mb 2,783,786–2,786,607 | **292.40x** | 0% | **0.00x** | 100% |
+| Internal 4.03 Mb 4,032,813–4,034,514 | **292.37x** | 0% | **0.00x** | 100% |
+| Unique core control 1,000,000–1,004,999 | 293.29x | 0% | 292.20x | 0% |
+
+All hotspots were fully below 10x at MAPQ>=20; at MAPQ>=0 all
+but the first have 0% bases below 10x (first 1.0% below 10x).
+
+**Interpretation:** apparent ~50.8-kb zero-MAPQ-filtered Illumina breadth
+is overwhelmingly due to low-confidence mapping of short reads, not a
+true absence of sequence data. High MAPQ mapping recovers over the
+core control as expected. This pattern is consistent with highly
+repeated sequence, although placement ambiguity is not proof of the
+number of repeat copies or their genomic organization. The proposed
+10-bp repair itself has strong high-MAPQ Illumina and ONT base support;
+the low-MAPQ junction-flanking interval is distinct.
+
+**Next priority**: characterize the underlying repeats and candidate
+structural integrity. Begin by tallying MAPQ distributions of
+primary alignments over the six hotspot intervals and the core, then
+compare interval sequences to the full candidate reference for
+high-identity duplicated copies and possible inverted orientations.
+Map the same locations against the Flye graph when feasible;
+also inspect ONT junction-spanning molecules and read coverage
+across repeated edges (including the artificial FASTA linearization
+boundary). Ensure raw read evidence supports correct adjacency and
+copy number before considering a final circularized/polished genome.
+Do not treat overall high MAPQ>=0 depth as proof of correct assembly.
+
+**Minimal no-rerun test:**
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+CHR=NCPPB_2436_trial_gap10_rotated
+BAM="$OUT/illumina_trial_gap10.bam"
+for REGION in 5228922-5233415 5202219-5206002 1212888-1214338 \
+              1728983-1731721 2783786-2786607 4032813-4034514 \
+              1000000-1004999; do
+  echo "=== $REGION ==="
+  samtools view -F 0x900 "$BAM" "$CHR:$REGION" |
+    awk '{m=$5;n++;if(m==0)zero++;else if(m<20)low++;else high++}
+         END{printf "primary_alignments=%d MAPQ0=%d MAPQ1-19=%d MAPQ>=20=%d\n",
+                    n,zero,low,high}'
+done
+```
+
+Note `samtools view` region counting reports any alignment *overlapping*
+an interval, including mates and reads anchored outside it; its
+counts are not independent molecules or per-base depth. The
+comparison provides a first view of MAPQ distribution only.
