@@ -324,3 +324,58 @@ Mb. This differs marginally from the original script's pre-polishing
 length denominator. All results here refer only to the 46 analysed
 complete hybrids. Do not upload raw FASTAs or local read alignments
 to GitHub.
+
+## NCPPB 2436: initial polishing-accuracy investigation (25 December 2026)
+
+The 46-genome work establishes **how much changed** but not whether
+the changes corrected real errors. We begin a site-level assessment
+with NCPPB 2436 (234 substitutions, 24 insertions/47 inserted bases,
+20 deletions/37 deleted bases = **278 events affecting 318 bases**).
+The original single whole-contig PAF is retained only on the server.
+
+New script:
+[`scripts/extract_polishing_variants.py`](../scripts/extract_polishing_variants.py).
+It parses the pre-existing full-length Medaka2-versus-Pypolca PAF
+`cs` tag, checks each operation against both input FASTAs, produces
+a variant-event TSV in Medaka2 **0-based half-open coordinates** and
+BED windows with 25-bp flanks (merged when overlapping). For a
+reference-relative insertion, `start0 == end0` is a between-base
+coordinate. The TSV's `pypolca_start0` tracks the query coordinate
+before the edit. These are **not VCF files** and contain **no
+judgement of allele correctness**.
+
+Run from the repo root:
+
+```bash
+git pull --ff-only
+conda activate genome-alignment
+python3 scripts/extract_polishing_variants.py \
+  --paf short-read-first/local-reports/NCPPB_2436/medaka2_vs_pypolca.paf \
+  --pre ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta \
+  --post ncppb-dec-26/hybracter-hybrid/processing/complete/pypolca/NCPPB_2436/NCPPB_2436_corrected.fasta \
+  --out-prefix short-read-first/local-reports/NCPPB_2436/illumina_net
+```
+
+Expected: **278 events, 318 changed bases**, and locally generated
+`illumina_net.variants.tsv` and `illumina_net.windows.bed`.
+The latter can restrict mapping/pileup assessment to loci of interest,
+but beware soft clips, homopolymers, strand biases, mapping-quality
+effects, and reference-biased alignments. Reads used to polish are
+**not independent validation**. Read-depth and indel-correctness
+checks must interpret multibase indels and local repeat contexts
+carefully; do not equate an alignment mismatch rate with truth.
+
+**Next diagnostic before new mapping:** establish whether coordinate-
+compatible Illumina BAM/BAI files already exist for NCPPB 2436
+and check disk space/tool versions, rather than generating a second
+large alignment by default. Only BAMs against the **Medaka2 reference**
+can be queried directly with the Medaka2-coordinate BED. A BAM mapped
+against final Pypolca requires its own correctly transformed loci.
+Use local ignored reports; do not commit BAMs, FASTAs, FASTQs or reads.
+
+Roadmap: read support for Medaka vs Pypolca alleles across all events,
+variant-class and sequence-context stratification; identify likely
+frameshift corrections and differences in coding-sequence integrity;
+then extend validated analysis to other NCPPB outliers and smaller
+Slovenian polishing sets. Distinguish internal concordance with
+Illumina data from validation with orthogonal evidence.
