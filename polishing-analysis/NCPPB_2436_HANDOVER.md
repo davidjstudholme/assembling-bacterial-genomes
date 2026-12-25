@@ -1049,3 +1049,50 @@ Follow with ONT read-level alternative-path
 evidence, the remaining 188 omitted-prefix
 unaligned bases, circular-aware polishing
 and full QC; no NCBI replacement yet.
+
+## Update: original Flye graph files located on server
+
+The user ran a `find` under `ncppb-dec-26/hybracter-hybrid/processing` and located the **original Hybracter Flye chromosome assembly files** at:
+
+```
+ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/assembly.fasta
+ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/assembly_graph.gv
+ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/assembly_info.txt
+ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/assembly_graph.gfa
+```
+
+A **separate** `plassembler/NCPPB_2436/flye_output/` directory
+also contains `assembly.fasta` and `assembly_info.txt`, but
+do not conflate those with the main chromosome graph.
+
+**Next action**: read original graph's `assembly_info.txt`,
+GFA segment lengths/tags, oriented `L` links and any `P`
+paths, and `assembly_graph.gv` to investigate whether
+Flye's ~13,723-bp `edge_2` corresponds to the
+13,737-bp near-identical inverted chromosome arms
+at 5,192,822–5,206,558 and 5,228,450–5,242,187
+in the rotated gap10 candidate. Previous original
+Flye traversal: `-3,-2,1,2,3` and reported
+`circ=N`. These interpretations are pending
+direct inspection of graph output.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+GRAPH=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436
+echo "=== Flye assembly information ==="
+cat "$GRAPH/assembly_info.txt"
+echo "=== GFA segments ==="
+awk -F '\t' '$1=="S" {print $2, "sequence_length=" length($3), "tags=" $4, $5, $6}' "$GRAPH/assembly_graph.gfa"
+echo "=== GFA links ==="
+awk -F '\t' '$1=="L" {print}' "$GRAPH/assembly_graph.gfa"
+echo "=== GFA paths, if present ==="
+awk -F '\t' '$1=="P" {print}' "$GRAPH/assembly_graph.gfa"
+echo "=== Graphviz structure ==="
+head -60 "$GRAPH/assembly_graph.gv"
+```
+
+Careful: if the GFA contains `S` records with `*`
+instead of sequence, `length($3)` is uninformative
+and `LN:i:` metadata is the length source.
+Do not update genome deposition until repeat graph
+and read-level alternatives are assessed.
