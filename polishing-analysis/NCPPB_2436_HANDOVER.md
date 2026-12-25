@@ -1180,3 +1180,72 @@ appropriate. The aligner may show secondary/multiple
 placements given near-identical copies and previous
 quality differences; do not infer absence of copy from
 only one reported alignment.
+
+## Update: Flye edge sequences now placed directly on 5,328,449-bp gap10 candidate (25 Dec 2026)
+
+The user extracted GFA segment sequences `edge_2` (13,723 bp) and
+`edge_3` (21,888 bp) from the **main original Flye assembly graph**
+and mapped them to the experimental rotated gap10 FASTA with
+`minimap2 -x asm5 -c -N 20 --secondary=yes`.
+Result PAF summary (target 1-based inclusive):
+
+| Graph segment | Query alignment [0-based half open] | Target gap10 1-based interval | Strand | Aligned query | PAF identity | MAPQ |
+|---|---|---|---|---|---|---|
+| `edge_2` | 0–13723 | **5,192,828–5,206,551** | + | 13,723 / 13,723 | **0.9999** | 9 |
+| `edge_2` | 0–13723 | **5,228,457–5,242,181** | - | 13,723 / 13,723 | **0.9996** | 0 |
+| `edge_3` | 0–21888 | **5,206,552–5,228,439** | + | 21,888 / 21,888 | **1.0000** | 60 |
+
+Interpretation: The graph's `edge_2` sequence **is conclusively
+homologous to the inverted-repeat pair** previously discovered
+at 5,192,822–5,206,558 and 5,228,450–5,242,187
+(the differences in endpoints reflect graph segment length,
+small differences/indels and alignment breakpoints).
+The `edge_3` sequence perfectly aligns to the intervening
+21,888bp sequence. In the candidate, `edge_3` ends
+exactly at 5,228,439, immediately before the **10-bp
+recovered junction bases GTGGCGCATA at 5,228,440–5,228,449**.
+The reverse-strand `edge_2` alignment starts at
+5,228,457, i.e. seven reference bases beyond the
+inserted 10bp (5,228,450–5,228,456), in line with
+previous 13,737/13,738bp full arm alignment extending
+beyond the graph edges.
+
+These data connect the original Flye graph structure
+to the candidate's terminal inverted arm anatomy,
+rather than inferring homology from similar lengths.
+The observed path in the original Flye `assembly_info` remains
+`-3,-2,1,2,3`, `circ=N`. Sequence placement is
+**not** proof that a specific graph traversal is
+the only biologically correct interpretation,
+nor of a fully circularized/plasmid-free final chromosome.
+
+**Next best test:** map the remaining large graph
+`edge_1` (5,279,094 bp) onto the 5,328,449bp gap10
+trial reference. This completes the sequence-level
+correspondence between all three Flye graph segments
+and allows us to identify any boundaries/gaps
+not accounted for by the edge placements. Extract
+from existing GFA without rerunning Flye:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+GRAPH=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+awk -F '\t' '$1=="S" && $2=="edge_1" {
+  print ">edge_1\n" $3
+}' "$GRAPH/assembly_graph.gfa" > "$OUT/flye_edge_1.fasta"
+minimap2 -x asm5 -c "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+  "$OUT/flye_edge_1.fasta" > "$OUT/flye_edge_1_vs_gap10.paf"
+awk -F '\t' '{
+  printf "%s Query=%d-%d Target=%d-%d Strand=%s Identity=%.5f MAPQ=%d\n",
+  $1,$3,$4,$8+1,$9,$5,($11?$10/$11:0),$12
+}' "$OUT/flye_edge_1_vs_gap10.paf"
+```
+
+Save raw PAF locally; no NCBI replacement. Following
+this, assess graph repeat multiplicity/alternate
+adjacencies with long reads and the remaining
+188bp omitted-prefix unaligned sequence, before
+circular-aware repolishing and final QC.
