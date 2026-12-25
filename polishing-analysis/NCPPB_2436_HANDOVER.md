@@ -450,3 +450,75 @@ Note `samtools view` region counting reports any alignment *overlapping*
 an interval, including mates and reads anchored outside it; its
 counts are not independent molecules or per-base depth. The
 comparison provides a first view of MAPQ distribution only.
+
+## Update: all six Illumina hotspots are overwhelmingly MAPQ 0 (25 Dec 2026)
+
+The user queried primary alignments from the already generated
+`illumina_trial_gap10.bam` with `samtools view -F 0x900`,
+counting alignment records overlapping each interval, grouped
+by their mapping qualities. Results:
+
+| Rotated gap10 region, 1-based inclusive | Primary records overlapping | MAPQ 0 | MAPQ 1–19 | MAPQ >=20 |
+|---|---:|---:|---:|---:|
+| 5,228,922–5,233,415 (junction flank) | 8,452 | 8,435 | 17 | **0** |
+| 5,202,219–5,206,002 (other terminal flank) | 8,484 | 8,426 | 58 | **0** |
+| 1,212,888–1,214,338 | 3,119 | 3,076 | 43 | **0** |
+| 1,728,983–1,731,721 | 6,299 | 6,297 | 2 | **0** |
+| 2,783,786–2,786,607 | 6,352 | 6,349 | 3 | **0** |
+| 4,032,813–4,034,514 | 3,875 | 3,796 | 79 | **0** |
+| 1,000,000–1,004,999 core control | 10,912 | **12** | 85 | **10,815** |
+
+In the six problematic regions about 98–100% of
+primary alignment records overlapping the tested
+intervals have MAPQ 0, in contrast to ~99.1%
+of the core-control alignments with MAPQ >=20.
+This **confirms ambiguous/minimap2-low-confidence placement as
+the proximate cause of the previous filtered-depth
+gaps**. The previous MAPQ>=0 depths of roughly
+248–301x (mostly fully covered) were not
+missing sequencing data. Low MAPQ is consistent
+with repeats but **does not establish repeat
+copy number, exact orientation or structural
+correctness**. Read counts here are overlapping
+alignment records, not counts of independent
+DNA fragments nor per-base depth.
+
+**Next:** determine whether hotspot sequences occur
+at two or more positions in the 5,328,449-bp
+gap10 candidate by extracting representative
+3–4 kb intervals and aligning them against
+the complete reference, reporting target position,
+orientation, identity and aligned length. Compare
+the two terminal-flank regions with internal
+repeat families. Then inspect long-read bridges
+over the repeat boundaries and the artificial
+FASTA breakpoint. Continue using local trial data,
+not the deposited assembly.
+
+Suggested initial sequence-comparison command:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_trial_gap10_rotated.fasta"
+CHR=NCPPB_2436_trial_gap10_rotated
+samtools faidx "$REF"
+for REGION in \
+  5228922-5233415 5202219-5206002 \
+  1212888-1214338 1728983-1731721 \
+  2783786-2786607 4032813-4034514 \
+  1000000-1004999; do
+  echo "=== QUERY $REGION ==="
+  samtools faidx "$REF" "$CHR:$REGION" |
+    minimap2 -x asm5 -c --secondary=yes -N 20 "$REF" - 2>/dev/null |
+    awk -F '\t' 'BEGIN{OFS="\t"} {printf "target:%d-%d\tstrand=%s\taligned_query=%d/%d\tidentity=%.4f\tMAPQ=%d\n", $8+1,$9,$5,$4-$3,$2,($11?$10/$11:0),$12}'
+done
+```
+
+**Caution:** minimap2's short-query sensitivity for
+sub-kb imperfect copies is imperfect, and `-N 20`
+may truncate a highly repeated family's secondary
+hits. Query-vs-target alignments describe sequence
+homology, not proof of biological copy structure.
