@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Measure net sequence differences from Medaka round 2 to final Pypolca.
 
-Uses minimap2 PAF with cs tags. Counts SNPs, insertion/deletion events and
-bases only when every pre-polishing and post-polishing contig has one unique,
-full-length alignment, permitting contig reordering and reverse complements.
+Uses exact sequence matching for unchanged, same-named contigs first, then
+minimap2 PAF with cs tags for the remaining contigs. Counts SNPs and indels
+only when all remaining contigs match uniquely and in full length; permits
+contig reordering and reverse complements.
 
 Split/partial alignments, circular rotations, duplicated/extra contigs and
 other complex relationships are explicitly marked review, not zero.
@@ -20,6 +21,7 @@ import argparse
 import csv
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 CS_TOKEN = re.compile(
@@ -27,7 +29,7 @@ CS_TOKEN = re.compile(
     r"~[a-z]{2}[0-9]+[a-z]{2}|=[a-z]+", re.I
 )
 FIELDS = [
-    "project", "sample", "status", "pre_bp", "post_bp", "pre_contigs", "post_contigs", "alignment_count",
+    "project", "sample", "status", "pre_bp", "post_bp", "pre_contigs", "post_contigs", "exact_unchanged_contigs", "alignment_count",
     "substitutions", "insertions", "inserted_bases", "deletions",
     "deleted_bases", "net_variant_events", "changed_bases",
     "net_length_change_bp", "changed_bases_per_mb", "note"
@@ -43,20 +45,80 @@ def count_fasta_records(path):
     return n
 
 
-def measure(pre, post, threads):
-    pre_contigs = count_fasta_records(pre)
-    post_contigs = count_fasta_records(post)
-    if pre_contigs == 0 or post_contigs == 0:
+def read_fasta(path):
+    """Return a unique-name FASTA dictionary (contigs are small enough to retain)."""
+    records = {}
+    name = None
+    seq = []
+    with path.open() as handle:
+        for line in handle:
+            if line.startswith(">"):
+                if name is not None:
+                    records[name] = "".join(seq).upper()
+                name = line[1:].split()[0]
+                if not name or name in records:
+                    raise ValueError("duplicate_or_empty_fasta_record_name")
+                seq = []
+            elif name is None:
+                if line.strip():
+                    raise ValueError("sequence_before_header")
+            else:
+                seq.append(line.strip())
+    if name is not None:
+        records[name] = "".join(seq).upper()
+    if not records:
         raise ValueError("empty_fasta")
-    p = subprocess.run(
-        ["minimap2", "-x", "asm5", "-c", "--cs=short",
-         "--secondary=no", "-t", str(threads), str(pre), str(post)],
-        check=True, capture_output=True, text=True
-    )
-    records = [line.split("\t") for line in p.stdout.splitlines() if line]
-    if len(records) != pre_contigs or len(records) != post_contigs:
+    return records
+
+
+def write_fasta(records, path):
+    with path.open("w") as file:
+        for name, seq in records.items():
+            file.write(f">{name}\n{seq}\n")
+
+
+def measure(pre, post, threads):
+    pre_records = read_fasta(pre)
+    post_records = read_fasta(post)
+    pre_contigs = len(pre_records)
+    post_contigs = len(post_records)
+    total_pre_bp = sum(map(len, pre_records.values()))
+    total_post_bp = sum(map(len, post_records.values()))
+
+    # Identical named contigs have zero net edits, even when repeats cause
+    # minimap2 to report another genomic location instead of their own.
+    # Remove these ONLY after exact sequence verification.
+    identical = {
+        name for name in pre_records.keys() & post_records.keys()
+        if pre_records[name] == post_records[name]
+    }
+    remaining_pre = {k: v for k, v in pre_records.items() if k not in identical}
+    remaining_post = {k: v for k, v in post_records.items() if k not in identical}
+
+    if len(remaining_pre) != len(remaining_post):
         raise ValueError(
-            f"expected_one_to_one_contigs_pre_{pre_contigs}_post_{post_contigs}"
+            f"unmatched_contig_counts_after_exact_matching_"
+            f"pre_{len(remaining_pre)}_post_{len(remaining_post)}"
+        )
+    if not remaining_pre:
+        records = []
+    else:
+        with tempfile.TemporaryDirectory(prefix="net_polishing_") as tmp:
+            ref = Path(tmp) / "medaka2.fasta"
+            qry = Path(tmp) / "pypolca.fasta"
+            write_fasta(remaining_pre, ref)
+            write_fasta(remaining_post, qry)
+            p = subprocess.run(
+                ["minimap2", "-x", "asm5", "-c", "--cs=short",
+                 "--secondary=no", "-t", str(threads), str(ref), str(qry)],
+                check=True, capture_output=True, text=True
+            )
+        records = [line.split("\t") for line in p.stdout.splitlines() if line]
+
+    if len(records) != len(remaining_pre):
+        raise ValueError(
+            f"expected_one_to_one_remaining_contigs_"
+            f"pre_{len(remaining_pre)}_post_{len(remaining_post)}"
             f"_alignments_{len(records)}"
         )
 
@@ -120,23 +182,28 @@ def measure(pre, post, threads):
         totals["deletions"] += dels
         totals["deleted_bases"] += delbp
 
-    assert len(seen_queries) == post_contigs
-    assert len(seen_targets) == pre_contigs
+    if set(remaining_post) != seen_queries or set(remaining_pre) != seen_targets:
+        raise ValueError("incomplete_one_to_one_contig_matching")
+    exact_bp = sum(len(pre_records[name]) for name in identical)
+    if ref_bp + exact_bp != total_pre_bp or query_bp + exact_bp != total_post_bp:
+        raise ValueError("total_contig_coverage_inconsistent")
     snps = totals["substitutions"]
     ins = totals["insertions"]
     insbp = totals["inserted_bases"]
     dels = totals["deletions"]
     delbp = totals["deleted_bases"]
-    if query_bp - ref_bp != insbp - delbp:
+    if total_post_bp - total_pre_bp != insbp - delbp:
         raise ValueError("net_length_change_inconsistent")
     changes = snps + insbp + delbp
     return {
-        "pre_bp": ref_bp, "post_bp": query_bp,
+        "pre_bp": total_pre_bp, "post_bp": total_post_bp,
         "pre_contigs": pre_contigs, "post_contigs": post_contigs,
+        "exact_unchanged_contigs": len(identical),
         "alignment_count": len(records), **totals,
         "net_variant_events": snps + ins + dels,
-        "changed_bases": changes, "net_length_change_bp": query_bp - ref_bp,
-        "changed_bases_per_mb": f"{changes * 1_000_000 / ref_bp:.2f}"
+        "changed_bases": changes,
+        "net_length_change_bp": total_post_bp - total_pre_bp,
+        "changed_bases_per_mb": f"{changes * 1_000_000 / total_pre_bp:.2f}"
     }
 
 
