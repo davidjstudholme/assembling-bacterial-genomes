@@ -1133,3 +1133,67 @@ repeat blocks, including clipping and alternative placements.
 Long-read alignments at the linearized ends of a circular
 chromosome may split at the origin; they need separate
 interpretation.
+
+## NCPPB 2436: precise Flye ONT input confirmed (25 December 2026)
+
+The user ran `seqkit stats -a` on the two retained QC FASTQs
+and inspected Hybracter/Flye logs. The file
+`ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2436_filt_trim.fastq.gz`
+was **explicitly used by Flye** (`flye --nano-hq ..._filt_trim.fastq.gz
+-t 12`, log dated 2026-12-20 01:06:42). Hybracter's Flye
+repeat stage and minimap commands also reference the same file.
+
+| ONT statistics | filtered | filtered + trimmed (Flye input) |
+|---|---:|---:|
+| Reads | 48,339 | 48,322 |
+| Total bases | 480,010,719 | 479,587,184 |
+| Mean length (bp) | 9,930.1 | 9,924.8 |
+| Read N50 (bp) | 12,967 | 12,965 |
+| Maximum read length (bp) | 121,946 | 121,946 |
+| Q20 bases (%) | 95.33 | 95.35 |
+| Q30 bases (%) | 90.89 | 90.91 |
+| GC (%) | 64.98 | 64.99 |
+
+Nominal sequence depth for Flye input is approximately **89.74×**
+(479,587,184 / 5,344,261); not all bases necessarily align
+or contribute equally. The presence of a 121,946-bp read means
+long molecules *exist*, but it does not establish they cross
+the suspected inverted-repeat copies or flanking unique sequence.
+
+### Map the confirmed ONT input against the complete Medaka2 chromosome
+
+Use the **whole reference**, not isolated first/last fragments,
+so alternative placements between the two highly similar copies
+can be detected. Minimap2 secondary alignments are retained (up
+to ten per read); supplementary alignments may capture split
+reads over structural junctions. This is an alignment
+diagnostic, not a de novo structural assembly.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+QC=ncppb-dec-26/hybracter-hybrid/processing/qc
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+OUT=short-read-first/local-reports/NCPPB_2436
+READS="$QC/NCPPB_2436_filt_trim.fastq.gz"
+BAM="$OUT/ont_vs_medaka2.bam"
+set -o pipefail
+minimap2 -ax map-ont --secondary=yes -N 10 -t 8 "$REF" "$READS" |
+  samtools sort -@ 4 -m 1G -o "$BAM" -
+samtools index -@ 4 "$BAM"
+samtools flagstat -@ 4 "$BAM" | tee "$OUT/ont_vs_medaka2.flagstat.txt"
+echo '=== ONT alignment size ==='
+ls -lh "$BAM" "$BAM.bai"
+```
+
+Preserve all alignment flags for later analysis rather than
+excluding supplementary alignments during the mapping step.
+The next analysis must assess **independent molecule support**
+for each boundary between the putative inverted repeats and
+unique flanks, and carefully account for reads split by the
+linearization point of a genuinely circular chromosome.
+Compare the alignments with Flye repeat-graph evidence.
+Do not interpret high mapping percentage or ONT coverage
+alone as proof of assembly structural correctness. Keep all
+FASTQ/BAM/index outputs local outside Git.
