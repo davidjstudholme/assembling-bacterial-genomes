@@ -522,3 +522,73 @@ sub-kb imperfect copies is imperfect, and `-N 20`
 may truncate a highly repeated family's secondary
 hits. Query-vs-target alignments describe sequence
 homology, not proof of biological copy structure.
+
+## Update: direct sequence alignments confirm a four-location inverted repeat family
+
+User extracted selected hotspot intervals from the **5,328,449 bp gap10 trial chromosome** and mapped each back to the candidate using `minimap2 -x asm5 -c -N 20`. Representative alignments:
+
+### Query: 5,228,922–5,233,415 (4,494 bp)
+| Target (1-based inclusive) | Strand | Query aligned | Reported identity | MAPQ |
+|---|---|---:|---:|---:|
+| 5,228,922–5,233,415 | + | 4,494/4,494 | 1.0000 | 19 |
+| 5,201,593–5,206,086 | - | 4,494/4,494 | 0.9993 | 0 |
+| 2,783,547–2,788,040 | + | 4,494/4,494 | 0.9987 | 0 |
+| 1,728,202–1,731,840 | - | 3,634/4,494 | 0.9981 | 0 |
+
+### Query: 5,202,219–5,206,002 (3,784 bp)
+| Target | Strand | Aligned | Reported identity | MAPQ |
+|---|---|---:|---:|---:|
+| 5,202,219–5,206,002 | + | 3,784/3,784 | 1.0000 | 12 |
+| 2,783,631–2,787,414 | - | 3,784/3,784 | 0.9995 | 0 |
+| 5,229,006–5,232,789 | - | 3,784/3,784 | 0.9992 | 0 |
+| 1,728,202–1,731,756 | + | 3,550/3,784 | 0.9983 | 0 |
+
+### Query: 1,728,983–1,731,721 (2,739 bp)
+Three distinct full-length **100%-identity** hits at
+1,728,983–1,731,721 (+), 2,783,666–2,786,404 (-),
+and 5,203,229–5,205,967 (+); fourth 99.96%-identity
+full-length hit at 5,229,041–5,231,779 (-). All MAPQ 0.
+
+Unique core 1,000,000–1,004,999: only self match,
+5,000/5,000 at 100% identity and MAPQ 60.
+
+**Interpretation:** The data show a near-identical repeat family
+represented at approximately **1.73 Mb, 2.78 Mb, 5.20 Mb and
+5.23 Mb**, with alternating orientation relationships.
+This offers a specific explanation for the low Illumina
+MAPQ of multiple hotspots and suggests an inverted-repeat
+structure relevant to the original Flye graph ambiguity.
+These are sequence-alignment relationships in the
+candidate, not independently established biological
+copy counts, complete repeat boundaries, or finished
+structural verification. Note that the user requested
+a query vs candidate mapping, and some shorter
+matches may be omitted by minimap2 settings.
+
+**Next** (ONT structural evidence): committed
+[`scripts/audit_ncppb2436_ont_repeat_spans.py`](../scripts/audit_ncppb2436_ont_repeat_spans.py).
+For each hotspot and a core control, use the existing
+`ont_trial_gap10.bam` to count individual primary
+ONT alignments whose reference CIGAR interval covers
+each repeat plus 2kb on both sides. Break spanning
+counts out by MAPQ0, 1–9, 10–19 and >=20; identify
+those without large deletions or reference skips.
+This is a screening assay, **not proof of unique
+structural support**: flanking sequences must themselves
+be tested for uniqueness and alignments checked against
+alternative structures. ONT read length determines
+whether spans across ~4.5kb plus 4kb flanks are possible.
+
+Run:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/audit_ncppb2436_ont_repeat_spans.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_ont_repeat_spans.py \
+  --bam "$OUT/ont_trial_gap10.bam" --flank 2000 |
+  tee "$OUT/ont_repeat_spans_flank2000.tsv"
+```
+
+Trial assembly remains **experimental**, no NCBI replacement.
