@@ -186,3 +186,64 @@ and streams all Illumina reads. After its summary is
 available, prioritise any prefix-only k-mers supported
 at multiple counts and inspect their sequence positions,
 quality and ONT corroboration.
+
+## Update: decisive Illumina diagnostic 31-mer support for retained homolog (25 December 2026)
+
+User ran `scripts/count_ncppb2436_diagnostic_kmers.py` successfully with
+the original `fastp` paired FASTQs and the previously generated omitted
+prefix FASTA, trial gap10 FASTA and three-block alignment PAF.
+**5,467,969 R1 and 5,467,969 R2 reads (10,935,938 total)** were scanned.
+Local output:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/diagnostic_31mers_illumina_summary.tsv`.
+
+| Metric | 31-mers unique to discarded prefix | 31-mers unique to retained homolog |
+|---|---:|---:|
+| Distinct diagnostic canonical 31-mers | **2,369** | **2,138** |
+| Markers with zero exact observations | **2,308** (97.4%) | **0** |
+| Markers with 1–2 observations | **61** | **0** |
+| Markers with 3–9 observations | **0** | **0** |
+| Markers with >=10 observations | **0** | **2,138** (100%) |
+| Median exact observations | **0** | **190** |
+| Mean exact observations | **0.03** | **193.25** |
+| Sum of exact observations (over markers) | **61** | **413,164** |
+
+This is especially powerful because counting canonical exact k-mers in
+FASTQs bypasses the mapping ambiguity caused by highly similar inverted
+regions. **No prefix-specific marker is observed more than once**
+(the 61 observed markers each have one observation, given totals).
+The retained-specific markers all have strong support and a median
+of 190. The 61 singleton prefix-specific hits are consistent with
+sequencing errors/background but are not independently assigned causes.
+
+**Interpretation:** These data strongly support the hypothesis that
+the removed 15,822-bp Medaka2 prefix is an **incorrectly represented
+assembly-graph extension**, not a separately supported biological
+copy. Together with the 10-bp end-to-position-15,823 junction supported
+by ONT and Illumina, they make the **5,328,449-bp gap10 candidate**
+the leading putative correction. Importantly: overlapping k-mers are
+correlated; this is a marker-class comparison, not paired allele
+counts or a formal copy-number test. The 188 omitted-query bases
+outside the three PAF blocks have NOT been separately characterised.
+Evidence from the ONT reads and whole-genome structural assessment
+is still required before declaring complete circular assembly.
+
+**Next steps** (do not change NCBI yet):
+1. Check exact omitted-prefix-specific 31-mer support independently in
+   original filtered/trimmed ONT reads, preferably with the same
+   canonical marker definitions and sufficiently tolerant interpretation
+   of ONT basecalling error. Zero exact ONT 31-mers is *not* proof
+   of absence because the long-read error rate destroys many exact
+   k-mers. The existing Illumina result is much stronger.
+2. Explicitly inspect the 188 unaligned query bases (0-based 0–55,
+   4,522–4,566 and 5,929–6,015), examine Illumina support for
+   boundary-spanning and region-specific sequences, and
+   map the regions to Flye repeat edges.
+3. Quantify whole-genome coverage and structural read mapping against
+   gap10, including the artificial FASTA boundary (rotate again or
+   use circular-aware methods), compare original graph, and validate
+   consensus differences against both ONT and Illumina.
+4. If justified by completed QC, create a separate polished final
+   candidate and review NCBI accession/deposition status before
+   any replacement.
+
+All trial references and raw evidence remain local, not committed.
