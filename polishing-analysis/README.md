@@ -1343,3 +1343,77 @@ indexed ONT BAM. Then inspect the read names and supplementary
 alignments for starts at 15,823 and the single long alignment
 starting at position 1, rather than printing enormous CIGARs.
 The first 22 kb remains an unresolved structural-validation region.
+
+## NCPPB 2436: eighteen ONT primary alignments start at precisely 15,823
+
+The user ran a systematic diagnostic of non-secondary primary
+ONT alignment starts within the first 30 kb of the Medaka2
+chromosome. **Position 15,823 was the most common alignment
+start, appearing in 18 primary records; all 18 carried
+leading soft clips.** The next most frequent start was
+26,323 (two records), while other starts in the printed
+top 15 appeared once each. Nine of the 18 starts had
+MAPQ 60; the remainder were MAPQ 1–12. The observed
+leading soft-clip lengths spanned **365–15,762 bp** and
+included long prefixes of 15,762, 15,623, 12,363,
+10,039, 9,971, and 7,232 bp. This is a marked
+alignment-start pileup at a specific coordinate,
+not simply a consequence of the genome's 1-based
+linearization point.
+
+Together with the unusual Illumina depth before ~15 kb
+and high-identity inverted similarity near both chromosome
+ends, this provides a **candidate structural alignment
+breakpoint at 15,823**. However, this coordinate is not
+yet proven to be an actual rearrangement or genome
+misassembly. We must determine where the clipped prefixes
+align, whether individual ONT molecules have coherent
+split-alignment chains, and whether alternate placements
+occur in the chromosome-end inverted block.
+
+### Next: inspect SA tags and supplementary records
+
+The following is a diagnostic on existing ONT BAM;
+no additional alignment is required. It reports primary
+clip lengths, MAPQ, SA tags, and the entire-BAM
+supplementary mappings of exactly these 18 read names,
+without huge CIGAR printouts.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+BAM=short-read-first/local-reports/NCPPB_2436/ont_vs_medaka2.bam
+python3 - "$BAM" <<'PY'
+import re, subprocess, sys
+bam = sys.argv[1]
+def lines(cmd):
+    return subprocess.run(cmd, check=True, text=True, capture_output=True).stdout.splitlines()
+reads = {}
+for line in lines(['samtools','view','-F','0x900',bam,'contig_1:15000-17000']):
+    f = line.split('\t')
+    if int(f[3]) != 15823:
+        continue
+    m = re.match(r'(\d+)S', f[5])
+    sa = next((x[5:] for x in f[11:] if x.startswith('SA:Z:')), '-')
+    reads[f[0]] = (int(f[4]), int(m.group(1)) if m else 0, sa)
+print('Primary reads at 15823:', len(reads))
+for name,(mq,clip,sa) in sorted(reads.items(),key=lambda x:-x[1][1]):
+    print('PRIMARY',name,'MAPQ',mq,'clip',clip,'SA',sa,sep='\t')
+print('=== Supplementary alignments of those read IDs ===')
+for line in lines(['samtools','view','-f','0x800','-F','0x100',bam]):
+    f = line.split('\t')
+    if f[0] in reads:
+        print('SUPP',f[0],f[2],f[3],f[4],
+              f[5][:40] + ('...' if len(f[5])>40 else ''),sep='\t')
+PY
+```
+
+**Interpretation:** SA tags may be absent even if clipped
+prefixes can map elsewhere. Supplementary mappings with
+consistent read-coordinate orientation and copy-specific
+anchors would be informative; competing low-MAPQ mappings
+are not definitive. Consider re-aligning extracted
+soft-clipped prefixes to the entire assembly, including
+circularized/reference-rotated versions, if SA tags
+do not resolve this. Retain the 18-read set and key
+coordinates for repeat-aware validation.
