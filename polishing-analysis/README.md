@@ -1033,3 +1033,48 @@ assess copy-specific polymorphisms, secondary/supplementary
 alignments, and whether the final Pypolca assembly preserves
 the same two-copy structure. The strong end similarity
 should be treated as a specific structural validation priority.
+
+## NCPPB 2436: opposite chromosome end has complete Illumina breadth
+
+The user measured `samtools depth -aa -q 0 -Q 0` over the
+last 30,000 bp (5,314,262–5,344,261 in 1-based chromosome
+coordinates), with mean-depth and zero-depth proportions
+per 1-kb window. **Every one of the 30 windows had 0.0%
+zero-depth positions.** Coverage varied, including:
+
+| End window (from 30-kb fragment start) | Mean depth | Zero-depth sites |
+|---|---:|---:|
+| 1 | 252.8× | 0.0% |
+| 5 | 335.6× | 0.0% |
+| 9 | 132.8× | 0.0% |
+| 10 | 143.1× | 0.0% |
+| 12 | 157.4× | 0.0% |
+| 14 | 185.7× | 0.0% |
+| 20 | 206.7× | 0.0% |
+| 25 | 246.7× | 0.0% |
+| 30 | 252.7× | 0.0% |
+
+The preceding start-of-chromosome analysis showed highly
+uneven coverage and substantial zero-depth breadth
+through the first ~14 kb (especially 8–9 kb: 28.0%
+zero depth). The high-identity inverted similarity
+between the two ends therefore has an **asymmetric
+Illumina mapping/coverage pattern**. This supports
+investigating repeat-aware mapping, allele-specific
+read assignment, structural assembly correctness, and
+whether short-read and long-read datasets represent
+different structures. It does **not** prove that
+either assembly copy is incorrect.
+
+**Next priority**: locate the exact NCPPB 2436
+filtered ONT FASTQ used by Hybracter and confirm
+read statistics; map those reads against the complete
+Medaka2 chromosome using minimap2 `-ax map-ont`
+and retain secondary/supplementary alignments for
+structural inspection. For a circular reference,
+an alignment across the FASTA junction may be split
+by linearization; interpret ends with that in mind.
+Seek ONT reads spanning each putative repeat boundary
+into unique flanks and avoid inferring copy number
+from coverage or mapping percentage alone. Keep all
+FASTQ, BAM and other large files outside Git.
