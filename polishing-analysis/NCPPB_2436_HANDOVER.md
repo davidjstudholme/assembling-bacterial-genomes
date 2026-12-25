@@ -1534,3 +1534,70 @@ Do **not** silently equate the 49 read spans with
 49 distinct raw molecular library molecules in
 the presence of potential raw-read duplicates,
 although read identifiers themselves were deduplicated.
+
+## Update: independent Illumina pileup confirms old FASTA breakpoint (25 December 2026)
+
+The user mapped the **original fastp Illumina paired reads** to
+`NCPPB_2436_gap10_rerotated_2500001.fasta` (5,328,449 bp)
+with `minimap2 v2.31 -ax sr`, sorted/indexed
+`illumina_gap10_rerotated_2500001.bam`, and ran
+`scripts/audit_ncppb2436_junction_pileup.py` with the
+same `--boundary 2828449 --window 20` as the previous
+ONT test (`samtools mpileup` quality filters
+MAPQ>=20, baseQ>=10).
+
+**Result: an extraordinarily clean 40-bp interval**
+from 2,828,430 to 2,828,469 (1-based, inclusive):
+- Pileup coverage at every position: **173–185x**.
+- At **all 40 positions**, `ref_matches == pileup_depth`,
+  with **zero mismatches**, **zero deletion placeholders**,
+  **zero insertion starts**, **zero deletion starts**.
+- Immediately adjoining junction bases:
+  **2,828,449 G = 177/177 exact matches**;
+  **2,828,450 A = 175/175 exact matches**.
+- The same junction previously had **49 distinct ONT
+  primary alignments spanning at least 2kb either side**,
+  all MAPQ>=20 (45 without >100-bp total deletion/skip),
+  plus **ONT depth 64–67x** and 38/40 positions completely
+  mismatch-free (one SNV-like ONT read observation at each
+  of two positions).
+
+**Assessment:** The **old FASTA end-to-start connection**
+is now extremely well supported by independently generated
+ONT and Illumina reads at the structure and nucleotide
+levels. In this specific 40-bp window, no further
+junction-correction is indicated. The separate
+10bp reconstructed junction (`GTGGCGCATA`) was
+independently tested previously with ONT/Illumina,
+and original Flye graph edges `edge_1`, `edge_2`,
+`edge_3` align comprehensively to candidate.
+Biological circularity is strongly supported but
+still reference-guided in parts, and a clear
+final consensus QC package must precede changes
+to any NCBI submission.
+
+Local outputs:
+```
+short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/illumina_gap10_rerotated_2500001.bam
+short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/illumina_old_fasta_boundary_pileup_40bp.tsv
+```
+
+**Next priority**: focus on remaining **188 bp of
+original discarded 15,822-bp prefix not covered by
+its three homologous alignment blocks**. These
+are the original-prefix 0-based half-open intervals:
+`[0,56)` (56bp), `[4522,4567)` (45bp),
+`[5929,6016)` (87bp). Ask whether any unique
+31-mers and any original ONT or Illumina reads
+support these segments or their junction with
+the retained sequence; unique 31-mer counts
+over the entire omitted prefix previously showed
+2,308/2,369 absent and all remaining 61 present
+only once in Illumina reads, but the exact
+coverage of these three small segments has
+not been separately checked. If unsupported,
+treat omitted sequence as artefactual; then
+move to circular-aware final polishing and
+whole-genome QC with a tracked consensus
+difference report. Avoid repeatedly spending
+effort on already validated joins.
