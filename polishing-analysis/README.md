@@ -1546,3 +1546,72 @@ sequences and alternative-reference alignment.
 
 **Do not replace the deposited sequence or interpret all
 15,822 bases as proven spurious at this stage.**
+
+## NCPPB 2436: Flye original assembly is explicitly NOT circular
+
+The user examined the original Flye `assembly_info.txt`
+under `ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/`.
+It reports:
+
+```text
+#seq_name  length   cov.  circ. repeat mult. alt_group graph_path
+contig_1   5344263  90    N     N      1     *         -3,-2,1,2,3
+```
+
+**Critical correction to earlier hypothesis:** Flye marked the
+contig **non-circular** (`circ. N`), not successfully
+circularized. Its graph path traverses edges 3 and 2 in
+reverse, then 1, 2 and 3 in forward orientation; that
+repeated opposite-orientation use is highly consistent with
+a graph-level inverted terminal-repeat/linear contig
+resolution scenario. The final graph reportedly has three
+edges, after eight repeats were resolved in a simplification
+stage. This topology needs direct examination before asserting
+a specific error mechanism. Hybracter/Medaka2 is
+5,344,261 bp (2 bp shorter than Flye), hence the large
+putative terminal anomaly was present in Flye output,
+not simply introduced by the polishing stages.
+
+The previous split-read analysis identified 18 independent
+ONT molecules with complementary alignment blocks at the
+terminal contig end and at 15,823, almost adjacent on read
+coordinates (17 with 10-bp gap, one with 13-bp gap).
+**Hypothesis revised**: an unresolved or incorrectly
+linearized terminal repeat in the Flye graph may yield
+redundant or unsupported sequence at the start, rather
+than a well-established circularization artefact.
+Neither the `circ. N` report nor graph-path syntax by
+itself proves the bacterium's chromosome is linear; bacterial
+chromosomes are commonly circular, and Flye's detection
+can fail in complex terminal repeats. No sequence edit or
+submission amendment yet justified.
+
+### Next inspect the graph without printing multi-megabase sequences
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+FLYE=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436
+echo '=== Graph segments: ID, length, tags ==='
+awk -F '\t' '$1=="S" {
+  seq_len=($3=="*"?0:length($3))
+  printf "S\t%s\tsequence_length=%d", $2, seq_len
+  for(i=4;i<=NF;i++) if($i~/^LN:i:/ || $i~/^dp:f:/ || $i~/^KC:i:/)
+    printf "\t%s",$i
+  print ""
+}' "$FLYE/assembly_graph.gfa"
+echo '=== Graph links and paths (compact) ==='
+awk -F '\t' '$1=="L" || $1=="P" {print substr($0,1,400)}'  "$FLYE/assembly_graph.gfa"
+echo '=== Flye graph visualization DOT (tiny text) ==='
+cat "$FLYE/assembly_graph.gv"
+echo '=== Original Flye assembly stats ==='
+seqkit stats "$FLYE/assembly.fasta"
+```
+
+Next compare graph edge lengths and orientation to the
+approximately 23.8-kb high-identity inverted chromosome-end
+blocks, determine graph overlap conventions, and interrogate
+the 10-bp unaligned split-junction sequence. Any corrected
+circular candidate must be saved as **a distinct local
+trial assembly**, not used to overwrite or resubmit the
+existing sequence without read-backed validation.
