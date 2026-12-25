@@ -1684,3 +1684,45 @@ gap consensus should be tested by remapping reads against
 a *separate, unsubmitted* structurally corrected candidate,
 and compared to both Flye graph topology and raw reads
 before any deposition/replacement decision.
+
+## NCPPB 2436: 17/18 ONT reads show the same 10-bp unaligned split-junction sequence
+
+On 25 December 2026 the user ran
+`scripts/extract_ont_split_gap_sequences.py` on the local
+`ont_15823_split_chains.tsv` and `ont_vs_medaka2.bam`.
+The newly created local output is
+`short-read-first/local-reports/NCPPB_2436/ont_15823_gap_sequences.tsv`.
+The sequence distribution, oriented end-of-reference toward
+position 15,823, is:
+
+| Gap sequence | Independent ONT molecules |
+|---|---:|
+| `GTGGCGCATA` (10 bp) | **17** |
+| `GTGGCGCTGTACA` (13 bp) | **1** |
+
+The exceptional 13-bp string is similar to the common
+sequence and is compatible with basecalling or alignment
+differences; that explanation is not yet proven. The near
+unanimity and same-strand, adjacent split-read chains
+provide unusually strong raw-read support for a **specific
+alternate end-to-position-15,823 junction**. However,
+the 10 bp could represent a missing consensus sequence,
+alignment artifact, or a sequence already present at one
+side of a shifted junction. **Do not yet claim that
+exactly 10 bp must be inserted or that precisely 15,822
+bp can simply be deleted**.
+
+Next, inspect the final 100 bp of Medaka2 and the
+100 bp on each side of reference position 15,823,
+check whether the consensus `GTGGCGCATA` occurs
+near either flank (or elsewhere), and compare against
+the original Flye and final Pypolca assemblies.
+If the evidence remains consistent, construct
+two **new local experimental candidates**, one joining
+the original suffix directly to original position 15,823,
+and another containing the 10 bp at the proposed junction.
+Map both original and independent Illumina data
+to each candidate with proper circular-junction handling;
+compare ONT split alignments and allele support near
+the junction. Keep the published/deposited assembly
+unaltered until this comparison has been completed.
