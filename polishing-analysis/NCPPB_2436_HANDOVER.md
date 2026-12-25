@@ -247,3 +247,52 @@ is still required before declaring complete circular assembly.
    any replacement.
 
 All trial references and raw evidence remain local, not committed.
+
+## Update: candidate-wide Illumina coverage is not complete; ONT coverage is complete
+
+User ran genome-wide `samtools depth -aa -G 0x900 -q 20`
+on the **5,328,449-bp gap10 experimental candidate** with
+mapping-quality threshold `-Q 20` for Illumina and
+`-Q 10` for ONT:
+
+| Metric | Illumina | ONT |
+|---|---:|---:|
+| Mean depth | **270.72x** | **85.24x** |
+| Zero-depth proportion | **0.9526%** (approx. 50.8 kb) | **0.0000%** |
+| Under-10x proportion | **2.3703%** (approx. 126.3 kb) | **0.0000%** |
+
+These results show excellent ONT breadth; however,
+about 0.95% of the genome has **no high-quality Illumina
+coverage under the specified filters**, and ~2.37%
+has fewer than 10 filtered Illumina bases. Without
+localisation it is premature to conclude these bases are
+sequencing gaps or erroneous sequence; repetitive regions,
+read placement and mapping/base-quality filters matter.
+Importantly, the candidate's artificial linear FASTA
+boundary needs separate circular-aware consideration.
+
+Added
+[`scripts/report_coverage_hotspots.py`](../scripts/report_coverage_hotspots.py)
+to stream `samtools depth`, identify contiguous zero-depth
+and below-10x runs, and write per-1kb bin coverage
+statistics. **Next step**: localise the Illumina hotspots,
+then compare ONT support and inspect raw/low-MAPQ
+Illumina reads in the longest intervals. Rerunning
+minimap2 is not necessary.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/report_coverage_hotspots.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/report_coverage_hotspots.py \
+  --bam "$OUT/illumina_trial_gap10.bam" \
+  --out-prefix "$OUT/illumina_gap10_hotspots" \
+  --baseq 20 --mapq 20 --top 15
+```
+
+No changes to the deposited or original assembly are
+authorized. The trial gap10 remains the leading
+reconstruction, supported by the detailed junction
+and diagnostic 31-mer analyses documented above.
