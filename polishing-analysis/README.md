@@ -703,3 +703,38 @@ read-edge and clustered indel alignment artifacts. A read with
 MAPQ=0 cannot reliably distinguish an allele from a paralogous copy.
 The eventual assessment of indels and of the final assembly should
 include repeat context and orthogonal validation whenever available.
+
+## NCPPB 2436: MAPQ/baseQ filter relaxation does not resolve low-depth SNPs
+
+On 25 December 2026, the user ran the two planned pileup sensitivity
+analyses using the same Illumina reads mapped to the Medaka2 reference.
+
+| SNP support class | Default MAPQ>=20/baseQ>=20 with BAQ | MAPQ>=0/baseQ>=20 with BAQ | MAPQ>=0/baseQ>=0 without BAQ |
+|---|---:|---:|---:|
+| Pypolca allele >=90%, usable A/C/G/T depth >=10 | 126 | 127 | 127 |
+| Medaka allele >=90%, usable depth >=10 | 0 | 0 | 0 |
+| Mixed/other, usable depth >=10 | 0 | 0 | 0 |
+| Usable depth <10 | 108 | 107 | 107 |
+
+All runs retrieved pileup rows for 234 known substitutions. The
+category counts indicate that mapping/base-quality filters and BAQ
+are unlikely to explain *most* of the 107 unresolved sites.
+An emitted pileup row is **not** proof of actual coverage; `-aa`
+can report zero-depth positions. The exact per-site depth
+distributions and transitions are still held locally and have not
+yet been inspected. One further site exceeds the depth threshold
+when mapping quality is relaxed; its reliability is uncertain.
+
+**Critical next question:** Are the 107 unresolved substitutions
+concentrated in one or more localized low-coverage regions? This
+is a testable hypothesis rather than an established conclusion.
+Inspect their Medaka2-coordinate spatial clustering, actual
+depths (including zero depth) and any adjacency to indel events
+before interpreting polishing as successful or unsuccessful.
+Also consider a genome region missed by Illumina mapping, mapping
+breakpoints, repeats and reference inconsistency.
+
+Neither the absence of a Medaka-dominant site among *informative*
+loci nor 127 Pypolca-dominant sites proves all 234 substitutions
+are biologically correct. The same Illumina data were used for
+polishing, and variant coordinate consistency needs to be retained.
