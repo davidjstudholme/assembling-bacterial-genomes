@@ -28,7 +28,7 @@ def main():
     # Report all records, including indels, for conservative positional checks.
     proc = subprocess.run(
         ["bcftools", "query",
-         "-f", "%CHROM\\t%POS\\t%REF\\t%ALT\\t%QUAL[\\t%GT\\t%DP\\t%AD]\\n",
+         "-f", "%CHROM\t%POS\t%REF\t%ALT\t%QUAL[\t%GT\t%DP\t%AD]\n",
          str(a.vcf)],
         check=True, text=True, capture_output=True
     )
