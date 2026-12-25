@@ -1197,3 +1197,62 @@ Compare the alignments with Flye repeat-graph evidence.
 Do not interpret high mapping percentage or ONT coverage
 alone as proof of assembly structural correctness. Keep all
 FASTQ/BAM/index outputs local outside Git.
+
+## NCPPB 2436: ONT-to-Medaka2 alignment completed and junction screen
+
+The user mapped the **exact Flye-input ONT file**,
+`processing/qc/NCPPB_2436_filt_trim.fastq.gz`, to the complete
+5,344,261-bp Medaka2 reference using minimap2 **2.31-r1302**
+`-ax map-ont --secondary=yes -N 10 -t 8`, then samtools
+sort/index (25 December 2026). Local alignment files:
+
+- `short-read-first/local-reports/NCPPB_2436/ont_vs_medaka2.bam` (305 MB)
+- `ont_vs_medaka2.bam.bai` (148 KB)
+- `ont_vs_medaka2.flagstat.txt`
+
+`samtools flagstat` found **48,322 primary alignment records**,
+**48,321 primary mapped**, **630 secondary**, **449
+supplementary**, 49,401 alignment records total (49,400 mapped).
+The ~100% mapped statistic refers to ONT alignment **presence**,
+not structural correctness. These are the same ONT molecules used to
+generate the Flye assembly, so they provide raw-read structural
+support but not a fully independent library.
+
+New screen:
+[`scripts/count_ont_junction_spanners.py`](../scripts/count_ont_junction_spanners.py).
+For each requested **1-based boundary-after-base coordinate**,
+it scans indexed ONT alignments, excludes secondary mappings,
+requires >=300 bp of M/= /X aligned sequence on each side,
+and deduplicates by read name. Counts primary-any-MAPQ,
+primary-MAPQ>=20, supplementary, and total unique names.
+It does **not** establish copy-specific placement or
+independent evidence for a correct junction: high-similarity
+inverted copies may attract ambiguous mapping; at least two
+distinct uniquely anchored reads spanning a boundary are
+preferable to high raw counts. Reads crossing the linearization
+origin require a separate circularized-reference test.
+The queried boundaries are **candidate alignments' endpoints**,
+not necessarily proven physical repeat junctions.
+
+Run without generating new large alignment files:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+python3 scripts/count_ont_junction_spanners.py \
+  --bam "$OUT/ont_vs_medaka2.bam" --chrom contig_1 --flank 300 \
+  --boundary 5929 --boundary 6016 --boundary 23942 \
+  --boundary 5314262 --boundary 5332199 \
+  --boundary 5332285 --boundary 5338187 \
+  --out "$OUT/ont_junction_spanners.tsv"
+```
+
+The leftmost start-of-chromosome match begins around base 38
+and **cannot** be tested with 300 bp on the left inside the
+linear reference. Later, check a circularized reference (end
+joined to start) and the Flye graph, plus the precise read
+alignments and their multi-mapping alternatives. Do not classify
+a repeat as biologically real or an assembly artefact from this
+single screen alone.
