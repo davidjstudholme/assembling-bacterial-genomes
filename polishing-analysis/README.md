@@ -2015,3 +2015,60 @@ and compare direct trial insertion calls.
 For a truly circular chromosome, original
 FASTA linearization ends still need special treatment
 (e.g. rotated replicates or duplicated terminus).
+
+## NCPPB 2436: Illumina global mapping to both trial references completed
+
+The user mapped the same paired-end `fastp` Illumina FASTQs
+with minimap2 v2.31-r1302 `-ax sr` to the
+`direct` and `gap10` rotated trial references
+and sorted/indexed the BAMs at
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/`.
+
+| samtools flagstat metric | Direct candidate | Gap10 candidate |
+|---|---:|---:|
+| Primary mapped reads | 10,910,941 (99.77%) | 10,910,941 (99.77%) |
+| Properly paired | 10,858,682 (99.29%) | 10,858,684 (99.29%) |
+
+The difference in proper pairing (2 reads across
+~10.9 million mapped reads) is negligible and **does
+not independently discriminate candidate structures**.
+Both references are otherwise identical; a global
+mapping comparison was never expected to resolve the
+10-bp junction. ONT results still strongly favour
+`GTGGCGCATA` at the junction, but Illumina local
+depth and nucleotide support have not yet been
+quantified. No deposited assembly should be replaced yet.
+
+Next inspect base quality-filtered, MAPQ-filtered
+Illumina depth across the rotated junction and at the
+ten proposed bases; then inspect local insertion CIGARs
+on the `direct` candidate and determine whether
+paired Illumina reads span the junction.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+for TAG in direct gap10; do
+  CHR="NCPPB_2436_trial_${TAG}_rotated"
+  BAM="$OUT/illumina_trial_${TAG}.bam"
+  REF="$OUT/${CHR}.fasta"
+  samtools faidx "$REF"
+  echo "=== $TAG: Illumina base-quality-filtered depth (120 bp around junction) ==="
+  samtools depth -aa -q 20 -Q 20 -r "$CHR:5228380-5228510" "$BAM" |
+    awk 'NR==1{min=$3;max=$3} {sum+=$3;n++;if($3<min)min=$3;if($3>max)max=$3;if($3==0)zero++}
+         END {printf "positions=%d mean=%.2f min=%d max=%d zero=%d\n",n,sum/n,min,max,zero}'
+  echo "=== $TAG: local pileup depth ==="
+  samtools mpileup -f "$REF" -q 20 -Q 20 -d 100000 \
+    -r "$CHR:5228435-5228454" "$BAM" 2>/dev/null |
+    cut -f 1-4
+done
+```
+
+**Caveat**: a 10-bp inserted segment might be
+supported by ONT but too short to uniquely anchor
+Illumina read mappings. Illumina depth and base
+agreement must be interpreted together with local
+CIGAR and properly paired spanning-read evidence,
+not as proof of correct global sequence structure.
