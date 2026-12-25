@@ -789,3 +789,85 @@ are intentionally permissive. Examine regional mapped
 read counts, secondary/supplementary evidence and local
 repeat structure next, before claiming the polishing changes
 in that 21.8-kb region are correct or incorrect.
+
+## NCPPB 2436: first 30-kb coverage profile (25 December 2026)
+
+The user ran `samtools depth -aa -q 0 -Q 0` with reads mapped
+to the Medaka2 chromosome and calculated mean depth in successive
+1-kb windows. Representative results:
+
+| 1-based region | Mean Illumina depth |
+|---|---:|
+| 1–1,000 | 15.53× |
+| 1,001–2,000 | 46.70× |
+| 6,001–7,000 | 16.93× |
+| 8,001–9,000 | 7.59× |
+| 12,001–13,000 | 107.41× |
+| 15,001–16,000 | 150.40× |
+| 16,001–17,000 | 230.35× |
+| 17,001–18,000 | 297.69× |
+| 18,001–19,000 | 301.83× |
+| 20,001–21,000 | 274.33× |
+| **21,001–22,000** | **637.36×** |
+| 22,001–23,000 | 252.68× |
+| 23,001–24,000 | 263.19× |
+| 24,001–25,000 | 267.61× |
+| 25,001–26,000 | 257.13× |
+| 26,001–27,000 | 252.36× |
+| 27,001–28,000 | 279.06× |
+| 28,001–29,000 | 260.39× |
+| 29,001–30,000 | 261.83× |
+
+The first ~15 kb are generally coverage-depleted and highly
+irregular compared with 23–30 kb (~250–280×); coverage increases
+towards 17–19 kb. The large **21–22 kb 637× spike** requires
+examination for repeats, local multimapping and alignment
+artefacts. The preceding spatial audit showed **107 of the
+234 polishing SNPs** with <10 usable base observations, all
+between positions 56 and 21,867; 91 of them had zero usable
+nucleotide observations even under permissive pileup filters.
+
+These are **window means**, not per-base breadth or allele
+counts. They do not prove circularization errors, repeats,
+misassemblies or contamination. In particular, a circular
+chromosome's arbitrary linearization point is not itself
+evidence of a sequence artefact.
+
+### Next: per-site raw depth, breadth, and discrepancy distribution
+
+Without remapping or creating large intermediates:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+BAM="$OUT/illumina_vs_medaka2.bam"
+
+echo '=== Raw coverage breadth by 1-kb window in first 30 kb ==='
+samtools depth -aa -q 0 -Q 0 -r contig_1:1-30000 "$BAM" |
+awk '{b=int(($2-1)/1000); n[b]++; sum[b]+=$3;
+      if($3==0) z[b]++; if($3>=10) c10[b]++}
+END {for(b=0;b<30;b++) printf "%d-%d\tmean=%.1f\tzero=%.1f%%\tdepth>=10=%.1f%%\n",
+b*1000+1,(b+1)*1000,n[b]?sum[b]/n[b]:0,
+n[b]?100*z[b]/n[b]:0,n[b]?100*c10[b]/n[b]:0}'
+
+echo '=== Indel/substitution event locations relative to 22 kb ==='
+python3 - <<'PY'
+import csv,collections
+p='short-read-first/local-reports/NCPPB_2436/illumina_net.variants.tsv'
+counts=collections.Counter()
+with open(p) as f:
+    for r in csv.DictReader(f, delimiter='\t'):
+        counts[('first_22kb' if int(r['medaka_start0']) < 22000
+                else 'remainder', r['type'])]+=1
+for (region,typ),count in sorted(counts.items()):
+    print(region,typ,count,sep='\t')
+PY
+```
+
+A sharp rise in breadth (rather than simply mean depth) around
+the 21–22 kb region, together with changes in variant density,
+would help localize the problem. Next investigate read clipping
+and soft-clip breakpoints across this boundary, compare local
+read mapping against the Pypolca assembly, and inspect sequence
+self-similarity/repeats. Keep all outputs local.
