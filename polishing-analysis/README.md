@@ -258,3 +258,69 @@ for genome size and sequencing batch; independently evaluate the
 correctness of edits with read-alignment/consensus evidence and
 coding-sequence checks rather than equating every edit with an error
 correction.
+
+## Completed cross-project net Illumina polishing assessment: 46 genomes
+
+On 25 December 2026, the user ran the same
+`scripts/measure_net_illumina_polishing.py` method on all
+**23 complete Slovenian hybrid assemblies**, producing **23/23
+`full_alignment`** results. Results from this terminal execution were
+transcribed into
+[`slovenia_net_illumina_polishing_observed_2026-12-25.tsv`](slovenia_net_illumina_polishing_observed_2026-12-25.tsv).
+The NCPPB dataset already had **23/23** full-length results. A joined
+dataset retaining source project/sample identity, the net changed-base
+count, the former Slovenian net event count, and ONT QC metrics is now
+available at
+[`hybrid_net_illumina_polishing_46_genomes_2026-12-25.tsv`](hybrid_net_illumina_polishing_46_genomes_2026-12-25.tsv).
+
+| Measurement | NCPPB (n=23) | Slovenia (n=23) |
+|---|---:|---:|
+| Net changed bases, sum | 817 | 51 |
+| Median per genome | 3 | 3 |
+| Zero changed bases | 2 | 5 |
+| Maximum per genome | 318 (2436) | 8 (20) |
+| Spearman rho: nominal ONT depth vs net changed bases | -0.212 | -0.048 |
+| Spearman rho: ONT read N50 vs net changed bases | -0.287 | -0.097 |
+
+The earlier Slovenian `ont_vs_polishing.tsv` recorded **32 net
+variant events**, compared with the newer **51 affected nucleotide
+bases**: event counts and affected-base counts are different units.
+Thirteen Slovenian samples have unequal numerical values in these
+columns. The reported data are compatible with multi-base indels,
+but exact event counts from the new script's local detailed TSV
+have not yet been reconciled independently with the previous
+event-count pipeline. Do not label the old 32 as confirmed new-script
+events without that check.
+
+### Limitations and next research stages
+
+1. `net_changed_bases` is the direct Medaka2-to-Pypolca sequence
+   difference, **not a verified number of corrected sequencing errors**.
+   It does not quantify effects of earlier ONT-based Medaka polishing
+   or separate the Polypolish and Pypolca contributions.
+2. `nominal_ont_depth_x` divides per-sample filtered ONT bases by
+   assembled genome size; this is **not independently mapped ONT
+   depth** and should not be conflated with the capped depth column
+   in the original Hybracter summary.
+3. Zero-inflated, heavily skewed counts, an unusually narrow
+   Slovenian depth range, and sequencing-batch and genome-composition
+   differences make simple pooled correlations scientifically
+   unpersuasive. Keep stratified analyses and inspect NCPPB outliers
+   (2436, 2755, 2982, 2388) individually. Consider effects per
+   megabase, ONT read N50/quality, mapped depth and interval context,
+   with formal statistical testing and sensitivity analyses.
+4. To quantify actual improvement, seek independent support for
+   changed alleles/indels, for example held-out Illumina reads,
+   orthogonal sequencing, high-confidence mapping evidence,
+   and coding-frame integrity. Same reads used for polishing
+   cannot provide wholly independent validation.
+5. Check whether additional complete hybrid runs outside these two
+   groups also have retained Medaka2 and final Pypolca assemblies
+   before describing this as a study of *every* hybrid genome in the
+   full assembly catalogue.
+
+The joined table uses **final assembly size** for changed bases per
+Mb. This differs marginally from the original script's pre-polishing
+length denominator. All results here refer only to the 46 analysed
+complete hybrids. Do not upload raw FASTAs or local read alignments
+to GitHub.
