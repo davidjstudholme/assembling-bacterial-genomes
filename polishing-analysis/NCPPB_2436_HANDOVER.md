@@ -1096,3 +1096,87 @@ instead of sequence, `length($3)` is uninformative
 and `LN:i:` metadata is the length source.
 Do not update genome deposition until repeat graph
 and read-level alternatives are assessed.
+
+## Update: original Flye graph inspected directly (25 Dec 2026)
+
+The user inspected the **main** Flye chromosome graph under
+`ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436/`
+(`assembly_info.txt`, `assembly_graph.gfa`, `assembly_graph.gv`).
+
+`assembly_info.txt`:
+```
+#seq_name length cov. circ. repeat mult. alt_group graph_path
+contig_1 5344263 90 N N 1 * -3,-2,1,2,3
+```
+
+GFA segments (sequence lengths and GFA depth tags):
+- `edge_1`: 5,279,094 bp, `dp:i:90`;
+- `edge_2`: **13,723 bp**, `dp:i:142`;
+- `edge_3`: 21,888 bp, `dp:i:71`.
+
+Oriented GFA links:
+```
+L edge_1 + edge_2 + 0M RC:i:61
+L edge_1 - edge_2 + 0M RC:i:51
+L edge_2 + edge_3 + 0M RC:i:66
+L edge_2 + edge_3 - 0M RC:i:60
+```
+
+GFA assembly path:
+```
+P contig_1 edge_3-,edge_2-,edge_1+,edge_2+,edge_3+ *
+```
+
+Graphviz also shows `edge_1` both orientations,
+`edge_2` and `-edge_2`, and `edge_3` and
+`-edge_3` around a small number of vertices.
+
+**Interpretation:** Flye's `circ=N`, twice-traversed
+short edges with opposite orientations, and ambiguous
+links are entirely consistent with the terminal
+repeat-resolution issue seen from ONT and Illumina.
+`edge_2` at 13,723 bp is **just 14 bp shorter**
+than the independently identified 13,737-bp inverted
+alignment between the two arms of the gap10 reference,
+but *similar lengths do not prove sequence identity*.
+`edge_2` depth 142x versus large edge 90x
+is repeat-compatible; avoid exact copy-number
+conclusions from graph-depth ratios. The 21,888-bp
+`edge_3` requires direct sequence placement too.
+GFA links alone do not confirm a particular circular
+traversal; prior 10bp junction support and exact
+reconstructed structure are separate tests.
+
+**Next direct, non-destructive test**: extract GFA
+segment sequences into a local `Flye` FASTA;
+map graph edges `edge_2` and `edge_3` to
+the **gap10 rotated reference** with minimap2;
+report genomic coordinates, identities and
+orientation, paying attention to repeats and
+multiple hits. No NCBI update.
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+GRAPH=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+awk -F '\t' '$1=="S" && ($2=="edge_2" || $2=="edge_3") {
+  print ">" $2 "\n" $3
+}' "$GRAPH/assembly_graph.gfa" > "$OUT/flye_repeat_edges_2_3.fasta"
+minimap2 -x asm5 -c -N 20 --secondary=yes \
+  "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+  "$OUT/flye_repeat_edges_2_3.fasta" \
+  > "$OUT/flye_edges_2_3_vs_gap10.paf"
+awk -F '\t' 'BEGIN{OFS="\t"} {
+  print $1, "query",$3,$4, "target",$8+1,$9,
+  "strand",$5, "aln",$4-$3,
+  "identity",($11?$10/$11:0),"MAPQ",$12
+}' "$OUT/flye_edges_2_3_vs_gap10.paf"
+```
+
+The GFA user output confirms segment sequences are
+present (not `*`), so FASTA extraction is
+appropriate. The aligner may show secondary/multiple
+placements given near-identical copies and previous
+quality differences; do not infer absence of copy from
+only one reported alignment.
