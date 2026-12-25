@@ -409,3 +409,46 @@ and BED. Inspect flagstat and site-level coverage/allele support
 before drawing conclusions. A second reference alignment against
 Pypolca can test for mapping-reference bias. Distinguish agreement
 with the same Illumina reads used to polish from independent validation.
+
+## NCPPB 2436: Illumina alignment completed; targeted calls next
+
+The user aligned Hybracter fastp paired-end Illumina reads for NCPPB
+2436 against the **Medaka2** assembly with minimap2 2.31-r1302
+`-ax sr`, sorted and indexed the BAM with samtools 1.25. Mapping
+statistics (samtools flagstat): 10,935,938 primary read alignments
+(5,467,969 pairs); 10,910,968 primary mapped (**99.77%**);
+10,858,704 properly paired (**99.29%** of primary reads);
+52,416 supplementary alignment records; 0 secondary and 0
+flagged duplicates. BAM:
+`short-read-first/local-reports/NCPPB_2436/illumina_vs_medaka2.bam`.
+This BAM is local only, not in GitHub.
+
+Next, use bcftools mpileup/call at the 180 Medaka2-coordinate BED
+windows to produce a first-pass set of Illumina-supported variant
+calls. Filter mapping/base qualities (`-q 20 -Q 20`), discard
+supplementary and other excluded alignments, and raise the pileup
+depth cap to avoid downsampling high-depth regions.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+BAM="$OUT/illumina_vs_medaka2.bam"
+BED="$OUT/illumina_net.windows.bed"
+VCF="$OUT/illumina_vs_medaka2.polishing_regions.vcf.gz"
+bcftools mpileup -f "$REF" -R "$BED" -q 20 -Q 20 \
+  -d 10000 --ff UNMAP,SECONDARY,QCFAIL,DUP,SUPPLEMENTARY \
+  -a FORMAT/AD,FORMAT/DP -Ou "$BAM" \
+  | bcftools call -mv -Oz -o "$VCF"
+bcftools index -t "$VCF"
+bcftools view -H "$VCF" | wc -l
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL[\t%DP\t%AD]\n' "$VCF" | head -10
+```
+
+This analysis has **not yet been executed**, and VCF record counts
+should not be equated directly with the 278 polishing events.
+Calling an alternative against Medaka2 indicates support from the
+Illumina dataset used for polishing, not independent confirmation
+of sequence accuracy. The next stage will reconcile the variants
+against the event table using normalization and per-site read support.
