@@ -1,0 +1,47 @@
+project	sample	status	assembly_bp	ont_filtered_bp	nominal_ont_depth_x	ont_read_n50	illumina_coverage	net_changed_bases	changed_bases_per_mb_final_assembly	prior_net_event_count	source
+ncppb-dec-26	NCPPB_1593	full_alignment	5047537	479928139	95.082	32915	325	0	0.000		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_1786	full_alignment	4926238	479856428	97.408	35466	277	1	0.203		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_1833	full_alignment	5070756	479926014	94.646	35191	280	3	0.592		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2182	full_alignment	4904238	479879053	97.850	21308	309	17	3.466		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2371	full_alignment	5166516	479964951	92.899	37575	351	2	0.387		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2388	full_alignment	5367082	479838126	89.404	34813	284	104	19.377		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2436	full_alignment	5344271	479587184	89.739	12965	316	318	59.503		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2445	full_alignment	6143065	479846705	78.112	29039	301	2	0.326		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2592	full_alignment	4888728	479940677	98.173	27489	335	2	0.409		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2598	full_alignment	6690578	479706432	71.699	31188	364	3	0.448		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2755	full_alignment	6383354	479869354	75.175	29493	269	142	22.245		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_2982	full_alignment	5571764	479842645	86.120	30257	339	112	20.101		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_3374	full_alignment	6187160	479940493	77.570	29628	299	0	0.000		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_3739	full_alignment	6494060	479912324	73.900	29651	332	2	0.308		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_4273	full_alignment	6135028	479879689	78.220	25616	337	2	0.326		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_4343	full_alignment	5080765	479918893	94.458	40242	309	6	1.181		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_4405	full_alignment	4866485	479866648	98.606	30760	297	2	0.411		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_571	full_alignment	4954567	479786137	96.837	22840	360	5	1.009		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_578	full_alignment	5191327	479850101	92.433	44632	319	4	0.771		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_631	full_alignment	5128155	479860752	93.574	26924	325	15	2.925		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_667	full_alignment	7254435	479855778	66.147	26178	330	8	1.103		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_761	full_alignment	5206627	479979939	92.186	33744	361	66	12.676		server_terminal_2026-12-25
+ncppb-dec-26	NCPPB_994	full_alignment	5092155	479982206	94.259	38074	378	1	0.196		server_terminal_2026-12-25
+si-dec-2026	1	full_alignment	5114758	479645097	93.777	8663	317	3	0.587	2	server_terminal_2026-12-25
+si-dec-2026	2	full_alignment	5115971	479519306	93.730	9390	397	2	0.391	1	server_terminal_2026-12-25
+si-dec-2026	4	full_alignment	5194173	479816877	92.376	25828	298	0	0.000	0	server_terminal_2026-12-25
+si-dec-2026	10	full_alignment	5252975	479469579	91.276	7460	304	0	0.000	0	server_terminal_2026-12-25
+si-dec-2026	11	full_alignment	5115932	479661298	93.758	21948	327	3	0.586	1	server_terminal_2026-12-25
+si-dec-2026	12	full_alignment	5114738	479403371	93.730	7843	355	3	0.587	1	server_terminal_2026-12-25
+si-dec-2026	13	full_alignment	5122203	479649462	93.641	20735	315	3	0.586	2	server_terminal_2026-12-25
+si-dec-2026	14	full_alignment	5084963	479313705	94.261	8938	434	0	0.000	0	server_terminal_2026-12-25
+si-dec-2026	15	full_alignment	5123262	479470464	93.587	26376	309	3	0.586	2	server_terminal_2026-12-25
+si-dec-2026	16	full_alignment	5122098	479406605	93.596	8756	327	3	0.586	2	server_terminal_2026-12-25
+si-dec-2026	17	full_alignment	5020895	479604313	95.522	27971	300	1	0.199	1	server_terminal_2026-12-25
+si-dec-2026	18	full_alignment	5162989	479855677	92.941	27719	315	3	0.581	1	server_terminal_2026-12-25
+si-dec-2026	19	full_alignment	5122119	479312635	93.577	7720	390	3	0.586	1	server_terminal_2026-12-25
+si-dec-2026	20	full_alignment	5126392	479580419	93.551	10617	300	8	1.561	8	server_terminal_2026-12-25
+si-dec-2026	21	full_alignment	5115918	479673857	93.761	10558	345	3	0.586	2	server_terminal_2026-12-25
+si-dec-2026	22	full_alignment	5115947	479765476	93.778	22018	335	1	0.195	1	server_terminal_2026-12-25
+si-dec-2026	23	full_alignment	5119859	479514010	93.658	13066	328	0	0.000	0	server_terminal_2026-12-25
+si-dec-2026	24	full_alignment	5117129	479564590	93.718	10224	384	2	0.391	1	server_terminal_2026-12-25
+si-dec-2026	25	full_alignment	5115918	479143518	93.657	8939	396	4	0.782	2	server_terminal_2026-12-25
+si-dec-2026	26	full_alignment	5213272	479190520	91.917	7530	390	0	0.000	0	server_terminal_2026-12-25
+si-dec-2026	27	full_alignment	5122111	479511068	93.616	7247	355	4	0.781	2	server_terminal_2026-12-25
+si-dec-2026	28	full_alignment	5114798	479540103	93.755	10508	361	1	0.196	1	server_terminal_2026-12-25
+si-dec-2026	29	full_alignment	5120956	479513550	93.638	23922	385	1	0.195	1	server_terminal_2026-12-25
