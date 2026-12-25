@@ -1802,3 +1802,70 @@ Compare both candidates with the original Flye graph
 and Pypolca sequence before any deposition decision.
 Do not overwrite the original or update any NCBI record
 on current evidence alone.
+
+## NCPPB 2436: both local trial assembly references successfully generated
+
+The user ran the versioned generator
+`scripts/build_ncppb2436_junction_candidates.py` and
+confirmed both unsubmitted, rotated FASTAs in local directory
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/`:
+
+| Hypothesis | Sequence length | Internal candidate junction follows rotated base |
+|---|---:|---:|
+| `NCPPB_2436_trial_direct_rotated.fasta` | 5,328,439 bp | 5,228,439 |
+| `NCPPB_2436_trial_gap10_rotated.fasta` | 5,328,449 bp | 5,228,439 |
+
+Both candidates omit original Medaka2 chromosome bases
+1–15,822 and start with original base 15,823 before a
+100,000-bp circular rotation. Only the `gap10`
+hypothesis adds `GTGGCGCATA` between the original
+chromosome end and retained start. The manifest
+`candidate_manifest.tsv` documents the parameters.
+
+**Immediate test**: align exactly the Flye-input ONT reads
+to each candidate, retaining supplementary/secondary
+alignments, and measure primary molecule support across
+the **internal** candidate junction; the putative read
+continuity is a hypothesis until alignment results
+are examined. Avoid direct comparison of whole-read
+mapping percentages, since both references share >99%
+of their sequence. Use reads with ≥300 bp matching
+sequence on each side, inspect mapping qualities and
+CIGAR operations at the junction, and compare local
+insertions with the expected 10-bp sequence. Follow
+with independent Illumina mapping and inspection of
+the original Flye graph. Do not change deposited
+assemblies on the current evidence.
+
+Suggested commands:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+set -o pipefail
+QC=ncppb-dec-26/hybracter-hybrid/processing/qc
+READS="$QC/NCPPB_2436_filt_trim.fastq.gz"
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+for TAG in direct gap10; do
+  REF="$OUT/NCPPB_2436_trial_${TAG}_rotated.fasta"
+  BAM="$OUT/ont_trial_${TAG}.bam"
+  minimap2 -ax map-ont --secondary=yes -N 10 -t 8 "$REF" "$READS" |
+    samtools sort -@ 4 -m 1G -o "$BAM" -
+  samtools index -@ 4 "$BAM"
+  samtools flagstat "$BAM" > "$OUT/ont_trial_${TAG}.flagstat.txt"
+  python3 scripts/count_ont_junction_spanners.py \
+    --bam "$BAM" --chrom "NCPPB_2436_trial_${TAG}_rotated" \
+    --flank 300 --boundary 5228439 \
+    --out "$OUT/ont_trial_${TAG}.junction_spanners.tsv"
+done
+```
+
+The existing spanning script tests ≥300 matched-reference
+bases on each side, but **does not require an uninterrupted
+CIGAR match block through the breakpoint**. This screen
+cannot on its own distinguish the direct from the 10-bp
+candidate; directly inspect insertion CIGAR or per-base
+read support, and consider the impact of the shared
+circular FASTA representation and different reference
+lengths.
