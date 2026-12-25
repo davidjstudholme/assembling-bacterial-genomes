@@ -2309,3 +2309,92 @@ copy-distinguishing SNPs/k-mers against original
 reads, potentially including unmapped ONT reads,
 and validate genome-wide coverage and structural
 consistency before considering NCBI replacement.
+
+## NCPPB 2436: original prefix has near-zero high-quality primary read depth (25 December 2026)
+
+The user successfully completed a 1-kb-bin depth analysis
+over original Medaka2 `contig_1:1-15822`, using existing
+`illumina_vs_medaka2.bam` and `ont_vs_medaka2.bam`,
+`samtools depth -aa -G 0x900 -q 20 -Q 20` (Illumina)
+or `-Q 10` (ONT). Note the samtools **depth** flag
+semantics: `-q` specifies **minimum base quality**
+and `-Q` specifies **minimum mapping quality**.
+The `-G 0x900` option removes secondary and
+supplementary alignments.
+
+Illumina depth is mostly **0.01–1.25x** across
+each of the 16 bins, with **48.1–99.4%** zero-depth
+positions in the first 15 bins; the terminal 822-bp
+bin has 0.94x mean and 68.7% zeros.
+ONT depth is **0.73–1.23x** across the first 12 kb,
+increasing to **2.79x** (12–13 kb), **3.58x** (13–14),
+**3.84x** (14–15), and **4.98x** (15–15,822);
+ONT zero-coverage fractions are mostly about 7–27%
+before 12 kb and close to zero over 12–15.8 kb.
+
+These depths are profoundly lower than Flye's
+reported ~90x whole-genome ONT coverage. Combined
+with the 98.8% reverse-oriented homologous alignment
+of the omitted sequence to the retained chromosome,
+Flye's `-3,-2,1,2,3` graph path and the **independently
+ONT- and Illumina-supported gap10 junction**, they
+strongly favour an incorrectly represented terminal
+extension or repeat resolution in the original
+Flye-derived sequence. This is a
+**hypothesis supported by evidence**, not yet a
+proof of the exact biological copy structure.
+
+Caveat: the original terminal sequences have a
+divergent reverse-oriented homolog, and aligner
+read-placement preferences and stringent MAPQ filters
+can artificially reduce depth in one copy.
+Comparing the original contig's *retained homolog*
+(near 5,306–5,322 kb, corresponding to the rotated
+trial target 5,206–5,222 kb) and an unrelated
+well-supported chromosome interval is the immediate
+control. Assess whole-candidate depth with Illumina
+and ONT, investigate copy-specific allele support,
+and check whether any of the 188 query bases
+outside the three homologous alignment blocks
+are uniquely supported. Do not alter the
+original submitted genome or interpret a circular
+chromosome as established from alignment alone.
+
+### Next: control depth over homologous end and core (original BAMs)
+
+The original reference is 5,344,261 bp. The
+trial reference has been circularly rotated by
+100,000 bp; to compare to the **original** BAM,
+the trial target positions of the omitted-prefix
+homolog map approximately to original positions
+**5,306,559–5,322,345** (rotated trial coordinates
+5,206,558–5,222,345 plus 100,000, with
+different coordinate origins).
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+D=short-read-first/local-reports/NCPPB_2436
+for DATA in illumina ont; do
+  BAM="$D/${DATA}_vs_medaka2.bam"
+  if [ "$DATA" = illumina ]; then MQ=20; else MQ=10; fi
+  echo "=== $DATA ==="
+  for ENTRY in "discarded:1-15822" "homolog:5306559-5322345" "core:1000000-1015786"; do
+    LABEL=${ENTRY%%:*}; RANGE=${ENTRY#*:}
+    samtools depth -aa -G 0x900 -q 20 -Q "$MQ" \
+      -r "contig_1:$RANGE" "$BAM" |
+    awk -v label="$LABEL" '
+      {n++; total+=$3; if($3==0)zero++}
+      END{printf "%s\tpositions=%d\tmean_depth=%.2f\tzero_pct=%.1f%%\n",
+                 label,n,(n?total/n:0),(n?100*zero/n:0)}'
+  done
+done
+```
+
+After this, examine reads supporting the distinguishing
+variants in the excluded versus retained homolog.
+A high-depth retained homolog and low-depth excluded
+prefix would be consistent with erroneous terminal
+graph extension; it would not by itself distinguish
+a genuine but hard-to-map repeat from an error.
