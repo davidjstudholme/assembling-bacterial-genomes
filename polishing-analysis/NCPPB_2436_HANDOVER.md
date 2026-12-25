@@ -964,3 +964,34 @@ adjacencies in the original ONT reads and Flye graph.
 Retain the 188 omitted-prefix unaligned bases on roadmap.
 Next candidate should be circular-aware polished only
 after structural and graph checks; do not replace NCBI yet.
+
+### Four-boundary ONT spanning audit script
+
+Added [`scripts/audit_ncppb2436_repeat_boundaries.py`](../scripts/audit_ncppb2436_repeat_boundaries.py)
+to count existing primary ONT alignment spans around
+**the four inverted arm boundaries**, rather than
+spans of arbitrarily chosen Illumina low-MAPQ hotspots.
+Coordinates are 1-based left base of junction:
+5,192,821; 5,206,558; 5,228,449; 5,242,187.
+The script tests 2,000 bp of reference on each side
+by default and reports MAPQ categories and CIGAR
+deletion/skip screening.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/audit_ncppb2436_repeat_boundaries.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_repeat_boundaries.py \
+  --bam "$OUT/ont_trial_gap10.bam" --flank 2000 |
+  tee "$OUT/ont_inverted_arm_boundaries_flank2000.tsv"
+```
+
+**Important limitations:** Counting primary alignment
+spans cannot establish which flanking sequences are
+unique or exclude split/misaligned alternative
+arrangements. Subsequent interpretation must inspect
+the 10-bp junction evidence and compare alternative
+ONT read alignments / Flye GFA. Local output TSV
+is intentionally not included in the repository.
