@@ -734,3 +734,54 @@ similarity too high for unique short-read mapping.
 Do not interpret an absence of secondary minimap2
 hits as proof of complete uniqueness without
 considering alignment sensitivity.
+
+## Update: outer 5kb anchor test shows extended inverted duplication (25 Dec 2026)
+
+User extracted four **1kb outermost anchors from the prior 5kb flanks**
+around the two terminal repeat-associated Illumina-MAPQ0 intervals,
+and re-aligned each to the full **5,328,449 bp** rotated gap10
+candidate with `minimap2 -x asm5 -c -N 20`.
+
+| Anchor (1-based inclusive) | Alignment hits (1-based inclusive) | Identity | MAPQ |
+|---|---|---:|---:|
+| `left_523`: 5,223,922–5,224,921 | self, + | 100% | **60** |
+| `right_523`: 5,237,416–5,238,415 | 5,196,594–5,197,593, **-**; self, + | **100% both** | **0 both** |
+| `left_520`: 5,197,219–5,198,218 | self, +; 5,236,791–5,237,790, **-** | **100% both** | **0 both** |
+| `right_520`: 5,210,003–5,211,002 | self, + | 100% | **60** |
+
+**Interpretation:** The apparent *outer 5kb* anchors of the
+terminal-repeat regions cannot all be considered unique.
+Specifically, `right_523` and `left_520`
+are reciprocal-ish subsequences of an **extended inverted
+duplication**, mapping between the ~5.197 Mb and ~5.237 Mb
+zones with 100% identity. The other two flank probes
+(`left_523` and `right_520`) are uniquely placed
+in the reported minimap2 self-alignments. This refines
+but does not invalidate the previous 5kb-flank ONT
+continuity result; **9 and 12 high-MAPQ spanning ONT
+alignments do not establish two unique-flank anchors
+at each terminal repeat**.
+
+**Spatial ordering matters**: along increasing gap10 coordinates
+we encounter 5.197 Mb duplicated anchor, 5.202 Mb hotspot,
+5.210 Mb unique anchor, 5.224 Mb unique anchor,
+5.229 Mb hotspot, 5.237 Mb duplicated anchor.
+The terminal repeats could be parts of a larger
+inverted structure, but do NOT assert the complete
+structure or biological copy number without
+sequencing evidence and graph analysis.
+
+**Next test:** assess whether 1kb probes progressively
+more distal from the *duplicated* inner-facing flanks
+remain duplicated. Suggested quick `samtools faidx` +
+`minimap2` mapping of `5,192,219–5,193,218`,
+`5,187,219–5,188,218`,
+`5,242,416–5,243,415`,
+and `5,247,416–5,248,415`.
+These flank probes are farther out in opposite directions
+from the paired inverted matches.
+Based on the results, distinguish sequence-uniqueness
+of *actual ONT read flanking segments* from mere
+high alignment MAPQ; extend to read-level alternative
+paths using original Flye graph. Do not replace
+deposited genome yet.
