@@ -995,3 +995,57 @@ arrangements. Subsequent interpretation must inspect
 the 10-bp junction evidence and compare alternative
 ONT read alignments / Flye GFA. Local output TSV
 is intentionally not included in the repository.
+
+## Update: high-MAPQ ONT spans across all four inverted-repeat arm boundaries (25 Dec 2026)
+
+The user ran `scripts/audit_ncppb2436_repeat_boundaries.py --flank 2000`
+on the existing `ont_trial_gap10.bam` with the 5,328,449-bp
+trial gap10 rotated reference. Each spanning primary ONT alignment
+covers >=2,000 reference bases on both sides of its named
+boundary. Results:
+
+| Boundary | Left base of transition, 1-based | Overlapping primary | Spanning primary | Spanning MAPQ >=20 | Spanning with no >100-bp total deletions or reference skips |
+|---|---:|---:|---:|---:|---:|
+| left_outer | 5,192,821 | 118 | **50** | **50** | **46** |
+| left_inner | 5,206,558 | 130 | **46** | **46** | **41** |
+| right_inner_after_gap10 | 5,228,449 | 112 | **34** | **34** | **30** |
+| right_outer | 5,242,187 | 105 | **39** | **39** | **33** |
+| **Totals across four windows** | | | **169** | **169** | **150** |
+
+All spanning records have MAPQ>=20; none of the spanning
+records have MAPQ<20. These are counts across distinct
+windows, **not guaranteed 169 unique DNA molecules**.
+Spanning criteria are reference CIGAR coordinates,
+not base-perfect sequence validation; the original
+read-level 10bp insertion and independently supported
+junction pileup remain the stronger junction sequence
+evidence. No long read is required to bridge all
+~49kb covered by the entire region.
+
+Together with the 13,737-bp left-to-right reverse-strand
+alignment (99.96% identity), this is compelling
+evidence of local ONT alignment continuity at
+both ends of both inverted arms. It does **not** alone
+prove repeat copy number or disallow alternative
+graph-supported genome structures.
+
+Local output:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_inverted_arm_boundaries_flank2000.tsv`.
+
+**Priority shift:** Additional arbitrary flanking-span
+screens are now lower priority. Return to the original
+Flye assembly GFA/path and inspect repeat edges
+2 (~13,723 bp) and 3 (~21,888 bp), previously
+traversed as `-3,-2,1,2,3`; correlate the
+~13.7kb inverted arm structure with those edges,
+and assess plausible alternative traversals.
+This is especially important because Flye marked
+original chromosome `circ=N`. Original GFA
+is on the Linux server under
+`ncppb-dec-26/hybracter-hybrid/processing/`,
+but exact local path should be located via a
+`find` command; do not assume a filename.
+Follow with ONT read-level alternative-path
+evidence, the remaining 188 omitted-prefix
+unaligned bases, circular-aware polishing
+and full QC; no NCBI replacement yet.
