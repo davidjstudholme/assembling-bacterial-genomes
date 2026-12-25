@@ -1078,3 +1078,58 @@ Seek ONT reads spanning each putative repeat boundary
 into unique flanks and avoid inferring copy number
 from coverage or mapping percentage alone. Keep all
 FASTQ, BAM and other large files outside Git.
+
+## NCPPB 2436: ONT read files located; next structural validation
+
+The user located both filtered long-read files in the Hybracter
+processing tree (25 December 2026):
+
+- `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2436_filt.fastq.gz`
+  — 363,270,820 compressed bytes.
+- `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2436_filt_trim.fastq.gz`
+  — 362,876,777 compressed bytes.
+
+The filename search also returned Illumina paired reads matching
+`2436`; these are **not** ONT files. A plausible use of
+`_filt_trim` is for assembly, but it is **not yet verified**
+that this was the exact input used by Hybracter. Verify
+workflow metadata if retained.
+
+The next analysis should map ONT reads against the **entire**
+Medaka2 reference with `minimap2 -ax map-ont`, preserving
+supplementary and (if needed for repeats) secondary mappings,
+then inspect alignment chains and read starts/ends at the
+putative repeat boundaries. Do not interpret overall
+alignment percentage or local depth as evidence of correct
+structure. Require independent molecules crossing each
+repeat-to-unique-flank junction and check competing
+placements of repeat-derived reads. The ~24-kb inverted
+similarity is longer than the nominal filtered ONT N50
+(~13 kb), so full-length spanning of each putative
+repeat copy may be uncommon.
+
+### Initial input confirmation (no mapping yet)
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+QC=ncppb-dec-26/hybracter-hybrid/processing/qc
+ls -lh "$QC/NCPPB_2436_filt.fastq.gz" "$QC/NCPPB_2436_filt_trim.fastq.gz"
+command -v seqkit && seqkit stats -a \
+  "$QC/NCPPB_2436_filt.fastq.gz" \
+  "$QC/NCPPB_2436_filt_trim.fastq.gz"
+echo '=== Hybracter evidence for ONT input choice ==='
+grep -R -n -m 3 'NCPPB_2436_filt_trim\|NCPPB_2436_filt.fastq' \
+  ncppb-dec-26/hybracter-hybrid/logs \
+  ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2436 \
+  2>/dev/null | head -20 || true
+```
+
+Once the input choice is confirmed, map only the selected file
+and retain sorted BAM/BAI in
+`short-read-first/local-reports/NCPPB_2436/` (ignored in Git).
+Assess alignments at the chromosome-start and chromosome-end
+repeat blocks, including clipping and alternative placements.
+Long-read alignments at the linearized ends of a circular
+chromosome may split at the origin; they need separate
+interpretation.
