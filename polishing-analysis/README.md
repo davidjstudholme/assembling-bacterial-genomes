@@ -1479,3 +1479,70 @@ repeat-derived split alignments. Check Flye graph,
 inspect chromosome-end similarity and compare structure
 of the final Pypolca assembly. No change to deposited
 or final assembly is justified before these checks.
+
+## NCPPB 2436: 18 ONT molecules bridge contig end to reference 15,823 (strong structural evidence)
+
+On 25 December 2026, the user successfully ran
+`scripts/audit_ont_split_junction.py` using the existing
+`ont_vs_medaka2.bam`. The result
+`short-read-first/local-reports/NCPPB_2436/ont_15823_split_chains.tsv`
+was created locally. All **18 candidate independent ONT read IDs**
+have a primary alignment **starting at 1-based reference position
+15,823** and one supplementary alignment ending at the **exact
+last nucleotide (5,344,261)** of the Medaka2 chromosome.
+Within each molecule the two alignments have **the same strand**;
+17 of the 18 exhibit a **10-bp gap** between query-coordinate
+alignment segments, and one a **13-bp gap**, with **zero
+query overlap in all 18**. Mapping qualities at the primary
+15,823 alignment range from 1–60; the opposite-end
+supplementary mappings report MAPQ 60. Representative
+paired alignment intervals:
+
+| Read prefix | Primary reference segment (1-based) | Supplementary reference segment (1-based) | Both strands | Unaligned query gap |
+|---|---|---|---|---:|
+| 068898b7 | 15,823–31,182 | 5,341,013–5,344,261 | + | 10 |
+| 7bf0094f | 15,823–46,000 | 5,328,531–5,344,261 | − | 13 |
+| dac45553 | 15,823–45,987 | 5,328,510–5,344,261 | + | 10 |
+| c6b975d0 | 15,823–55,939 | 5,331,919–5,344,261 | − | 10 |
+| 4d7e12e3 | 15,823–28,821 | 5,343,908–5,344,261 | − | 10 |
+
+**Interpretation**: coherent independent long-read molecules
+strongly support a physical connection between the sequence
+at the current contig's final base and its sequence beginning
+at position 15,823, with a short query sequence (10–13 bp)
+not represented in either alignment. This strongly suggests
+that the assembly's first **15,822 bp** need structural
+reassessment and may be a redundant or misassembled segment
+associated with an incorrect circularization junction.
+The evidence is much stronger than generic polishing-
+indel enrichment, but **does not independently prove that
+deleting precisely 15,822 bp yields a correct final chromosome**.
+
+**Important caveat**: minimap2 may consistently leave short
+unaligned query intervals at a split alignment due to
+alignment heuristics and local differences, rather than
+the chromosome genuinely lacking exactly ten bases.
+Do not assume a ten-base insertion without examining read
+sequences and alternative-reference alignment.
+
+**Next actions, in order**:
+1. Inspect Flye's retained `assembly_info.txt`,
+   `assembly_graph.gfa` and `flye.log` for evidence
+   of circular topology, repeats and assembly length.
+2. Reconstruct an **alternative candidate** chromosome
+   without bases 1–15,822 in a new local file, without
+   overwriting any original or submitted assemblies,
+   while recording how circularity and any 10-bp
+   junction sequence were treated.
+3. Align ONT reads and Illumina reads independently to
+   original and candidate versions, ideally with
+   circularly rotated references; test read coverage
+   and spanning support at the new junction and inspect
+   the observed 10–13-bp intervening read segments.
+4. Compare the Flye assembly graph and original assembly
+   consensus, assess unique-flank support and
+   alternative copy placements; only then decide whether
+   to revise deposited genome sequence.
+
+**Do not replace the deposited sequence or interpret all
+15,822 bases as proven spurious at this stage.**
