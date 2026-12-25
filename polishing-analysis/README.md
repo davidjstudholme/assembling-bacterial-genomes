@@ -1417,3 +1417,65 @@ soft-clipped prefixes to the entire assembly, including
 circularized/reference-rotated versions, if SA tags
 do not resolve this. Retain the 18-read set and key
 coordinates for repeat-aware validation.
+
+## NCPPB 2436: all 18 ONT soft-clipped prefixes map at chromosome end
+
+The user examined the SA tags and supplementary alignments of
+the **18 independent ONT primary mappings beginning at Medaka2
+position 15,823**. Every one of those 18 reads has a supplementary
+alignment near the opposite end of the **same 5,344,261-bp
+chromosome**, with alignment starts ranging from **5,328,510
+to 5,343,908**. These supplementary records all report
+**MAPQ 60**; the associated primary records have variable MAPQ
+(1–60) and leading soft-clips 365–15,762 bp. Examples:
+
+| Read prefix | Leading primary soft clip | Supplementary reference start | Supplementary strand |
+|---|---:|---:|---|
+| dac45553 | 15,762 bp | 5,328,510 | + |
+| 7bf0094f | 15,623 bp | 5,328,531 | − |
+| c6b975d0 | 12,363 bp | 5,331,919 | − |
+| dba653bf | 10,039 bp | 5,334,239 | − |
+| 068898b7 | 3,259 bp | 5,341,013 | + |
+| 4d7e12e3 | 365 bp | 5,343,908 | − |
+
+These results are highly suggestive of split-read connections
+between the chromosome end and position 15,823. A potentially
+incorrect linearization/circularization junction, including a
+redundant assembled sequence at the beginning of the chromosome,
+is now a **specific structural hypothesis**. However, these
+SA tags alone **do not demonstrate adjacency**: alignments
+could occupy overlapping or disjoint portions of an ONT molecule,
+some have opposite strands, and inverted repeats can create
+ambiguous mappings. No bases should yet be trimmed or assembly
+sequence changed.
+
+New reproducible follow-up script:
+[`scripts/audit_ont_split_junction.py`](../scripts/audit_ont_split_junction.py).
+For the same 18 primary molecules, it retrieves full SAM alignments,
+calculates their original molecule query intervals (accounting
+for reverse strand, hard and soft clipping), reference spans,
+and query gaps or overlaps between primary and supplementary
+segments. These are required to decide whether molecules
+actually **bridge** the candidate junction rather than
+merely having two unconnected mappings.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/audit_ont_split_junction.py
+OUT=short-read-first/local-reports/NCPPB_2436
+python3 scripts/audit_ont_split_junction.py \
+  --bam "$OUT/ont_vs_medaka2.bam" \
+  --start 15823 \
+  --out "$OUT/ont_15823_split_chains.tsv"
+```
+
+**Validation priorities:** check query-collinear (or
+properly oriented for inverted sequences) split read chains,
+whether they provide independent unique-flank anchors,
+and distinguish circular-junction continuity from
+repeat-derived split alignments. Check Flye graph,
+inspect chromosome-end similarity and compare structure
+of the final Pypolca assembly. No change to deposited
+or final assembly is justified before these checks.
