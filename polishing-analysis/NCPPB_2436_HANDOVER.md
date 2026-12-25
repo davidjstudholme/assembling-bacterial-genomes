@@ -98,3 +98,21 @@ Full bin table supplied by the user:
 
 **Next targeted analysis:** identify distinguishing positions between the omitted-prefix alignments and retained gap10 reference by parsing the existing `omitted_prefix_vs_gap10.paf` CIGAR (`cg:Z:`) plus query/target FASTAs, or use a small reproducible alignment utility. Compare candidate-specific allele observations from independent Illumina and ONT mappings; explicitly account for low-MAPQ/ambiguous mappings and both strands. Begin by quantifying structural representation and the number of distinguishing bases rather than immediately replacing an assembly. Keep all raw reads/BAMs/FASTA artifacts local and uncommitted.
 
+
+## Resumption: minimap2 cs alignment ready; extraction script committed (25 December 2026)
+
+The user initially ran commands on their Mac terminal instead of Linux `bio-xanthomonas`, causing missing-path/environment errors and corrupted multiline paste. They reconnected successfully and produced `short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/omitted_prefix_vs_gap10_cs.paf` on Linux. The PAF exists (~1.7 KB), and all **three reverse-strand alignments** contain minimap2 `cs:Z:` tags. No raw data or existing genome files were modified.
+
+A single reusable script, [`scripts/summarize_minimap2_cs_paf.py`](../scripts/summarize_minimap2_cs_paf.py), now parses minimap2 cs tags, validates their syntax, and reports SNP, insertion and deletion base/event counts separately per alignment and overall. It explicitly distinguishes **query-specific** and **target-specific** inserted bases: in the PAF, the query is the omitted-prefix sequence, target is gap10. It **does not** count bases in unaligned query intervals.
+
+Next user command:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 scripts/summarize_minimap2_cs_paf.py \
+  short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/omitted_prefix_vs_gap10_cs.paf
+```
+
+Continue investigating distinguishing bases and alignment gaps with raw ONT and Illumina reads. All candidate assemblies remain experimental; no NCBI action.
