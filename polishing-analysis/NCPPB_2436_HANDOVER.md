@@ -64,3 +64,37 @@ Primary historical methods and additional discussion: [polishing-analysis/README
 ## Restart
 
 At next session: `cd ~/PROJECTS/02_assembling-bacterial-genomes && git pull --ff-only && conda activate genome-alignment`. **Do not rerun any of the prior completed alignments** unless an input has changed. First priority is assessing **omitted-prefix-specific variants and retained-homolog depth**. The user's final message on 25 Dec reported successful depth comparisons and requested a break. No server-side jobs are running as a result of this handover.
+
+## Update: retained inverted homolog in trial gap10 has uniform high-quality depth (25 December 2026)
+
+The user ran the first planned resumption experiment. Using `samtools depth -aa -G 0x900 -q 20 -Q 20` for Illumina and `-Q 10` for ONT, they examined the **rotated gap10 candidate** interval **5,206,559–5,222,345** in 1-kb bins (final bin 787 bp). This is different from the earlier depth analysis against the original error-prone Medaka2 assembly.
+
+- **Illumina:** all 16 bins **0.0% uncovered**, mean depths per bin **238.86–276.63x**, generally ~250x, and close to the original core comparison of 282.22x.
+- **ONT:** all 16 bins **0.0% uncovered**, bin means **70.16–77.26x**, close to core comparison of 71.25x.
+- Thus the earlier apparent drop in mapped depth over the retained homolog using the **original** reference (Illumina 126.00x and ONT 67.76x with 6.9% Illumina uncovered) is largely resolved by aligning to the experimental gap10 reference. This is consistent with reference-dependent placement of reads among competing highly similar inverted regions.
+
+Full bin table supplied by the user:
+
+| Rotated gap10 1-based bin | Illumina mean depth | ONT mean depth | Zero coverage, both |
+|---|---:|---:|---:|
+| 5206559–5207558 | 252.57 | 70.25 | 0% |
+| 5207559–5208558 | 254.71 | 71.36 | 0% |
+| 5208559–5209558 | 272.04 | 74.26 | 0% |
+| 5209559–5210558 | 250.61 | 71.62 | 0% |
+| 5210559–5211558 | 276.63 | 73.43 | 0% |
+| 5211559–5212558 | 256.40 | 71.46 | 0% |
+| 5212559–5213558 | 250.14 | 76.19 | 0% |
+| 5213559–5214558 | 244.43 | 76.09 | 0% |
+| 5214559–5215558 | 238.95 | 71.14 | 0% |
+| 5215559–5216558 | 238.86 | 70.16 | 0% |
+| 5216559–5217558 | 257.51 | 73.06 | 0% |
+| 5217559–5218558 | 258.15 | 72.36 | 0% |
+| 5218559–5219558 | 256.54 | 72.33 | 0% |
+| 5219559–5220558 | 256.56 | 70.39 | 0% |
+| 5220559–5221558 | 246.76 | 70.29 | 0% |
+| 5221559–5222345 | 243.70 | 77.26 | 0% |
+
+**Interpretation:** The reconstruction preserves a well-supported retained inverted homolog. However this is not proof that all divergent bases within the omitted 15,822-bp prefix are unsupported; 98.4–99.4% identity between aligned segments requires testing copy-specific variants and the 188 bp outside homologous alignments. It is also not yet proof of circular topology or full structural correctness.
+
+**Next targeted analysis:** identify distinguishing positions between the omitted-prefix alignments and retained gap10 reference by parsing the existing `omitted_prefix_vs_gap10.paf` CIGAR (`cg:Z:`) plus query/target FASTAs, or use a small reproducible alignment utility. Compare candidate-specific allele observations from independent Illumina and ONT mappings; explicitly account for low-MAPQ/ambiguous mappings and both strands. Begin by quantifying structural representation and the number of distinguishing bases rather than immediately replacing an assembly. Keep all raw reads/BAMs/FASTA artifacts local and uncommitted.
+
