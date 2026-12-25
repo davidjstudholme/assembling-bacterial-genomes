@@ -1425,3 +1425,35 @@ Local files:
 short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/NCPPB_2436_gap10_rerotated_2500001.fasta
 short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_gap10_rerotated_2500001.bam
 ```
+
+### Nucleotide-level audit of old FASTA boundary
+
+Added [`scripts/audit_ncppb2436_junction_pileup.py`](../scripts/audit_ncppb2436_junction_pileup.py),
+a reproducible `samtools mpileup`-based report of
+the base-level evidence in a configurable region spanning
+an internal join. It reports, per reference base, pileup
+depth, explicit reference matches, SNVs/ambiguous bases,
+deletion placeholders, and the number of insertion/deletion
+starting events, with specified MAPQ and base-quality
+thresholds; local output is not committed. Example:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_junction_pileup.py \
+  --reference "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --bam "$OUT/ont_gap10_rerotated_2500001.bam" \
+  --contig NCPPB_2436_gap10_rerotated_2500001 \
+  --boundary 2828449 --window 20 |
+  tee "$OUT/ont_old_fasta_boundary_pileup_40bp.tsv"
+```
+
+This will produce 40 rows covering 20 bases on each
+side, sufficient as a first QC screen. It is
+not read-level phasing or an independently anchored
+structural test; consider repeating with a wider
+window and checking suspicious pileups with Illumina
+afterwards. Prior 49 primary ONT reads spanning
+2kb on each side already provide structural support.
