@@ -379,3 +379,33 @@ frameshift corrections and differences in coding-sequence integrity;
 then extend validated analysis to other NCPPB outliers and smaller
 Slovenian polishing sets. Distinguish internal concordance with
 Illumina data from validation with orthogonal evidence.
+
+## NCPPB 2436: validated variant coordinates and input check
+
+On 25 December 2026, the user ran
+`scripts/extract_polishing_variants.py` against the existing single
+full-length Medaka2-versus-Pypolca alignment and both actual FASTAs.
+The script confirmed **234 substitutions, 24 insertion events
+(47 bases), 20 deletion events (37 bases)**, totalling **278 net
+events affecting 318 bases**, and produced **180 merged windows**
+with 25-bp flanks around the events. Outputs are local:
+`short-read-first/local-reports/NCPPB_2436/illumina_net.variants.tsv`
+and `illumina_net.windows.bed`; these are not committed.
+
+The user searched `ncppb-dec-26/hybracter-hybrid/processing` for
+BAM/CRAM files matching `2436|polypolish|pypolca`; none were found
+in that search. Available resources: **242 GB free on /data**,
+samtools **1.25**, minimap2 **2.31-r1302**, and `bcftools`
+at `/usr/bin/bcftools`. Absence from this scoped search does
+not exclude reusable alignments elsewhere.
+
+Next reproducible step: map Hybracter-filtered paired Illumina reads
+(`processing/qc/fastp/NCPPB_2436_{1,2}.fastq.gz`) to
+`processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta`
+using minimap2 `-ax sr`, sort and index with samtools, keep the
+BAM under ignored `short-read-first/local-reports/NCPPB_2436/`.
+The new BAM uses exactly the Medaka2 coordinates of the variant TSV
+and BED. Inspect flagstat and site-level coverage/allele support
+before drawing conclusions. A second reference alignment against
+Pypolca can test for mapping-reference bias. Distinguish agreement
+with the same Illumina reads used to polish from independent validation.
