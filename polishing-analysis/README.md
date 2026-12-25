@@ -1869,3 +1869,64 @@ candidate; directly inspect insertion CIGAR or per-base
 read support, and consider the impact of the shared
 circular FASTA representation and different reference
 lengths.
+
+## NCPPB 2436: both trial junctions have 66 high-MAPQ ONT spanners
+
+The user aligned the same **48,322 filtered/trimmed ONT reads**
+to both rotated experimental references with minimap2
+2.31-r1302 (`-ax map-ont --secondary=yes -N 10`),
+then samtools sorted/indexed each local BAM. The
+`count_ont_junction_spanners.py` results at **reference
+boundary 5,228,439** were identical:
+
+| Local candidate | Primary spanners, any MAPQ | Primary spanners MAPQ>=20 | Supplementary spanners |
+|---|---:|---:|---:|
+| `direct` (5,328,439 bp) | 66 | 66 | 2 |
+| `gap10` (5,328,449 bp) | 66 | 66 | 2 |
+
+The 66 reads show substantially better conventional
+junction-spanning alignment representation at the
+internally rotated candidate junction than at the
+split ends of the unmodified Medaka2 reference.
+**But equal counts cannot discriminate whether 10 bp
+belong at the junction**, and the previous spanning
+script permits insertions and deletions in CIGAR.
+The change in reference rotation and representation
+also matters; this is not a direct independent proof
+that 15,822 bp are necessarily erroneous.
+
+Added
+[`scripts/audit_trial_junction_ont.py`](../scripts/audit_trial_junction_ont.py)
+to compare candidate-specific ONT sequence evidence:
+for primary MAPQ>=20 alignments with 100 reference-matching
+bases on *each side* of the candidate locus, report
+the local CIGAR insertion sequences around the direct
+junction; for gap10, report the read strings covering
+the ten reference bases and per-base support. Both
+tests use the same ONT dataset and do not rerun mapping.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/audit_trial_junction_ont.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_trial_junction_ont.py \
+  --bam "$OUT/ont_trial_direct.bam" \
+  --chrom NCPPB_2436_trial_direct_rotated \
+  --boundary 5228439
+python3 scripts/audit_trial_junction_ont.py \
+  --bam "$OUT/ont_trial_gap10.bam" \
+  --chrom NCPPB_2436_trial_gap10_rotated \
+  --boundary 5228439 --inserted GTGGCGCATA
+```
+
+A convincing result would show a predominant 10-base
+insertion in the *direct* candidate and approximately
+reference-matching read bases at all ten positions
+in the *gap10* candidate. Even so, validate the
+candidate against Illumina data, the Flye graph,
+circularized/rotated alignment context, and other
+parts of the chromosome before updating an NCBI record.
+The local experimental FASTAs and BAMs must remain
+uncommitted to Git.
