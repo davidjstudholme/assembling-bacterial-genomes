@@ -1930,3 +1930,88 @@ circularized/rotated alignment context, and other
 parts of the chromosome before updating an NCBI record.
 The local experimental FASTAs and BAMs must remain
 uncommitted to Git.
+
+## NCPPB 2436: ONT sequence audit decisively favours gap10 trial (25 December 2026)
+
+The user ran `scripts/audit_trial_junction_ont.py` on the
+two mapped ONT trial references, requiring MAPQ>=20
+primary alignments with >=100 aligned reference bases
+on each side of reference boundary 5,228,439.
+
+| Measure | Trial direct (5,328,439 bp) | Trial gap10 (5,328,449 bp) |
+|---|---:|---:|
+| Anchored primary ONT molecules | 60 | 61 |
+| Reads with precise `GTGGCGCATA` | **59** as a 10-bp insertion at boundary | **60** perfect matches across 10 reference bases |
+| Outlier sequence | 1 13-bp insertion `GTGGCGCTGTACA` | 1 `GTGGCGCACA` (single position-9 difference) |
+| Other nearby insertion calls | `TT` at offset -8 in one read | `TGT` at +7 in one read; `TT` at -8 in one read |
+
+For the gap10 trial, per-position support is
+61/61 matching at positions 1–8 and 10,
+60/61 matching at position 9; all ten bases
+are callable in 61 molecules. The two candidate
+BAMs were generated independently by mapping the
+**same** ONT reads to the alternative references,
+so the molecule counts should not be added together
+as independent observations. The consistency of
+59/60 insertion observations in direct and
+60/61 perfect matching observations in gap10
+**strongly favours** `GTGGCGCATA` at the proposed
+junction. It is possible that the single alternative
+read reflects a sequencing error, but not yet proven.
+
+**Current working reconstruction:**
+trial `NCPPB_2436_trial_gap10_rotated`, **5,328,449 bp**,
+original Medaka2 positions 15,823–5,344,261 retained
+plus 10-bp proposed end-to-start junction sequence,
+rotated by 100,000 bp. This remains **experimental,
+not an approved replacement**. It is substantially
+shorter than the Medaka2 5,344,261-bp version by
+15,812 bp. Do not alter existing submissions.
+
+**Next analysis:** align the same paired Illumina FASTQs
+used by Hybracter to the gap10 and direct trial
+references, then compare high-quality coverage of the
+internal junction and the ten bases. Illumina evidence
+comes from a different sequencing technology than ONT,
+although it is the same sample used for polishing.
+Assess proper-pair depth, junction-spanning read pairs,
+per-base quality, and the full-genome coverage/breadth.
+Then independently verify that the omitted original
+prefix is not supported as a unique genomic structure
+and whether Flye graph edge multiplicities explain
+the discarded segment. Only after validation should
+a final repolished circular reference be considered.
+
+### Recommended next command: align independent Illumina reads
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+set -o pipefail
+QC=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+R1="$QC/NCPPB_2436_1.fastq.gz"
+R2="$QC/NCPPB_2436_2.fastq.gz"
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+for TAG in direct gap10; do
+  REF="$OUT/NCPPB_2436_trial_${TAG}_rotated.fasta"
+  BAM="$OUT/illumina_trial_${TAG}.bam"
+  minimap2 -ax sr -t 8 "$REF" "$R1" "$R2" |
+    samtools sort -@ 4 -m 1G -o "$BAM" -
+  samtools index -@ 4 "$BAM"
+  samtools flagstat "$BAM" > "$OUT/illumina_trial_${TAG}.flagstat.txt"
+done
+echo '=== Candidate Illumina flagstats ==='
+for TAG in direct gap10; do
+  echo "=== $TAG ==="
+  grep -E 'primary mapped|properly paired' "$OUT/illumina_trial_${TAG}.flagstat.txt"
+done
+```
+
+Subsequent: run a targeted high-quality pileup at
+gap10 trial coordinates 5,228,440–5,228,449,
+check pair-supported coverage across 5,228,439,
+and compare direct trial insertion calls.
+For a truly circular chromosome, original
+FASTA linearization ends still need special treatment
+(e.g. rotated replicates or duplicated terminus).
