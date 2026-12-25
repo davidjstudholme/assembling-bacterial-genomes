@@ -1726,3 +1726,79 @@ to each candidate with proper circular-junction handling;
 compare ONT split alignments and allele support near
 the junction. Keep the published/deposited assembly
 unaltered until this comparison has been completed.
+
+## NCPPB 2436: proposed 10-bp junction sequence absent from either terminal 30 kb
+
+On 25 December 2026 the user inspected the Medaka2 reference,
+length **5,344,261 bp**, around the end and reference position
+15,823. The consensus split-read gap sequence
+`GTGGCGCATA` appeared **five** times in the entire
+chromosome, but **none within 30 kb of either end**.
+The proposed end-to-15,823 context is:
+
+```text
+original chromosome end:
+...CGAACACCTGGGCAAACAGGCGGGCGACGATCTTGCGCTG
+candidate 10-bp gap:
+GTGGCGCATA
+original chromosome from 1-based position 15,823:
+GGGGTTCAGCCGACATACGTGTAAAAATAGCTCACAAAAT...
+```
+
+This is consistent with—but alone does not prove—the
+ten bases being absent from the originally assembled
+junction. The 18 independent split ONT reads provide
+stronger direct evidence. Avoid claiming that a 10-bp
+sequence absence elsewhere definitively proves the
+correct assembly; short sequences commonly occur at
+multiple internal locations.
+
+### Reproducible, non-destructive trial assembly candidates
+
+Added
+[`scripts/build_ncppb2436_junction_candidates.py`](../scripts/build_ncppb2436_junction_candidates.py).
+It uses the **original Medaka2 reference**, removes original
+bases 1–15,822 *only from separate experimental candidates*,
+and creates two trial chromosomal cycles:
+
+- **direct:** reference bases 15,823–5,344,261 without added sequence;
+  length **5,328,439 bp**.
+- **gap10:** same retained sequence, plus the tentative
+  `GTGGCGCATA` at the proposed circular junction;
+  length **5,328,449 bp**.
+
+Both are output as linear FASTAs rotated by 100,000 bp
+into the retained chromosome so that the new junction
+lies at an internal reference position and ONT reads can
+map across it. The trial junction follows rotated base
+**5,228,439** in both alternatives, and candidate
+reference headers explicitly say `trial`. Both FASTAs
+and a TSV manifest remain local, are not committed to Git,
+and the generator refuses to overwrite an existing trial
+FASTA. The rotation is purely for reference alignment,
+not an assertion of biological origin.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/build_ncppb2436_junction_candidates.py
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/build_ncppb2436_junction_candidates.py \
+  --reference "$REF" --out "$OUT"
+cat "$OUT/candidate_manifest.tsv"
+```
+
+**Next steps**: map the same filtered/trimmed ONT reads to
+each rotated candidate. At the internal test junction,
+quantify continuous aligned molecules, local CIGARs, coverage,
+read-base support for the 10-bp insertion, and any remaining
+clipping/supplementary chains. Map the Illumina reads as an
+additional line of evidence; their pre-existing poor mapping
+near the original start is relevant, but they cannot
+independently validate all ONT assembly structure.
+Compare both candidates with the original Flye graph
+and Pypolca sequence before any deposition decision.
+Do not overwrite the original or update any NCBI record
+on current evidence alone.
