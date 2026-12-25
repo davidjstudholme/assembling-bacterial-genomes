@@ -4,7 +4,7 @@ ncppb-dec-26	NCPPB_1786	full_alignment	1	user_terminal_2026-12-25
 ncppb-dec-26	NCPPB_1833	full_alignment	3	user_terminal_2026-12-25
 ncppb-dec-26	NCPPB_2182	full_alignment	17	user_terminal_2026-12-25
 ncppb-dec-26	NCPPB_2371	full_alignment	2	user_terminal_2026-12-25
-ncppb-dec-26	NCPPB_2388	review		expected_one_to_one_contigs_pre_16_post_16_alignments_15
+ncppb-dec-26	NCPPB_2388	full_alignment	104	user_terminal_2026-12-25_exact_unchanged_contig_matching
 ncppb-dec-26	NCPPB_2436	full_alignment	318	user_terminal_2026-12-25
 ncppb-dec-26	NCPPB_2445	full_alignment	2	user_terminal_2026-12-25
 ncppb-dec-26	NCPPB_2592	full_alignment	2	user_terminal_2026-12-25
