@@ -961,3 +961,75 @@ Illumina alignment soft clips and alternative mapping to the
 Pypolca assembly and (where available) ONT spanning-read
 evidence. All extracted sequence files and PAF outputs above
 are local, not committed to GitHub.
+
+## NCPPB 2436: strong reverse-complement similarity between chromosome ends
+
+On 25 December 2026, the user extracted the first and last 30,000 bp
+of the single 5,344,261-bp Medaka2 contig and ran `minimap2 -x asm10
+-c --secondary=yes end30k.fasta start30k.fasta`. The PAF reports:
+
+| Start fragment (0-based, half-open) | End fragment (0-based, half-open) | Strand | Matching bases/alignment columns | Approx. identity |
+|---|---|---|---|---|
+| 6,016–23,942 | 0–17,937 | minus | 17,844/17,956 | 99.38% |
+| 37–5,929 | 18,023–23,925 | minus | 5,825/5,930 | 98.23% |
+| 24,410–25,138 | 2,688–3,418 | minus | 680/730 | 93.15% |
+
+Coordinates for the last-30-kb fragment are relative to the
+extracted end fragment, not full-chromosome coordinates.
+For the 5,344,261-bp contig, end-fragment target coordinates
+0–17,937 correspond to full-chromosome positions
+5,314,262–5,332,198 (1-based inclusive), and
+18,023–23,925 correspond to
+5,332,285–5,338,186 (1-based inclusive).
+
+**Interpretation:** two long, oppositely oriented, high-identity
+alignments cover ~23.8 kb of the start region and a ~23.8-kb
+section of the chromosome end. Their reverse ordering is
+consistent with a substantial inverted repeat or duplicated
+segment; this is NOT proof of a bona fide chromosomal inverted
+repeat or circularity. Crucially, the anomalous polishing region
+(108 substitutions + all 44 indel events, first 22 kb)
+overlaps this region, as do the 107 low-depth SNP sites.
+Read assignment to two ~98–99%-similar copies may complicate
+short-read mapping and assembly polishing.
+
+This is a stronger working hypothesis for the NCPPB 2436
+outlier than BAQ or quality-filter effects, which changed
+almost none of the SNP classifications. **Do not infer
+the duplication is an assembly error simply because it lies
+near both contig ends.** Validate each copy and both
+flanking junctions independently using long reads and
+look for copy-specific Illumina reads.
+
+### Immediate follow-up: end-to-end coverage profile
+
+Measure the last 30 kb to determine whether the putative
+second copy has different Illumina mapping depth. Compare
+to the existing first-30-kb profile. Use only the indexed
+Medaka2-aligned BAM, creating no large intermediate files:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+BAM=short-read-first/local-reports/NCPPB_2436/illumina_vs_medaka2.bam
+LEN=5344261
+START=$((LEN-30000+1))
+samtools depth -aa -q 0 -Q 0 -r "contig_1:${START}-${LEN}" "$BAM" |
+awk -v s="$START" '{b=int(($2-s)/1000);n[b]++;sum[b]+=$3;
+ if($3==0)zero[b]++;if($3>=10)c10[b]++}
+END {for(b=0;b<30;b++)
+ printf "end-%02d-%02d kb\tmean=%.1f\tzero=%.1f%%\tdepth>=10=%.1f%%\n",
+ 30-b,29-b,n[b]?sum[b]/n[b]:0,
+ n[b]?100*zero[b]/n[b]:0,n[b]?100*c10[b]/n[b]:0}'
+```
+
+Interpret end-to-end coverage carefully: the high-identity
+blocks near the start and end have different coordinates
+and reverse orientation. Additional next steps are to identify
+the original filtered ONT reads; map ONT against the whole
+Medaka2 assembly, inspect spanning reads at both unique
+flanks and across circular junctions where appropriate;
+assess copy-specific polymorphisms, secondary/supplementary
+alignments, and whether the final Pypolca assembly preserves
+the same two-copy structure. The strong end similarity
+should be treated as a specific structural validation priority.
