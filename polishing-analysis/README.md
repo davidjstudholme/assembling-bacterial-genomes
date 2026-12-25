@@ -538,3 +538,64 @@ normalize and inspect indels separately; check mapping-reference
 bias by mapping the same Illumina reads against Pypolca; assess
 coding frames without treating same-data confirmation as independent
 validation.
+
+## NCPPB 2436: 131 of 234 polishing SNPs coincide with haploid VCF calls
+
+On 25 December 2026, the user executed
+`scripts/audit_polishing_snp_calls.py`. The targeted haploid
+Medaka2-reference VCF contains **133 records**, of which
+**7 have FORMAT/DP=1**, **7 have DP<10**, and **126 have DP>=20**.
+Of the **234 known net polishing substitutions**:
+- **131** have an exact REF=Medaka, ALT=Pypolca call;
+- **0** have a different or complex called variant at that position;
+- **0** have multiple exact calls;
+- **103** have **no variant VCF record** at that position.
+
+This is a *call-level* reconciliation, not an estimate of accuracy:
+`bcftools call -mv` intentionally omits sites without called variants,
+and nearby edits and read filters may interfere with calling.
+The 44 insertion/deletion events still need separate assessment.
+The two VCF records not accounted for by the exact SNP calls
+must not be assumed to represent both or all net polishing indels.
+
+### Next: direct pileup evidence at all 234 SNP sites
+
+New reproducible script:
+[`scripts/pileup_polishing_snps.py`](../scripts/pileup_polishing_snps.py).
+It uses the previously indexed Illumina-versus-Medaka2 BAM and a
+temporary one-base BED for **all 234 known substitution coordinates**
+(including the 103 without VCF calls); calls `samtools mpileup`
+with mapping/base-quality minimum 20, maximum depth 10000,
+standard BAQ and overlap handling, and excludes supplementary,
+secondary, duplicate, QC-failed and unmapped records. It decodes
+pileup base strings and counts the Medaka, Pypolca, and other
+nucleotide alleles. It does not confuse deletions or reference
+skips with A/C/G/T observations. Allele-support categories are
+exploratory thresholds (at least 90% of usable base observations,
+or fewer than ten observations). They are **not** formal accuracy
+confidence intervals or independent ground truth.
+
+```bash
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+python3 scripts/pileup_polishing_snps.py \
+  --events "$OUT/illumina_net.variants.tsv" \
+  --reference "$REF" \
+  --bam "$OUT/illumina_vs_medaka2.bam" \
+  --out "$OUT/illumina_net.snp_read_support.tsv"
+```
+
+When interpreting output, inspect the 103 VCF-no-call sites,
+especially indel-adjacent clusters and low depth. The BAM contains
+the polishing input Illumina reads; its support is internal evidence,
+not independent validation. If BAQ appears to suppress coverage,
+the script provides `--no-baq` for a labelled sensitivity run,
+not as a replacement for quality-aware evidence. Preserve the
+baseline run and any sensitivity run as separate local files.
+
+Next milestones: reconcile SNP support with VCF audit and investigate
+the 44 indels using local realignment and repeat/homopolymer context,
+then compare read support against the final Pypolca reference for
+reference-bias sensitivity.
