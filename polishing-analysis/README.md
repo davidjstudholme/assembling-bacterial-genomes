@@ -2072,3 +2072,72 @@ Illumina read mappings. Illumina depth and base
 agreement must be interpreted together with local
 CIGAR and properly paired spanning-read evidence,
 not as proof of correct global sequence structure.
+
+## NCPPB 2436: local Illumina depth supports gap10 over direct junction
+
+The user measured filtered Illumina depth using
+`samtools depth -aa -q 20 -Q 20` over the 131-bp
+rotated trial reference interval 5,228,380–5,228,510,
+and printed a high-quality `samtools mpileup` depth
+excerpt at 5,228,435–5,228,454.
+
+| Metric | Direct trial | Gap10 trial |
+|---|---:|---:|
+| Mean depth across 131 bp | 194.1x | **216.6x** |
+| Minimum depth | 122x | **159x** |
+| Bases with zero depth | 0 | 0 |
+| Depth at base 5,228,438 | 146x | 156x |
+| Depth at base 5,228,439 (before junction) | **65x** | **158x** |
+| Depth at base 5,228,440 | **11x** | **157x** |
+
+Across all ten proposed gap10 reference bases
+(5,228,440–5,228,449 inclusive), filtered
+Illumina pileup depths were 155–160x, with
+no sharp dip. In the direct trial reference,
+depth sharply drops across the adjacency,
+consistent with alignment perturbation when
+the authentic ten-base sequence is missing.
+The local data reinforce ONT junction
+sequence evidence and favour gap10, but
+**coverage alone does not measure base identity**:
+a nucleotide-level check is still required.
+
+Added the reproducible
+[`scripts/summarize_ncppb2436_illumina_junction.py`](../scripts/summarize_ncppb2436_illumina_junction.py)
+to parse quality-filtered `samtools mpileup`
+and count actual reference matches, mismatches,
+insertions and deletions at the local junction.
+It accepts BAM/reference/chrom/boundary and
+optional ten-base reference insertion and
+uses MAPQ>=30 and baseQ>=30 by default.
+Test both original candidate BAMs:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+python3 -m py_compile scripts/summarize_ncppb2436_illumina_junction.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+for TAG in direct gap10; do
+    CHR="NCPPB_2436_trial_${TAG}_rotated"
+    echo "=== ${TAG}: Illumina nucleotide audit ==="
+    if [ "$TAG" = gap10 ]; then INSERT="GTGGCGCATA"; else INSERT=""; fi
+    python3 scripts/summarize_ncppb2436_illumina_junction.py \
+      --bam "$OUT/illumina_trial_${TAG}.bam" \
+      --reference "$OUT/${CHR}.fasta" \
+      --chrom "$CHR" --boundary 5228439 \
+      --inserted "$INSERT" \
+      | tee "$OUT/illumina_trial_${TAG}.junction_base_audit.txt"
+done
+```
+
+**Next validation priorities:** examine exact Illumina
+matching-base fractions across all 10 bp in gap10;
+look for the 10-base inserted sequence anchored
+after coordinate 5,228,439 in direct;
+then assess whether the original omitted
+15,822-bp sequence includes any unique,
+independently read-supported material. Verify
+whole-genome depth and circular continuity.
+Both candidates remain experimental; no NCBI
+replacement is justified yet.
