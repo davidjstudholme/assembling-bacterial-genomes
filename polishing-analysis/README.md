@@ -100,3 +100,67 @@ column -t -s $'\t' short-read-first/local-reports/net_illumina_polishing.tsv
 The numbers are net sequence differences between stages, not
 validated increases in accuracy. The resulting local TSV is ignored by
 Git until scientifically checked and explicitly approved for inclusion.
+
+## December 25 follow-up: 22/23 NCPPB net comparisons measured
+
+The user executed the revised full-length one-to-one multicontig comparison on
+the local server. **22 of 23** completed successfully. The sole exception was
+**NCPPB 2388**, where the Medaka and final Pypolca assemblies each contain
+**16 contigs** but minimap2 produced **15 alignments**. This is an unresolved
+matching problem, not evidence that its Illumina polishing made no changes.
+Diagnose missing/duplicate/short/reordered contigs before attempting any
+numerical summary for 2388; do not relax the full-alignment checks blindly.
+
+The directly observed **changed-base** counts, transcribed from the terminal
+output, are archived at
+[`ncppb_net_illumina_polishing_observed_2026-12-25.tsv`](ncppb_net_illumina_polishing_observed_2026-12-25.tsv).
+These 22 results sum to **713 changed bases**, median **3** per genome.
+The largest counts are NCPPB 2436 (**318**), NCPPB 2755 (**142**),
+NCPPB 2982 (**112**), and NCPPB 761 (**66**). The first three total
+572/713 (~80%). These are changed **bases**, not necessarily individual
+variant events, and not established error corrections.
+
+Exploratory Spearman correlations, using the 22 available NCPPB records
+in `ont_vs_polishing.tsv`, ONT depth estimated as
+`ont_filtered_bp / assembly_bp` (not the capped `ont_long_coverage`),
+and observed **net changed bases**:
+
+| Relationship | Spearman rho |
+|---|---:|
+| Approximate ONT depth vs changed bases | -0.197 |
+| ONT read N50 vs changed bases | -0.344 |
+| Depth vs changed bases, omitting NCPPB 2436 | -0.185 |
+| Read N50 vs changed bases, omitting NCPPB 2436 | -0.245 |
+
+These are **descriptive exploratory estimates**, not tests of causality
+or statistical significance; the sample is small, counts are skewed,
+and sequencing yield is approximately standardized across the project.
+They are not independent validation that polishing improved accuracy.
+Keep project effects, read length, quality, repeats, and genome length
+in view when extending analysis to other batches. We have not yet
+independently regenerated the full local TSV or run the updated script
+against the Slovenian server assemblies.
+
+Suggested diagnostic for 2388 from repository root:
+
+```bash
+BASE=ncppb-dec-26/hybracter-hybrid/processing/complete
+PRE="$BASE/medaka_rd_2/NCPPB_2388/consensus.fasta"
+POST="$BASE/pypolca/NCPPB_2388/NCPPB_2388_corrected.fasta"
+OUT=short-read-first/local-reports/NCPPB_2388
+mkdir -p "$OUT"
+minimap2 -x asm5 -c --cs=short --secondary=no -t 4 "$PRE" "$POST" \
+  > "$OUT/medaka2_vs_pypolca.paf"
+echo "=== Pre-polishing contigs ==="
+grep '^>' "$PRE"
+echo "=== Final contigs ==="
+grep '^>' "$POST"
+echo "=== PAF contig matches ==="
+awk -F '\t' '{print $1,$2,$3,$4,$5,$6,$7,$8,$9}' \
+  "$OUT/medaka2_vs_pypolca.paf"
+```
+
+Next priorities: resolve the unmapped NCPPB 2388 contig, examine the
+22 validated event-level output in the local TSV, replicate compatible
+net sequence measurements for Slovenian isolates, and assess accuracy
+with evidence independent of the reads used for polishing.
