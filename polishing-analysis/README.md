@@ -2141,3 +2141,95 @@ independently read-supported material. Verify
 whole-genome depth and circular continuity.
 Both candidates remain experimental; no NCBI
 replacement is justified yet.
+
+## NCPPB 2436: Illumina base-level validation strongly confirms GTGGCGCATA (25 Dec 2026)
+
+The user ran `scripts/summarize_ncppb2436_illumina_junction.py`
+using MAPQ >=30, baseQ >=30 and the existing Illumina BAMs
+against both trial sequences, capturing the outputs in
+`illumina_trial_direct.junction_base_audit.txt` and
+`illumina_trial_gap10.junction_base_audit.txt`.
+
+**Direct reference (no 10 bp):** the pileup at base
+**5,228,439** reports 54 reference-matching observations
+and **42 insertion calls of exactly `GTGGCGCATA`**,
+with no other insertion sequences reported at that
+position. Depth drops to 1 at adjacent position 5,228,440
+under these strict filters, illustrating the mapping
+disruption caused by the absent bases.
+
+**Gap10 reference:** the ten proposed bases
+**5,228,440–5,228,449** have read-match counts
+`156,153,154,157,155,153,153,153,153,151`,
+respectively, equal to the reported pileup depth at
+every base. No mismatches, inserted/deleted bases or
+other symbols were reported at any of those ten
+positions. Neighbouring bases were also fully matching
+under these filters. This is very strong **independent
+sequencing-platform corroboration** of the local
+junction nucleotide sequence first inferred from
+ONT molecules. These are filtered read observations,
+not necessarily independent DNA fragments, because
+overlapping paired mates may require additional
+deduplication/overlap handling.
+
+The **leading experimental sequence hypothesis** is
+now the 5,328,449-bp `gap10` assembly. The direct
+candidate is strongly disfavoured for the junction.
+**Do not yet replace NCBI data**: the 15,822-bp
+discarded Medaka2 prefix must be analysed for
+uniqueness, redundancy, retained homologous sequence,
+and read evidence of genuine genome structure. The
+sequence could be an incorrectly resolved terminal
+graph repeat, but graph topology and exact structure
+remain incompletely validated.
+
+### Next: investigate the omitted reference prefix
+
+Make a separate FASTA of the original 15,822 bp,
+align it to the proposed 5,328,449-bp candidate,
+and inspect alignment coverage and orientation;
+do not infer that a single local alignment
+proves all removed bases are redundant. A self-
+comparison against the old chromosome end may
+also be informative. Summarise PAF alignments,
+including query coverage, identity and reference
+coordinates, and use follow-on short- and long-read
+evidence to test any unmapped fraction.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+python3 - "$REF" "$OUT/omitted_prefix_15822.fasta" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+s = ''.join(line.strip() for line in p.open() if not line.startswith('>'))
+assert len(s) == 5344261
+q = s[:15822]
+with Path(sys.argv[2]).open('w') as fh:
+    fh.write('>NCPPB_2436_Medaka2_original_bases_1_to_15822\n')
+    for i in range(0,len(q),80):
+        fh.write(q[i:i+80]+'\n')
+print('Extracted', len(q),'bp')
+PY
+minimap2 -x asm5 -c -N 20 \
+ "$OUT/NCPPB_2436_trial_gap10_rotated.fasta" \
+ "$OUT/omitted_prefix_15822.fasta" \
+ > "$OUT/omitted_prefix_vs_gap10.paf"
+echo '=== Aligned omitted-prefix blocks, sorted by query start ==='
+sort -k3,3n "$OUT/omitted_prefix_vs_gap10.paf" |
+ awk -F '\t' 'BEGIN{OFS="\t"; print "q_start0","q_end0","strand","target_start0","target_end0","matches","aligned_block","identity"} 
+ {print $3,$4,$5,$8,$9,$10,$11,($11 ? $10/$11 : 0)}'
+```
+
+The target coordinates are on a rotated candidate
+reference, and alignment coverage may be fragmented
+by inverted repeats and rearrangements; inspect
+their query intervals before drawing conclusions.
+Further validation should include raw-read support
+for unique portions, coverage across the candidate
+whole genome, and bacterial chromosome circularity.
