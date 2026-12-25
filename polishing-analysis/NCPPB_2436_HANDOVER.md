@@ -592,3 +592,68 @@ python3 scripts/audit_ncppb2436_ont_repeat_spans.py \
 ```
 
 Trial assembly remains **experimental**, no NCBI replacement.
+
+## Update: high-MAPQ ONT read alignments span all six repeat-associated hotspots (25 Dec 2026)
+
+The user ran `scripts/audit_ncppb2436_ont_repeat_spans.py --flank 2000`
+against `ont_trial_gap10.bam`, whose reference is the
+**5,328,449-bp trial gap10 rotated chromosome**. Each
+"spanning" primary alignment has a CIGAR reference interval
+extending over the specified hotspot **and 2,000 bp on
+both sides**. Only primary, mapped alignments were counted.
+Results:
+
+| Locus | Primary alignments overlapping window | Spanning primary | Spanning MAPQ 0 | Spanning MAPQ >=20 | Spanning no large deletion / skip |
+|---|---:|---:|---:|---:|---:|
+| Terminal junction flank (5,228,922–5,233,415) | 143 | **20** | 0 | **20** | **16** |
+| Other terminal flank (5,202,219–5,206,002) | 162 | **29** | 0 | **29** | **24** |
+| Internal 1.21 Mb (1,212,888–1,214,338) | 127 | **49** | 0 | **49** | **44** |
+| Internal 1.73 Mb (1,728,983–1,731,721) | 146 | **34** | 0 | **34** | **30** |
+| Internal 2.78 Mb (2,783,786–2,786,607) | 169 | **55** | 0 | **55** | **46** |
+| Internal 4.03 Mb (4,032,813–4,034,514) | 149 | **40** | **1** | **39** | **35** |
+| Core control (1,000,000–1,004,999) | 185 | **36** | 0 | **36** | **34** |
+
+Across the six hotspot intervals: **227 spanning primary
+alignment records**, of which **226 MAPQ>=20** and
+**195 have <=100 bp total CIGAR deletions and no N operations**.
+These are counts *across separate intervals*, not verified
+unique long-read molecules (a read may be counted more than
+once if it spans two test intervals). The CIGAR filter rules
+out gross deletions/skips but does not mean base-perfect
+alignment.
+
+**Interpretation:** Strong support for alignment continuity
+through all tested repeat-associated segments, including
+both near the corrected junction. The result is compatible
+with a structurally coherent candidate, but it does not yet
+establish physical copy number, unique flanking sequences,
+or exclude competing arrangements. MAPQ is an aligner score,
+not an independent structural test.
+
+**Next diagnostic:** Rerun the same alignment audit at
+**5 kb flanks**, saving the output separately, to see
+whether the evidence extends farther into potentially
+unique sequence. This is a more stringent screen requiring
+~11–15 kb aligned reference intervals, so fewer spanning
+reads are expected, given the filtered ONT N50 ~13 kb.
+If any repeat has weak 5-kb spanning support, inspect
+read-level split alignments and separately determine
+the actual lengths of unique flanking sequence.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate genome-alignment
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_ont_repeat_spans.py \
+  --bam "$OUT/ont_trial_gap10.bam" --flank 5000 |
+  tee "$OUT/ont_repeat_spans_flank5000.tsv"
+```
+
+**Important remaining work:** check unique flanks and
+individual ONT read sequences bridging each repeat;
+test alternative adjacency/copy arrangements using the
+original Flye graph and long read placements; examine
+the remaining 188 omitted-prefix bases; circular-aware
+repolishing, comprehensive reference QC, and accession
+review before any NCBI replacement.
