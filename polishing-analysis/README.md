@@ -871,3 +871,93 @@ would help localize the problem. Next investigate read clipping
 and soft-clip breakpoints across this boundary, compare local
 read mapping against the Pypolca assembly, and inspect sequence
 self-similarity/repeats. Keep all outputs local.
+
+## NCPPB 2436: decisive regional partition of all polishing events
+
+The user measured per-base coverage breadth in the first 30 kb
+(`samtools depth -aa -q 0 -Q 0`, 1-kb windows), and summarized
+all Medaka2-versus-Pypolca events by 22-kb boundary.
+
+**Verified event distribution:**
+
+| Event type | Positions 1–22,000 | Positions 22,001–end |
+|---|---:|---:|
+| Substitution events | 108 | 126 |
+| Insertion events | 24 | 0 |
+| Deletion events | 20 | 0 |
+| Total events | **152** | **126** |
+| Changed bases (SNPs + inserted + deleted bases) | **192** | **126** |
+
+Thus the first 22,000 bp (~0.41% of the 5.344-Mb chromosome)
+contain **192/318 = 60.4%** of all changed bases and **all 44**
+indel events. The earlier permissive read-support audit found
+**107** SNPs with <10 usable A/C/G/T observations, all within
+positions 56–21,867, of which 91 had zero usable observations.
+The early region contains **108** SNPs, so only one of those
+108 crosses the >=10-base support threshold under permissive
+conditions. The **126** SNPs outside the region showed strong
+Pypolca base support under the original quality filters.
+Note that early-region event accounting is based on Medaka2
+reference coordinates; indels are counted by event start.
+
+**Coverage breadth results:**
+- 1–1,000: 18.1% zero depth; 51.5% at depth >=10; 15.5× mean.
+- 6,001–7,000: 24.1% zero; 30.3% at >=10; 16.9× mean.
+- 8,001–9,000: 28.0% zero; 36.7% at >=10; 7.6× mean.
+- 11,001–12,000: 21.8% zero; 68.3% at >=10; 72.9× mean.
+- 14,001–15,000: zero=0%; depth>=10=100%; mean 114.0×.
+- 17,001–18,000: zero=0%; depth>=10=100%; mean 297.7×.
+- 21,001–22,000: zero=0%; depth>=10=98.9%; mean **637.4×**.
+- 22,001–30,000: zero=0%; depth>=10=100% in all 1-kb
+  windows; mean ~252–279×.
+
+This localises the disproportionate polishing burden to a
+coverage-irregular chromosome-start segment, but does **not**
+establish its mechanism. Possible explanations to test include
+repeat-mediated ambiguous mapping, a discrepancy at the
+linearization/circularization junction, structural rearrangement,
+or sample-specific sequence differences. Be cautious about
+biologically interpreting a bacterial chromosome's arbitrary
+FASTA origin. **Do not use the 126 well-supported substitutions
+to validate the 192 changed bases in the problematic region.**
+
+### Immediate follow-up: examine chromosome-end similarity
+
+Because the problematic segment is at the beginning of a
+single-contig presumed circular assembly, check whether the
+first and last 30 kb contain similar sequence before interpreting
+the start region as a unique locus. This uses only existing FASTA
+files and avoids new large BAMs:
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate genome-alignment
+REF=ncppb-dec-26/hybracter-hybrid/processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta
+OUT=short-read-first/local-reports/NCPPB_2436
+python3 - "$REF" "$OUT" <<'PY'
+import sys
+from pathlib import Path
+reference, out = sys.argv[1:]
+lines = Path(reference).read_text().splitlines()
+seq = ''.join(x.strip() for x in lines if not x.startswith('>')).upper()
+out = Path(out)
+for name, subseq in [('start30k', seq[:30000]), ('end30k', seq[-30000:])]:
+    p = out / f'{name}.fasta'
+    p.write_text(f'>{name}\n' + '\n'.join(subseq[i:i+80] for i in range(0,len(subseq),80))+'\n')
+print('Genome size:',len(seq))
+PY
+minimap2 -x asm10 -c --secondary=yes \
+  "$OUT/end30k.fasta" "$OUT/start30k.fasta" \
+  > "$OUT/start_vs_end30k.paf"
+echo '=== Significant end-to-start similarities ==='
+awk -F '\t' '$11 >= 200 {print $1,$3,$4,$5,$6,$8,$9,$10,$11,$12}' \
+  "$OUT/start_vs_end30k.paf" | head -30
+```
+
+Any alignment must be interpreted with its query/target offsets
+and identity; an absent end-to-start match does not exclude more
+complex structural variation. The next stage should examine
+Illumina alignment soft clips and alternative mapping to the
+Pypolca assembly and (where available) ONT spanning-read
+evidence. All extracted sequence files and PAF outputs above
+are local, not committed to GitHub.
