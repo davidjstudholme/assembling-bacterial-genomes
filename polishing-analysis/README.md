@@ -1,5 +1,11 @@
 # Polishing comparison summary
 
+## Cross-project research synthesis (26 December 2026)
+
+See [**Illumina augmentation: 46-genome results, structural diagnostic hypotheses and roadmap**](ILLUMINA_AUGMENTATION_SYNTHESIS_2026-12-26.md).
+This distinguishes *net nucleotide changes* from *verified improvements in accuracy* and *read-supported structural diagnostics*. Across the existing 46 complete-hybrid genomes, the median Medaka2-to-Pypolca change is **3 bases**, **36/46** have at most **5** changes, and five outliers account for **742/868 (85.5%)** changed bases. Only the NCPPB 2436 structural issue has been investigated in detail so far; other outliers are not yet classified as structural errors.
+
+
 Reported difference blocks are NOT individual error corrections.
 Missing data are not zeros; stage sums are NOT net edits.
 
