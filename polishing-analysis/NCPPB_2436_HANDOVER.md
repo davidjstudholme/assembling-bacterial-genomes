@@ -3886,3 +3886,7 @@ The carefully curated G at 2,734,038 is a separate, strongly supported copy-anch
 2. Confirm sequence FASTA header and rotation/origin conventions and exact reviewed checksum; compare with existing NCBI assembly and identify accession/version status and whether an update request is necessary.
 3. Record CheckM2 100.0/0.03, version/database, ONT 100% (~89.8x), Illumina 99.9999% (~284x), and caveat that coverage was mapped to prepolished same-coordinate sequence.
 4. Document three unresolved repeated motifs without speculative nucleotide corrections. When deciding release, balance this bounded limitation against the much larger proven improvement in assembly structure.
+
+## Generalisable lessons from Illumina polishing (26 Dec 2026)
+
+A concise, standalone discussion of the benefits, failure modes, read-mapping ambiguity in inverted repeats, the rejected G>C Pypolca change and recommendations for future bacterial assembly projects is in [NCPPB_2436_ILLUMINA_POLISHING_LESSONS.md](NCPPB_2436_ILLUMINA_POLISHING_LESSONS.md). The reviewed 126-SNP sequence is unchanged; this is documentation only.
