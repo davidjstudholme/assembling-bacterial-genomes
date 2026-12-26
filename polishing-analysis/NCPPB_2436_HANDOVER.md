@@ -3580,3 +3580,80 @@ could represent a reproducible ONT sequence-context
 error, so must be compared with raw Illumina
 k-mers and/or opposite repeat arm before applying
 sequence changes. Preserve reviewed FASTA unchanged.
+
+## ONT per-molecule 4bp motif haplotypes: reference TG often exceeds CA; mixed CG prevalent (26 Dec 2026)
+
+The user ran
+`scripts/audit_ncppb2436_ont_motif_haplotypes.py`
+successfully against the existing ONT BAM,
+producing the local per-read table
+`final_qc/ont_three_TTGA_motif_haplotypes.tsv`
+in `trial_junction_2026_12_25`.
+
+The script identifies the reference `TTGA` as
+the variable-position pair `TG`, the hypothesized
+`TCAA` as `CA`, and also scores mixed pairs
+(e.g. `CG`) with baseQ>=10 at *both* variable sites.
+Mappings are primary, MAPQ>=20, and the same
+molecule aligns at least 1kb into one or both
+flanks of the **right inverted repeat**.
+
+| reference site | `TG` (reference) | `CA` (proposed alternative) | `CG` (mixed) | other high-quality | uncallable | anchored total |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2,729,087 | **11** | 6 | **16** | AG 1, CT 1, TC 1, TT 1 | 22 | 59 |
+| 2,731,816 | **15** | 3 | **14** | AG 1, GA 1, GG 1 | 7 | 42 |
+| 2,732,254 | **17** | 9 | **7** | GA 1, TC 1 | 9 | 44 |
+
+Anchoring groups from user's output:
+- 2,729,087: left 48, both 7, right 4;
+- 2,731,816: left 29, both 7, right 6;
+- 2,732,254: left 29, both 7, right 8.
+The `CG` pairs are largely on left-anchored
+molecules; the right-anchored sample size is small.
+`TG` exceeds `CA` at all three positions,
+and `CG` is especially abundant at the first two,
+so the ONT data **do not provide a coherent
+copy-specific replacement `TTGA -> TCAA`**.
+This pattern is compatible with systematic
+ONT context/alignment errors, but its cause
+is not established, and the presence of
+some `CA` reads does not prove a genuine
+alternative in this copy. Avoid characterizing
+this as three confirmed consensus errors.
+
+**Current decision:** retain all three reference
+`TTGA` motifs without changes; the preferred
+candidate remains the reviewed, 126-SNP,
+5,328,449bp, single-contig, no-N FASTA,
+sequence SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+CheckM2 v1.1.0: 100.0% estimated completeness,
+0.03% contamination; ONT reference coverage 100%,
+Illumina 99.9999% and zero-depth bases restricted
+to the right inverted repeat. Previously validated
+join-region read support remains applicable.
+
+**Most informative orthogonal follow-up**:
+inspect exact high-quality 21/31-mer support
+for the `TTGA`, `TCGA` (mixed `CG`),
+`TCAA`, and `TTAA` haplotypes using **original
+fastp Illumina reads** (not MAPQ0 short-read
+alignments), within each motif's flanking
+sequence. Both strands must be counted,
+with reverse complement canonicalization
+and clear warning that shared k-mers in
+near-identical repeat copies cannot
+distinguish the two copies. Compare patterns
+with corresponding opposite-arm motifs if
+possible. Keep the candidate unchanged unless
+orthogonal evidence compellingly supports a
+copy-specific correction.
+
+If raw read k-mers are not copy-specific,
+record the uncertainty and move to final
+provenance/release decision rather than
+endlessly repeating pileups; a single
+remaining repeat-associated uncertain motif
+need not invalidate the genome's well-supported
+structure. Do not claim demonstrated base-perfect
+accuracy in these repeat contexts.
