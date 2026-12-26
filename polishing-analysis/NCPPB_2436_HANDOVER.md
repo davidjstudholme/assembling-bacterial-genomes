@@ -3984,3 +3984,68 @@ BioProject `PRJNA774146` contains this isolate.
 Use exact NCBI accession or local submission
 receipts to distinguish an accession *update*
 from a *new assembly*.
+
+## Use Hybracter's exact chromosome origin convention: Dnaapler (26 Dec 2026)
+
+User correctly pointed out that the existing Hybracter
+pipeline already reorients completed bacterial chromosomes.
+Verified against the upstream [Hybracter](https://hybracter.readthedocs.io/en/stable/)
+and [Dnaapler](https://dnaapler.readthedocs.io/en/latest/)
+documentation: **Hybracter runs `dnaapler chromosome`**
+on its circular chromosome candidates, identifying
+`dnaA` and rotating and (if needed) reverse-complementing
+the chromosome to begin with the `dnaA` start codon
+on the forward strand. This is the reproducible,
+Hybracter-consistent convention; it is preferable
+to keeping an arbitrary 2,500,001bp re-rotation.
+The dnaA gene is a standard coordinate landmark,
+though not necessarily the exact `oriC` boundary.
+
+**Important nuance for NCPPB 2436**: Dnaapler
+**reorients** a circular sequence but does not
+independently validate its circular topology.
+Flye originally reported `circ=N`, so we
+are using substantial separate ONT spanning
+and Illumina evidence for two corrected joins
+to justify testing the completed circular
+candidate. Continue documenting that topology
+interpretation; no NCBI release yet.
+
+User-facing proposed command:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate hybracter_env
+command -v dnaapler
+dnaapler --version
+dnaapler chromosome --help
+
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+ORIENT="$OUT/final_qc/dnaapler_dnaa_reviewed_126subs"
+if [ -e "$ORIENT" ]; then
+  echo "Output exists, refusing overwrite: $ORIENT"
+else
+  dnaapler chromosome -i "$REF" -o "$ORIENT" \
+    -p NCPPB_2436 -t 8
+fi
+```
+Always check command availability and flags in
+the installed version first. Do not add
+`--force` or any fallback auto-orientation
+without reviewing results. The output directory
+must be new; reviewed input remains immutable
+(sequence-only SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`).
+
+**After running**, examine Dnaapler's chosen
+`dnaA` hit, strand, coordinates and orientation
+summary. Verify the new output is exactly a
+circular permutation of the original sequence
+or its reverse complement, *not merely the
+same length*, and record the precise coordinate
+transform and two sequence-only SHA256 values.
+Only then prepare a separately named
+submission FASTA and assess corresponding
+NCBI BioSample/accession metadata. A reorientation
+is not a new polishing change and does not
+resolve the outstanding three repeat motifs.
