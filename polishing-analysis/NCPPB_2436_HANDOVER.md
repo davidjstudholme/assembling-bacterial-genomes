@@ -2633,3 +2633,104 @@ flanking sequence with consistent map positions
 and alleles. Consider direct CIGAR-based per-read
 site interrogation/unique-flank anchoring with
 a reproducible script if pileup is ambiguous.
+
+## ONT pileup overwhelmingly supports original G at questionable right inverted-arm Pypolca SNP (26 Dec 2026)
+
+The user investigated the questionable Pypolca
+`G>C` at second-rotated reference
+`NCPPB_2436_gap10_rerotated_2500001:2734038`
+(previous gap10 ref 5,234,038) using the
+**existing ONT alignment BAM**, which was mapped
+against the **pre-Pypolca reference carrying G**.
+
+- 128 alignment records intersect the position,
+  of which **74 primary** after excluding
+  secondary/supplementary (`samtools view -F 0x900`).
+- **48** primary alignments have MAPQ>=20.
+- `samtools mpileup -r SITE -f REF -Q 10 -q 0`
+  emitted depth **66** and **all 66 pileup bases
+  were `.`/`,`**, i.e. **G matches**, **zero C**.
+- `samtools mpileup -r SITE -f REF -Q 10 -q 20`
+  emitted depth **43**, again **all 43
+  `.`/`,` are G**, **zero C**.
+  Pileup's depth depends on its default flag,
+  mapping/base quality and alignment filters;
+  counts should not be equated directly
+  with 74/48 primary alignment totals.
+- In contrast, Illumina Pypolca FreeBayes had
+  **RO=16 G, AO=81 C, mean MAPQ of G reads 7.81,
+  mean MAPQ of C reads only 0.67**.
+  Hence Illumina C calls are nearly all
+  ambiguously mapped repeat reads.
+- Strongly **favor keeping G** at this site and
+  treating the Pypolca G>C as a probable
+  **mis-correction caused by repeat cross-mapping**.
+  Other 126 accepted Pypolca substitutions are
+  not implicated by this specific conflict
+  (82 A>G and 44 T>C). Do not assume all
+  other changes have been independently
+  confirmed simply from this test.
+
+**Remaining qualification:** Even 43 ONT MAPQ>=20
+pileup observations on a highly similar inverted
+repeat may not establish copy-specific origin
+unless their alignments are anchored to unique
+sequence outside the relevant arm. G is
+strongly favored, but verify copies by
+extracting and categorizing individual long
+reads that span right arm and one of its
+unique flanks, inspecting per-molecule allele.
+
+Coordinate relationships on second-rotated
+candidate:
+- right inverted arm: **2,728,450–2,742,187**
+- queried base: **2,734,038**, ~5,588bp
+  from inner edge and ~8,149bp from outer edge.
+- inner unique/intervening sequence is to
+  the **left**, at <=2,728,449; outer unique
+  sequence is to the **right**, >=2,742,188.
+  For a site-specific repeat-copy assignment,
+  demand e.g. >=1kb unambiguous aligned flank
+  beyond either boundary within the same
+  primary alignment, then examine G/C in
+  that long read. Existing ONT BAM and
+  reference are suitable for this read-only test.
+- **Do not modify** original/corrected FASTA yet;
+  retain both recorded sequence SHA256 hashes
+  and audit record until phase-aware confirmation.
+
+Potential immediate check:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+BAM="$OUT/ont_gap10_rerotated_2500001.bam"
+SITE=NCPPB_2436_gap10_rerotated_2500001:2734038-2734038
+echo '=== ONT primary MAPQ>=20 at site with alignment reaching unique right-arm flank ==='
+samtools view -F 0x900 -q 20 "$BAM" "$SITE" |
+awk -F '\t' '
+function reflen(cig, x, s, z) {
+  s=0
+  while (match(cig, /[0-9]+[MDN=X]/)) {
+    x=substr(cig,RSTART,RLENGTH)
+    s += substr(x,1,length(x)-1)+0
+    cig=substr(cig,RSTART+RLENGTH)
+  }
+  return s
+}
+{left=$4; right=left+reflen($6)-1;
+ if(left<=2727449 || right>=2743188) {
+   print $1,$4,right,$5,$6
+   n++
+ }
+}
+END{print "flank-anchored candidates:",n+0}'
+```
+This awk test checks alignment span only; it
+does **not** itself inspect the read's G/C base
+or prove unique flanking mapping. A more
+rigorous targeted script should map CIGAR
+read coordinates and tally allele from
+read sequence, and distinguish individual
+reads by name. It is a promising lightweight
+triage before any FASTA editing.
