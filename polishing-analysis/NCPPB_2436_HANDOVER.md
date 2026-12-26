@@ -1970,3 +1970,65 @@ does not fit the installed CLI, inspect command output
 rather than guessing arguments. Historical Pypolca was
 v0.3.1 and used `--careful True`, `--min_alt 4`,
 `--min_ratio 3`, 8 threads and fastp reads.
+
+## Update: polishing CLI and dependencies verified (26 December 2026)
+
+The user activated `trycycler_env`. `pypolca --help`
+and `pypolca run --help` worked. The available
+`pypolca run` CLI is compatible with historical
+Hybracter settings:
+`-a/--assembly`, `-1/--reads1`, `-2/--reads2`,
+`-t/--threads`, `-o/--output`,
+`--careful` (= `--min_alt 4 --min_ratio 3`),
+`-n/--no_polish` (generate VCF and assembly evaluation
+without applying modifications), `-p/--prefix`.
+Avoid `--force` so existing outputs cannot be overwritten.
+
+Dependencies available in `trycycler_env/bin`:
+`bwa`, `samtools`, `freebayes`.
+`polypolish --version` reports **0.6.0**.
+`medaka_consensus --version` is NOT a supported flag
+and printed `Invalid option: --version`; the Python
+`pkg_resources` deprecation warnings are not proof
+of a failure.
+
+**Recommended immediate next action: assessment-only Pypolca
+on the full corrected chromosome** in its second rotation,
+not the historical incorrect 5,344,271 bp Polypolish input.
+Use original fastp paired reads and the same conservative
+`--careful` thresholds as the old Hybracter pipeline.
+Create an otherwise empty new local `final_polishing`
+directory and **do not use `--force`**. The `--no_polish`
+option produces VCF and assessment; **does not produce
+a polished consensus**. Before any correction, examine
+all variants' `GT`, `AO/RO`, `MQM/MQMR`,
+`DP`, and genomic placement within the near-identical
+inverted repeat arms or the two circular joins.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta"
+READS=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+DEST="$OUT/final_polishing/pypolca_assessment"
+test -s "$REF" || { echo "Missing input FASTA"; exit 1; }
+test ! -e "$DEST" || { echo "Refusing to overwrite: $DEST"; exit 1; }
+mkdir -p "$OUT/final_polishing"
+pypolca run --assembly "$REF" \
+  --reads1 "$READS/NCPPB_2436_1.fastq.gz" \
+  --reads2 "$READS/NCPPB_2436_2.fastq.gz" \
+  --threads 8 --output "$DEST" \
+  --careful --no_polish --prefix NCPPB_2436_gap10
+echo '=== Assessment summary ==='
+cat "$DEST/NCPPB_2436_gap10.report"
+echo '=== VCF non-reference genotypes / calls ==='
+grep -v '^##' "$DEST/NCPPB_2436_gap10.vcf" | cut -f1-10 | head -25
+```
+
+Note: the final grep is exploratory; its output can
+be long from `INFO` fields. For quick counts prefer
+`grep -vc '^#' ...vcf` and explicitly parse genotype.
+Pypolca input FASTA and original Hybracter outputs
+must remain untouched. If `pypolca run` fails, inspect
+the exception/log before any `--force` retry.
