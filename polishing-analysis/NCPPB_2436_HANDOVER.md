@@ -3255,3 +3255,88 @@ for the reviewed 126-SNP FASTA (SHA256
 `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`)
 and complete remaining structural/annotation/
 assembly replacement checks.
+
+## IMPORTANT: high-MAPQ ONT mismatches at 3/6 Illumina-zero-depth repeat positions (26 Dec 2026)
+
+User ran `samtools mpileup` on all six Illumina
+zero-depth positions using ONT BAM aligned to
+the **pre-polishing** second-rotated gap10 reference,
+`-Q 10 -q 20 -f REF`. Illumina BAM pileups
+(`-Q 0 -q 0`) emitted **no records at any of
+the six**.
+
+| position | reference | ONT mpileup depth | ONT pattern |
+|---:|:---:|---:|---|
+| 2,729,087 | T | 51 | **predominantly C**, a minority T/reference matches, other bases and a `-2ga` deletion |
+| 2,731,814 | G | 41 | **reference-matching G** |
+| 2,731,815 | T | 44 | **reference-matching T** |
+| 2,731,816 | T | 42 | **predominantly C**, minority T/reference, some G/A |
+| 2,732,253 | T | 44 | **reference-matching T** |
+| 2,732,254 | T | 43 | **predominantly C**, minority T/reference, occasional G and `+1c` insertion |
+
+**Interpretation:** There is genuine consensus uncertainty
+at **three positions (2,729,087, 2,731,816,
+2,732,254)**. High-MAPQ ONT mismatches cannot
+be dismissed solely as low-quality Illumina
+mapping; nor can ONT majority C automatically
+override T because these sites are inside a
+13.7kb inverted repeat and may involve local
+indel/homopolymer alignment artifacts and
+repeat-copy ambiguity. The sites are distinct
+from the earlier resolved copy-supported
+`G` at 2,734,038. They occur on the unchanged
+reviewed 126-SNP FASTA because none of those
+six positions received a Pypolca change.
+Illumina mapping showed zero coverage there;
+absence of mapped bases does not establish
+raw short-read absence.
+
+**Status: hold on final NCBI assembly release**
+until allele/phasing/sequence contexts for the
+three sites are reviewed. Preserve existing
+reviewed FASTA with checksum
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`
+and don't silently change these bases.
+
+**Immediate lightweight, non-destructive next test**:
+inspect each 31–41bp local reference sequence
+and raw ONT pileup in +/-10bp context, examining
+indel events and consecutive mismatch patterns
+for a plausible 1bp alignment shift. Also inspect
+corresponding positions in opposite inverted arm
+via reverse-complement alignment before deciding
+copy-specific bases. The exact origin of the
+Illumina 0-depth segments should be inspected
+using local short-read alignment CIGARs.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta"
+ONT="$OUT/ont_gap10_rerotated_2500001.bam"
+ILL="$OUT/illumina_gap10_rerotated_2500001.bam"
+CHR=NCPPB_2436_gap10_rerotated_2500001
+for pos in 2729087 2731816 2732254; do
+  start=$((pos-12)); end=$((pos+12))
+  echo "=== Site $pos: reference ±12 bp ==="
+  samtools faidx "$REF" "$CHR:$start-$end"
+  echo "=== ONT local pileup (first 25 columns) ==="
+  samtools mpileup -r "$CHR:$start-$end" -f "$REF" \
+    -Q 10 -q 20 "$ONT" |
+    cut -f1-5
+  echo "=== Illumina read alignments crossing nearby neighborhood ==="
+  samtools view -c "$ILL" "$CHR:$start-$end"
+done
+```
+These are local diagnostics, not yet a complete
+copy-anchored haplotype assay. If discrepancies
+persist, extend the existing
+`scripts/audit_ncppb2436_ont_flank_anchored_snp.py`
+for multi-position base/indel calls anchored
+by unique flanks (with both repeat copies as
+controls), and compare 31-mers and mapping
+of Illumina raw reads. Finally repeat
+reviewed-candidate integrity checks after any
+justified manual correction, then resume
+final assembly QC.
