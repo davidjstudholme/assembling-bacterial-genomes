@@ -4771,3 +4771,57 @@ If a real plasmid exists, evaluate its
 sequence/read support and include it separately
 in the final release package as appropriate.
 Continue NCBI BioSample search independently.
+
+## Final replicon inventory: Hybracter found no plasmid; 15,822bp length discrepancy reconciles exactly (26 Dec 2026)
+
+The user inspected these original Hybracter outputs from
+`ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/`:
+
+| Source | Records | Total length | Notes |
+|---|---:|---:|---|
+| `NCPPB_2436_chromosome.fasta` | 1 | **5,344,271bp** | GC 65.09%; original Hybracter automated output |
+| `NCPPB_2436_plasmid.fasta` | **0** | **0bp** | zero-byte file; no plasmid sequence recovered |
+| `NCPPB_2436_final.fasta` | 1 | **5,344,271bp** | GC 65.09%; same summary length as original chromosome |
+| Reviewed, Dnaapler dnaA-oriented FASTA | 1 | **5,328,449bp** | 0 Ns; sequence SHA256 `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450` |
+
+Hybracter's `NCPPB_2436_summary.tsv` reported
+`Complete=True`, `Total_assembly_length=5344271`,
+`Number_of_contigs=1`,
+`Most_accurate_polishing_round=pypolca`,
+`Longest_contig_length=5344271`,
+`Longest_contig_coverage=90`,
+`Number_circular_plasmids=0`.
+Plassembler's individual summary TSV was empty.
+
+**Key cross-check:** **5,344,271 - 5,328,449 = exactly 15,822bp**,
+the length of the unsupported terminal extension
+diagnosed and removed during independent structural
+review. This supports numerical reconciliation
+between original Hybracter FASTA and reviewed
+chromosome; the exact original-versus-reviewed
+whole-sequence transformation is documented
+elsewhere and cannot be proven solely by this
+length difference. The initial Medaka2 reference
+was 5,344,261bp and the separately reconstructed
+10bp join explains the 10bp difference to the
+Hybracter final output, but avoid conflating
+those versions.
+
+**Submission inventory:** one candidate chromosome
+(5,328,449bp); **no recovered plasmid
+replicons**. Do not interpret the empty plasmid
+file as proof that extrachromosomal DNA cannot
+exist. No plasmid FASTA should be included
+in the NCBI assembly package. The historical
+INRA CFBP7407 genome `GCA_002940565.1`
+is a distinct older assembly (232 contigs)
+and should not be overwritten.
+
+**Next:** establish Exeter's own BioSample/BioProject
+and whether SRA data already submitted; then
+produce a header-normalised, separate
+submission FASTA by copying the Dnaapler-oriented
+**unchanged nucleotide sequence**, check the
+same sequence-only SHA256, and document circular
+topology and source. Do not silently submit
+or replace records.
