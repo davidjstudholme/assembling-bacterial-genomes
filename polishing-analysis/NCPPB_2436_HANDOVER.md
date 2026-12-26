@@ -3545,3 +3545,38 @@ write/reuse a CIGAR-aware, read-only parser of the same BAM to report
 per-ONT-read 4bp reference-placed haplotype, quality,
 strand and left/right/both anchoring at each of the three motif sites.
 We need an exact per-read breakdown rather than further aggregate pileups.
+
+### Reproducible joint ONT motif audit script added (26 Dec 2026)
+
+Added [`scripts/audit_ncppb2436_ont_motif_haplotypes.py`](../scripts/audit_ncppb2436_ont_motif_haplotypes.py)
+(commit `770309cd`). This imports the existing
+CIGAR-aware per-site helper and uses `samtools view`
+on each reference motif to examine the **same
+flank-anchored ONT molecule at adjacent T/G sites**.
+It records the reference-aligned four-base
+haplotype and base qualities, groups left-only,
+right-only, and both-flank anchors, and summarizes
+high-quality variable-site pairs:
+`TG` supports reference `TTGA`;
+`CA` supports alternative `TCAA`.
+Other combinations/low-quality/deletion calls
+are kept separate. The input BAM is read-only;
+TSV output must not exist yet.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/audit_ncppb2436_ont_motif_haplotypes.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_ont_motif_haplotypes.py \
+  --bam "$OUT/ont_gap10_rerotated_2500001.bam" \
+  --out "$OUT/final_qc/ont_three_TTGA_motif_haplotypes.tsv"
+```
+
+This is more informative than another single-site
+pileup, but even a strongly coupled `CA` motif
+could represent a reproducible ONT sequence-context
+error, so must be compared with raw Illumina
+k-mers and/or opposite repeat arm before applying
+sequence changes. Preserve reviewed FASTA unchanged.
