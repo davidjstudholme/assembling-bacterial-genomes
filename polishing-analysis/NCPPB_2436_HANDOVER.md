@@ -4896,3 +4896,53 @@ with the **identical sequence-only hash**
 and link it to `SAMN66384703`/
 `PRJNA1437458`; no nucleotide changes or
 NCBI upload should occur without verification.
+
+## Local submission ledgers checked for NCPPB 2436 (26 Dec 2026)
+
+User searched `ncbi_submission_status.tsv`,
+`assembly_submission_summary.tsv`,
+`submitted-assemblies/submission_manifest.tsv`,
+`ncbi_biosample_registrations_2026-12-22.tsv`,
+`isolate_biosamples.tsv` and
+`ncbi_biosample_registrations_2026-12-23.tsv`
+for `NCPPB[_ -]?2436|SAMN66384703|SUB16732187`
+(or `2436|SAMN66384703`).
+
+**Only matches were in the 2026-12-22 BioSample
+registration table.** The exact NCPPB 2436 row:
+`SUB16732187 PRJNA1437458 SAMN66384703 2436 2436 NCPPB 2436 Xanthomonas arboricola pv. arracaciae 487851 ncppb-dec-26 NCPPB_2436 NCPPB_2436 strain and facility label match BioSample attachment 2026-12-22 biosample_registered_public_visibility_unverified`.
+
+`SUB16732187` occurs on **multiple different
+strain rows** (17 in the user-supplied excerpt)
+and is the **shared BioSample submission batch ID**,
+not a genome assembly submission accession.
+No NCPPB2436 genome submission or SRA accession
+was found **in the checked local status/manifest
+tables**. This is negative local ledger evidence,
+not proof no assembly/SRA record exists at NCBI.
+
+**Next**: search *live NCBI* records using the
+**exact BioSample accession `SAMN66384703`**
+in `assembly` and `sra` (and check BioSample
+visibility), then consult NCBI submission portal
+for drafts/pending submissions, which may not
+yet be publicly searchable. A zero Assembly
+search result alone is not a guarantee no
+pending submission exists.
+```bash
+for db in biosample assembly sra; do
+  echo "=== $db: SAMN66384703 ==="
+  curl -fsSLG \
+    --data-urlencode "db=$db" \
+    --data-urlencode 'term=SAMN66384703[All Fields]' \
+    --data-urlencode 'retmode=json' \
+    https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi |
+    python3 -c 'import json,sys; d=json.load(sys.stdin)["esearchresult"]; print("count:",d["count"],"UIDs:",d["idlist"])'
+done
+```
+
+The independent INRA assembly `GCA_002940565.1`
+and its BioSample `SAMN05590123` must not
+be altered. The newly sequenced reviewed
+NCPPB 2436 candidate belongs to
+`PRJNA1437458`/`SAMN66384703`.
