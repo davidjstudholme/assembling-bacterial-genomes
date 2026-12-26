@@ -4218,3 +4218,65 @@ Also do not confuse reliable dnaA detection with
 proof of circular topology, which relies on
 earlier read-level analysis; NCBI accession
 status must still be checked.
+
+## PASS: Dnaapler reorientation is an exact forward circular permutation (26 Dec 2026)
+
+User independently verified the Dnaapler-generated
+`final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta`
+against the unchanged reviewed 126-SNP FASTA using
+Biopython `SeqIO.read`, SHA256 hashing of uppercase
+concatenated sequences, and a full-length exact
+string equality assertion.
+
+**All assertions PASSED**:
+- Original and reoriented FASTA both one record and **5,328,449bp**.
+- The original reviewed sequence hash remains
+  `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+- The **Dnaapler-oriented sequence-only SHA256** is
+  **`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`**.
+- Full-sequence equality:
+  `new == old[5015612:] + old[:5015612]` → **True**.
+- Dnaapler's `dnaA` start at previous 1-based
+  position **5,015,613** becomes new position 1
+  on the **forward** strand. No reverse complement
+  and **no nucleotide changes or indels**.
+- Reoriented first 30bp:
+  `ATGGATGCTTGGCCCCGCTGTCTGGAACGT`.
+- Source FASTA header and Dnaapler output header
+  are **both**
+  `NCPPB_2436_gap10_rerotated_2500001`:
+  **Dnaapler did not rename the record**.
+
+**This completes the origin-orientation and identity
+validation.** Biological circular topology is
+supported by earlier junction evidence, not
+by this permutation check alone. Dnaapler origin
+is dnaA at + strand, not necessarily exact oriC
+start.
+
+**Next controlled finishing steps:**
+1. Preserve the original reviewed and Dnaapler
+   reoriented FASTAs **without modification**.
+2. When NCBI accession/BioSample context is
+   established, create a **third, submission
+   representation** of the reoriented sequence
+   with a stable, NCBI-compatible sequence identifier,
+   verifying the sequence-only hash remains
+   `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+   Header changes alter the full FASTA file checksum,
+   **not the sequence-only hash**.
+3. Check whether NCPPB 2436 already has an
+   existing NCBI assembly and exact accession
+   version, BioSample and BioProject or pending
+   submission receipt. Do not assume a matching
+   accession from strain naming alone.
+4. Prepare a concise assembly provenance and
+   report: corrected 15,822bp prefix, supported
+   10bp join, 126 Pypolca SNPs retained, one
+   copy-specific G>C SNP reverted on ONT
+   evidence, three unresolved repeat motifs,
+   CheckM2 100.0%/0.03%, ONT/Illumina mapping
+   coverage, dnaA reorientation and both hashes.
+5. No NCBI sequence replacement/submission
+   unless user explicitly approves the final
+   record and accession method.
