@@ -2133,3 +2133,75 @@ print('records',records,'bp',len(seq),'N',seq.count('N'),
       'sha256',hashlib.sha256(seq.encode()).hexdigest())
 PY
 ```
+
+## Update: final gap10 FASTA checksum and FreeBayes call-count discrepancy (26 December 2026)
+
+The user inspected the **completed assessment-only Pypolca run**
+and the exact FASTA used for this analysis.
+
+Pypolca v0.3.1 report, input length 5,328,449 bp:
+```
+Substitution Errors Found: 0
+Insertion/Deletion Errors Found: 0
+Assembly Size: 5328449
+Consensus Quality Before Polishing: 100.0
+Consensus QV Before Polishing: 100.0
+```
+
+However, the unfiltered `NCPPB_2436_gap10.vcf`
+has **140 FreeBayes candidate VCF records**:
+**12 with `GT=0`** and **128 with `GT=1`**,
+as extracted from sample field 10. These
+genotypes are **not equivalent to 128 polished
+corrections**, since the Pypolca report accepted
+zero edits. But we should NOT dismiss all
+128 as repeat mapping artefacts without inspecting
+allele counts, mapping quality, and coordinates.
+A strong `GT=1` call could be filtered under
+Pypolca's `--careful` thresholds or for other
+reasons; this requires an explicit evidence audit
+before final sign-off.
+
+Exact input FASTA integrity:
+- **one** sequence record,
+- **5,328,449 bp**,
+- **zero Ns**,
+- SHA256 of **uppercase concatenated nucleotide
+  sequence** (not file bytes):
+  `7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`.
+- File:
+  `short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/NCPPB_2436_gap10_rerotated_2500001.fasta`.
+
+**Next step: explain this VCF/report distinction.**
+Added
+[`scripts/summarize_ncppb2436_pypolca_vcf.py`](../scripts/summarize_ncppb2436_pypolca_vcf.py)
+to parse all FreeBayes records, produce a
+local concise TSV with genotype, DP, AO, RO,
+allele ratio, average alt/ref read mapping
+qualities and regions. It maps coordinates from
+second-rotated FASTA back to the original gap10
+rotated candidate to flag two inverted arms,
+both junctions, and original FASTA breakpoint.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+DEST="$OUT/final_polishing/pypolca_assessment"
+python3 scripts/summarize_ncppb2436_pypolca_vcf.py \
+  --vcf "$DEST/NCPPB_2436_gap10.vcf" \
+  --out "$DEST/NCPPB_2436_gap10_vcf_review.tsv"
+echo '=== GT1 records with highest alt/ref ratio ==='
+awk -F '\t' 'NR>1 && $6=="1" {print}' \
+  "$DEST/NCPPB_2436_gap10_vcf_review.tsv" |
+  sort -t $'\t' -k10,10gr | head -15
+```
+
+This is diagnostic and read-only with respect
+to the candidate FASTA and Pypolca output
+(other than writing a new local summary TSV).
+Depending on result, inspect raw VCF, Pypolca
+acceptance criteria, and per-site short-read
+and ONT support. Do not call the consensus final
+until the large `GT=1` call count is explained.
