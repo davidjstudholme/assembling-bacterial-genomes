@@ -1823,3 +1823,87 @@ find ncppb-dec-26/hybracter-hybrid/processing/complete \
 
 No new polishing has yet been performed on
 the corrected gap10 chromosome.
+
+## Update: historical Pypolca report and Conda environment inventory (26 December 2026)
+
+The user inspected available Conda environments and historical
+Hybracter polishing products for NCPPB 2436.
+
+**Environment inventory:** `genome-alignment` is active;
+`hybracter_env` is installed, with **14 hashed
+Snakemake-managed Conda env directories** beneath
+`/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/`.
+Do not assume their package contents or executable names until
+they have been checked. Prior `command -v` in
+`genome-alignment` found `bwa`, `samtools`,
+`minimap2` but not `pypolca`, `polypolish` or
+`medaka_consensus`.
+
+**Historical Pypolca report** from
+`ncppb-dec-26/hybracter-hybrid/processing/complete/pypolca/NCPPB_2436/NCPPB_2436.report`:
+```
+Stats BEFORE polishing:
+Substitution Errors Found: 1
+Insertion/Deletion Errors Found: 0
+Assembly Size: 5344271
+Consensus Quality Before Polishing: 100.0
+Consensus QV Before Polishing: 67.28
+```
+Crucially, this is the **old 5,344,271-bp input
+assembly**, NOT the reconstructed 5,328,449-bp
+candidate. Pypolca's reported one substitution,
+zero indels and estimated QV 67.28 cannot simply
+be assigned to the revised assembly or used to
+validate structure. Previous polishing history
+must be checked for exact orientation, one
+substitution's allele and coordinates before any
+carry-over.
+
+Prior stage files found:
+- `processing/complete/medaka_rd_1/NCPPB_2436/consensus.fasta`
+- `processing/complete/medaka_rd_2/NCPPB_2436/consensus.fasta`
+- `processing/complete/polypolish/NCPPB_2436.fasta`
+- `processing/complete/pypolca/NCPPB_2436/NCPPB_2436_corrected.fasta`
+- `processing/complete/pypolca/NCPPB_2436/NCPPB_2436.vcf`
+- `processing/complete/pypolca/NCPPB_2436/pypolca_1797794962.5033302.log`
+- two dnaapler reorientation FASTAs (including
+  `NCPPB_2436_reoriented_chrom_and_plasmids.fasta`).
+Do not confuse original pre-reconstruction
+sequence with corrected gap10 input.
+
+**Next step: read-only focused inventory.**
+Inspect prior VCF, historical report/log start, stage
+sequence lengths, and locate `pypolca` and
+`polypolish` executable paths inside Conda environments.
+Avoid rerunning complete ONT Medaka sequence polishing
+unless diagnostics show value: major part of gap10
+candidate already inherits historical Medaka2 base
+consensus. Consider non-destructive fresh Pypolca
+and/or Polypolish on a **rotated, circular-aware**
+candidate using independent Illumina data,
+auditing candidate differences manually, particularly
+repeat family and both joins.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+BASE=ncppb-dec-26/hybracter-hybrid/processing/complete
+echo '=== Historical Pypolca VCF variants ==='
+grep -v '^##' "$BASE/pypolca/NCPPB_2436/NCPPB_2436.vcf" | head -20
+echo '=== Historical Pypolca logfile (first 65 lines) ==='
+sed -n '1,65p' "$BASE/pypolca/NCPPB_2436"/pypolca_*.log
+echo '=== Stage lengths and counts ==='
+for file in \
+ "$BASE/medaka_rd_2/NCPPB_2436/consensus.fasta" \
+ "$BASE/polypolish/NCPPB_2436.fasta" \
+ "$BASE/pypolca/NCPPB_2436/NCPPB_2436_corrected.fasta"; do
+  echo "FILE $file"
+  awk '/^>/ {n++;next} {bp+=length($0)} END {print "contigs=" n, "bp=" bp}' "$file"
+done
+echo '=== Pypolca / Polypolish executables ==='
+find /data/djs217/miniconda3/envs \
+  \( -type f -o -type l \) \
+  \( -name pypolca -o -name polypolish -o -name medaka_consensus \) \
+  -print 2>/dev/null | head -35
+```
+
+No polished gap10 output has yet been generated.
