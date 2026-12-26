@@ -178,3 +178,51 @@ copy number and exclusion of repeated chromosome
 sequences or contamination. A **null result**
 is scientifically relevant because Plassembler
 already uses Unicycler as part of Hybracter.
+
+## Pilot planning: supplied reads root failed to match any manifest FASTQ filenames (26 Dec 2026)
+
+The user ran the read-only short-read-first planner with:
+`--projects ncppb-dec-26 si-dec-2026 --reads-root ../project-12388/P0272_261208_12388`.
+It found **48** manifest isolates (25 NCPPB including two rescue; 23 Slovenia) but **0/48 Illumina R1/R2 pairs** with exact filename matches under that root. All six proposed pilot isolates were classified `missing/missing`. **No Unicycler assemblies were started**. This is a read-location/filename-resolution issue, not evidence that read datasets are missing. The planner matches the raw FASTQ names recorded in each project's `hybracter.csv`; Hybracter's `processing/qc/fastp` uses potentially different output basenames such as `NCPPB_2436_1.fastq.gz`.
+
+**Important discrepancy in baseline metadata:** `NCPPB_631_plasmid.fasta` contains **4 sequence records, 55,458 bp**, but `hybracter_summary.tsv` in the pilot plan reports `hybracter_plasmids=0`. It could be counting **circular** plasmids only. Treat the actual nonempty FASTA as the output inventory and inspect the Plassembler/per-contig summaries before declaring these true plasmids. A similar mismatch could occur in other isolates.
+
+Added `--samples` argument to
+[`scripts/short_read_first_unicycler.py`](../scripts/short_read_first_unicycler.py)
+which filters the plan and any `--run` execution to the **specified exact sample IDs**. This prevents accidentally launching all 46 complete isolates using `--include-complete` in the pilot. Selecting unknown sample IDs raises an error. **Do not run** until a safe read path is verified.
+
+**Next diagnostic step:** locate the original manifest filenames and processed fastp pairs for just the six pilot isolates; use *read-only* shell commands:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+for d in \
+  ../project-12388/P0272_261208_12388 \
+  ncppb-dec-26/hybracter-hybrid/processing/qc/fastp \
+  si-dec-2026/hybracter-hybrid/processing/qc/fastp; do
+  echo "=== $d ==="
+  if [ -d "$d" ]; then
+    find "$d" -maxdepth 1 -type f \
+      \( -iname '*1593*' -o -iname '*631*' \
+         -o -iname '*2436*' -o -iname '*994*' \
+         -o -iname '*Sl_18*' -o -iname '*Sl_23*' \
+         -o -iname '18_*.fastq.gz' -o -iname '23_*.fastq.gz' \) \
+      -printf '%f\t%s bytes\n' | sort
+  else
+    echo "NOT FOUND"
+  fi
+done
+echo "=== Original manifest read filenames ==="
+grep -E '(NCPPB_1593|NCPPB_631|NCPPB_2436|NCPPB_994)' ncppb-dec-26/hybracter.csv
+grep -E '^(18|23),' si-dec-2026/hybracter.csv
+```
+The original raw files might instead be in a different Sequencing Facility archive (e.g. original `12388` source), and fastp files may already exist in the validated Hybracter run. Do not duplicate FASTQ files or symlink ambiguous sample names into shared directories just to satisfy the planner.
+
+Once the correct read roots are established, plan **only six**:
+```bash
+python3 scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --samples NCPPB_1593 NCPPB_631 NCPPB_2436 NCPPB_994 18 23 \
+  --reads-root <verified_read_directory_one> <verified_read_directory_two> \
+  --plan short-read-first/plasmid_pilot6.tsv
+```
+Then verify all six R1/R2 statuses before any execution.
