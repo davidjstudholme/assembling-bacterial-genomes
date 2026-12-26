@@ -109,3 +109,72 @@ done
 ```
 
 **Scientific limitation:** Short-read circularity/coverage and plasmid database matches are evidence, not absolute proof; proper-pair mapping, ONT confirmation when possible and identification of alternative chromosomal homologues are needed before reporting true additional plasmids. For the facility's objective, separate *added plasmid content*, *added nucleotide accuracy* and *structural diagnosis* rather than combining them in one rate.
+
+## 26 December 2026: baseline measured across the full 46-genome cohort
+
+User executed a live, read-only inventory of
+`<project>/hybracter-hybrid/FINAL_OUTPUT/complete/*_plasmid.fasta`
+for 23 complete NCPPB and 23 complete Slovenian assemblies.
+The individual values are now archived as the
+[46-isolate Hybracter plasmid baseline](../polishing-analysis/hybracter_plasmid_inventory_46_genomes_2026-12-26.tsv).
+
+| Baseline | NCPPB (n=23) | Slovenia (n=23) | All (n=46) |
+|---|---:|---:|---:|
+| Samples with nonempty plasmid FASTA | **10** | **4** | **14 (30.4%)** |
+| Samples with zero-byte/empty plasmid FASTA | **13** | **19** | **32 (69.6%)** |
+| FASTA contigs tagged as plasmid-associated | **38** | **8** | **46** |
+| Plasmid-associated FASTA bp | **1,724,531** | **670,262** | **2,394,793** |
+
+These are **Hybracter output counts**, not
+independently validated plasmid molecules. E.g.
+NCPPB 2388 output consists of **15 contigs
+totalling 201,340 bp**; there may be fragmented
+or chromosomally homologous material among them.
+Do not equate 46 plasmid-associated contigs with
+46 biologically distinct plasmids. Conversely,
+no plasmid FASTA does not prove a strain lacks plasmids.
+
+**Pilot design: 6 isolates, deliberately contrasting**
+- NCPPB_1593: positive (1 contig, 53,982 bp),
+  potential simpler positive control.
+- NCPPB_631: positive (4 contigs, 55,458 bp),
+  a fragmented/plasmid-rich comparator.
+- NCPPB_2436: no output, especially well-characterized
+  long-read/repeat case; use its **original Hybracter**
+  output as the baseline, not the manually curated v2.
+- NCPPB_994: no output, uncomplicated low-polishing-change
+  comparator.
+- Slovenian 18: positive (1 contig, 48,280 bp).
+- Slovenian 23: no output, low polishing changes (zero).
+
+**Operational safety:** The existing
+`scripts/short_read_first_unicycler.py --run --include-complete`
+runs **all eligible complete samples** in the selected
+project, not a six-isolate pilot. **Do not use that
+command for the pilot unless the script is enhanced
+with a sample allowlist.** In the immediate next
+step, first make a *read-only plan* and inspect
+which samples have resolved read-pair paths
+and existing outputs; running Unicycler can
+follow individually after validating resources.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+python3 scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --reads-root ../project-12388/P0272_261208_12388 \
+  --plan short-read-first/plasmid_survey_plan_2026-12-26.tsv
+awk -F '\t' 'NR==1 || $2=="NCPPB_1593" || $2=="NCPPB_631" || $2=="NCPPB_2436" || $2=="NCPPB_994" || $2=="18" || $2=="23" {print}' \
+  short-read-first/plasmid_survey_plan_2026-12-26.tsv
+```
+
+Before interpreting a "new plasmid", compare
+the short-read contig against **both** Hybracter's
+chromosome and plasmids **and** Plassembler
+intermediate outputs. Validate read-pair
+support, uniformity, circularity, likely
+copy number and exclusion of repeated chromosome
+sequences or contamination. A **null result**
+is scientifically relevant because Plassembler
+already uses Unicycler as part of Hybracter.
