@@ -28,6 +28,25 @@ def merged_coverage(intervals):
     return total + right - left
 
 
+def unaligned_intervals(intervals, length):
+    """Return zero-based half-open target gaps between merged PAF spans."""
+    merged = []
+    for start, end in sorted(intervals):
+        if not merged or start > merged[-1][1]:
+            merged.append([start, end])
+        else:
+            merged[-1][1] = max(merged[-1][1], end)
+    gaps = []
+    last = 0
+    for start, end in merged:
+        if start > last:
+            gaps.append((last, start))
+        last = end
+    if last < length:
+        gaps.append((last, length))
+    return gaps
+
+
 def fasta_lengths(path):
     opener = gzip.open if str(path).endswith('.gz') else open
     lengths = {}
@@ -53,6 +72,7 @@ def main():
     ap.add_argument("--target-fasta", required=True, help="Full reviewed chromosome FASTA")
     ap.add_argument("--min-mapq", type=int, default=0)
     ap.add_argument("--top", type=int, default=12)
+    ap.add_argument("--top-gaps", type=int, default=20, help="Largest target spans not aligned to draft")
     args = ap.parse_args()
     query_lengths = fasta_lengths(args.query_fasta)
     target_lengths = fasta_lengths(args.target_fasta)
@@ -116,6 +136,16 @@ def main():
         covered = q_cov.get(q, 0)
         print(f"{q}\tlength={qlen}\tcovered={covered}\t"
               f"fraction={covered/qlen:.4f}\talignments={counts[q]}")
+    gaps = []
+    for t, length in target_lengths.items():
+        gaps.extend((end - start, t, start + 1, end)
+                    for start, end in unaligned_intervals(t_intervals[t], length))
+    print(f"Target unaligned intervals: {len(gaps)}")
+    print(f"Largest {args.top_gaps} unaligned target intervals "
+          "(1-based inclusive):")
+    for length, chrom, start, end in sorted(gaps, reverse=True)[:args.top_gaps]:
+        print(f"{chrom}\t{start}\t{end}\tlength={length}")
+    assert sum(gap[0] for gap in gaps) == observed_target - covered_target
     print("CAUTION: union PAF span is not exact base identity; "
           "supplementary/split mappings and repeat copies require "
           "careful inspection. Unaligned entire contigs are omitted "
