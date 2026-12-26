@@ -87,10 +87,12 @@ def classify(sample,info):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--projects", nargs="+",type=Path,required=True)
+    p.add_argument("--samples", nargs="+", default=None,
+                   help="Optional explicit sample allowlist. Restricts both plan and --run; use project-specific samples if IDs overlap.")
     p.add_argument("--reads-root", nargs="+",type=Path,required=True,
                    help="Existing directory/directories containing original Illumina FASTQ files.")
     p.add_argument("--plan",type=Path,default=Path("short-read-first/assembly_plan.tsv"))
-    p.add_argument("--run",action="store_true",help="Execute only rescue samples with resolved read pairs.")
+    p.add_argument("--run",action="store_true",help="Execute eligible samples with resolved read pairs; complete samples also require --include-complete.")
     p.add_argument("--include-complete",action="store_true",
                    help="With --run, additionally run complete or review-category samples for plasmid survey.")
     p.add_argument("--threads",type=int,default=8)
@@ -107,6 +109,8 @@ def main():
         status=read_status(project)
         entries=manifest(project)
         for sample,ont,genome_size,r1,r2 in entries:
+            if a.samples is not None and sample not in a.samples:
+                continue
             meta=status.get(sample,{})
             state,priority=classify(sample,meta)
             read1,r1_status=pick(index,r1)
@@ -127,6 +131,14 @@ def main():
               "assembly_output":str(complete_file),
               "run_status":"already_assembled" if complete_file.is_file() else "not_started"}
             rows.append(row)
+    if a.samples is not None:
+        found_samples = {row["sample"] for row in rows}
+        missing_allowlist = set(a.samples) - found_samples
+        if missing_allowlist:
+            p.error("Specified sample(s) missing in selected project manifests: "
+                    + ", ".join(sorted(missing_allowlist)))
+        if len(rows) != len(set((row["project"], row["sample"]) for row in rows)):
+            p.error("Duplicate project/sample combinations")
     if a.run:
         for row in rows:
             if row["priority"]!="rescue" and not a.include_complete:
