@@ -10,6 +10,7 @@ mismatches/indels. Preserve all raw data.
 """
 import argparse
 from collections import defaultdict
+import gzip
 
 
 def merged_coverage(intervals):
@@ -27,14 +28,34 @@ def merged_coverage(intervals):
     return total + right - left
 
 
+def fasta_lengths(path):
+    opener = gzip.open if str(path).endswith('.gz') else open
+    lengths = {}
+    name = None
+    with opener(path, 'rt') as inp:
+        for line in inp:
+            if line.startswith('>'):
+                name = line[1:].split()[0]
+                if name in lengths:
+                    raise ValueError(f'Duplicate FASTA sequence name: {name}')
+                lengths[name] = 0
+            elif line.strip():
+                if name is None:
+                    raise ValueError('Sequence before FASTA header')
+                lengths[name] += len(line.strip())
+    return lengths
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--paf", required=True)
+    ap.add_argument("--query-fasta", required=True, help="Full historical draft FASTA, may be .gz")
+    ap.add_argument("--target-fasta", required=True, help="Full reviewed chromosome FASTA")
     ap.add_argument("--min-mapq", type=int, default=0)
     ap.add_argument("--top", type=int, default=12)
     args = ap.parse_args()
-    query_lengths = {}
-    target_lengths = {}
+    query_lengths = fasta_lengths(args.query_fasta)
+    target_lengths = fasta_lengths(args.target_fasta)
     q_intervals = defaultdict(list)
     t_intervals = defaultdict(list)
     counts = defaultdict(int)
@@ -51,12 +72,10 @@ def main():
                 int(fields[3]), fields[4], fields[5],
                 int(fields[6]), int(fields[7]), int(fields[8]),
                 int(fields[9]), int(fields[10]), int(fields[11]))
-            if q in query_lengths and query_lengths[q] != qlen:
+            if query_lengths.get(q) != qlen:
                 raise ValueError(f"Inconsistent query length: {q}")
-            if t in target_lengths and target_lengths[t] != tlen:
+            if target_lengths.get(t) != tlen:
                 raise ValueError(f"Inconsistent target length: {t}")
-            query_lengths[q] = qlen
-            target_lengths[t] = tlen
             if mq < args.min_mapq:
                 continue
             q_intervals[q].append((qs, qe))
@@ -75,11 +94,11 @@ def main():
     covered_target = sum(t_cov.values())
     print(f"PAF alignments: {alignments}, MAPQ >= {args.min_mapq}")
     print(f"Query contigs appearing in PAF: {len(query_lengths)} "
-          "(unaligned contigs cannot be counted without a full FASTA index)")
-    print(f"Query total length represented in PAF: {observed_query:,} bp")
+          "(all query contigs included via FASTA)")
+    print(f"Query total FASTA length: {observed_query:,} bp")
     print(f"Query union aligned span: {covered_query:,} bp "
-          f"({100*covered_query/observed_query:.3f}% of PAF-present contigs)")
-    print(f"Query unaligned span within PAF-present contigs: "
+          f"({100*covered_query/observed_query:.3f}% of all query contigs)")
+    print(f"Query unaligned span across all contigs: "
           f"{observed_query-covered_query:,} bp")
     print(f"Target union aligned span: {covered_target:,} bp "
           f"({100*covered_target/observed_target:.3f}% of "
@@ -89,6 +108,7 @@ def main():
     print(f"Total pairwise matching/alignment bases (non-independent if "
           f"overlapping alignments): {matches:,}/{aln_bases:,} "
           f"({100*matches/aln_bases:.2f}%)")
+    print(f"Completely unaligned query contigs: {sum(q_cov.get(q, 0)==0 for q in query_lengths)}")
     print(f"Lowest query covered contigs (up to {args.top}):")
     for q, qlen in sorted(query_lengths.items(),
                          key=lambda item: (q_cov.get(item[0], 0) /
