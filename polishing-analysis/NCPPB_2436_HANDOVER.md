@@ -2509,3 +2509,72 @@ After this, perform final QC, including CheckM2,
 assembly completeness/contamination, mapping
 and circular-join confirmation on the **polished**
 FASTA (not only unpolished FASTA).
+
+## Targeted Pypolca SNP review (26 December 2026): central strong; right repeat ambiguous
+
+The user extracted FreeBayes read support for the only two
+accepted Pypolca substitutions inside the reconstructed
+inverted-repeat/intervening region (second rotation,
+coordinates 1-based):
+
+| Position in second rotation | earlier gap10 coordinate | Call | DP | RO | AO | Mean ref MAPQ | Mean alt MAPQ |
+|---:|---:|---|---:|---:|---:|---:|---:|
+| 2,712,425 | 5,212,425 | T>C | 269 | 1 | 268 | 60 | **60** |
+| 2,734,038 | 5,234,038 | G>C | 105 | 16 | 81 | 7.8125 | **0.666667** |
+
+**Interpretation:**
+- The **T>C** within the `edge_3` intervening sequence
+  has highly persuasive Illumina support from 268
+  alternate reads at mean MAPQ60, so likely
+  a valid correction.
+- The **G>C** in the right inverted repeat has an
+  apparently high alternate allele count, but
+  almost all alternate-supporting reads are
+  non-unique (mean MAPQ ~0.67). The reference
+  allele also has low mean MAPQ ~7.81.
+  **This call cannot resolve the true copy-specific
+  nucleotide state; do not blindly accept G>C**
+  nor automatically revert it to G without further
+  phasing/independent support. It could represent
+  cross-mapping to the nearly identical inverted
+  left arm rather than an error.
+- Therefore the Pypolca-polished assembly with
+  all 127 substitutions is **provisional**.
+  Original reconstructed unpolished assembly
+  remains safely retained with checksum
+  `7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`;
+  provisional polished checksum
+  `41038493cb47dd768cf03665740436dfe78f7ee4c07a48da07a2747257c696bc`.
+- No changed bases within 2 kb of either
+  reconstructed join; structural evidence
+  remains strong.
+
+**Next: locate existing mapped ONT BAM and inspect
+repeat-copy-specific evidence**, favoring individual
+long reads with unique flank anchoring or long-range
+haplotype phasing. Read-depth alone and ONT
+pileup without repeat-copy discrimination may
+also be ambiguous. Before proposing a G/C
+decision, verify that the old mapping BAM
+actually matches second-rotated candidate and
+determine whether it contains reads anchored
+across either inverted repeat's unique flank
+to site 2,734,038. An initial lightweight
+read-only check:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+echo '=== Available ONT mapping and index ==='
+ls -lh "$OUT"/*rerotated*.bam* 2>/dev/null
+echo '=== BAM reference name/length ==='
+samtools idxstats "$OUT/ont_gap10_rerotated_2500001.bam" | head
+echo '=== ONT alignments at disputed right-arm position ==='
+samtools view -c "$OUT/ont_gap10_rerotated_2500001.bam" \
+  'NCPPB_2436_gap10_rerotated_2500001:2734038-2734038'
+```
+If the BAM/index is absent or target reference
+name differs, do not guess; inspect `samtools view -H`.
+The next analysis should use the existing
+ONT alignments to distinguish right vs left
+repeat copy, ideally with reads spanning
+unique sequence and the questioned site.
