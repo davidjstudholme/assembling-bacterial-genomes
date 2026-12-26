@@ -4534,3 +4534,37 @@ or other real genomic content. The older
 assembly was submitted by INRA, so do not
 overwrite it; planned new NCPPB2436 submission
 must use our own validated BioSample/metadata.
+
+## INRA 232-contig draft versus dnaA-oriented reviewed NCPPB 2436: minimap2 comparison (26 Dec 2026)
+
+User ran `minimap2 -x asm10 --secondary=no -t 8 NEW.fasta OLD.fna.gz` (version **2.24-r1122**) and
+`scripts/summarize_ncppb2436_historical_paf.py` on the PAF. Reference/target is the **new** single-contig
+Dnaapler-oriented 5,328,449-bp chromosome; query is the **historical** INRA CFBP 7407 `GCA_002940565.1`
+(232 contigs, 5,164,426 bp). Output:
+`short-read-first/local-reports/NCPPB_2436/reference_comparisons/CFBP7407_draft_vs_NCPPB2436_reviewed_asm10.paf`.
+
+**Observed results:**
+- **246** PAF alignments for **232/232** draft contigs; **zero** entirely unmapped draft contigs.
+- **Historical draft union aligned span:** **5,159,257 / 5,164,426 bp = 99.900%**; historical draft bases outside alignment spans: **5,169 bp**. Mostly minor unaligned portions of short (200–250bp) contigs.
+- **New chromosome union aligned span:** **5,154,939 / 5,328,449 bp = 96.744%**; new positions not spanned by alignment: **173,510 bp**.
+- PAF total reported `nmatch/alnlen`: **5,156,756 / 5,162,031 = ~99.90%** over the reported alignments. **This is a minimap2 alignment-level matching fraction, not formal ANI**; repeated/overlapping local alignments, mismatches and indels need proper handling.
+- Genome assembly length difference: **164,023 bp** (new minus historical), not identical to the **173,510bp** new unaligned span. Do not infer that all such bases represent genuinely novel/recovered material.
+
+**Interpretation:** Very high alignment coverage for the older INRA draft and near identity of its aligned sequence provide strong independent support for our reconstructed NCPPB 2436 chromosome and the common collection-strain provenance. The large **173.5kb** uncovered new-genome span needs interval localization and repeat/junction checks; it may include sequence missing from the short-read draft, strain-specific divergence, repeat collapse/expansion, or unusual assembly events. Do not label it "recovered sequence" without locating it.
+
+Updated [`scripts/summarize_ncppb2436_historical_paf.py`](../scripts/summarize_ncppb2436_historical_paf.py) to emit the **20 largest uncovered intervals** on the new target in **1-based inclusive coordinates**, including the sum-consistency assertion. The script already uses union of intervals on each sequence and full FASTA denominator including zero-hit contigs; corrected a stale footer that misleadingly claimed otherwise. Rerun only the existing summary (no remapping required):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/summarize_ncppb2436_historical_paf.py
+REFDIR=short-read-first/local-reports/NCPPB_2436/reference_comparisons
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/summarize_ncppb2436_historical_paf.py \
+ --paf "$REFDIR/CFBP7407_draft_vs_NCPPB2436_reviewed_asm10.paf" \
+ --query-fasta "$REFDIR/GCA_002940565.1_genomic.fna.gz" \
+ --target-fasta "$OUT/final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta" \
+ --top 5 --top-gaps 20
+```
+
+**Critical coordinate distinction:** the PAF reports **dnaA-oriented NEW chromosome coordinates**, not the earlier second-rotated gap10 reference coordinates. To compare any identified gap with earlier ~13.7kb inverted-repeat positions or validated junctions, transform using old (1-based) = ((new_position - 1 + 5,015,612) mod 5,328,449) + 1. No FASTA changes or NCBI submission yet.
