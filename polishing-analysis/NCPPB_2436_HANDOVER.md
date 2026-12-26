@@ -3701,3 +3701,96 @@ Interpret alongside ONT motif haplotypes,
 not in isolation. Do not edit reviewed FASTA
 unless sequence-context and repeat-copy-specific
 evidence materially justify it.
+
+## Raw Illumina 31-mer audit: no reads matching reference TG motifs, abundant non-copy-specific CG (26 Dec 2026)
+
+User successfully ran
+`scripts/count_ncppb2436_repeat_motif_illumina_kmers.py`
+against fastp reads at
+`ncppb-dec-26/hybracter-hybrid/processing/qc/fastp/NCPPB_2436_{1,2}.fastq.gz`
+(5,467,969 read records each mate, 10,935,938 total)
+with the pre-Pypolca rerotated gap10 chromosome
+as `--fasta`. The source and reviewed 126-SNP
+chromosome have the same bases at these three
+motif sites.
+
+The script interrogates both strands for the **exact
+reference-centred 31-mer** containing adjacent
+variable bases `TG` (reference `TTGA`),
+`CG` (frequent mixed ONT alignment),
+`CA` (proposed `TCAA`) or `TA`.
+It reports existing occurrences of each exact
+31-mer in the complete reference assembly.
+
+| site | `TG`: genome / Illumina records | `CG`: genome / Illumina records | `CA`: genome / reads | `TA`: genome / reads |
+|---:|---:|---:|---:|---:|
+| 2,729,087 | **1 / 0** | **4 / 1197** | 0 / 0 | 0 / 0 |
+| 2,731,816 | **1 / 0** | **3 / 832** | 0 / 0 | 0 / 0 |
+| 2,732,254 | **2 / 0** | **2 / 879** | 0 / 0 | 0 / 0 |
+
+Local output:
+`trial_junction_2026_12_25/final_qc/illumina_TTGA_motif_k31.tsv`.
+
+**Critical nuance:** zero Illumina reads carrying
+three *exact* reference-centred TG 31-mers
+is new, concerning, orthogonal evidence.
+But each alternative `CG` 31-mer **already
+occurs 2–4 times elsewhere in this genome**:
+its 832–1197 Illumina supporting records
+could be entirely derived from other copies,
+with NO direct allele evidence at the
+investigated right-arm site. Similarly,
+all `CA` and `TA` motifs have zero
+read records and zero genome occurrences;
+the data presently favour CG **somewhere** in
+the family of near-identical repeats, not
+unambiguously a TG->CG substitution in this copy.
+ONT motif haplotypes remained mixed TG/CG/CA
+even when aligned through unique repeat flanks,
+and ONT basecalling context errors remain possible.
+
+**Revised status:** Rather than treating
+these three motifs as minor safely dismissed
+ONT artefacts, mark them **unresolved
+copy-specific sequence disagreements**.
+Keep the checksum-verified reviewed 126-SNP
+FASTA untouched; no additional edits justified yet.
+Do not call the chromosome base-perfect or
+submit an NCBI replacement before documenting
+an appropriately bounded resolution.
+
+**Next discriminating diagnostic:** rerun the
+same raw Illumina k-mer tool using `--k 71`
+(longer, more copy-specific flanks); this avoids
+repeated read mapping and reports new reference
+genome copy counts. Run once, compare **whether
+the TG/CG exact 71-mers have unique genomic
+occurrences** and whether any Illumina reads
+match. Given 150bp short reads, 71bp exact
+matches are feasible, but read errors,
+flanking variants and extreme repeat identity
+can still prevent copy assignment.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+READS=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+python3 scripts/count_ncppb2436_repeat_motif_illumina_kmers.py \
+  --k 71 \
+  --fasta "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --reads1 "$READS/NCPPB_2436_1.fastq.gz" \
+  --reads2 "$READS/NCPPB_2436_2.fastq.gz" \
+  --output "$OUT/final_qc/illumina_TTGA_motif_k71.tsv"
+```
+The original k-mer script's last printed help
+line currently says "31mer" even when
+`--k` is changed; count method and TSV
+values use the actual supplied k length.
+
+Potential next actions if k=71 also repeats:
+check `--k 101`, compare opposite-arm
+reference motif positions and copy-specific
+flank-anchored ONT locally re-aligned motifs,
+then decide whether remaining uncertainty
+is technically resolvable with available data.
