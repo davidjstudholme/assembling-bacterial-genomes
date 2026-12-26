@@ -3340,3 +3340,86 @@ of Illumina raw reads. Finally repeat
 reviewed-candidate integrity checks after any
 justified manual correction, then resume
 final assembly QC.
+
+## Recurrent ONT discrepancy motif at three repeat positions (26 December 2026)
+
+The user expanded `samtools mpileup -Q 10 -q 20`
+to +/-12bp on each of the three sites in the
+right inverted-repeat arm with ONT-majority C
+but reference T. This reveals a striking **shared
+sequence context, not three isolated calls**:
+
+| Site | Reference motif (site at 2nd T) | Predominant ONT alignment |
+|---:|---|---|
+| 2,729,087 | TTGAC | TCAAC |
+| 2,731,816 | TTGAC | TCAAC |
+| 2,732,254 | TTGAC | TCAAC |
+
+At **all three**, reference T is frequently
+aligned as ONT **C** and the immediately adjacent
+reference G as ONT **A**, while most flanking
+bases match. Examples:
+- 2,729,087 T has many C observations; 2,729,088 G has many A.
+- 2,731,816 T has many C; 2,731,817 G has a subset of A.
+- 2,732,254 T has many C; 2,732,255 G has many A.
+- Corresponding +/-12bp reference windows:
+  `TCAGATCCCAGTTGACAGTGTCCCG`,
+  `CGCCCCACTGGTTGACTGCGCGAAA`,
+  `CCCGGGTCGGGTTGACAAAGCCGTG`.
+
+This correlated `TTGA -> TCAA` substitution pattern
+at repeated contexts suggests **systematic ONT
+sequence-context/basecalling or alignment errors**,
+or alternatively true repeated sequence divergence
+between highly similar arms. We must not assume
+which without orthogonal evidence; **do not change
+these sites** based on ONT pileup majorities alone.
+
+Despite **zero Illumina aligned-base depth** at
+all six previously listed coordinates, there
+are nearby Illumina alignment records:
+- **30** overlapping 2,729,075–2,729,099,
+- **18** overlapping 2,731,804–2,731,828,
+- **17** overlapping 2,732,242–2,732,266.
+This may reflect CIGAR deletions/soft clipping,
+multi-mapping, or other short-read alignment
+behaviour. The specific reason has not yet
+been established. The reference is the
+pre-polishing chromosome; these three motifs
+were untouched by the 126 retained SNPs.
+
+**Next diagnostic:** inspect Illumina alignment
+CIGARs and flags around all three motifs, first
+without remapping or changing the candidate:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+ILL="$OUT/illumina_gap10_rerotated_2500001.bam"
+CHR=NCPPB_2436_gap10_rerotated_2500001
+for pos in 2729087 2731816 2732254; do
+  echo "=== $pos Illumina alignment flags/MAPQ/CIGARs (within +/-12bp) ==="
+  samtools view "$ILL" "$CHR:$((pos-12))-$((pos+12))" |
+    awk -F '\t' 'BEGIN{OFS="\t"} {print $1,$2,$4,$5,$6}' |
+    head -45
+done
+```
+Be alert that `samtools view` reports
+alignments *overlapping the +/-12bp interval*,
+which may not themselves span the exact site,
+and to the difference between genomic zero
+depth in `samtools depth` and raw read overlap.
+The three recurrent ONT motifs may be systematic
+sequencing errors even with high MAPQ, because
+MAPQ is placement confidence not nucleotide
+accuracy. Pursue a CIGAR-aware per-molecule
+allele comparison or opposite-repeat arm
+control if Illumina CIGARs remain ambiguous.
+
+Reviewed preferred candidate remains
+`NCPPB_2436_gap10_reviewed_126subs.fasta`
+sequence SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`;
+**QC still open**, do not replace NCBI
+record until this repeat-consensus ambiguity
+and final genome provenance are resolved.
