@@ -2734,3 +2734,68 @@ read coordinates and tally allele from
 read sequence, and distinguish individual
 reads by name. It is a promising lightweight
 triage before any FASTA editing.
+
+## ONT repeat flank-anchored molecules found; next CIGAR-aware allele audit (26 Dec 2026)
+
+User ran a read-only `samtools view -F 0x900 -q 20`
+site query at the disputed right-arm Pypolca
+`G>C` site **2,734,038** (second-rotated gap10),
+plus an AWK script checking reference alignment
+extension beyond the right inverted repeat
+(2,728,450–2,742,187). It identified **39
+high-MAPQ (all MAPQ60) primary alignment records**
+spanning the site and extending by approximately
+1kb into a flanking region (original AWK thresholds
+`left<=2727449 || right>=2743188`). Several
+long molecules span the whole repeat and adjacent
+intervening sequence, while some extend beyond
+the outer right boundary. This is encouraging
+for copy-specific assignment, but **the
+previous AWK test did not actually read a base
+from the ONT molecules**; cannot yet claim
+the 39 flank-anchored reads are all G.
+
+Added [`scripts/audit_ncppb2436_ont_flank_anchored_snp.py`](../scripts/audit_ncppb2436_ont_flank_anchored_snp.py)
+in GitHub commit `9de422ae`:
+- reads existing BAM using `samtools view`,
+  excluding secondary and supplementary alignments
+  and filtering MAPQ>=20;
+- requires an alignment spanning the questioned site
+  and >=1kb across either right-repeat boundary;
+- calculates aligned reference position and ONT
+  query base using CIGAR operations, with base quality
+  filter >=10;
+- deduplicates read IDs, prints each read name, flank,
+  span, strand, MAPQ, baseQ, G/C allele and summary;
+- does NOT remap reads or alter any FASTA/BAM;
+- assumes standard reference-oriented SAM SEQ
+  and one continuous alignment with suitable flanks;
+  span alone isn't complete proof of unique
+  anchor homology, so inspect discordant evidence.
+The new script's >=1000bp flank test has at most
+a **1-base threshold difference** from the
+earlier AWK script, so the count could differ
+very slightly from 39.
+
+**Next command:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/audit_ncppb2436_ont_flank_anchored_snp.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/audit_ncppb2436_ont_flank_anchored_snp.py \
+  --bam "$OUT/ont_gap10_rerotated_2500001.bam" \
+  > "$OUT/ont_repeat_right_2734038_flank_anchored.tsv"
+tail -22 "$OUT/ont_repeat_right_2734038_flank_anchored.tsv"
+```
+For display, optionally `head -10` to
+show individual reads. If all high-quality
+anchored observations independently support G,
+create a third **reviewed** corrected FASTA by
+reverting ONLY the repeat-arm Pypolca C back
+to G at 2,734,038, preserving the other 126
+changes (and an exact checksum/VCF/edit audit).
+Never modify the first Pypolca result in place,
+and verify junctions on the reviewed assembly
+before final genome QC and potential NCBI update.
