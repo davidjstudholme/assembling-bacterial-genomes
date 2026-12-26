@@ -5051,3 +5051,35 @@ Older handover entries proposing a **new independent**
 submission are now superseded by the user's
 explicit confirmation of an existing assembly
 submission from the same sequencing programme.
+
+## DEFINITIVE RELEASE POLICY FROM SUBMITTER: preserve public Hybracter release 1, then publish curated release 2 (26 Dec 2026)
+
+The user has **explicitly chosen** a two-stage publication policy:
+> "I prefer to release version 1 first since this reflects the actual output from Hybracter and should be publicly available. The version 2 had undergone substantial manual curation and should be publicly available as release 2."
+
+**This decision supersedes any earlier suggestion to contact NCBI to replace/correct the submitted Hybracter sequence *before* initial public release. Do NOT push or recommend pre-release substitution.**
+
+### Immutable, distinct reproducibility artifacts
+
+| | Release 1 — unmodified automated pipeline output | Release 2 — manually curated update |
+|---|---|---|
+| Scientific purpose | Publicly archive the actual standard Hybracter output, even though later manual QC established a correction | Publicly archive independently justified manual finishing, curation and improved origin orientation |
+| Nucleotide source | `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_final.fasta` (verify exact uploaded FASTA from NCBI receipt if needed) | `short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta` |
+| Length | **5,344,271 bp** | **5,328,449 bp** |
+| Replicons | 1 chromosome, 0 detected plasmids | 1 chromosome, 0 detected plasmids |
+| Differences / interpretation | Original Hybracter pipeline output as actually submitted, with later-recognised unsupported 15,822bp terminal region | Corrected unsupported terminal sequence, read-supported reconstructed joins, 126 accepted Pypolca substitutions, G restored at repeat-specific SNP, dnaA-forward origin reorientation |
+| Release status | **Genome assembly and raw reads already submitted**, awaiting initial release; preserve original unchanged | **Not yet submitted**; submit as a **subsequent update** only after version 1 becomes publicly available |
+| Sequence-only SHA256 | capture/confirm original submitted sequence hash from the original FASTA or portal copy | **`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`** |
+| BioProject/BioSample | **PRJNA1437458 / SAMN66384703** | **Reuse PRJNA1437458 / SAMN66384703**; do not submit reads again |
+
+**Policy and rationale:** This is an intentional **versioned scientific provenance** decision, not a failure to update promptly. Public release 1 documents the automated Hybracter pipeline as run and submitted. Public release 2 documents manual sequence evaluation, structural reconstruction, repeat-aware polishing decisions, and Dnaapler reorientation. Their differences and QC evidence should remain traceable in the repository and in the NCBI assembly update description.
+
+### Administrative actions
+
+1. **Do not replace/cancel/revise Hybracter v1 during pre-release processing.** Monitor release/assignment of the exact NCBI genome submission, Genome accession and available SRA accession links.
+2. As soon as v1 is **publicly released**, record its exact `GCA_...` WGS/Assembly accession, any `GCF_...` RefSeq counterpart, upload sequence checksum and release date.
+3. Submit the 5,328,449bp reviewed dnaA-oriented candidate **as an update of our own v1 genome**, referencing the assigned v1 accession; follow NCBI's update instructions so the submission becomes the next version (normally `.2`, but **do not invent/guarantee the precise assigned identifier**). Do not make a separate unrelated BioSample/assembly accession if an update is available.
+4. Include concise assembly provenance/description explaining manual review, the unsupported 15,822bp terminal sequence correction, independently validated junctions, repeat-aware handling of Pypolca calls, limited unresolved repeat motifs, and origin orientation. Preserve version 1 and version 2 metadata and scripts in GitHub.
+5. The 2018 INRA CFBP 7407 assembly `GCA_002940565.1` is a **different submitter's historical assembly** and must **not** be mistaken for our version 1. Don't change it.
+
+**Do not present pending v2 as already released.** Future project summaries and roadmaps must respect **v1 public first, manually curated v2 second**.
