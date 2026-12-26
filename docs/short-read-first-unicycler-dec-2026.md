@@ -226,3 +226,75 @@ python3 scripts/short_read_first_unicycler.py \
   --plan short-read-first/plasmid_pilot6.tsv
 ```
 Then verify all six R1/R2 statuses before any execution.
+
+## Six-isolate pilot: existing fastp pairs verified, direct input support added (26 Dec 2026)
+
+User inspected read locations and found all **six** proposed
+pilot mates in Hybracter's existing quality-filtered
+`processing/qc/fastp` directories:
+
+| Project | Sample | R1 | R2 | Status |
+|---|---|---|---|---|
+| ncppb-dec-26 | NCPPB_1593 | `NCPPB_1593_1.fastq.gz` | `NCPPB_1593_2.fastq.gz` | both nonempty |
+| ncppb-dec-26 | NCPPB_631 | `NCPPB_631_1.fastq.gz` | `NCPPB_631_2.fastq.gz` | both nonempty |
+| ncppb-dec-26 | NCPPB_2436 | `NCPPB_2436_1.fastq.gz` | `NCPPB_2436_2.fastq.gz` | both nonempty |
+| ncppb-dec-26 | NCPPB_994 | `NCPPB_994_1.fastq.gz` | `NCPPB_994_2.fastq.gz` | both nonempty |
+| si-dec-2026 | 18 | `18_1.fastq.gz` | `18_2.fastq.gz` | both nonempty |
+| si-dec-2026 | 23 | `23_1.fastq.gz` | `23_2.fastq.gz` | both nonempty |
+
+The provided `../project-12388/P0272_261208_12388`
+directory yielded no matching raw manifest FASTQ
+basenames. Do **not** interpret original-file
+lookup failure as absence of processed reads.
+
+The read-only planning and execution script
+[`scripts/short_read_first_unicycler.py`](../scripts/short_read_first_unicycler.py)
+now supports an explicit
+`--input-source hybracter-fastp`, which constructs
+direct paths to the **processed Illumina fastp paired**
+files for each project/sample, and records
+`input_source` as a distinct plan column.
+Default `--input-source original` retains
+the original manifest-basename matching behaviour.
+The previously added `--samples` filter
+continues to restrict the exact six isolates
+in both planning and `--run` modes.
+No duplicate FASTQs or symlinks are needed.
+
+**Recommended next step: plan only and check validity:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/short_read_first_unicycler.py
+python3 scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --samples NCPPB_1593 NCPPB_631 NCPPB_2436 NCPPB_994 18 23 \
+  --input-source hybracter-fastp \
+  --plan short-read-first/plasmid_pilot6_fastp_plan.tsv
+```
+Then verify **six rows with found/found**
+and no existing output conflicts, confirm
+`unicycler --version`, `df -h /data`,
+and validate input FASTQ gzip integrity
+before running the pilot. With an appropriate
+dedicated Unicycler environment and successful
+preflight, use **the same `--samples` and
+`--input-source` options with
+`--run --include-complete --threads 8`**
+to run *only* these six (sequentially).
+Unicycler outputs are kept in new
+`<project>/unicycler-short-reads/<sample>` folders.
+Do not run all samples unintentionally and do
+not mix fastp files with raw FASTQs silently.
+
+**Interpretation caution:** This compares
+**Illumina-only assembly of the *same already-
+quality-filtered reads*** against the complete
+Hybracter output, isolating pipeline/assembly
+strategy as the main computational change.
+Since Hybracter Plassembler can use short reads
+already, true incremental small-plasmid
+recovery must be validated against its original
+chromosome, plasmid and intermediate results.
+No new plasmids have yet been demonstrated.
