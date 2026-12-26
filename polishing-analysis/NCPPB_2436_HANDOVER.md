@@ -3794,3 +3794,61 @@ reference motif positions and copy-specific
 flank-anchored ONT locally re-aligned motifs,
 then decide whether remaining uncertainty
 is technically resolvable with available data.
+
+## Raw Illumina 71-mer assay: no unique discrimination of the three right-arm motif sites (26 Dec 2026)
+
+User reran the existing read-only k-mer script on the same
+**5,467,969 fastp read records per Illumina mate**, but
+using `--k 71`, producing local
+`final_qc/illumina_TTGA_motif_k71.tsv`.
+The script's closing message still prints the word
+"31mer" (hard-coded explanatory wording); actual
+variant construction and matching used the requested
+**71bp**. Results:
+
+| site | reference `TG` exact 71mer: genome copies / read records | mixed `CG`: genome copies / read records | `CA` | `TA` |
+|---:|---:|---:|---:|---:|
+| 2,729,087 | **1 / 0** | **4 / 798** | 0 / 0 | 0 / 0 |
+| 2,731,816 | **1 / 0** | **3 / 527** | 0 / 0 | 0 / 0 |
+| 2,732,254 | **2 / 0** | **2 / 564** | 0 / 0 | 0 / 0 |
+
+Thus all three reference `TG` exact 71mers
+are absent in these raw Illumina reads, while
+the `CG` versions remain abundant but **not
+copy-specific** (2–4 occurrences in original
+chromosome sequence). These reads may derive
+wholly from other repeat copies; the genome-copy
+figures reflect occurrences in the unmodified
+reference, not unique evidence at the sites.
+The lower read numbers compared with 31bp are
+expected for longer exact string matching and
+do not indicate loss of locus coverage.
+
+**Status:** The data cannot justify a `TG->CG`
+or `TG->CA` change at the three queried
+right-arm positions. ONT flank-anchored reads
+are mixed, and no short-read variant has been
+assigned unambiguously to the relevant copy.
+Retain the curated 126-substitution FASTA
+and checksum exactly as they stand:
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+Document this as residual copy-specific
+uncertainty in a highly repetitive region, not
+a known sequence error. Do not describe this
+as completely resolved at nucleotide level.
+
+**Decision point / possible bounded last test:** a
+single `--k 121` scan (with 150bp Illumina reads)
+can check whether a wider flank provides a unique
+variant k-mer. If `CG` remains multi-copy at 121bp,
+do not automatically repeat still larger k-mer tests
+or indefinitely chase inconclusive evidence.
+Instead locate copy-specific markers in the
+repeats or consider targeted long-read
+re-basecalling/high-accuracy sequencing if
+base-perfect resolution is essential.
+Independent closing tasks: final reviewed
+reference structural/coverage validation,
+record chromosome circularity assessment,
+sequence header/rotation and NCBI submission
+provenance.
