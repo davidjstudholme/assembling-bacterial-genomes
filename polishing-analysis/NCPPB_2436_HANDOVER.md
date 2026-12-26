@@ -4157,3 +4157,64 @@ GC/CheckM2 are insufficient. Capture new
 sequence-only SHA256 and coordinate transform
 before choosing a submission FASTA. No NCBI
 action yet.
+
+## Dnaapler v1.4.0 successfully reoriented reviewed chromosome at dnaA (26 December 2026)
+
+User ran in the dedicated `dnaapler-ncppb2436` Conda environment:
+
+```bash
+dnaapler chromosome \
+  -i "$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta" \
+  -o "$OUT/final_qc/dnaapler_dnaa_reviewed_126subs" \
+  -p NCPPB_2436 -t 8
+```
+
+Run completed successfully (9.15 seconds) with
+Dnaapler **v1.4.0**, MMseqs2 **20.ae60e**,
+Pyrodigal **v3.7.1**, eight threads,
+E-value threshold 1e-10, **autocomplete none**
+(no fallback reorientation).
+Dnaapler's log says:
+
+- **dnaA starts at 1-based coordinate 5,015,613** in the reviewed
+  5,328,449bp input, on **forward (+) strand**.
+- Best hit `sp~Q8PRG2~DNAA_XANAC`: length
+  **442 amino acids**, aligned across **442/442 = 100%**,
+  with **436/442 = 98.64%** identical.
+- "Re-orienting", then "dnaapler has finished".
+- New file:
+  `$OUT/final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta`.
+- Other files: `NCPPB_2436_MMseqs2_output.txt`,
+  `dnaapler_1798278286.5972705.log` and
+  `logs/mmseqs easy-search_*.out/.err`.
+
+The expected forward rotation is old
+positions **5,015,613–5,328,449** followed
+by old **1–5,015,612**; the first segment is
+**312,837 bp**. Dnaapler's reported forward
+orientation should not require reverse
+complementation. This is a biological
+convention (dnaA start), not an independently
+measured oriC nucleotide coordinate.
+
+**Critical final check outstanding:** assert
+entire reoriented 5,328,449bp sequence equals
+the exact expected cyclic permutation
+`old[5015612:]+old[:5015612]`, not merely
+same length. Check a single FASTA record,
+zero Ns, both old/new sequence-only SHA256s,
+and print bounded first bases and header.
+Preserve the original reviewed FASTA and
+its exact SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+The Dnaapler output has a different sequence
+checksum due to rotation, but must represent
+**the same biological circular molecule**.
+
+Until explicit full-sequence equality check
+succeeds, call the output **Dnaapler generated,
+awaiting identity validation**, not submission-ready.
+Also do not confuse reliable dnaA detection with
+proof of circular topology, which relies on
+earlier read-level analysis; NCBI accession
+status must still be checked.
