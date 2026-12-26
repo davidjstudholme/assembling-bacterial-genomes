@@ -2357,3 +2357,74 @@ cat "$DEST/NCPPB_2436_gap10.report"
 
 Do not replace any NCBI accession until a complete
 sequence-change and QC review. 
+
+## Update: actual conservative Pypolca run accepted 127 SNP corrections (26 December 2026)
+
+The user successfully completed normal (`--no_polish False`)
+**Pypolca v0.3.1** using the original paired Illumina
+fastp reads, `--careful` (`min_alt=4`, `min_ratio=3`),
+8 threads and the unchanged re-rotated **5,328,449-bp**
+gap10 chromosome as input. Crucially the fresh output is
+in the separate work directory
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/pypolca_careful_run1/`.
+
+Reported:
+```
+Stats BEFORE polishing:
+Substitution Errors Found: 127
+Insertion/Deletion Errors Found: 0
+Assembly Size: 5328449
+Consensus Quality Before Polishing: 100.0
+Consensus QV Before Polishing: 46.23
+```
+
+Output FASTA:
+`pypolca_careful_run1/NCPPB_2436_gap10_corrected.fasta`.
+VCF:
+`pypolca_careful_run1/NCPPB_2436_gap10.vcf`.
+Input reference and earlier assessment remain unmodified.
+**This resolves the earlier apparent 0-versus-128
+discrepancy:** `--no_polish` bypassed correction
+counting entirely. The normal run accepted 127
+substitution fixes; the previous VCF had 128 `GT=1`
+records, though full record-by-record equivalence
+has not been established. Reported **QV=46.23
+describes pre-correction sequence, not measured
+post-polish accuracy**. Do not infer correctness
+of every correction solely from the report.
+
+Added [`scripts/audit_ncppb2436_pypolca_changes.py`](../scripts/audit_ncppb2436_pypolca_changes.py)
+to compare original vs corrected exact nucleotide
+sequences, count the edit types, record both
+sequence SHA256 checksums, report per-edit
+positions in second-rotated and earlier gap10
+coordinates, and flag edits in either 13.7kb
+inverted repeat arm, the central Flye edge_3
+segment, the reconstructed 10bp junction, or
+within 2kb of either chromosome join. It
+requires **unchanged equal lengths** and will
+abort safely if Pypolca introduced indels;
+then use proper whole-genome alignment instead.
+
+Immediate reproducible next action:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/audit_ncppb2436_pypolca_changes.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+DEST="$OUT/final_polishing/pypolca_careful_run1"
+python3 scripts/audit_ncppb2436_pypolca_changes.py \
+  --before "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --after "$DEST/NCPPB_2436_gap10_corrected.fasta" \
+  --out "$DEST/NCPPB_2436_gap10_accepted_edits.tsv"
+echo '=== Changes in arms and join windows ==='
+awk -F '\t' 'NR==1 || $5!="elsewhere" {print}' \
+ "$DEST/NCPPB_2436_gap10_accepted_edits.tsv" | head -60
+```
+
+Then decide whether targeted per-site Illumina/ONT
+inspection or another polishing/validation pass
+is warranted. Do not publish or replace NCBI
+assembly until polishing changes and structural
+join validations are independently checked.
