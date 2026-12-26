@@ -81,7 +81,7 @@ def main():
             mq_alt = number(info, "MQM")
             mq_ref = number(info, "MQMR")
             dp = number(info, "DP")
-            ratio = (ao/ro if ro is not None and ro > 0 and ao is not None else None)
+            ratio = (ao/ro if ro is not None and ro > 0 and ao is not None\n                     else float("inf") if ro == 0 and ao is not None and ao > 0\n                     else None)
             classes[gt] += 1
             region = region_for(position)
             counts[region] += 1
@@ -89,7 +89,7 @@ def main():
                          int(dp) if dp is not None else "NA",
                          int(ro) if ro is not None else "NA",
                          int(ao) if ao is not None else "NA",
-                         f"{ratio:.3f}" if ratio is not None else "NA",
+                         ("INF" if ratio == float("inf") else f"{ratio:.3f}") if ratio is not None else "NA",
                          f"{mq_ref:.2f}" if mq_ref is not None else "NA",
                          f"{mq_alt:.2f}" if mq_alt is not None else "NA",
                          region, filt))
@@ -109,8 +109,8 @@ def main():
         print(f"{label}: {sum(label in row[12].split(',') for row in rows)} calls")
     print("GT=1 calls grouped by AO/RO and alternate mapping quality:")
     for label, predicate in (
-        ("AO/RO>=3", lambda r: r[9] != "NA" and float(r[9]) >= 3),
-        ("AO/RO<3", lambda r: r[9] != "NA" and float(r[9]) < 3),
+        ("AO/RO>=3 (includes RO=0)", lambda r: r[9] != "NA" and (r[9] == "INF" or float(r[9]) >= 3)),
+        ("AO/RO<3", lambda r: r[9] not in ("NA", "INF") and float(r[9]) < 3),
         ("MQM<20", lambda r: r[11] != "NA" and float(r[11]) < 20),
         ("MQM>=20", lambda r: r[11] != "NA" and float(r[11]) >= 20),
     ):
