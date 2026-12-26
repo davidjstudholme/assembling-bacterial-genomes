@@ -2956,3 +2956,69 @@ If CheckM2 database configuration is unclear, inspect
 Keep checked result tables in a new, clearly named
 `final_qc/` directory below local report path and never
 put raw BAM/FASTQ/assemblies into GitHub.
+
+## CheckM2 v1.1.0 environment confirmed for final reviewed assembly QC (26 Dec 2026)
+
+User verified:
+- Env `conda activate checkm2-validated`.
+- Executable `/data/djs217/miniconda3/envs/checkm2-validated/bin/checkm2`.
+- Version **1.1.0**.
+- `checkm2 predict --help` confirms
+  `--input` may be a list of MAG/assembly files or
+  a folder, `--output-directory` required,
+  `--threads`, `--database_path` available,
+  and database discovery via configured internal
+  CheckM2 path or `CHECKM2DB`.
+  Default extension `.fna` is documented for
+  directories; direct single FASTA path can
+  be provided, even though our reviewed file ends
+  with `.fasta`.
+- Do **not** use `--force` on QC output,
+  `--resume` unless justified, or
+  `--remove_intermediates` by default.
+
+Proposed next commands (confirm DB config first):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate checkm2-validated
+checkm2 database --help
+checkm2 database --current
+printf 'CHECKM2DB=%s\n' "${CHECKM2DB:-<unset>}"
+```
+If `--current` isn't a supported option,
+inspect `checkm2 database --help` and use
+the documented introspection command. An
+installed executable alone does not confirm
+that the CheckM2 database is usable.
+
+When database path validated, run on the
+**reviewed** 126-SNP sequence (never unpolished or
+127-SNP provisional sequence) with 8 threads
+and a new distinct output directory, then record
+CheckM2 v1.1.0, database identity, completeness,
+contamination, gene predictions, selected model,
+and output QC files.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate checkm2-validated
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+QC="$OUT/final_qc/checkm2_reviewed_126subs"
+test -s "$REF" || { echo "Missing FASTA $REF"; exit 1; }
+if [ -e "$QC" ]; then
+  echo "Refusing to overwrite $QC"
+else
+  checkm2 predict --input "$REF" --output-directory "$QC" --threads 8
+fi
+```
+The output file is commonly named
+`quality_report.tsv`; locate it by
+`find "$QC" -maxdepth 2 -type f` if
+CheckM2 creates a different structure.
+CheckM2 assesses completeness and contamination
+of assembled bacterial genomes; it **does not
+validate chromosome circularity, repeat
+copy accuracy, or single-base polishing**,
+which require the independent read support and
+other finishing QC already documented.
