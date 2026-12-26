@@ -4049,3 +4049,61 @@ submission FASTA and assess corresponding
 NCBI BioSample/accession metadata. A reorientation
 is not a new polishing change and does not
 resolve the outstanding three repeat motifs.
+
+## Dnaapler not directly available in hybracter_env: locate Snakemake-managed installation (26 Dec 2026)
+
+User tried:
+`conda activate hybracter_env`;
+`command -v dnaapler`;
+`dnaapler --version`;
+`dnaapler chromosome --help`;
+and the reorientation command on the reviewed FASTA.
+Every Dnaapler invocation returned **`dnaapler: command not found`**.
+Therefore **no Dnaapler reorientation occurred** and
+there is **no new chromosome sequence**.
+The output directory creation was not performed
+by the missing command.
+
+Important correction to prior advice: Hybracter
+installs individual rule dependencies in separate
+**Snakemake-managed Conda environments**, so
+`dnaapler` is **not necessarily on PATH inside
+`hybracter_env`**. See
+https://hybracter.readthedocs.io/en/stable/install/.
+Don't assume a Hybracter main environment includes
+every workflow executable.
+
+**Next server step** (read-only discovery):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate hybracter_env
+echo "=== Named Conda environments ==="
+conda env list | grep -Ei 'dnaapler|hybracter|snakemake' || true
+echo "=== Existing Snakemake-managed Dnaapler executables ==="
+for root in "$HOME/.conda" "$HOME/.snakemake" \
+  "$HOME/PROJECTS/02_assembling-bacterial-genomes/.snakemake" \
+  "$HOME/PROJECTS/02_assembling-bacterial-genomes/ncppb-dec-26/.snakemake"; do
+  if [ -d "$root" ]; then
+    find "$root" -maxdepth 5 -type f -name dnaapler -print
+  fi
+done
+```
+If `dnaapler` is not installed in a reusable
+environment, install it into a **fresh** Conda
+environment (not `hybracter_env` or
+`trycycler_env`):
+`conda create -n dnaapler-ncppb2436 -c conda-forge -c bioconda dnaapler`.
+The Dnaapler CLI may differ by version:
+check `dnaapler --help`,
+`dnaapler chromosome --help`, then use
+the installed version's documented flags.
+No need to rerun full Hybracter or change
+the polished consensus.
+
+After reorientation: check it is exactly a
+cyclic rotation or reverse-complement cyclic
+rotation of the original **5,328,449bp** reviewed
+sequence; validate selected dnaA gene and
+strand and log the precise transform and new
+hash. Still do not submit/update NCBI
+automatically.
