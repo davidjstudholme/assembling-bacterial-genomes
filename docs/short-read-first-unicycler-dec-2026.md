@@ -298,3 +298,59 @@ already, true incremental small-plasmid
 recovery must be validated against its original
 chromosome, plasmid and intermediate results.
 No new plasmids have yet been demonstrated.
+
+## Pilot preflight successful: six reads found; Unicycler not on PATH (26 Dec 2026)
+
+User ran the updated sample-filtered planner with
+`--projects ncppb-dec-26 si-dec-2026 --samples NCPPB_1593 NCPPB_631 NCPPB_2436 NCPPB_994 18 23 --input-source hybracter-fastp`.
+Actual plan:
+`short-read-first/plasmid_pilot6_fastp_plan.tsv`.
+
+**Results:** exactly **six planned samples**,
+`r1_status=found` and `r2_status=found` for **all six**,
+all reported `complete_hybracter`,
+`priority=plasmid_survey` and `run_status=not_started`.
+No assemblies have been launched.
+The original NCPPB and Slovenian data are unchanged.
+
+**Resource check:** `/data` is **885 GB total,
+603 GB used, 238 GB available (72% used)**.
+This is adequate for a conservative sequential
+six-sample pilot, but output and free space should
+be monitored; do not start a 46-sample batch.
+`command -v unicycler` and
+`unicycler --version` returned **nothing**
+in `trycycler_env`, so Unicycler is **not on PATH** there.
+
+**Next server step:** check whether a dedicated
+Unicycler environment already exists, activate
+if available, otherwise create it without
+altering `trycycler_env`:
+```bash
+conda env list | grep -Ei 'unicycler|assembly' || true
+# Only if no suitable installation already exists:
+conda create -n unicycler-sr -c conda-forge -c bioconda python=3.11 unicycler
+conda activate unicycler-sr
+command -v unicycler
+unicycler --version
+```
+Check `spades.py`, `bowtie2`, `samtools`,
+`gzip -t` for representative reads,
+and current `df -h /data`. Then execute:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate unicycler-sr
+python3 scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --samples NCPPB_1593 NCPPB_631 NCPPB_2436 NCPPB_994 18 23 \
+  --input-source hybracter-fastp \
+  --plan short-read-first/plasmid_pilot6_fastp_run.tsv \
+  --threads 8 --run --include-complete
+```
+The script executes these **six only**, sequentially,
+checks free disk space, and refuses to overwrite
+existing nonempty output folders. Each resulting
+`<project>/unicycler-short-reads/<sample>`
+must retain its `assembly.fasta`, `assembly.gfa`,
+and `unicycler.log`.
+Review the results before any larger cohort survey.
