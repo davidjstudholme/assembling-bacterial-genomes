@@ -2799,3 +2799,89 @@ changes (and an exact checksum/VCF/edit audit).
 Never modify the first Pypolca result in place,
 and verify junctions on the reviewed assembly
 before final genome QC and potential NCBI update.
+
+## Resolved copy-specific ONT SNP; prepare 126-substitution reviewed consensus (26 December 2026)
+
+User ran `scripts/audit_ncppb2436_ont_flank_anchored_snp.py`
+on the existing ONT BAM for the unpolished second-rotated
+gap10 chromosome, target position **2,734,038**,
+where the original reference is **G** and Pypolca
+changed it to **C**.
+
+Exact output:
+```
+anchor_left: 22
+anchor_left/right: 7
+anchor_right: 10
+anchored_reads: 39
+base_DEL: 1
+base_G: 38
+low_bq_or_no_base: 5
+not_anchored: 9
+pass_G: 34
+```
+All **39 selected primary alignments are MAPQ60**,
+each aligning across the target and reaching at least
+~1kb past a repeat boundary; seven span both flanks.
+Among them **34 G** calls have ONT baseQ>=10,
+**4 more G** calls have baseQ<10, **one** shows an
+individual-read deletion, and **zero support C**.
+The preceding untargeted pileup similarly gave
+66/66 G (43/43 G among filtered MAPQ>=20 bases).
+The apparent short-read C variant was dominated by
+reads with nearly no unique mapping assignment
+(mean alternate MAPQ **0.666667**; G mean MAPQ
+7.8125). We now have convincing **copy-anchored**
+evidence against accepting the Pypolca repeat
+**G>C** substitution at this locus.
+
+**Decision:** restore the original **G** on the
+**Pypolca-corrected** sequence and retain the
+other **126** substitutions (**82 A>G; 44 T>C**).
+This is a justified manual curation, not an
+additional automated polishing round. Preserve
+all three versions and explicitly report the
+repeat-site exception in provenance. Important:
+the historical G base is now strongly corroborated,
+rather than accepted merely because it was in the
+older assembly. Do not claim this independently
+confirms every other Pypolca edit.
+
+Added
+[`scripts/create_ncppb2436_reviewed_consensus.py`](../scripts/create_ncppb2436_reviewed_consensus.py)
+(commit `b5472c4e`): no dependencies, accepts the
+unpolished reference and first careful Pypolca FASTA,
+validates their uppercase-sequence SHA256 hashes
+(`7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`;
+`41038493cb47dd768cf03665740436dfe78f7ee4c07a48da07a2747257c696bc`),
+checks length one contig no Ns, verifies original G,
+Pypolca C and exactly 127 prior differences,
+writes a **new** FASTA only if the output path
+does not exist, then checks there are **exactly
+126 differences** (82 A>G and 44 T>C) from
+the unpolished reference and prints a checksum
+for the new reviewed sequence.
+
+Next user action:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/create_ncppb2436_reviewed_consensus.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+python3 scripts/create_ncppb2436_reviewed_consensus.py \
+  --before "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --polished "$OUT/final_polishing/pypolca_careful_run1/NCPPB_2436_gap10_corrected.fasta" \
+  --output "$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+```
+No existing sequences overwritten; this is a
+**new reviewed candidate**, not an immediately
+submit-ready assembly. After creating it,
+verify checksum and physical circular junction
+consistency using previous ONT/Illumina evidence
+or fresh short targeted checks, then whole-genome
+assembly QC (checkM2/completeness/contamination,
+read mapping coverage, comparison against old
+deposited assembly). Decide final FASTA
+orientation/header and NCBI replacement only after
+all QC is documented.
