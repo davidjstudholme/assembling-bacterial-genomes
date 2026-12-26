@@ -4716,3 +4716,58 @@ provenance, final chromosome identifier and
 submission-ready FASTA packaging. The older
 INRA CFBP 7407 `GCA_002940565.1` must remain
 a distinct historical reference.
+
+## Local provenance search found Hybracter final outputs, including plasmid FASTA (26 Dec 2026)
+
+User ran a `find ncppb-dec-26` filename search for
+`*2436*`, `*biosample*`, `*submission*` or
+`*metadata*` excluding paths under `processing/`.
+This showed many *NCPPB_2436* Hybracter logs,
+QC summaries and assembly files, but **no clear
+BioSample or NCBI submission receipt** among the
+printed first 80 matches. This is not proof
+that no submission exists because the command
+used `head -80`, filters path patterns and
+excludes `processing/`.
+
+Important assembled outputs newly highlighted:
+- `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_final.fasta`
+- `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_chromosome.fasta`
+- `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_plasmid.fasta`
+- `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_summary.tsv`
+- `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2436_per_contig_stats.tsv`
+- `ncppb-dec-26/hybracter-hybrid/supplementary_results/plassembler_individual_summaries/NCPPB_2436_plassembler_summary.tsv`
+- `ncppb-dec-26/hybracter-hybrid/stderr/dnaapler/NCPPB_2436.log` and `NCPPB_2436_pre_chrom.log`.
+
+**Important QC check before NCBI submission**:
+verify whether `NCPPB_2436_plasmid.fasta` is
+empty or has one/more real sequences, rather
+than presuming that the reviewed 5,328,449-bp
+chromosome is necessarily the entire isolate
+assembly. Compare with Hybracter summary and
+Plassembler summary. A named plasmid output may
+be an empty standard placeholder, so the
+filename alone proves nothing.
+
+Proposed low-cost command:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+BASE=ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete
+for f in NCPPB_2436_chromosome.fasta NCPPB_2436_plasmid.fasta NCPPB_2436_final.fasta; do
+  echo "=== $f ==="
+  ls -lh "$BASE/$f"
+  seqkit stats -a "$BASE/$f"
+  grep -c '^>' "$BASE/$f" || true
+done
+echo '=== Original Hybracter summary ==='
+cat "$BASE/NCPPB_2436_summary.tsv"
+echo '=== Plassembler summary ==='
+cat ncppb-dec-26/hybracter-hybrid/supplementary_results/plassembler_individual_summaries/NCPPB_2436_plassembler_summary.tsv
+```
+Do not replace or alter the reviewed Dnaapler
+chromosome as a result of filename search alone.
+If a real plasmid exists, evaluate its
+sequence/read support and include it separately
+in the final release package as appropriate.
+Continue NCBI BioSample search independently.
