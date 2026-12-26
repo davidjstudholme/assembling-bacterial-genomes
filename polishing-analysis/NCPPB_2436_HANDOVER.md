@@ -4825,3 +4825,74 @@ submission FASTA by copying the Dnaapler-oriented
 same sequence-only SHA256, and document circular
 topology and source. Do not silently submit
 or replace records.
+
+## CRITICAL: Our NCPPB 2436 BioSample ALREADY REGISTERED — no new registration needed (26 Dec 2026)
+
+The user's `find` command exposed the repository-root
+metadata file
+`ncbi_biosample_registrations_2026-12-22.tsv`.
+On inspecting it directly through the GitHub repository,
+there is a **fully matching entry**:
+
+```
+submission_id: SUB16732187
+bioproject_accession: PRJNA1437458
+biosample_accession: SAMN66384703
+sample_name: 2436
+spuid: 2436
+isolate_or_strain: NCPPB 2436
+organism: Xanthomonas arboricola pv. arracaciae
+taxid: 487851
+local_project_candidate: ncppb-dec-26
+local_sample_candidate: NCPPB_2436
+facility_label_candidate: NCPPB_2436
+local_match_evidence: strain and facility label match
+project_evidence: BioSample attachment
+confirmation_date: 2026-12-22
+status: biosample_registered_public_visibility_unverified
+```
+
+**Important correction:** Earlier narrow `rg` searches
+missed this registration, and we were about to
+search for a BioSample that already exists. The
+repository is the authoritative local registration
+ledger; do not re-register this DNA sample.
+The local ledger entry explicitly confirms the
+isolate identity, organism and BioProject linkage.
+
+**Use for *our newly sequenced* isolate:**
+BioProject **PRJNA1437458**, BioSample
+**SAMN66384703**. This is distinct from the
+2018 INRA-equivalent CFBP 7407
+`GCA_002940565.1` /
+BioSample `SAMN05590123` /
+GenBank BioProject `PRJNA339371`.
+The historical entry is a comparative reference
+and must not be overwritten.
+
+**Still verify before assembly submission:**
+- Does a genome/WGS submission for
+  NCPPB 2436 already exist in local NCBI portal
+  receipts, `ncbi_submission_status.tsv`,
+  or NCBI live records? A registered BioSample
+  does **not** imply an assembly was submitted.
+- Is the SRA raw read submission already
+  associated with `SAMN66384703`? Check the
+  SRA project and portal receipt; do not
+  register duplicate runs.
+- Confirm current public visibility of the
+  BioSample and correct NCBI organism assignment
+  before release.
+
+**Final candidate** is the separately preserved,
+Dnaapler 1.4.0 dnaA-oriented reviewed
+NCPPB 2436 chromosome, 5,328,449 bp
+(one contig, no detected plasmids),
+sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+Once assembly submission status is reconciled,
+create a third, stable-header submission FASTA
+with the **identical sequence-only hash**
+and link it to `SAMN66384703`/
+`PRJNA1437458`; no nucleotide changes or
+NCBI upload should occur without verification.
