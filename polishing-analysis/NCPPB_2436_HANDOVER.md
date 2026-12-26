@@ -2286,3 +2286,74 @@ the 128 strong FreeBayes calls. A full careful
 run is then justified in a separate local directory,
 followed by detailed edits review. Preserve validated
 chromosome joins and the original reference checksum.
+
+## Confirmed 26 Dec 2026: `--no_polish` zero corrections are an implementation artefact; fix syntax error
+
+The user directly inspected Pypolca v0.3.1 source in
+`trycycler_env/lib/python3.10/site-packages/pypolca/__init__.py`,
+lines approximately 250–263:
+```python
+if no_polish is False:
+    subs, indels = fix_consensus_from_vcf(
+        assembly_temp, vcf, out_fasta, min_alt, min_ratio
+    )
+else:
+    subs, indels = 0, 0
+create_report(vcf, assembly_temp, report_file, subs, indels)
+```
+
+**Definitive correction:** earlier `--no_polish` report of zero
+substitutions, zero indels and QV=100 is **not valid evidence of
+absence of errors**. Pypolca *skips consensus evaluation and
+correction counting* on that branch and supplies `subs,indels=0,0`
+to its report calculation. The resulting VCF remains useful:
+140 variant records, 128 `GT=1`; many have very high Illumina
+support and high mapping qualities away from known repeats.
+A fresh **normal careful Pypolca run** is now required;
+its output FASTA must be audited before acceptance.
+
+**Script bug and fix:** previous update introduced literal `\n`
+characters into the Python source of
+`scripts/summarize_ncppb2436_pypolca_vcf.py` at line 84,
+causing `SyntaxError: unexpected character after line continuation character`.
+Fixed in GitHub commit **`4d27d132`** by replacing those
+with actual source line breaks, retaining `RO=0, AO>0`
+as infinite alternative/reference ratio. Ensure
+`python3 -m py_compile scripts/summarize_ncppb2436_pypolca_vcf.py`
+passes after `git pull` before rerunning. The
+former flawed 18 count for AO/RO>=3 was incomplete
+because zero-reference observations were not classified.
+
+**Next non-destructive polishing run:** use the exact
+5,328,449bp second-rotated candidate (sequence SHA256
+`7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`);
+separate fresh output directory, original Illumina
+fastp pairs, Pypolca v0.3.1 `--careful` and 8 threads,
+**without `--no_polish` and without `--force`**.
+After it finishes, report accepted substitutions,
+indels, new assembly length, corrected FASTA,
+VCF and exact sequence changes, **especially** at
+validated 10bp and old FASTA joins and both
+13.7kb inverted repeat arms. Original input
+and previous assessment must be preserved unchanged.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/summarize_ncppb2436_pypolca_vcf.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta"
+READS=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+DEST="$OUT/final_polishing/pypolca_careful_run1"
+test ! -e "$DEST" || { echo "Refusing to overwrite $DEST"; return 1 2>/dev/null || exit 1; }
+pypolca run --assembly "$REF" \
+  --reads1 "$READS/NCPPB_2436_1.fastq.gz" \
+  --reads2 "$READS/NCPPB_2436_2.fastq.gz" \
+  --threads 8 --output "$DEST" --careful \
+  --prefix NCPPB_2436_gap10
+cat "$DEST/NCPPB_2436_gap10.report"
+```
+
+Do not replace any NCBI accession until a complete
+sequence-change and QC review. 
