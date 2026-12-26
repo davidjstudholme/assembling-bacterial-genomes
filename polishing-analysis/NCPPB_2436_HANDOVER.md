@@ -3890,3 +3890,62 @@ The carefully curated G at 2,734,038 is a separate, strongly supported copy-anch
 ## Generalisable lessons from Illumina polishing (26 Dec 2026)
 
 A concise, standalone discussion of the benefits, failure modes, read-mapping ambiguity in inverted repeats, the rejected G>C Pypolca change and recommendations for future bacterial assembly projects is in [NCPPB_2436_ILLUMINA_POLISHING_LESSONS.md](NCPPB_2436_ILLUMINA_POLISHING_LESSONS.md). The reviewed 126-SNP sequence is unchanged; this is documentation only.
+
+## Final reviewed FASTA identity and composition audit passed (26 Dec 2026)
+
+User performed a non-destructive terminal audit of
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta`.
+
+Observed:
+- Exactly **one FASTA record**, header
+  `>NCPPB_2436_gap10_rerotated_2500001` (experimental,
+  not submission-ready identifier).
+- `seqkit stats -a`: **5,328,449 bp**, one
+  chromosome-sized contig, **0 gap bases**,
+  **65.09% GC**, N50 5,328,449.
+- Independent sequence-only SHA256 of concatenated
+  uppercase bases **exactly matches**
+  `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+  This confirms the validated 126-substitution
+  reviewed candidate was not unexpectedly modified.
+- Existing `samtools faidx` command created/updated
+  the normal FASTA index `.fai`; it did not edit
+  the FASTA.
+- The prior shell snippet mistakenly used
+  `head -100` on the entire sequence after
+  `tr -d '\n'`, emitting ~5.3MB instead of
+  100 nucleotides. Use `head -c 100` or
+  `samtools faidx "$REF" "chrom:1-100"`
+  for bounded output. A true circular boundary
+  spans reference end-to-start; two flanks are
+  useful, not evidence in themselves.
+
+**Current status**: FASTA integrity and identity
+checks complete. Preserve this exact FASTA
+unchanged; only create a separately named
+submission candidate with a stable NCBI-compatible
+identifier, and consider chromosome orientation/
+origin independently from sequence polishing.
+Check existing BioProject/BioSample/assembly
+accession and identify whether this will be
+a version update. Do not submit or replace
+NCBI records without an explicit release
+decision. Structural evidence is separately
+documented; `circ=N` in Flye graph cannot
+alone settle the topology, even though
+read-backed junctions strongly favor a
+circular hypothesis.
+
+Suggested bounded terminal command:
+```bash
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+samtools faidx "$REF" "NCPPB_2436_gap10_rerotated_2500001:1-100"
+samtools faidx "$REF" "NCPPB_2436_gap10_rerotated_2500001:5328350-5328449"
+```
+These 100bp windows will establish precise
+current sequence-end context. Any later
+rotation changes FASTA sequence-only checksum
+even though biological circular molecule
+remains the same; record old/new coordinate
+transform and sequence hashes for reproducibility.
