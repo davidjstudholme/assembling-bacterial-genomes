@@ -4280,3 +4280,38 @@ start.
 5. No NCBI sequence replacement/submission
    unless user explicitly approves the final
    record and accession method.
+
+## NCPPB 2436 is a pathotype strain: important NCBI metadata cross-check (26 Dec 2026)
+
+Published primary reference:
+Cesbron et al. / Fischer-Le Saux et al., *Aggressive Emerging Pathovars of Xanthomonas arboricola Represent Widespread Epidemic Clones Distinct from Poorly Pathogenic Strains, as Revealed by Multilocus Sequence Typing*, *Applied and Environmental Microbiology* (2015), https://pmc.ncbi.nlm.nih.gov/articles/PMC4551192/ . The authors explicitly identify the pathotype of **Xanthomonas arboricola pv. arracaciae**:
+**CFBP 7407^PT = NCPPB 2436^PT = ICMP 3158^PT = LMG 536^PT = Pereira SBF-913^PT**.
+Older sources use the basonym **X. campestris pv. arracaciae**. The strain was associated with *Arracacia xanthorrhiza* in Brazil (1969 in that paper). These alternative identifiers and earlier taxonomic names should be included in any NCBI search and strain metadata review; do not infer current species identity solely from historical naming without checking the genome-based GTDB-Tk/ANI results.
+
+**Accession verification status:** No **verified** NCPPB 2436 Assembly accession or corresponding BioSample/SRA records have yet been established from current user-provided local NCBI receipt files or public search. Avoid fabricating one or confusing a deposited assembly for a different Xanthomonas pathotype with this one.
+
+**Immediate practical terminal action** (metadata only, no sequence changes):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+echo "=== Local NCPPB 2436 NCBI/submission references ==="
+rg -n -i --glob '*.tsv' --glob '*.csv' --glob '*.md' --glob '*.txt' \
+  'NCPPB[_ -]?2436|CFBP[_ -]?7407|ICMP[_ -]?3158|LMG[_ -]?536|arracaciae' \
+  ncppb-dec-26 short-read-first polishing-analysis 2>/dev/null |
+  head -100
+```
+If `rg` is unavailable, use
+`grep -RniE` with restricted metadata paths.
+Also check the relevant local prepared NCBI
+submission bundles and NCBI account portal for
+pending BioSample/Genome submission records.
+An exact accession and BioSample linkage is
+essential before choosing a replacement versus
+new genome submission.
+
+**Next planned release operation** after record
+check: produce separate submission FASTA from
+the verified Dnaapler output, retaining identical
+sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`,
+and change only FASTA header as required.
+Do not submit without explicit approval.
