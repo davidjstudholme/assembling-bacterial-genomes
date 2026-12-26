@@ -4107,3 +4107,53 @@ sequence; validate selected dnaA gene and
 strand and log the precise transform and new
 hash. Still do not submit/update NCBI
 automatically.
+
+## Dedicated Dnaapler v1.4.0 installed successfully (26 Dec 2026)
+
+User's installation log confirms successful conda transaction:
+`conda create -n dnaapler-ncppb2436 -c conda-forge -c bioconda dnaapler`.
+Environment:
+`/data/djs217/miniconda3/envs/dnaapler-ncppb2436`;
+Dnaapler **1.4.0** (Bioconda),
+MMseqs2 20.ae60e, Pyrodigal 3.7.1,
+Biopython 1.88, Python 3.13.18.
+Prior `conda env list` also found several
+Snakemake-managed environments under
+`/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/`,
+which were outside our initial executable search.
+The separate Dnaapler env now provides a
+controlled, reproducible path without touching
+the main Hybracter environment.
+
+**Next:** activate new env, verify CLI/version
+and run `dnaapler chromosome` on exactly the
+reviewed 126-SNP FASTA in a **new** output
+directory, without `--force`:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate dnaapler-ncppb2436
+command -v dnaapler
+dnaapler --version
+dnaapler chromosome --help | head -70
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+ORIENT="$OUT/final_qc/dnaapler_dnaa_reviewed_126subs"
+test -s "$REF" || { echo "Missing reviewed FASTA"; exit 1; }
+if [ -e "$ORIENT" ]; then
+  echo "Refusing to overwrite $ORIENT"
+else
+  dnaapler chromosome -i "$REF" -o "$ORIENT" -p NCPPB_2436 -t 8
+fi
+```
+Dnaapler output expected:
+`$ORIENT/NCPPB_2436_reoriented.fasta`,
+plus log/search results. Inspect log for exact
+`dnaA` hit and orientation decisions.
+Follow-up script should **verify cyclic
+identity** (or reverse-complement cyclic
+identity) of the reoriented sequence to
+the reviewed input; same length and same
+GC/CheckM2 are insufficient. Capture new
+sequence-only SHA256 and coordinate transform
+before choosing a submission FASTA. No NCBI
+action yet.
