@@ -3852,3 +3852,37 @@ reference structural/coverage validation,
 record chromosome circularity assessment,
 sequence header/rotation and NCBI submission
 provenance.
+
+## Bounded final raw Illumina k-mer experiment (k=121): repeat ambiguity remains (26 Dec 2026)
+
+The user ran `scripts/count_ncppb2436_repeat_motif_illumina_kmers.py --k 121` successfully on the same pair of fastp files (5,467,969 reads per mate), against the pre-Pypolca second-rotated reference, and saved output to
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_qc/illumina_TTGA_motif_k121.tsv`.
+
+Exact 121-mer findings (whole genome reference occurrences / raw Illumina read records with exact match on either orientation):
+
+| right-repeat position | reference `TG` | mixed `CG` | `CA` | `TA` |
+|---:|---:|---:|---:|---:|
+| 2,729,087 | **1 / 0** | **4 / 295** | 0 / 0 | 0 / 0 |
+| 2,731,816 | **1 / 0** | **3 / 162** | 0 / 0 | 0 / 0 |
+| 2,732,254 | **2 / 0** | **2 / 217** | 0 / 0 | 0 / 0 |
+
+Consistent with k=31 and k=71:
+- **No exact raw Illumina `TG`-containing 31/71/121mer** at the queried positions.
+- Exact `CG`-containing k-mers occur in hundreds of reads for k=121, **but remain 2–4-copy identical elsewhere in the reconstructed genome**, including 121bp context, and therefore do **not** assign `CG` to the queried repeat copy.
+- Longer exact matches reduce total read records but do not improve copy-specificity.
+- `CA` and `TA` are not supported as exact reference-centred k-mers at the tested lengths.
+- The tool currently has a hard-coded final reminder saying "31mer" regardless of `--k`; the calculation itself respects `--k 121`. Do not mislabel the output as k=31.
+
+**Decision: stop repeating k-mer length tests.** The existing short reads cannot directly distinguish these repeat copies using the tested motif-centred contexts. The ONT molecule-level motifs remain mixed `TG/CG/CA`; a confident copy-specific allele call would require additional independent evidence, e.g. copy-phased long-read local consensus, different read technology/basecaller, or copy-unique markers outside a single short-read span. Preserve this as **residual repeat-associated base uncertainty**, not as a confirmed assembly error or a conclusively demonstrated ONT error.
+
+**Do not alter the reviewed 126-substitution assembly**:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta`,
+1 contig, 5,328,449bp, 0 Ns, uppercase-sequence SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+The carefully curated G at 2,734,038 is a separate, strongly supported copy-anchored call and is unchanged.
+
+**Next release-oriented tasks** (without another k-mer scan):
+1. Final structural confirmation for reviewed candidate: verify both circular junctions and anchored 13.7kb inverted-repeat boundaries, noting no Pypolca edits within 2kb of junctions. Record exact read evidence and topology confidence.
+2. Confirm sequence FASTA header and rotation/origin conventions and exact reviewed checksum; compare with existing NCBI assembly and identify accession/version status and whether an update request is necessary.
+3. Record CheckM2 100.0/0.03, version/database, ONT 100% (~89.8x), Illumina 99.9999% (~284x), and caveat that coverage was mapped to prepolished same-coordinate sequence.
+4. Document three unresolved repeated motifs without speculative nucleotide corrections. When deciding release, balance this bounded limitation against the much larger proven improvement in assembly structure.
