@@ -4315,3 +4315,26 @@ sequence-only SHA256
 `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`,
 and change only FASTA header as required.
 Do not submit without explicit approval.
+
+## Important accession lead: earlier genome of equivalent strain CFBP 7407 under WGS MIGU (26 Dec 2026)
+
+User ran a scoped ripgrep for NCPPB 2436 and equivalent strain identifiers across `ncppb-dec-26`, `short-read-first`, and `polishing-analysis` restricted to Markdown/TSV/CSV/text. **No hits**. This is negative evidence only for the searched file types/locations; it does not rule out existing BioSample/SRA, other directory layouts, emails, or earlier external submissions.
+
+**New externally documented prior genome:** a published Xanthomonas arboricola reference table lists the pathotype **CFBP 7407 (= NCPPB 2436)** draft genome at WGS accession **`NZ_MIGU00000000`** (RefSeq representative accession presentation); genome database listings identify individual sequences **`MIGU01000003`, `MIGU01000030`, `MIGU01000052`** as *Xanthomonas arboricola pv. arracaciae* CFBP 7407. These are **pre-existing draft sequence data from an equivalent collection strain**, not proof of any direct submission by the current researcher and not the same physical sequencing batch.
+
+Sources:
+- https://digitalcollection.zhaw.ch/server/api/core/bitstreams/7687a624-df0d-4fb4-b611-1811288aad27/content
+- https://trna.ie.niigata-u.ac.jp/cgi-bin/trnadb/whole_detail.cgi?SID=26102768
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC4551192/ (strain equivalence CFBP 7407^PT = NCPPB 2436^PT)
+
+**Check before deciding update vs new submission:**
+1. Query NCBI nucleotide WGS for `MIGU00000000` (likely version 01) and inspect linked *Assembly* `GCA_...`, BioSample `SAMN...`, BioProject `PRJNA...`, submitter and provenance.
+2. Check internal Exeter current submission receipts for *NCPPB 2436* using complete file types and metadata naming; no hits in the narrow prior search does not imply never submitted.
+3. If older WGS belongs to **other submitters**, do not ask NCBI to replace their assembly. Release the new dnaA-oriented reviewed chromosome as a **distinct assembly linked to its own specimen/BioSample**, with assembly notes acknowledging the older equivalent strain.
+4. Only consider accession version updates for records that belong to this sequencing/submission stream and are under user's authorised submitter control.
+
+Reviewed dnaA-oriented chromosome is unchanged:
+`final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta`,
+5,328,449bp, sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+No submission performed.
