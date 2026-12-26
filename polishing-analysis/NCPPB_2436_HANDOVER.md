@@ -4465,3 +4465,72 @@ and NCPPB 2436 metadata beyond the earlier narrow
 text search. Establish correct strain ID and
 registered BioSample before naming final submission
 FASTA or choosing a GenBank upload package.
+
+## Historical INRA draft downloaded and gzip-validated, ready for whole-genome comparison (26 Dec 2026)
+
+User downloaded
+`short-read-first/local-reports/NCPPB_2436/reference_comparisons/GCA_002940565.1_genomic.fna.gz`
+from NCBI FTP and verified it with `gzip -t`.
+`seqkit stats -a` confirmed:
+**232 contigs, 5,164,426 bp total, min 200 bp,
+maximum 225,274 bp, N50 62,305 bp, GC 65.21%,
+26 ambiguous N bases**. These agree with NCBI
+Assembly `GCA_002940565.1` metadata.
+
+The reviewed, Dnaapler-oriented chromosome
+is 1 contig, 5,328,449bp, GC ~65.09%, 0 Ns,
+sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+New assembly is **164,023 bp longer**, but
+no specific source of the difference has yet
+been demonstrated.
+
+**Next: whole-genome minimap2 comparison.**
+Added
+[`scripts/summarize_ncppb2436_historical_paf.py`](../scripts/summarize_ncppb2436_historical_paf.py)
+to summarize pairwise alignment format (PAF) using
+**union of aligned query/target spans**, including
+all FASTA contigs (even unaligned ones) in
+coverage denominators. This provides
+non-redundant approximate aligned fractions and
+lists poorly aligned historical contigs. It
+does **not** estimate ANI or prove base-level
+correctness; overlaps/repeats must still be
+interpreted carefully. All inputs are read-only,
+outputs are stored locally.
+
+Proposed user command (check minimap2 in
+`trycycler_env` first):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+command -v minimap2
+python3 -m py_compile scripts/summarize_ncppb2436_historical_paf.py
+REFDIR=short-read-first/local-reports/NCPPB_2436/reference_comparisons
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+OLD="$REFDIR/GCA_002940565.1_genomic.fna.gz"
+NEW="$OUT/final_qc/dnaapler_dnaa_reviewed_126subs/NCPPB_2436_reoriented.fasta"
+PAF="$REFDIR/CFBP7407_draft_vs_NCPPB2436_reviewed_asm10.paf"
+if [ -e "$PAF" ]; then
+  echo "Refusing overwrite $PAF"
+else
+  minimap2 -x asm10 --secondary=no -t 8 "$NEW" "$OLD" > "$PAF"
+fi
+python3 scripts/summarize_ncppb2436_historical_paf.py \
+  --paf "$PAF" --query-fasta "$OLD" --target-fasta "$NEW"
+```
+If minimap2 isn't on the PATH,
+check another previously-used Conda environment
+instead of modifying `dnaapler-ncppb2436`
+or installing tools into base. PAF may have
+several supplementary splits per contig;
+the script unions intervals to avoid
+double-counting coverage.
+
+Interpret the results before claiming that
+the 164kb reflects recovered missing repeats
+or other real genomic content. The older
+assembly was submitted by INRA, so do not
+overwrite it; planned new NCPPB2436 submission
+must use our own validated BioSample/metadata.
