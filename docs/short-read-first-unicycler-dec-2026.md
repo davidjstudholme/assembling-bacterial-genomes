@@ -75,3 +75,37 @@ After evaluating rescue cases, run each project with `--run --include-complete` 
 ## Next decision
 
 First inspect the planned R1/R2 resolution, and run one NCPPB rescue isolate. Then extend to all five incomplete Hybracter samples and the full small-plasmid survey. Report the **actual** salvage rate and additional validated small plasmids as distinct benefits from Illumina polishing.
+
+## 26 December 2026: prioritize a controlled small-plasmid discovery survey
+
+**Current decision:** After quantifying net Medaka2→Pypolca differences across 46 completed hybrid genomes, the next useful complementary test is whether **independent Illumina-only Unicycler assembly** reveals small plasmids absent from the Hybracter output. This is a *separate endpoint* from polishing changes and from structural repair of long-read chromosomes.
+
+**Why compare against Hybracter's Plassembler results?** Hybracter already incorporates Plassembler, which deliberately uses an efficient short-read-first Unicycler step on nonchromosomal reads. A naive additional Unicycler-only run therefore might find **nothing new**; that null result would be scientifically useful. To demonstrate incremental plasmid discovery, every candidate must be checked against the full Hybracter chromosome, plasmid FASTA **and Plassembler outputs**, not just Hybracter's chromosome.
+
+**Phased survey**:
+1. First inventory all **23 complete NCPPB** Hybracter plasmid FASTAs, per-contig stats and Plassembler output tables; identify known plasmid positives, zeros and ambiguous cases. NCPPB 2436 has a confirmed zero-byte original Hybracter plasmid FASTA (0 reported plasmids), but this is **not proof that plasmids are absent**.
+2. Run the existing `scripts/short_read_first_unicycler.py` **in Illumina-only mode** on a **pilot of 4–6 complete isolates**, ideally a mix of Hybracter plasmid-positive and plasmid-negative assemblies and varied read quality. Preserve `assembly.fasta`, `assembly.gfa` and log, not just filtered contigs. Include at least one isolate with an existing known/plausible plasmid as a positive control.
+3. Evaluate short circular graph components (initially <=20kb) plus ambiguous short components; do not assume a circular contig is a plasmid, and do not discard candidates merely because ONT coverage is low. Exclude reference chromosome fragments, repeat copies and sequencing contaminants (particularly phiX).
+4. For each potential extra molecule, record: sample ID, Unicycler contig ID/length, graph circularity, raw Illumina depth and uniformity, ONT depth, sequence identity/containment versus *full* Hybracter output and Plassembler candidates, any PLSDB/MOB-suite matches, inferred copy number, and validation status (`candidate`, `supported`, `rejected`, `unresolved`).
+5. After the pilot, run the **remaining NCPPB complete isolates**, then all **23 complete Slovenian** isolates using the same settings. Track discovery rate with denominator = all evaluable isolates, plus uncertainty / false positive rate. Existing 7 Slovenian rescue isolates and NCPPB_1106 provide short-read-assembly experience but are **not** within the 46 complete-hybrid primary comparison cohort.
+6. Quantify **incremental recovery beyond Hybracter Plassembler**; no new plasmids is an informative finding and does not disprove a general plasmid-recovery advantage in other libraries or organisms.
+
+**Resource safeguards:** Prior server has constrained 885GB disk and large Hybracter intermediate files; plan and run few samples at a time (e.g., 8 threads per sample) rather than 46 concurrently. Existing short-read-first planner refuses to overwrite successful assemblies. Keep reads and large assembly intermediates out of Git; commit only methods and compact sample/candidate TSVs.
+
+**Preflight command** to inventory true Hybracter plasmid output without running an assembler:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+for PRJ in ncppb-dec-26 si-dec-2026; do
+  D="$PRJ/hybracter-hybrid/FINAL_OUTPUT/complete"
+  echo "=== $PRJ: Hybracter final plasmid FASTAs ==="
+  find "$D" -maxdepth 1 -type f -name '*_plasmid.fasta' -print0 |
+    while IFS= read -r -d '' F; do
+      BP=$(awk '!/^>/ {n+=length($0)} END {print n+0}' "$F")
+      N=$(grep -c '^>' "$F" || true)
+      printf '%s\t%s\t%s\n' "$(basename "$F")" "$N" "$BP"
+    done
+done
+```
+
+**Scientific limitation:** Short-read circularity/coverage and plasmid database matches are evidence, not absolute proof; proper-pair mapping, ONT confirmation when possible and identification of alternative chromosomal homologues are needed before reporting true additional plasmids. For the facility's objective, separate *added plasmid content*, *added nucleotide accuracy* and *structural diagnosis* rather than combining them in one rate.
