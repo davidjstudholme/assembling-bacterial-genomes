@@ -89,8 +89,10 @@ def main():
     p.add_argument("--projects", nargs="+",type=Path,required=True)
     p.add_argument("--samples", nargs="+", default=None,
                    help="Optional explicit sample allowlist. Restricts both plan and --run; use project-specific samples if IDs overlap.")
-    p.add_argument("--reads-root", nargs="+",type=Path,required=True,
+    p.add_argument("--reads-root", nargs="+",type=Path,default=[],
                    help="Existing directory/directories containing original Illumina FASTQ files.")
+    p.add_argument("--input-source",choices=["original","hybracter-fastp"],default="original",
+                   help="original: find manifest FASTQ names under --reads-root; hybracter-fastp: use processed fastp pairs")
     p.add_argument("--plan",type=Path,default=Path("short-read-first/assembly_plan.tsv"))
     p.add_argument("--run",action="store_true",help="Execute eligible samples with resolved read pairs; complete samples also require --include-complete.")
     p.add_argument("--include-complete",action="store_true",
@@ -103,7 +105,9 @@ def main():
     if a.min_free_gb<0:p.error("--min-free-gb must be nonnegative")
     if a.run and not shutil.which("unicycler"):
         p.error("Unicycler not on PATH. Activate a dedicated Unicycler environment first.")
-    index=resolve_roots(a.reads_root)
+    if a.input_source=="original" and not a.reads_root:
+        p.error("--reads-root is required when --input-source original")
+    index=resolve_roots(a.reads_root) if a.input_source=="original" else {}
     rows=[]
     for project in a.projects:
         status=read_status(project)
@@ -113,12 +117,22 @@ def main():
                 continue
             meta=status.get(sample,{})
             state,priority=classify(sample,meta)
-            read1,r1_status=pick(index,r1)
-            read2,r2_status=pick(index,r2)
+            if a.input_source=="hybracter-fastp":
+                fastp_dir=project/"hybracter-hybrid"/"processing"/"qc"/"fastp"
+                def processed_read(mate):
+                    path=fastp_dir/f"{sample}_{mate}.fastq.gz"
+                    if path.is_file() and path.stat().st_size>0:
+                        return str(path.resolve()),"found"
+                    return "","missing"
+                read1,r1_status=processed_read(1)
+                read2,r2_status=processed_read(2)
+            else:
+                read1,r1_status=pick(index,r1)
+                read2,r2_status=pick(index,r2)
             out=project/"unicycler-short-reads"/sample
             complete_file=out/"assembly.fasta"
             row={
-              "project":str(project),"sample":sample,"hybracter_status":state,
+              "project":str(project),"sample":sample,"input_source":a.input_source,"hybracter_status":state,
               "priority":priority,
               "hybracter_total_bp":meta.get("Total_assembly_length",""),
               "hybracter_contigs":meta.get("Number_of_contigs",""),
@@ -168,7 +182,7 @@ def main():
                 row["run_status"]=f"failed_exit_{e.returncode}"
                 print("WARNING: failed",row["project"],row["sample"],file=sys.stderr)
     a.plan.parent.mkdir(parents=True,exist_ok=True)
-    fields=["project","sample","hybracter_status","priority","hybracter_total_bp",
+    fields=["project","sample","input_source","hybracter_status","priority","hybracter_total_bp",
             "hybracter_contigs","hybracter_longest_contig_bp",
             "hybracter_longest_contig_coverage","hybracter_plasmids",
             "r1_filename","r2_filename","r1_path","r2_path",
@@ -182,6 +196,7 @@ def main():
               "reads:",row["r1_status"],row["r2_status"],"run:",row["run_status"])
     print("Counts:",len(rows),"total,",sum(r["priority"]=="rescue" for r in rows),"rescue candidates,",
           sum(r["r1_status"]=="found" and r["r2_status"]=="found" for r in rows),"matched read pairs.")
+    print("Input source:",a.input_source,"(hybracter-fastp inputs are cleaned Illumina reads)")
     print("Safety: assembly.fasta is NOT automatically a verified plasmid, complete genome, or replacement for the deposited assembly.")
 
 if __name__=="__main__":main()
