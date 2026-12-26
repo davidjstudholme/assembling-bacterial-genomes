@@ -2205,3 +2205,84 @@ Depending on result, inspect raw VCF, Pypolca
 acceptance criteria, and per-site short-read
 and ONT support. Do not call the consensus final
 until the large `GT=1` call count is explained.
+
+## Critical correction: numerous strong Illumina variants found despite zero-error `--no_polish` report (26 Dec 2026)
+
+The user ran `scripts/summarize_ncppb2436_pypolca_vcf.py`
+on the **140 records** of the **Pypolca v0.3.1
+`--no_polish`** FreeBayes VCF for the second-rotated
+5,328,449bp gap10 candidate. Genotypes: 128 `GT=1`
+and 12 `GT=0`. Observed region call counts:
+left repeat arm 1, central 21.9kb edge_3 1,
+right repeat arm 1, repaired 10bp itself 0,
+old FASTA join +/-2kb 0, repaired join +/-2kb 0.
+
+**Important correction to previous optimistic interpretation**:
+The `--no_polish` report indicated 0 substitutions,
+0 indels and arithmetic QV=100 but this clearly
+**does not substantiate zero nucleotide errors**.
+Numerous high-coverage, high-MAPQ, near-fixed
+alternative allele calls in unique-looking loci
+are present; e.g. second-rotated:
+- 5,256,047 A>G: RO 1, AO 554, MQMR/MQM 60/60;
+- 5,212,074 T>C: RO 1, AO 419, MQ 60/60;
+- 836,216 A>G: RO 1, AO 308, MQ 60/60;
+- 473,768 A>G: RO 1, AO 300, MQ 60/60;
+- 2,668,038 A>G: RO 1, AO 282, MQ 60/60;
+- 2,712,425 T>C: RO 1, AO 268, MQ 60/60,
+  inside the `intervening_edge_3` sequence.
+
+These calls are not readily dismissed as repeat
+mapping artifacts and need formal consensus
+assessment and review. Pypolca's `--no_polish`
+may bypass actual consensus correction acceptance
+and therefore mislead the count/QV; verify by
+inspecting installed source or running a complete
+fresh **separate** `pypolca run --careful`
+on a copy of the candidate in a fresh output
+directory, without `--force`. Do NOT silently
+promote such a FASTA to final; compare exact
+changes to original and inspect repeat/junction
+positions first.
+
+**Bug detected in VCF summary script:** original
+AO/RO grouping counted just 18 `GT=1` variants
+with ratio >=3 and 1 below 3, leaving 109
+apparently unclassified. This arose because
+`RO=0` was assigned `NA` (undefined ratio).
+Corrected script now assigns `INF` for `RO=0,
+AO>0` and includes these in the >=3 group.
+Previous user output was **not a reliable
+count of high-confidence ratio calls**.
+Latest script commit `b1bdd663`.
+
+**Next safe, low-compute diagnostic**, before
+a second whole-read mapping:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+DEST="$OUT/final_polishing/pypolca_assessment"
+python3 scripts/summarize_ncppb2436_pypolca_vcf.py \
+  --vcf "$DEST/NCPPB_2436_gap10.vcf" \
+  --out "$DEST/NCPPB_2436_gap10_vcf_review.tsv"
+echo '=== Installed no-polish control flow ==='
+python3 - <<'PY'
+import inspect
+import pypolca
+from pathlib import Path
+print('package:', Path(inspect.getfile(pypolca)).parent)
+PY
+grep -R -n -C 5 'no_polish' \
+ /data/djs217/miniconda3/envs/trycycler_env/lib/python3.10/site-packages/pypolca \
+ --include='*.py' | head -100
+```
+
+If source confirms skipping `fix_consensus_from_vcf`,
+the old report's zero edits/QV is an artifact of
+`--no_polish` rather than evidence against
+the 128 strong FreeBayes calls. A full careful
+run is then justified in a separate local directory,
+followed by detailed edits review. Preserve validated
+chromosome joins and the original reference checksum.
