@@ -2032,3 +2032,104 @@ be long from `INFO` fields. For quick counts prefer
 Pypolca input FASTA and original Hybracter outputs
 must remain untouched. If `pypolca run` fails, inspect
 the exception/log before any `--force` retry.
+
+## Update: final gap10 Pypolca assessment finds ZERO consensus corrections (26 December 2026)
+
+The user ran **Pypolca v0.3.1**, within `trycycler_env`,
+on the **5,328,449 bp gap10 re-rotated chromosome**,
+using original fastp paired Illumina reads, `--careful`
+(`min_alt=4`, `min_ratio=3`), **`--no_polish`**,
+eight threads, and a fresh isolated output directory:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/pypolca_assessment/`.
+
+The run completed successfully, with alignment via BWA,
+samtools sorting/indexing, and freebayes variant calling.
+The Pypolca report/log states exactly:
+```
+Stats BEFORE polishing:
+Substitution Errors Found: 0
+Insertion/Deletion Errors Found: 0
+Assembly Size: 5328449
+Consensus Quality Before Polishing: 100.0
+Consensus QV Before Polishing: 100.0
+```
+
+**Interpretation:** With the conservative thresholds,
+Pypolca identifies **zero acceptable consensus edits**
+to the reconstructed chromosome. `--no_polish` deliberately
+did not generate a revised FASTA. The formal QV=100
+is the tool's arithmetic/result convention when it
+calls zero errors, **NOT experimentally verified,
+error-free Q100 sequence accuracy**. This distinction
+is important for manuscripts and NCBI metadata.
+
+Taken alongside:
+- two strongly read-supported chromosome joins;
+- exact reconstruction and original Flye GFA correspondence;
+- complete absence of 98 fragment-specific Illumina 31mers
+  from the 188bp residual original prefix;
+- broad original-prefix artefact kmer and coverage audit;
+- complete remapping of original ONT and Illumina reads
+  for join validation;
+
+the corrected 5,328,449bp candidate is strongly
+supported structurally and has no Pypolca-detected
+Illumina-based consensus changes. **Avoid automatic
+extra polishing:** Medaka, Polypolish or another
+Pypolca round may introduce repeat-specific errors
+when short reads cannot be uniquely assigned.
+No deposited assembly replacement performed.
+
+**Next: lightweight post-assessment checks**:
+1. Confirm `NCPPB_2436_gap10.report`, total VCF
+   records and non-reference (`GT` 1) genotype
+   count. An unfiltered VCF can contain many variants
+   not accepted as corrections; preserve these
+   for targeted review, particularly inverted repeats.
+2. Sequence integrity: one contig, exact
+   5,328,449bp, no Ns, reference checksum;
+   examine depth/coverage and mapping quality
+   across all intervals with a modest reproducible
+   QC summary. Compare reference circular boundary
+   validation and repaired 10-bp join outputs
+   already generated rather than remapping
+   millions of reads unnecessarily.
+3. Check completeness/contamination
+   (e.g. CheckM2) and assembly-level statistics,
+   then compare against original 5,344,261bp
+   Medaka2 and original processed
+   Pypolca 5,344,271bp assembly,
+   documenting structural delta.
+4. Decide orientation for deposition and ensure
+   final FASTA record is properly circularized
+   and no erroneous prefix/base duplication
+   is reintroduced; preserve the 5,328,449bp
+   validated trial in a read-only provenance
+   record, not silently overwrite.
+5. NCBI version/submission updates only after
+   complete QC and author review.
+
+Recommended read-only immediate commands:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+DEST="$OUT/final_polishing/pypolca_assessment"
+echo '=== Pypolca report ==='
+cat "$DEST/NCPPB_2436_gap10.report"
+echo '=== Total called VCF records ==='
+grep -c -v '^#' "$DEST/NCPPB_2436_gap10.vcf" || true
+echo '=== VCF called genotypes ==='
+awk -F '\t' '!/^#/ {split($10,a,":"); n[a[1]]++} END {for(g in n) print g,n[g]}' \
+ "$DEST/NCPPB_2436_gap10.vcf" | sort
+echo '=== FASTA sequence summary ==='
+python3 - "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" <<'PY'
+import sys,hashlib
+records,parts=0,[]
+for line in open(sys.argv[1]):
+    if line.startswith('>'): records+=1
+    elif line.strip(): parts.append(line.strip().upper())
+seq=''.join(parts)
+print('records',records,'bp',len(seq),'N',seq.count('N'),
+      'sha256',hashlib.sha256(seq.encode()).hexdigest())
+PY
+```
