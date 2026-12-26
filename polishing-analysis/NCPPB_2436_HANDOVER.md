@@ -3499,3 +3499,49 @@ Until then, candidate remains
 `NCPPB_2436_gap10_reviewed_126subs.fasta`,
 5,328,449bp, SHA256
 `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+
+## Copy-anchored ONT results at recurrent TTGA motif sites: MIXED alleles (26 Dec 2026)
+
+The user ran the existing `scripts/audit_ncppb2436_ont_flank_anchored_snp.py`
+on the ONT BAM aligned to the **pre-polish** second-rotated gap10 reference
+at right inverted-repeat positions 2,729,087, 2,731,816, and 2,732,254.
+Default filters: MAPQ>=20, >=1kb aligned extension beyond at least one
+right-repeat boundary, nucleotide baseQ>=10.
+Exact summarized results:
+
+| Site (ref T) | Anchored reads | Anchor left | Left/right | Right | base T (all) | base C (all) | pass T (BQ>=10) | pass C | Other pass | low BQ/no base | Not anchored |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| 2,729,087 | 59 | 48 | 7 | 4 | 23 | 33 | **13** | **27** | A=1 | 18 | 10 |
+| 2,731,816 | 42 | 29 | 7 | 6 | 20 | 17 | **15** | **17** | G=2, A=1 | 7 | 8 |
+| 2,732,254 | 44 | 29 | 7 | 8 | 23 | 18 | **18** | **17** | G=1 | 8 | 8 |
+
+Interpretation:
+- **NOT** unanimous C, unlike the original G allele at disputed Pypolca repeat SNP
+  2,734,038 (34 passing G, 0 C in 39 flank-anchored alignments).
+- At 2,729,087, C exceeds T (27 vs 13); at 2,731,816 and 2,732,254
+  T/C are approximately balanced. No clear defensible consensus replacement
+  from these independent single-site summaries alone.
+- Need investigate **per-read joint bases** at each `TTGA` motif's
+  second T and following G, asking whether `TCAA` is a coherent paired
+  variant rather than an ONT context/indel alignment artefact.
+- Stratify by **left/right/both** anchored molecules, base quality,
+  read direction and unique-flank extent, and compare the analogous
+  motifs in the opposite inverted repeat. The single-site script's
+  anchoring rule uses alignment extent and does not independently verify
+  unique flank alignment by local sequence identity. Repeat-associated
+  MAPQ60 can coexist with ONT context-dependent base errors.
+- Raw Illumina BAM shows MAPQ0 short-read placement and no aligned-base
+  depth at the six positions; nearby alignments do not establish the
+  nucleotide. Avoid inferring lack of raw data.
+- **No FASTA change is currently justified.** Keep preferred reviewed
+  126-SNP chromosome exactly as constructed, 5,328,449bp,
+  uppercase-sequence SHA256
+  `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+  Do not submit a replacement until this repeat-motif consensus
+  ambiguity is adequately addressed or transparently bounded.
+
+Near-term practical command to examine joint-motif and anchoring effects:
+write/reuse a CIGAR-aware, read-only parser of the same BAM to report
+per-ONT-read 4bp reference-placed haplotype, quality,
+strand and left/right/both anchoring at each of the three motif sites.
+We need an exact per-read breakdown rather than further aggregate pileups.
