@@ -3101,3 +3101,74 @@ replacement solely on CheckM2 output.
 - Decide final release/header/origin convention, then
   proceed with NCBI update only after all QC and
   accession/submission status are verified.
+
+## Genome-wide ONT/Illumina coverage and CheckM2 database provenance (26 Dec 2026)
+
+The user ran `samtools coverage` on the **existing BAMs mapped
+to the *pre-polishing* second-rotated gap10 reference**
+(length 5,328,449 bp), not to the final reviewed
+126-substitution FASTA. Results:
+
+| Metric | ONT | Illumina |
+|---|---:|---:|
+| BAM | `ont_gap10_rerotated_2500001.bam` | `illumina_gap10_rerotated_2500001.bam` |
+| `numreads` | 48,804 | 10,963,449 |
+| `covbases` | **5,328,449** | **5,328,443** |
+| `coverage` | **100%** | **99.9999%** |
+| `meandepth` | **89.8339x** | **284.151x** |
+| `meanbaseq` | 43.9 | 40.3 |
+| `meanmapq` | 59.8 | 55.4 |
+
+Thus **all** positions were covered by ONT; Illumina
+has **only six zero-coverage reference bases**
+under `samtools coverage` defaults. Locate these six
+positions rather than treating the global mean as
+proof of uniformity. These BAMs have the same length
+and coordinate orientation as reviewed consensus;
+all 126 retained polishing edits are substitutions,
+so positions are transferable. But mapping-to-reviewed
+alignment statistics would require remapping.
+
+User also confirmed `checkm2 database --current`
+in `checkm2-validated`:
+
+`/data/djs217/databases/CheckM2_database/uniref100.KO.1.dmnd`
+
+CheckM2 v1.1.0, 8 threads, 100.0%
+completeness, 0.03% contamination, reviewed
+5,328,449bp genome, one contig, 0 Ns,
+sequence SHA256:
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
+
+**Next targeted, lightweight task**: identify the
+six Illumina uncovered base coordinates with
+`samtools depth -aa` and inspect ONT pileup
+at those coordinates. Note the `samtools
+coverage` default definition and `samtools
+depth` may differ for some anomalous CIGAR/flag
+cases; verify results and provide local
+sequence/coverage context. Commands:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+ILL="$OUT/illumina_gap10_rerotated_2500001.bam"
+ONT="$OUT/ont_gap10_rerotated_2500001.bam"
+ZERO="$OUT/final_qc/illumina_zero_depth_positions.tsv"
+mkdir -p "$OUT/final_qc"
+samtools depth -aa "$ILL" |
+  awk '$3==0 {print $1 "\t" $2 "\t" $3}' > "$ZERO"
+echo "Illumina zero-depth sites:"; cat "$ZERO"
+echo "Count:"; wc -l < "$ZERO"
+while IFS=$'\t' read -r chr pos depth; do
+    echo "=== $chr:$pos ONT/Illumina depth ==="
+    samtools depth -aa -r "$chr:$pos-$pos" "$ONT" "$ILL"
+done < "$ZERO"
+```
+These are prepolish mapping depths, not a base-resolved
+read-backed validation of the final consensus;
+CheckM2 likewise does not validate circularity or
+near-identical inverted repeat copy identity.
+Do not submit NCBI replacement until final
+assembly provenance, structural QC and orientation
+are documented.
