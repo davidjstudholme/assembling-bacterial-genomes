@@ -2428,3 +2428,84 @@ inspection or another polishing/validation pass
 is warranted. Do not publish or replace NCBI
 assembly until polishing changes and structural
 join validations are independently checked.
+
+## Update: exact sequence comparison verifies all 127 Pypolca edits, 26 December 2026
+
+The user successfully ran committed
+`scripts/audit_ncppb2436_pypolca_changes.py`
+after `git pull --ff-only` and Python syntax check.
+The **before** FASTA was the 5,328,449-bp second-rotated
+gap10 candidate; **after** FASTA was the first careful
+Pypolca v0.3.1 output. Both have **one identical
+header**, **5,328,449 bases**, and **zero Ns**.
+Independent position-by-position comparison verified
+**exactly 127 substitutions and no length change**,
+fully agreeing with Pypolca's normal-run report
+(127 substitutions, zero indels).
+
+- Before uppercase-base SHA256:
+  `7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`.
+- After uppercase-base SHA256:
+  `41038493cb47dd768cf03665740436dfe78f7ee4c07a48da07a2747257c696bc`.
+- Substitution classes: **82 A>G**, **44 T>C**,
+  **1 G>C**. The pronounced 126/127 A>G/T>C
+  pattern warrants documentation, though its
+  mechanistic origin is not yet established.
+- Regions: **125 elsewhere**, **one in
+  `intervening_edge_3`**, **one in
+  `right_inverted_arm`**.
+- **No edits in either repaired 10bp sequence or
+  either 2kb junction flank**, based on the
+  script's annotation. Neither circular-join
+  sequence was changed by this polishing run.
+
+Two complex-region edits requiring particular
+attention (coordinates are 1-based):
+| Pypolca-corrected position, second-rotated | Earlier gap10 position | Before > after | Region |
+|---:|---:|---|---|
+| 2,712,425 | 5,212,425 | T>C | Between repeat arms, Flye edge_3 |
+| 2,734,038 | 5,234,038 | G>C | Right inverted-repeat arm |
+
+Local audit file:
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/pypolca_careful_run1/NCPPB_2436_gap10_accepted_edits.tsv`.
+
+**Interpretation:** We now have strong independent
+evidence that the first Pypolca result is exactly
+127 single-nucleotide changes, without introducing
+any base-count or junction changes. The copy-specific
+validity of the **G>C change inside a near-identical
+inverted repeat** still needs specific checking;
+a short-read substitution there could reflect
+multi-mapping. Also examine Illumina/ONT evidence
+for the `edge_3` T>C (likely unique context)
+and any unexpectedly strand-biased SNPs. Do not
+call final assembly fully verified or submit to
+NCBI until targeted repeat call and whole-genome
+QC are complete.
+
+**Next targeted read-only check on existing Pypolca
+VCF, no read remapping required:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+DEST="$OUT/final_polishing/pypolca_careful_run1"
+echo '=== Two complex-region SNP VCF records ==='
+awk -F '\t' '$2==2712425 || $2==2734038 {print}' \
+ "$DEST/NCPPB_2436_gap10.vcf"
+echo '=== Other variant calls in the repeat family and intervening region ==='
+awk -F '\t' 'BEGIN{OFS="\t"} !/^#/ && $2>=2692822 && $2<=2742187 \
+ {print $2,$4,$5,$8,$10}' \
+ "$DEST/NCPPB_2436_gap10.vcf"
+```
+NB: the second command's numeric interval is
+deliberately a **broad region in the second
+rotation** (offset 2,500,000) covering original
+left repeat, intervening edge, and right repeat.
+Use exact positions of two accepted variants
+for primary analysis; inspect strand balance,
+read MAPQ, depth and ONT evidence if ambiguous.
+
+After this, perform final QC, including CheckM2,
+assembly completeness/contamination, mapping
+and circular-join confirmation on the **polished**
+FASTA (not only unpolished FASTA).
