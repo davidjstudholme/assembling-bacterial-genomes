@@ -1,63 +1,68 @@
-# Executive summary: does Illumina polishing help after ONT sequencing?
+# Executive summary: what does Illumina add to ONT-based bacterial genome assembly?
 
-**For Paul — Exeter Sequencing Facility | Preliminary findings, 21 December 2026**
+**For Paul — Exeter Sequencing Facility | Updated 26 December 2026 | Preliminary, retrospective analysis**
 
-**Short answer:** **Yes, Illumina polishing changes the ONT/Medaka consensus, sometimes substantially, and can affect predicted genes.** For many isolates the changes are few or absent. Our results support keeping Illumina available when accurate individual nucleotides and coding sequences are important, but **do not yet establish that every change is correct, or that Illumina is necessary for every sample**.
+## Principal finding
 
-### Terminology
+**For most successful ONT-based bacterial assemblies, subsequent Illumina polishing makes very few nucleotide-level changes.** A smaller group of isolates accounts for the overwhelming majority of such changes. **The potentially larger benefit of Illumina is as an independent diagnostic dataset**: short-read agreement, coverage and local sequence evidence can help identify problems with repeat representation, chromosome ends and assembly structure that warrant long-read-supported investigation. This structural benefit is plausible and illustrated by a detailed case study, but **its frequency across isolates has not yet been measured**.
 
-We use **single-nucleotide difference (SND)** rather than *single-nucleotide polymorphism (SNP)* because the comparisons concern successive assemblies of the **same isolate**, not biological polymorphism. An SND or indel in this report is an assembly difference, **not necessarily a confirmed sequencing error or correction**. MUMmer's source output field remains named `TotalSNPs`.
+The same Illumina data also have two distinct contingency uses: producing an informative short-read-only draft when ONT sequencing is inadequate, and potentially revealing small plasmids overlooked in an ONT-first workflow. These benefits should not be conflated with polishing.
 
-### What we observed
+## Quantitative results: 46 complete hybrid assemblies
 
-- **46 completed bacterial hybrid assemblies** were assessed across two December 2026 projects (23 NCPPB and 23 Slovenian). These are retrospective comparisons of Hybracter's **Medaka-round-2** assembly against its final **Polypolish/Pypolca** assembly, not independently validated ONT-only and hybrid assemblies.
-- **NCPPB isolates:** 21/23 final assemblies differ from their Medaka-2 versions. Whole-assembly alignments identify **675 single-nucleotide differences (SNDs) and 124 bases involved in insertions or deletions**, totalling **799 aligned nucleotide-level differences**. Changes are heavily concentrated in five isolates (**724/799; 90.6%**). NCPPB_2436 has **227 SNDs and 74 indel bases**, but its unusually large signal needs additional sequence-context inspection.
-- **Slovenian isolates:** 18/23 chromosomes differ after Illumina polishing, with **32 net edit events**: seven substitutions, one insertion and 24 deletion events (43 deleted bases). An Illumina-read agreement metric (ALE) improves in 17/23, worsens in one and is unchanged in five. These results predominantly concern chromosomes; plasmids were not fully assessed.
-- **Predicted genes:** In the Slovenian collection, Prodigal CDS counts changed in 14/23 assemblies. This indicates possible annotation consequences; it does **not** prove that a coding-sequence error or frameshift was repaired.
-- **ONT yield and quality:** In NCPPB, fewer final aligned differences are associated with longer *original* pass reads (Spearman rho **−0.517** for read N50) and a higher fraction of bases in reads with mean Q≥20 (rho **−0.515**). Total original ONT yield shows essentially no association (rho **−0.037**). The Slovenian dataset does not show comparable strong patterns. These are exploratory associations, not predictors validated for routine use.
+We compared Hybracter **Medaka-round-2** assemblies with their **final Polypolish/Pypolca** assemblies, using audited full-length sequence comparisons, across **23 NCPPB and 23 Slovenian isolates**. These are sequential stages of a hybrid workflow, **not** a controlled comparison between independently assembled ONT-only and hybrid genomes.
 
+| Metric | NCPPB (23) | Slovenia (23) | Combined (46) |
+|---|---:|---:|---:|
+| Median changed nucleotide bases per genome | 3 | 3 | **3** |
+| No nucleotide differences | 2 | 5 | **7** |
+| Five or fewer changed bases | 14 | 22 | **36 (78.3%)** |
+| Total changed bases | 817 | 51 | **868** |
 
-### An additional benefit: Illumina as a contingency
+The five largest counts were **NCPPB 2436 (318)**, **2755 (142)**, **2982 (112)**, **2388 (104)** and **761 (66)**. Together these account for **742/868 = 85.5%** of all changed bases; the other 41 isolates together account for 126. The observed distribution is therefore highly skewed.
 
-**Illumina also provides a plan B when ONT sequencing fails or yields too little usable data.** Even if a complete hybrid assembly cannot be produced, sufficient Illumina reads can often support a useful short-read-only draft assembly, preserving much of the scientific value of the sample without requiring immediate resequencing. Such assemblies will generally be more fragmented and less reliable for resolving repeats, plasmid structure and chromosome closure than a successful long-read/hybrid assembly. This contingency benefit is **separate from**, and not captured by, the nucleotide-polishing comparisons above.
+These are *changed nucleotide bases* between two stages, **not** independently verified corrected errors, single-nucleotide difference (SND) counts, or counts of distinct indel events. The earlier MUMmer-derived NCPPB totals (675 SNDs, 124 indel bases, 799 combined) and earlier Slovenian 32-event count measure **different units/by different procedures**; they should not be substituted for the now consistent 46-genome changed-base analysis. In particular, stagewise Polypolish/Pypolca log counts are not equivalent to net sequence changes.
 
-### Batch sequencing and a short-read-first rescue workflow
+Detailed cohort data: [46-genome table](../polishing-analysis/hybrid_net_illumina_polishing_46_genomes_2026-12-25.tsv) and [cross-project synthesis](../polishing-analysis/ILLUMINA_AUGMENTATION_SYNTHESIS_2026-12-26.md).
 
-When many isolates can be submitted together, **including Illumina for the whole batch can be more efficient than requesting additional sequencing piecemeal after individual ONT failures**. This pre-emptive fallback reduces the risk of losing time to a second submission or sequencing round. It is especially attractive when samples are valuable or time-sensitive, although the overall economics depend on batch pricing and failure rates.
+## Structural case study: NCPPB 2436
 
-A pragmatic **two-track assembly strategy** is:
+A large polishing signal proved useful as a **reason to investigate**, not itself a structural diagnosis. The original automated Hybracter assembly comprised a **5,344,271-bp chromosome** and no detected plasmids. Following extensive read-backed manual analysis we obtained a **5,328,449-bp chromosome** with both reconstructed joins supported by sequence evidence. The 15,822-bp difference corresponds to an unsupported extension at the original assembly end, associated with a difficult inverted-repeat structure.
 
-1. **Adequate ONT data:** proceed with the standard ONT-first hybrid assembly and assess Illumina polishing.
-2. **Failed or inadequate ONT data, but adequate Illumina data:** proceed **short-read-first**, producing and quality-checking an Illumina-only draft assembly without waiting for repeat ONT sequencing. Revisit long-read sequencing later only if assembly completeness, repeat resolution or plasmid structure is essential.
+This work relied on **both ONT and Illumina**: long reads were essential to place and bridge the repeat arms and support chromosome connectivity; short reads contributed coverage, junction and polishing evidence and helped expose discordant regions. The structural repair was **not performed automatically by Polypolish or Pypolca**. Polishing by itself should not be described as capable of detecting or fixing a 15.8-kb structural error.
 
-For a sequencing facility, this contingency should be considered alongside polishing benefits. The present study does not quantify failure-recovery cost savings or establish a universal ONT-yield threshold.
+For the **structurally repaired** sequence, a separate careful Pypolca run proposed **127 substitutions**, **126 retained** after review. One proposed **G→C** edit inside the repeat was rejected because copy-anchored ONT reads strongly supported G and the C-supporting Illumina alignments had very low mapping quality. Three nearby repeated motifs retain explicitly documented copy-specific nucleotide uncertainty, despite extensive short-read and long-read checks. Thus Illumina polishing can both improve consensus sequences and introduce errors when near-identical repeats confuse short-read placement.
 
-### Small-plasmid recovery: a further reason to retain Illumina
+**Do not conflate the two comparisons:** **318 changed bases** describes the original *Medaka2 → automated Hybracter final* difference; **127 proposed / 126 retained substitutions** describes a *later, separate polishing pass on the manually reconstructed chromosome*.
 
-**Short-read-first assembly can recover small plasmids missed by ONT-first assembly, even when the ONT chromosome assembles successfully.** Small circular plasmids, especially those under approximately 20 kb, can be underrepresented in some ONT libraries or overlooked by long-read assembly algorithms. Where plasmid discovery matters, it is therefore worth examining an Illumina-only or short-read-first assembly and its graph alongside Hybracter's final result, rather than using short-read assembly solely for failed ONT samples. Candidate plasmids need validation through sequence coverage, circularity, repeat structure and agreement with available ONT reads; short reads do not always resolve complex plasmids.
+For scientific provenance, **Hybracter's actual automated output has already been submitted to NCBI with its raw reads** and is intended to be **publicly released first**. The 5,328,449-bp manually curated, dnaA-oriented chromosome is intended as a **subsequent version-2 assembly update after version 1 is public**; it has not been submitted yet. BioProject **PRJNA1437458**, BioSample **SAMN66384703**. This is an explicit two-release decision by the submitter, not an invitation to replace version 1 before release.
 
-**Project-specific qualification:** published underrepresentation is strongest for ONT ligation-based library preparation; this project's rapid barcoding protocol may mitigate that source of bias. Plasmid recovery has **not** yet been compared systematically in our December datasets. Relevant evidence: Wick et al., [*Recovery of small plasmid sequences via Oxford Nanopore sequencing*](https://pmc.ncbi.nlm.nih.gov/articles/PMC8549360/), and Wick & Holt, [*Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing*](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010905).
+Detailed evidence: [NCPPB 2436 handover](../polishing-analysis/NCPPB_2436_HANDOVER.md) and [case-study lessons](../polishing-analysis/NCPPB_2436_ILLUMINA_POLISHING_LESSONS.md).
 
-### Practical interpretation
+## What does this mean for the sequencing facility?
 
-**Illumina often adds relatively little polishing for a successfully assembled isolate, but for some isolates it changes many bases; it also offers a short-read assembly fallback if ONT sequencing fails.** Reasons to retain it include possible base-level refinement and gene-prediction integrity, **plus its contingency value when ONT reads are inadequate**.
+**1. Routine nucleotide refinement.** In the tested high-coverage hybrid datasets, the *typical* final polishing effect is small: median three changed bases. The results do not establish whether those few changes are correct or necessary, nor can they be generalized without qualification to lower-quality ONT data, different basecalling models or genome compositions.
 
-**What we cannot yet say:** How many differences are verified error corrections, whether longer or higher-Q reads *cause* lower error rates, which isolates can safely omit Illumina, or whether its benefit justifies the additional cost and turnaround time. Addressing those questions requires independent evidence (for example, held-out reads, validated loci or trusted reference sequences) and controlled ONT-only/hybrid comparisons.
+**2. Detecting exceptional assemblies.** A high number or unusual localization of polishing differences, discordant read coverage, mapping ambiguity or disagreements near repeat junctions can provide **warning signs** for structural review. The scientific gain can greatly exceed the raw change count when this leads to a validated repair. But we have **not demonstrated that large polishing counts reliably predict structural problems**. The remaining outliers (NCPPB 2755, 2982, 2388 and 761) and a selection of low-change genomes need explicit read- and assembly-based structural classification.
 
-### Specific outstanding observation
+**3. ONT-failure contingency.** When long-read yield or quality is inadequate, Illumina reads can support a useful draft assembly without immediate resequencing. In NCPPB 1106, short-read-only Unicycler assembled **6,264,407 bp in 303 contigs** (N50 **76,771 bp**) versus a severely incomplete **158,339-bp Hybracter output**; CheckM2 estimated 100.0% completeness and 0.56% contamination, with the documented model-version warning and usual caveats about quality estimates. This is a concrete benefit, although not a complete genome.
 
-In NCPPB_2436, **60 of 187** extracted Polypolish comparison-context regions (32.1%) fall in the first 20 kb—just **0.37%** of its 5.34-Mb chromosome. These approximate *stagewise* positions must not be mistaken for exact positions of the 301 *net* aligned differences. Circularisation, origin placement, local repeats, and alignment behaviour need review.
+**4. Possible small-plasmid recovery.** Illumina-first assembly can sometimes recover small plasmids missed by ONT-first pipelines, particularly when library preparation or sampling underrepresents small circular molecules. This is **not yet systematically tested** in our December cohorts; candidates require read, coverage and circularity validation. Rapid barcoding versus ligation library preparation is relevant. See [Wick et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8549360/) and [Wick & Holt](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1010905).
 
-**Detailed technical report and reproducible methods:** [Illumina polishing investigation](illumina-polishing-dec-2026.md), [Dorado QC metrics](../polishing-analysis/dorado_read_quality.tsv), [NCPPB whole-assembly differences](../polishing-analysis/ncppb_net_dnadiff.tsv), [slovenian results](../si-dec-2026/polishing-qc/results-all/pairwise_changes.tsv).
+**5. Gene prediction.** Earlier Slovenian Prodigal comparisons found altered predicted CDS counts in **14/23** assemblies. A changed CDS count is **not** proof of repaired coding sequence or loss of whole genes. For Slovenian isolate 17, the five-CDS net count difference involved a dispersed combination of predictions and boundary changes, not five proven lost genes; see [locus review](../docs/slovenian-17-prodigal-locus-review.md).
 
-*Interpret all numbers as changes **between assemblies**, not independently verified corrections.*
+**6. Batch efficiency.** Sequencing Illumina alongside ONT provides an immediate fallback for failures and a common orthogonal QC dataset. Whether it is economically worthwhile for every isolate requires facility-specific batch pricing, long-read failure rates, turnaround and the number of validated consequential corrections—not raw polishing counts alone.
 
+## Current interpretation and next study
 
-### Initial Illumina-only rescue result: NCPPB_1106 (21 December 2026)
+The results **strongly support a small median nucleotide-level effect** of Illumina polishing in this particular 46-isolate retrospective dataset. They **suggest a less frequent but potentially substantial structural diagnostic benefit**, demonstrated in detail for NCPPB 2436, without yet showing how often it occurs. They also document failure modes due to repeated sequences and an effective short-read rescue pathway.
 
-A short-read-only Unicycler v0.5.1 assembly using the existing project-12388 Illumina pair produced **6,264,407 bp across 303 contigs** (N50 **76,771 bp**, longest contig **238,113 bp**, GC **58.49%**) for NCPPB_1106, whereas the incomplete Hybracter output contained **158,339 bp across five contigs**. CheckM2 v1.1.0 reported **100.0% estimated completeness and 0.56% estimated contamination** (specific neural-network model; 5,733 predicted CDS). This is compelling initial evidence for the **contingency value of Illumina-only assembly** when ONT-based assembly is unsuccessful, but it is a **fragmented draft**, not a closed genome. Species identification, independent read QC and contig-level contamination review are still needed. No circular contigs were indicated by Unicycler, and high-depth short graph segments must not be presumed plasmids. **Software warning:** CheckM2 emitted an `InconsistentVersionWarning` because a model saved with scikit-learn 1.6.1 was loaded using 1.10.0; verify compatibility and rerun if necessary before treating quality figures as final. The quality report is local at `short-read-first/checkm2-NCPPB_1106-v2/quality_report.tsv` and is **not yet tracked in GitHub**.
+The next step should be a **blinded-to-polishing-count, evidence-based structural review across all 46 genomes**, starting with the other high-change NCPPB outliers and including some low-change controls. Separate categories should distinguish confirmed structural defects, ambiguous repeats, purely nucleotide-level differences and cases not yet checked. Then evaluate association with polish counts, empirical ONT depth/read characteristics and independent nucleotide accuracy metrics, rather than assuming that more edits imply more value.
 
+**Bottom line for facility planning:** Retain Illumina as a complementary capability for polishing, structural troubleshooting, short-read rescue and potential plasmid recovery; **do not yet claim that it is required for every successful ONT genome or that the costs are justified in all batches**.
 
-### Follow-up to Paul's question about Slovenian isolate 17
+---
 
-The **five fewer predicted CDS in isolate 17 are a net annotation-count difference, not evidence of five contiguous lost genes or a disrupted operon**. Direct comparison of the existing Medaka-2 and Pypolca Prodigal GFFs, accounting approximately for the one-base coordinate shift, found **4,212 unchanged CDS coordinates**, **18 unmatched original predictions** and **13 unmatched final predictions**. Altered predictions occur at dispersed loci; some are boundary shifts rather than entire gene losses. The exact deletion site, affected proteins and any gene-function/operon implications remain to be validated. See [sample 17 locus-review note](../docs/slovenian-17-prodigal-locus-review.md).
+**Methods and supporting evidence:** [Detailed polishing report](illumina-polishing-dec-2026.md), [cross-project synthesis](../polishing-analysis/ILLUMINA_AUGMENTATION_SYNTHESIS_2026-12-26.md), [46-genome stage-comparison table](../polishing-analysis/hybrid_net_illumina_polishing_46_genomes_2026-12-25.tsv), [Dorado read-quality results](../polishing-analysis/dorado_read_quality.tsv), [NCPPB variant-level checks](../polishing-analysis/ncppb_net_dnadiff.tsv).
+
+*All reported sequence differences are differences between assemblies, not independently established improvements in genome accuracy.*
