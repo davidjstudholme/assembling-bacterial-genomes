@@ -2578,3 +2578,58 @@ The next analysis should use the existing
 ONT alignments to distinguish right vs left
 repeat copy, ideally with reads spanning
 unique sequence and the questioned site.
+
+## ONT evidence inventory at ambiguous repeat-arm SNP (26 December 2026)
+
+The user verified **existing indexed ONT BAM**
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/ont_gap10_rerotated_2500001.bam`
+(305 MB, 148 KB BAI) and independently mapped
+Illumina BAM (446 MB with 21 KB BAI), both from
+25 December 2026. `samtools idxstats` confirms
+ONT reference name
+`NCPPB_2436_gap10_rerotated_2500001`
+and length **5,328,449 bp**. There are **128
+ONT alignment records** overlapping position
+**2,734,038** (the G>C correction in the right
+inverted arm). Count includes any supplementary
+and secondary records not explicitly excluded;
+not equivalent to 128 uniquely assigned
+independent molecules. The previous Illumina
+VCF at this site has AO=81, RO=16, alt mean
+MAPQ=0.6667, ref mean MAPQ=7.8125: clearly
+ambiguous repeat assignment.
+
+**Next targeted diagnostic, no new mapping:** 
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+BAM="$OUT/ont_gap10_rerotated_2500001.bam"
+REF="$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta"
+SITE=NCPPB_2436_gap10_rerotated_2500001:2734038-2734038
+
+echo '=== Primary aligned ONT records at site (exclude secondary/supplementary) ==='
+samtools view -c -F 0x900 "$BAM" "$SITE"
+echo '=== High-MAPQ primary ONT alignments ==='
+samtools view -c -F 0x900 -q 20 "$BAM" "$SITE"
+echo '=== Per-read/reference base evidence (all vs MAPQ>=20) ==='
+samtools mpileup -r "$SITE" -f "$REF" -Q 10 -q 0 "$BAM"
+samtools mpileup -r "$SITE" -f "$REF" -Q 10 -q 20 "$BAM"
+```
+Note: `samtools mpileup` reference-base
+match characters `.,` and explicit nucleotide
+mismatches require parsing; `mpileup` by
+default applies its own flag/BAQ depth filters.
+These pileups are a preliminary assay only,
+not copy-specific phasing. The right-arm SNP
+site is 5,588bp beyond the inner repeat boundary
+(at gap10 5,228,450; second rotation
+2,728,450) and 8,149bp before the outer
+repeat boundary (gap10 5,242,187; second
+rotation 2,742,187). A convincing allele call
+should use ONT reads reaching across one repeat
+boundary and into at least ~2kb of unique
+flanking sequence with consistent map positions
+and alleles. Consider direct CIGAR-based per-read
+site interrogation/unique-flank anchoring with
+a reproducible script if pileup is ambiguous.
