@@ -3657,3 +3657,47 @@ remaining repeat-associated uncertain motif
 need not invalidate the genome's well-supported
 structure. Do not claim demonstrated base-perfect
 accuracy in these repeat contexts.
+
+### Raw Illumina motif k-mer check now scripted (26 Dec 2026)
+
+Added [`scripts/count_ncppb2436_repeat_motif_illumina_kmers.py`](../scripts/count_ncppb2436_repeat_motif_illumina_kmers.py),
+commit `2d90cad0`. This independently searches **both
+fastp Illumina FASTQ.gz mates**, rather than the MAPQ0
+BWA alignments, for exact reference-centred 31mers
+encoding the variable pairs: `TG` (ref `TTGA`),
+`CG` (ONT frequent mixed pair), `CA`
+(proposed alternative `TCAA`), and `TA`.
+Each is queried on **both strands**, across each of
+the three original re-rotated gap10 loci.
+The script also reports **full-chromosome
+exact k-mer copy counts across both strands**:
+read support to k-mers found multiple times
+is not attributable uniquely to a repeat arm.
+It writes a local TSV and refuses overwrite.
+Read-record counts are not independent DNA
+molecules, and absent k-mers may reflect SNPs
+or nearby read mismatch; they are evidence,
+not a proof of exact local assembly state.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/count_ncppb2436_repeat_motif_illumina_kmers.py
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+READS=ncppb-dec-26/hybracter-hybrid/processing/qc/fastp
+python3 scripts/count_ncppb2436_repeat_motif_illumina_kmers.py \
+  --fasta "$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta" \
+  --reads1 "$READS/NCPPB_2436_1.fastq.gz" \
+  --reads2 "$READS/NCPPB_2436_2.fastq.gz" \
+  --output "$OUT/final_qc/illumina_TTGA_motif_k31.tsv"
+```
+
+The reference has the same sequence at these
+three loci as the reviewed 126-SNP candidate;
+we are using the prepolished reference to match
+the earlier exact coordinate provenance.
+Interpret alongside ONT motif haplotypes,
+not in isolation. Do not edit reviewed FASTA
+unless sequence-context and repeat-copy-specific
+evidence materially justify it.
