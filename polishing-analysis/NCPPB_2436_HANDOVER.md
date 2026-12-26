@@ -4568,3 +4568,83 @@ python3 scripts/summarize_ncppb2436_historical_paf.py \
 ```
 
 **Critical coordinate distinction:** the PAF reports **dnaA-oriented NEW chromosome coordinates**, not the earlier second-rotated gap10 reference coordinates. To compare any identified gap with earlier ~13.7kb inverted-repeat positions or validated junctions, transform using old (1-based) = ((new_position - 1 + 5,015,612) mod 5,328,449) + 1. No FASTA changes or NCBI submission yet.
+
+## Historical draft unmatched sequence is distributed; several largest gaps coincide with the inverted repeats (26 Dec 2026)
+
+User reran the existing union-of-PAF-span summary on
+the 2018 INRA CFBP 7407 draft versus the Dnaapler
+dnaA-oriented reviewed 5,328,449bp NCPPB 2436 chromosome.
+
+- **183** disjoint uncovered target intervals totaling
+  **173,510 bp** (3.256% of new chromosome).
+- Largest individual gap is **6,812 bp** at new
+  1,842,683–1,849,494; second **5,583 bp**
+  at 130,056–135,638; third **5,137 bp**
+  at 3,049,840–3,054,976.
+- The unmatched target span is geographically
+  **distributed**; the top intervals are only
+  ~1.3–6.8kb, not a single large insertion.
+  This is compatible with old draft assembly
+  fragmentation and/or absent or multi-mapped
+  repeats, but not proof of biological absence.
+- A prominent set of gaps at **new 3.015–3.055 Mb**
+  map directly into the **near-identical
+  13,737bp inverted-repeat arms** already
+  studied using ONT/Illumina:
+  | Dnaapler gap | Old pre-Dnaapler coordinates | Annotation |
+  |---|---|---|
+  | 3,015,753–3,019,348 (3,596bp) | 2,702,916–2,706,511 | left repeat |
+  | 3,041,334–3,044,765 (3,432bp) | 2,728,497–2,731,928 | right repeat |
+  | 3,046,452–3,049,261 (2,810bp) | 2,733,615–2,736,424 | right repeat |
+  | 3,049,840–3,054,976 (5,137bp) | 2,737,003–2,742,139 | right repeat |
+
+Coordinate conversion:
+`old = ((new - 1 + 5015612) % 5328449) + 1`.
+All four top gaps are entirely within the two
+inverted-repeat arms and total **14,975 bp**.
+The old arm boundaries were
+**2,692,822–2,706,558** (left) and
+**2,728,450–2,742,187** (right) in the
+old second-rotated sequence. In new dnaA-oriented
+coordinates these are
+**3,005,659–3,019,395** and
+**3,041,287–3,055,024** respectively;
+intervening old region
+2,706,559–2,728,449 is new
+3,019,396–3,041,286.
+
+This is an important independent consistency
+check: the older fragmented draft lacks long
+alignment spans *precisely in regions we already
+identified as troublesome for short-read
+mapping and repeat-copy resolution.* Do not
+overstate: the full 173.5kb is not yet explained
+by repeat arms, and `--secondary=no` can
+cause unmapped target spans even when homologous
+repeat sequence exists elsewhere in draft.
+
+Added
+[`scripts/audit_ncppb2436_historical_repeat_gaps.py`](../scripts/audit_ncppb2436_historical_repeat_gaps.py)
+(commit `5556420a`) to calculate exact
+union-uncovered intersection with both repeat
+arms and the intervening region in the
+**dnaA-oriented** reference, avoiding
+coordinate mix-ups. It is read-only and
+uses the existing PAF; includes a length/
+union consistency assertion.
+
+**Next terminal command:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/audit_ncppb2436_historical_repeat_gaps.py
+PAF=short-read-first/local-reports/NCPPB_2436/reference_comparisons/CFBP7407_draft_vs_NCPPB2436_reviewed_asm10.paf
+python3 scripts/audit_ncppb2436_historical_repeat_gaps.py --paf "$PAF"
+```
+Review the exact repeat-region fraction and remaining
+unmatched span elsewhere. Then avoid endless
+QC extensions and move to final distinct NCBI
+submission provenance/metadata, preserving the
+dnaA-oriented sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
