@@ -1907,3 +1907,66 @@ find /data/djs217/miniconda3/envs \
 ```
 
 No polished gap10 output has yet been generated.
+
+## Update: all three polishing tools located without installation (26 December 2026)
+
+The initial recursive `find` of all Conda package trees was too slow,
+but a targeted search limited to environment `bin/` directories
+successfully located:
+
+| Executable | User's `trycycler_env` | Hybracter's Snakemake-managed Conda environment |
+|---|---|---|
+| `pypolca` | `/data/djs217/miniconda3/envs/trycycler_env/bin/pypolca` | `/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/0fcc9ec241b3ce0e30038e5f40c171b9_/bin/pypolca` |
+| `polypolish` | `/data/djs217/miniconda3/envs/trycycler_env/bin/polypolish` | `/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/5d460770182e50ff6a7e28cac53691b9_/bin/polypolish` |
+| `medaka_consensus` | `/data/djs217/miniconda3/envs/trycycler_env/bin/medaka_consensus` | `/data/djs217/miniconda3/envs/hybracter_env/lib/python3.11/site-packages/hybracter/workflow/conda/7aafc1085ca44eee01942c03ca74ecad_/bin/medaka_consensus` |
+
+These paths were confirmed executable by `-x`; tool versions
+and runtime dependencies of `trycycler_env` have NOT yet
+been checked. **No new installation required.**
+
+The earlier full Pypolca VCF included non-reference-genotype
+calls at old positions **21,421 G>C** (high apparent alt support
+but near-zero alt MAPQ) and **5,316,803 C>G** (low depth /
+low MAPQ), whereas the historical report lists only
+**one accepted substitution**. Therefore, historical VCF
+rows must not be equated with actual consensus changes;
+do not transfer these calls blindly to the trial gap10 candidate.
+
+**Revised next action:** activate `trycycler_env` and
+check Pypolca, Polypolish and Medaka versions and the
+exact Pypolca CLI before choosing a reproducible
+first polishing command. Use the **5,328,449-bp
+re-rotated reference**
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/NCPPB_2436_gap10_rerotated_2500001.fasta`
+so the original FASTA join and repaired 10bp junction
+are interior, rather than the chromosome cut.
+The next execution should write to a **fresh**
+`final_polishing/` work directory, never overwrite
+existing Hybracter outputs, and should retain
+the Pypolca VCF/report and an unmodified input
+FASTA for independent variant review. Use original
+fastp paired Illumina FASTQ files as inputs.
+Assess all proposed changes in low-mappability
+repeats and both junction windows before adopting
+a revised consensus.
+
+Suggested lightweight check:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+echo '=== Executable paths ==='
+command -v pypolca polypolish medaka_consensus
+echo '=== Pypolca CLI ==='
+pypolca --help | head -65
+echo '=== Pypolca run options ==='
+pypolca run --help | head -95
+echo '=== Versions / availability ==='
+polypolish --version
+medaka_consensus --version
+command -v bwa samtools freebayes
+```
+If `pypolca --help` or the `run --help` subcommand
+does not fit the installed CLI, inspect command output
+rather than guessing arguments. Historical Pypolca was
+v0.3.1 and used `--careful True`, `--min_alt 4`,
+`--min_ratio 3`, 8 threads and fastp reads.
