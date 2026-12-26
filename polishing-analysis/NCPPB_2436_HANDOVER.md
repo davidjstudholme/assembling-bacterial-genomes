@@ -3949,3 +3949,38 @@ rotation changes FASTA sequence-only checksum
 even though biological circular molecule
 remains the same; record old/new coordinate
 transform and sequence hashes for reproducibility.
+
+## Bounded terminal sequences retrieved from reviewed FASTA (26 Dec 2026)
+
+User used `samtools faidx` with the
+checksum-verified reviewed FASTA and current
+header `NCPPB_2436_gap10_rerotated_2500001`.
+Both queries succeeded:
+
+- Positions **1–100** (wrapped at 80bp):
+  `GAGGCATGTTTTGTGCATCGGTCAACACTGCTCTCTTTGGATACCGTGCAGCGATCTTTCCGACTCTCAGAGCGTGTCTTGAAGCGGCCTGCTACGCACA`.
+- Positions **5,328,350–5,328,449**:
+  `AGCGCGGTAAGGCGATGCGCTGAGCTGGATGCCTTCATTGAGAAGTCAGCAGCAGCTCGTTTGCAAGTGCCCGTTGCGGCCCTTCTGCGGTTGAGTGCCA`.
+
+These describe the present **arbitrary re-rotation
+boundary**. Simply displaying sequence ends
+does **not** demonstrate circularity, which
+depends on previous read-level adjacency evidence
+at both original and reconstructed joins and
+on appropriate junction/copy-number validation.
+No reason yet to change the current rotation.
+Changing rotation would change linear sequence
+checksum and coordinates despite preserving
+the circular sequence; if chosen later, record
+the exact transform.
+
+Next: stable final header, NCBI accession and
+BioProject/BioSample lookup for NCPPB 2436.
+An exploratory public web search has **not yet
+confirmed a specific NCPPB 2436 assembly accession**.
+Do not confuse similarly numbered strains
+(e.g. NCPPB 2439) or assume the broader NCPPB
+BioProject `PRJNA774146` contains this isolate.
+Use exact NCBI accession or local submission
+receipts to distinguish an accession *update*
+from a *new assembly*.
