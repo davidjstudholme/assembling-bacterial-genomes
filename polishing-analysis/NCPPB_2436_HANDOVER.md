@@ -3022,3 +3022,82 @@ validate chromosome circularity, repeat
 copy accuracy, or single-base polishing**,
 which require the independent read support and
 other finishing QC already documented.
+
+## Reviewed 126-SNP chromosome passes CheckM2 v1.1.0 QC (26 Dec 2026)
+
+User executed `checkm2 predict` successfully in conda
+environment `checkm2-validated` on the **reviewed** sequence
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta`
+(uppercase sequence SHA256:
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`).
+
+Command:
+```bash
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta"
+QC="$OUT/final_qc/checkm2_reviewed_126subs"
+checkm2 predict --input "$REF" --output-directory "$QC" --threads 8
+```
+CheckM2 reports successful completion, DIAMOND
+annotation, ML predictions; one genome analyzed
+using **CheckM2 v1.1.0** and eight threads.
+`CHECKM2DB` was **unset**, but the configured
+internal DB was evidently found and used.
+To document provenance, next capture its exact
+location via `checkm2 database --current`;
+no need to redownload.
+
+From `$QC/quality_report.tsv`:
+| Metric | Value |
+|---|---|
+| Name | NCPPB_2436_gap10_reviewed_126subs |
+| Completeness | **100.0%** |
+| Contamination | **0.03%** |
+| Completeness model used | **Neural Network (Specific Model)** |
+| Translation table | 11 |
+| Coding density | **0.854** |
+| Contig N50 | **5,328,449 bp** |
+| Average gene length | **338.74097191261706** (reported by CheckM2) |
+| Genome size | **5,328,449 bp** |
+| GC content | **0.65** |
+| Total coding sequences | **4,486** |
+| Total contigs | **1** |
+| Maximum contig length | **5,328,449 bp** |
+| Additional notes | None |
+
+The pasted TSV header displayed as
+`GC_ContentTotal_Coding_Sequences` without
+visible delimiter due to formatting, but its
+values clearly correspond to GC content
+0.65 and 4,486 total CDS.
+
+**Interpretation:** Excellent CheckM2 estimated
+completeness and low contamination support a
+near-complete high-quality bacterial assembly.
+These estimates **do not** independently verify
+circular topology, joined-region support or
+copy-specific SNPs; previously documented ONT
+and Illumina evidence addresses those points.
+Avoid stating that the 0.03% estimate proves
+literal contamination or that 100.0% means
+error-free sequence. Do not finalize accession
+replacement solely on CheckM2 output.
+
+**Next actions:**
+- `checkm2 database --current` (database provenance).
+- Run focused structural/read-coverage QC on the
+  **reviewed 126-SNP FASTA**, including genome-wide
+  ONT/Illumina mapping statistics, coverage distribution,
+  and copy-repeat/junction neighborhoods. The 126 SNPs
+  retained did not alter either validated junction or
+  its 2kb flanks, so earlier junction evidence applies
+  to the same sequence locally, but document final
+  coordinates and preferably independent mapping
+  statistics to final FASTA.
+- Compare the reviewed candidate against historical
+  original Medaka2/Pypolca genome(s), confirm exact
+  deletion/10bp reconstruction and chromosome
+  orientation, and consider annotation consistency.
+- Decide final release/header/origin convention, then
+  proceed with NCBI update only after all QC and
+  accession/submission status are verified.
