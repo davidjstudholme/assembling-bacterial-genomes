@@ -2885,3 +2885,74 @@ read mapping coverage, comparison against old
 deposited assembly). Decide final FASTA
 orientation/header and NCBI replacement only after
 all QC is documented.
+
+## Reviewed 126-SNP NCPPB 2436 FASTA successfully generated and checksum verified (26 December 2026)
+
+The user successfully ran `scripts/create_ncppb2436_reviewed_consensus.py`
+from the latest repository revision after Python syntax compilation.
+
+**New preferred but not yet release-QC-approved candidate:**
+`short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25/final_polishing/NCPPB_2436_gap10_reviewed_126subs.fasta`.
+
+Script confirmed:
+- **1 contig**, **5,328,449 bp**, **0 Ns**.
+- Original disputed SNP, at second-rotated coordinate **2,734,038**,
+  was restored from C to **G** based on copy-anchored ONT data:
+  34 G with baseQ>=10, four lower-quality G, one deletion, zero C
+  among 39 MAPQ60 flank-anchored molecules.
+- Pypolca modifications retained: **126 substitutions**, comprising
+  **82 A>G** and **44 T>C**.
+- Input unpolished uppercase-sequence SHA256:
+  `7247349855ac5ebce5e58a07af4137cca07ec9e823f21c3e21a4f9c5f4b4caa5`.
+- Pypolca initial 127-SNP output uppercase-sequence SHA256:
+  `41038493cb47dd768cf03665740436dfe78f7ee4c07a48da07a2747257c696bc`.
+- **Reviewed 126-SNP uppercase-sequence SHA256:
+  `05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`**.
+- No overwrite of either original input or the original Pypolca output.
+  The script's checksum preconditions explicitly rule out silent
+  use of another reference or a differently polished sequence.
+- The earlier exact comparison showed that **neither the repaired
+  10bp join nor the original FASTA end/start join had any Pypolca
+  edits within 2kb**, so both local junction sequences are unchanged
+  by the 126 retained substitutions. Existing independently generated
+  ONT/Illumina support for both junctions remains applicable to those
+  exact sequences. Whole-genome QC still pending.
+
+**Scientific status:** The reviewed FASTA is the preferred
+non-final candidate. Do **not** report Pypolca `--no_polish` QV100 as
+a measured post-polish QV or make the NCBI replacement yet.
+
+**Next QC steps:**
+1. Independently calculate whole-genome composition/length/record
+   count, check exact 10bp and both adjacency sequences if needed,
+   and ensure checksum from reviewed FASTA remains stable.
+2. CheckM2 completeness/contamination in available
+   `checkm2-validated` environment; record version, model/database
+   path and output, with reference caveats appropriate to Xanthomonas.
+3. Read mapping QC to the **reviewed** FASTA
+   (coverage, mapping quality, ambiguous inverted repeats,
+   structural read support, verify circular junctions).
+   Note: exact local junction sequence is unchanged by polishing,
+   therefore existing junction support transfers, but coordinate
+   integrity should still be confirmed.
+4. Compare reviewed assembly length and genomic structure against
+   original Medaka2/Pypolca assemblies and available annotation,
+   assess consistency with expected genome content and type-strain
+   taxonomy, decide final reference orientation and header.
+5. Only then plan NCBI assembly replacement,
+   documenting accession/version, sequence checksum,
+   structural correction and polishing differences.
+
+**Immediate simple QC environment check (non-destructive):**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate checkm2-validated
+command -v checkm2
+checkm2 --version
+checkm2 predict --help | head -80
+```
+If CheckM2 database configuration is unclear, inspect
+`checkm2 database --help` before launching any analysis.
+Keep checked result tables in a new, clearly named
+`final_qc/` directory below local report path and never
+put raw BAM/FASTQ/assemblies into GitHub.
