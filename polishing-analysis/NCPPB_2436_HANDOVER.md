@@ -3423,3 +3423,79 @@ sequence SHA256
 **QC still open**, do not replace NCBI
 record until this repeat-consensus ambiguity
 and final genome provenance are resolved.
+
+## Illumina CIGARs explain zero-depth motif gaps; all local mappings are MAPQ 0 (26 Dec 2026)
+
+User inspected `samtools view` ±12bp windows
+for the three T>C ONT-dominant
+`TTGA` sites in the right inverted repeat
+of the unpolished second-rotated gap10 chromosome.
+Results:
+- At **2,729,087**, most adjacent Illumina
+  alignments terminate by ~**2,729,075**
+  or begin at **2,729,088** (the nearest
+  read starts one base after queried site).
+- At **2,731,816**, adjacent Illumina
+  alignments terminate by ~**2,731,812**
+  or begin **2,731,817**.
+- At **2,732,254**, adjacent Illumina
+  alignments terminate by **2,732,252**
+  or begin **2,732,255**.
+- **All displayed Illumina alignments have MAPQ 0.**
+  Predominant CIGARs are `150M` and truncated
+  `M` segments, with some clipping;
+  no displayed read spans a queried zero-depth
+  base via a deletion operation.
+- This directly explains the `samtools depth -aa`
+  zero coverage at the affected bases: mapped
+  short reads preferentially end before or start
+  after these short, repeated contexts. Do not
+  mistake nearby `samtools view` overlapping
+  interval counts (30, 18, 17) as site-specific
+  aligned-base depth.
+- MAPQ 0 reflects *placement ambiguity*, not
+  necessarily low sequencing quality; an
+  unambiguous nucleotide inference from these
+  alignments alone is impossible.
+
+The same **reference TTGA / ONT-majority TCAA**
+pattern occurs at 2,729,087, 2,731,816 and
+2,732,254. It is still unresolved whether
+the true copy-specific motif is TTGA or TCAA.
+High ONT MAPQ indicates long-range alignment
+placement but does not rule out ONT
+sequence-context/basecalling errors.
+**Do not change the three sites or the
+reviewed 126-substitution FASTA yet**.
+
+**Suggested next targeted, orthogonal check**:
+inspect the **raw Illumina reads** without relying
+on MAPQ0 BWA alignments, using exact 31–41bp
+reference and alternative k-mers for all three
+motifs, then compare corresponding k-mers
+from the *opposite inverted-repeat arm*.
+Both k-mer prevalence and positional repeat
+copy specificity matter: abundant reads
+for a short motif may derive exclusively from
+the opposite near-identical arm. Use a
+unique-flank-spanning read if possible;
+otherwise report unresolved rather than
+force-editing. The existing `scripts/`
+contains `audit_ncppb2436_unaligned_fragments.py`
+for k-mer counting patterns; adapt/reuse
+rather than launching more whole-read mapping.
+
+Also compare the corresponding repeat-copy
+reference sequences and ONT flank-anchored
+alleles at each of the three sites, using
+CIGAR-aware `scripts/audit_ncppb2436_ont_flank_anchored_snp.py`
+with user-supplied `--pos`; it can already
+distinguish both arms for positions within the
+right-arm interval. If 31mer variant support
+is repetitive/uninformative, note this
+explicitly rather than inferring three edits.
+
+Until then, candidate remains
+`NCPPB_2436_gap10_reviewed_126subs.fasta`,
+5,328,449bp, SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`.
