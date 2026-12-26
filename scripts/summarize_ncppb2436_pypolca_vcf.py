@@ -81,7 +81,9 @@ def main():
             mq_alt = number(info, "MQM")
             mq_ref = number(info, "MQMR")
             dp = number(info, "DP")
-            ratio = (ao/ro if ro is not None and ro > 0 and ao is not None\n                     else float("inf") if ro == 0 and ao is not None and ao > 0\n                     else None)
+            ratio = (ao / ro if ro is not None and ro > 0 and ao is not None
+                     else float("inf") if ro == 0 and ao is not None and ao > 0
+                     else None)
             classes[gt] += 1
             region = region_for(position)
             counts[region] += 1
