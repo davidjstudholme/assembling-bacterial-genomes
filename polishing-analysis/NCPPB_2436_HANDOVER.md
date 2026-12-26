@@ -4385,3 +4385,83 @@ Our Dnaapler-reviewed output remains unchanged:
 5,328,449bp, dnaA-forward,
 sequence-only SHA256
 `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+
+## NCBI historical equivalent-strain assembly accession and ownership VERIFIED (26 Dec 2026)
+
+The user retrieved live Entrez Assembly `esummary`
+(`db=assembly&id=1574461&retmode=json`)
+for **CFBP 7407** = **NCPPB 2436**.
+Full authoritative return:
+
+- **GenBank assembly: `GCA_002940565.1`**
+- **RefSeq assembly: `GCF_002940565.1`**
+- Name **`XaraCFBP7407`**
+- NCBI Assembly UID **`1574461`**
+- WGS **`MIGU01`**
+- Submitter **INRA**, **not our Exeter sequencing group**.
+- GenBank release **2018-02-23**,
+  RefSeq release **2018-02-27**.
+- Assembly level/status **Contig**, **232 contigs**,
+  contig N50 **62,305 bp**, total assembly
+  length **5,164,426 bp** (ungapped).
+- Species *Xanthomonas arboricola*;
+  organism annotated *Xanthomonas arboricola pv. arracaciae*.
+- Culture collection `CFBP:7407`,
+  strain `CFBP 7407`, pathovar `arracaciae`.
+- BioSample **`SAMN05590123`**,
+  GenBank BioProject **`PRJNA339371`**,
+  RefSeq project **`PRJNA224116`**
+  (RefSeq project is not the original submitter's
+  primary GenBank project).
+- GenBank and RefSeq assembly records reported
+  `similarity: identical`, no anomaly/exclusion flags.
+
+Compare with **our candidate** from independently
+sequenced NCPPB 2436 material:
+single dnaA-oriented reviewed chromosome
+**5,328,449 bp**, 1 contig,
+SHA256 uppercase sequence
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+Our reconstructed genome is **164,023 bp longer**
+than the INRA draft (~3.18% of the historical
+assembly length). This difference could reflect
+gaps or fragmentation-associated missing sequence,
+repeats, assembly quality, strain/culture divergence,
+or contamination/structural misassembly.
+**Do not automatically interpret the excess as
+missing sequence recovered**, without a direct
+genome comparison.
+
+**Key submission conclusion:**
+Since `GCA_002940565.1` was submitted by
+**INRA**, **do not attempt to replace/version
+their assembly**. Prepare an independent
+GenBank assembly submission for the new
+Exeter NCPPB 2436 sequencing, linked to
+the appropriate **new or already registered
+BioSample from our own sequencing batch**
+and to its existing suitable BioProject (to be
+identified via our own submission metadata).
+Do **not** reuse INRA's BioSample
+`SAMN05590123` as if it referred to our
+extracted DNA or sequencing batch; reference
+the older accession as a comparative dataset.
+No NCBI submission has been performed.
+
+**Next recommended scientific validation:**
+Download historical `GCA_002940565.1` reference
+and perform high-level whole-genome comparison,
+ideally FastANI plus a draft-to-complete alignment
+(MUMmer/minimap2) with mapped fraction, repeat and
+unmapped sequence summary. This will help establish
+whether the 164kb difference reflects historical
+missing sequence, biological divergence, or an
+assembly artefact. This is valuable QC, not a
+reason to continue speculative repeat polishing.
+
+**Next administrative action:** examine Exeter
+submission receipts, BioProject/BioSample tables,
+and NCPPB 2436 metadata beyond the earlier narrow
+text search. Establish correct strain ID and
+registered BioSample before naming final submission
+FASTA or choosing a GenBank upload package.
