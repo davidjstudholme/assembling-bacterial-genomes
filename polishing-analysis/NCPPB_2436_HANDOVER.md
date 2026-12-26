@@ -4648,3 +4648,71 @@ QC extensions and move to final distinct NCBI
 submission provenance/metadata, preserving the
 dnaA-oriented sequence-only SHA256
 `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+
+## Final historical draft repeat-overlap audit result (26 Dec 2026)
+
+User successfully ran
+`scripts/audit_ncppb2436_historical_repeat_gaps.py`
+on the pre-existing `minimap2 -x asm10 --secondary=no`
+draft-to-reviewed PAf file. The target is the
+Dnaapler **dnaA-oriented** 5,328,449 bp chromosome;
+record name retains the experimental pre-Dnaapler
+FASTA identifier, but **coordinates ARE dnaA-oriented**.
+
+**Results (PAF alignment-span unions, not DNA absence):**
+
+| Region | Older second-rotated coordinates | New dnaA coordinates | Length | New bp outside draft alignment spans | Unmatched fraction |
+|---|---|---|---:|---:|---:|
+| Left inverted repeat | 2,692,822–2,706,558 | 3,005,659–3,019,395 | 13,737 | **5,155** | **37.53%** |
+| Intervening region | 2,706,559–2,728,449 | 3,019,396–3,041,286 | 21,891 | **0** | 0% |
+| Right inverted repeat | 2,728,450–2,742,187 | 3,041,287–3,055,024 | 13,738 | **12,671** | **92.23%** |
+| Both inverted repeat arms | | | 27,475 | **17,826** | 64.88% of repeat-arm bases |
+| Outside entire two-arm + intervening region | | | | **155,684** | |
+| All chromosome | | | 5,328,449 | **173,510 bp in 183 gaps** | |
+
+**17,826/173,510 = 10.27%** of all unmatched
+alignment spans are inside the inverted repeats;
+**155,684bp (89.73%)** are outside the whole
+two-arm/intervening structure.
+
+Largest repeat-overlap unaligned PAF intervals:
+- dnaA 3,049,840–3,054,976: 5,137bp right repeat
+- dnaA 3,015,753–3,019,348: 3,596bp left repeat
+- dnaA 3,041,334–3,044,765: 3,432bp right repeat
+- dnaA 3,046,452–3,049,261: 2,810bp right repeat
+- dnaA 3,044,981–3,046,272: 1,292bp right repeat.
+
+**Interpretation and limitations:** Large aligned-span
+gaps within both near-identical 13.7kb repeats
+are consistent with unresolved/multi-copy short-read
+draft sequence and with earlier ONT-anchored repeat
+analysis. However `--secondary=no` suppresses
+repeat alternative mappings, so **92.23% unmatched
+in the right arm is not equivalent to proof that the
+INRA assembly lacks this sequence**. The entire
+intervening 21.9kb is spanned by older alignments,
+but the alignment spans alone do not validate its
+position/orientation. The repeats account for
+**only 10.27%** of total new unmatched span;
+avoid claiming that they explain the 164kb genome
+length difference. The other 155.7kb is distributed
+in smaller PAF gaps and may reflect fragmented
+draft contigs, missed duplicated regions, alignment
+thresholds or real assembly/strain differences.
+A precise biological interpretation requires a
+more specialized exhaustive alignment/dotplot,
+but this bounded QC is sufficient to document the
+comparison without further speculative editing.
+
+**Decision:** close repeat-kmer and historical
+draft gap diagnostics for the present finishing
+workflow; do not edit the reviewed consensus.
+Confirmed final candidate remains dnaA-oriented
+single-contig NCPPB 2436, 5,328,449bp, 0 Ns,
+sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
+Next focus: local Exeter BioSample and BioProject
+provenance, final chromosome identifier and
+submission-ready FASTA packaging. The older
+INRA CFBP 7407 `GCA_002940565.1` must remain
+a distinct historical reference.
