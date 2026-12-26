@@ -4338,3 +4338,50 @@ Reviewed dnaA-oriented chromosome is unchanged:
 5,328,449bp, sequence-only SHA256
 `83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
 No submission performed.
+
+## NCBI Entrez returned an existing Assembly UID for CFBP 7407 (26 Dec 2026)
+
+User executed two live NCBI E-utilities `esearch` calls
+from the server:
+
+- `db=assembly&term="CFBP 7407"[All Fields]`
+  returned **count=1, NCBI Assembly UID `1574461`**.
+- `db=nuccore&term=MIGU00000000[Accession]`
+  returned **count=233** nucleotide hits (a WGS
+  set of member records, **not** 233 genome
+  assemblies); 20 UIDs displayed in the
+  default `retmax` result list.
+
+This establishes **one exact CFBP 7407
+Assembly hit** but does not yet identify its
+public `GCA_` accession, BioSample,
+BioProject, submitter or assembly status.
+An Assembly UID such as `1574461` is a
+database internal identifier, not a GenBank
+assembly accession.
+
+**Next:** use `esummary.fcgi?db=assembly&id=1574461&retmode=json`
+from the user's server, summarizing only the
+relevant fields rather than printing the full
+record; inspect `accession`,
+`assemblyacc`, `assemblyname`, BioSample,
+BioProject, `submitter`, RefSeq counterpart,
+status/release date. If fields are nested,
+inspect the JSON structure rather than
+assuming absent metadata.
+
+Since the existing WGS appears to be an
+earlier draft of the equivalent collection
+strain CFBP 7407, any assembly update would
+require appropriate submitter authority.
+Otherwise, submit this newly generated
+NCPPB 2436 chromosome under its own genuine
+sample provenance and link its **own** reads
+and assembly to the appropriate BioSample.
+Avoid creating duplicate BioSamples for the
+same newly sequenced material.
+
+Our Dnaapler-reviewed output remains unchanged:
+5,328,449bp, dnaA-forward,
+sequence-only SHA256
+`83d1251bf40c66aff2c11818c96b8ba2b85b097fc71f9f26632e70529e568450`.
