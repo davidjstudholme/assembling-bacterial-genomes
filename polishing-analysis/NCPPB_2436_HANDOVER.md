@@ -3172,3 +3172,86 @@ near-identical inverted repeat copy identity.
 Do not submit NCBI replacement until final
 assembly provenance, structural QC and orientation
 are documented.
+
+## Illumina zero-depth positions are all within the right inverted-repeat arm (26 December 2026)
+
+User inspected `samtools depth -aa` for
+`illumina_gap10_rerotated_2500001.bam`, the
+pre-Pypolca re-rotated gap10 reference.
+**Exactly six bases have zero Illumina depth**,
+and they all lie in the **right inverted
+repeat** (second-rotated ref positions
+2,728,450–2,742,187), rather than being
+dispersed across the chromosome:
+
+| Second-rotated position | Illumina depth | ONT depth |
+|---:|---:|---:|
+| 2,729,087 | 0 | 78 |
+| 2,731,814 | 0 | 70 |
+| 2,731,815 | 0 | 70 |
+| 2,731,816 | 0 | 70 |
+| 2,732,253 | 0 | 77 |
+| 2,732,254 | 0 | 77 |
+
+The ONT depths are from
+`samtools depth -aa -r chr:pos-pos` on the
+existing ONT BAM; these values correspond to
+the **pre-polishing** reference. The gap is
+in Illumina *mapped reference-base coverage*,
+not necessarily a lack of raw Illumina reads:
+multi-mapping, short-read alignments with
+deletions/soft-clipping, and the per-tool
+coverage definitions need to be distinguished.
+The closely related repeat-copy issue was
+already identified at 2,734,038, where
+copy-anchored ONT strongly favors G rather
+than the low-MAPQ Illumina-supported C call.
+
+**Interpretation:** ONT covers every base
+(including all six sites at 70–78x) and Illumina
+covers all other ~5.33 million reference bases.
+The six zero-depth positions being restricted
+to a near-identical inverted repeat is
+compatible with ambiguous alignment, but
+not yet proof of its specific cause; nor
+does ONT *depth* alone prove the exact sequence
+at these six positions.
+
+**Next: targeted read-only base-level pileup.**
+Use `samtools mpileup -f` on the original
+re-rotated reference, ideally at each of the
+six positions and with both `-q 0` and
+`-q 20` to test unique ONT support.
+Record mapping/base quality thresholds and
+look for reference matches `.,`,
+nonreference nucleotides, and indel
+patterns. Keep output small by querying the
+six specific positions separately.
+
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+OUT=short-read-first/local-reports/NCPPB_2436/trial_junction_2026_12_25
+REF="$OUT/NCPPB_2436_gap10_rerotated_2500001.fasta"
+ONT="$OUT/ont_gap10_rerotated_2500001.bam"
+ILL="$OUT/illumina_gap10_rerotated_2500001.bam"
+ZERO="$OUT/final_qc/illumina_zero_depth_positions.tsv"
+while IFS=$'\t' read -r chrom pos zero; do
+    echo "=== Site $pos: ONT MAPQ>=20, baseQ>=10 ==="
+    samtools mpileup -r "$chrom:$pos-$pos" -f "$REF" \
+       -Q 10 -q 20 "$ONT"
+    echo "=== Illumina all mapping qualities, baseQ>=0 ==="
+    samtools mpileup -r "$chrom:$pos-$pos" -f "$REF" \
+       -Q 0 -q 0 "$ILL"
+done < "$ZERO"
+```
+This will distinguish strong ONT base agreement
+from site-specific indel/low-quality behaviour;
+a zero-depth Illumina mpileup does not
+necessarily mean no reads overlapped the region
+if CIGAR deletions or filtering are involved.
+Before NCBI release, maintain clear provenance
+for the reviewed 126-SNP FASTA (SHA256
+`05ad6e7d56db40461b96554200b21cd2f6c0f4bfd63ccba445dd40f9d077c3d7`)
+and complete remaining structural/annotation/
+assembly replacement checks.
