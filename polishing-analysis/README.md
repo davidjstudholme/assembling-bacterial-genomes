@@ -2441,3 +2441,8 @@ fine-scale retained-homolog depth and candidate whole-genome QC,
 then evaluate circular-aware final polishing and accession update.
 All raw data, BAMs, and experimental FASTAs stay local; only
 scripts, summaries and this handover are committed.
+
+
+## Historical circular-contig audit
+
+The initial 27 December 2026 scan identified 43 circular-labelled FASTA records across 16 historical isolates and eight project directories. These are provisional assembly records, not confirmed plasmids; filtered/unfiltered outputs overlap and chromosome-sized circular records occur. See [the dated inventory](HISTORICAL_CIRCULAR_CONTIG_SCREEN_2026-12-27.md) and [retrospective plasmid audit handover](RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md).
