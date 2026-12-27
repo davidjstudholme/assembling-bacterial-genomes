@@ -878,3 +878,91 @@ by whole-sequence assembly concordance,
 circular graph topology and high-coverage
 Illumina reads; final biological validation and
 contamination/plasmid-marker assessment remain.
+
+## 27 December 2026: independently verified NCPPB 994 circular junction from 911 Illumina templates
+
+The user completed the direct junction-spanning
+read audit on the **rotated** combined-reference
+competitive Illumina BAM:
+`short-read-first/plasmid-candidates/NCPPB_994/validation/illumina_rotated.sorted.bam`.
+
+The original 15,957-bp Unicycler contig 39
+end-to-start junction was relocated to between
+**1-based positions 7,979 and 7,980** of
+`NCPPB994_candidate39_rotated`.
+The audit required:
+- `samtools view -f 2 -F 0x904 -q 20`
+  (properly paired, non-unmapped primary alignments,
+  MAPQ ≥20);
+- actual aligned bases across both adjacent
+  reference positions as resolved by CIGAR
+  `M/=/X`, not gaps/deletions;
+- base qualities **≥20** at both bases.
+
+**Observed output:**
+```
+Original junction: 7979 / 7980
+High-quality junction-spanning reads: 1333
+Distinct read-pair templates: 911
+Strands: {'forward': 671, 'reverse': 662}
+Mates: {'read2': 682, 'read1': 651}
+Minimum junction base quality: 24
+```
+
+This is **very strong independent paired-end
+Illumina evidence for adjacency across the
+original circular assembly break**, supported
+by 911 read-pair templates, balanced strands
+and read mates. Distinct template IDs
+are not necessarily independent original DNA
+molecules if PCR duplicates are present; the
+audit did not explicitly deduplicate reads
+or test base-identity against the reference,
+so call it high-quality *junction-spanning*
+rather than proof of zero mismatches.
+
+The cumulative candidate evidence now includes:
+- 15,957bp independent Unicycler
+  `circular=true` contig, SHA256
+  `d6ee7e70e400f7f2b8a16de3ebe9dfe75e4a85a4e36a9e9902996ac3c3901095`;
+- complete 15,957bp reverse-complement
+  circular-rotation identity to the surviving
+  internal Plassembler short-read GFA, which
+  has a circular self-link;
+- Plassembler's failed hybrid finish on
+  invalid/non-FASTA-FASTQ `plasmid_long.fastq`,
+  leaving empty final Hybracter plasmid FASTA;
+- no detectable minimap2 `-x asm5`
+  alignment to original Hybracter chromosome;
+- competitive Illumina mapping:
+  100% candidate covered, mean depth ~1,402x,
+  MAPQ ~60, approximately 4x chromosomal depth;
+- **1,333 unique-placement, high-base-quality
+  junction-spanning read alignments across 911
+  read-pair templates**, with balanced
+  strand/read-mate orientation.
+
+**Current status: strongly supported circular DNA
+molecule; compelling *putative plasmid*, but
+biological identity/isolate provenance still
+to establish.** In particular, possible
+contaminating high-copy circular DNA or
+cross-sample contamination has not yet been
+excluded. The fourfold sequencing depth is
+not a direct count of plasmids per bacterial
+cell.
+
+**Next priority**: inspect filtered/other
+ONT read availability for NCPPB 994,
+then map all available ONT reads (if sufficient)
+against the chromosome and candidate; look for
+candidate-spanning and circular-junction reads,
+noting library size selection can bias against
+small plasmids. In parallel, annotate candidate
+replication, mobilization and maintenance genes,
+search for plasmid homologues/contamination,
+and survey whether the identical sequence is
+present in other isolates in this batch.
+Do not edit submitted NCBI assemblies or
+claim confirmed plasmid identity without these
+provenance checks.
