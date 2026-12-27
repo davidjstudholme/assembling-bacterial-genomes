@@ -77,7 +77,16 @@ Paths are relative to the repository root. Review quality, provenance and the ac
 
 ## Genome submission assessment
 
-**21 December 2026 accession update:** Four genomes under PRJNA742925 (NCPPB 2832, 570, 993 and 2058) were assigned WGS master accessions and passed PGAP automated release validation. Scheduled release is 26 December 2026 (or earlier if accessions or sequences become public). See [accession assignment evidence](ncbi_accession_assignments_2026-12-21.tsv). Final manual review and release remain pending; public sequence identity has not been verified.
+**27 December 2026 release update:** NCBI confirms release of four WGS genomes under [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925), superseding the [21 December accession and PGAP validation evidence](ncbi_accession_assignments_2026-12-21.tsv). See [release evidence](ncbi_release_2026-12-27.tsv), the [submission tracker](ncbi_submission_status.tsv) and [WGS evidence registry](ncbi_wgs_evidence.tsv).
+
+| Isolate | BioSample | WGS master | Assembly accession reported |
+|---|---|---|---|
+| NCPPB 2832 | SAMN42278575 | JCIGBU000000000 | GCA_062139415.1 |
+| NCPPB 570 | SAMN42488058 | JCIGBV000000000 | GCA_062139417.1 |
+| NCPPB 993 | SAMN42278571 | JCIGBW000000000 | Not yet supplied |
+| NCPPB 2058 | SAMN42278565 | JCIGBX000000000 | Not yet supplied |
+
+The later generic automated-validation acknowledgment for SUB16681704 does not reverse the specific release notice for 993 and 2058; NCPPB 4347 in the same batch is not listed as released. Public database propagation can take more than a week; wait until at least 3 January 2027 before reporting missing cross-database records. Retrieve all four versioned public assemblies when indexed and compare sequences against local assemblies before establishing equivalence. No taxonomy or assembly preferences were changed. The consolidated submission summary and analysis recommendation tables remain historical 176-isolate snapshots; the current assembler recommendation table contains 234 isolates, so the summary must be regenerated only after its prerequisite tables are reconciled.
 
 **13 December 2026 release update:** GenBank correspondence confirms release of 21 Xanthomonas genomes under PRJNA1437458. See [accession-level release evidence](ncbi_release_2026-12-13.tsv). Public GCA identifiers, database propagation and exact sequence equivalence to local assemblies remain to be verified; the catalogue snapshot counts below have not been regenerated.
 
