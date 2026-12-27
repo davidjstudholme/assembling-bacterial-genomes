@@ -433,3 +433,75 @@ verify they are independent from the entire
 Hybracter assembly (chromosome plus Plassembler),
 and check Illumina/ONT evidence. No candidates
 have yet been characterized.
+
+## 27 December 2026: first six-sample FASTA results — 15,957bp circular NCPPB 994 candidate
+
+The user ran a **standard-library-only FASTA scan** across the
+six completed Illumina-only Unicycler v0.5.1
+assemblies. All six `assembly.fasta` files were
+present. Results, as directly returned from server:
+
+| Project | Sample | Assembly contigs | Assembly total bp | 1–20kb contigs | Circular contigs |
+|---|---|---:|---:|---:|---:|
+| ncppb-dec-26 | NCPPB_1593 | 45 | 5,023,491 | 9 | 0 |
+| ncppb-dec-26 | NCPPB_631 | 139 | 5,058,531 | 39 | 0 |
+| ncppb-dec-26 | NCPPB_2436 | 183 | 5,143,741 | 58 | 0 |
+| ncppb-dec-26 | **NCPPB_994** | **100** | **5,061,473** | **14** | **1** |
+| si-dec-2026 | 18 | 112 | 5,089,349 | 28 | 0 |
+| si-dec-2026 | 23 | 124 | 5,055,400 | 30 | 0 |
+
+**Priority plasmid candidate: NCPPB 994 Unicycler contig 39.**
+FASTA header exactly:
+`>39 length=15957 depth=3.94x circular=true`.
+Size **15,957bp**, Unicycler graph-relative
+depth **3.94x**, circular path reported.
+The original Hybracter plasmid FASTA for
+NCPPB 994 contains **zero contigs**, and
+Hybracter's original final FASTA has one
+chromosome. **This is an interesting candidate
+additional plasmid**, NOT YET a verified plasmid.
+Note `depth=3.94x` is a *relative Unicycler
+assembly graph depth*, not measured absolute
+Illumina coverage, and apparent circularity
+does not eliminate chromosome repeats or
+assembly artefacts.
+
+The 5 other isolates showed no Unicycler
+FASTA records labelled `circular=true`.
+This does not disprove plasmids in those
+strains, including existing Hybracter-positive
+controls; plasmids may be unresolved or
+embedded in graph paths.
+
+**Next decisive first test for NCPPB 994:**
+1. Extract exactly contig 39 from
+   `ncppb-dec-26/unicycler-short-reads/NCPPB_994/assembly.fasta`
+   as a **separate** immutable candidate FASTA,
+   preserving name/description and its SHA256.
+2. Align this candidate against **the full original
+   Hybracter v1 FASTA**
+   `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_994_final.fasta`
+   using minimap2 `-x asm5 -c -N 20`; report
+   candidate covered fraction and similarity.
+   Also inspect any Hybracter Plassembler
+   supplementary outputs.
+3. Validate circular junction using read
+   pairs spanning contig boundary or assembly
+   graph edge; map fastp Illumina reads
+   to a reference including the chromosomal
+   assembly and candidate plasmid jointly
+   to assess *unique* depth, evenness and
+   copy number; check available ONT read
+   mapping, contamination and homologs.
+4. If no meaningful chromosome alignment
+   and read/junction support is strong, treat
+   as **plasmid candidate supported**, then
+   confirm identity by plasmid databases/gene
+   annotations; do **not** submit as a plasmid
+   from a FASTA header alone.
+
+The clear next priority is **candidate validation
+rather than adding more short-read-only
+assemblies or editing deposited genomes**.
+The six pilot outputs and original FASTQs
+remain local; only text QC/notes are tracked.
