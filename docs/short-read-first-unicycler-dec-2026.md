@@ -1122,3 +1122,96 @@ Plasmid-candidate-only PAF files:
 **Next audit:** Use a small standard-library PAF summary of upstream candidate mapping, counting **unique read names**, primary/supplementary tag `tp:A:P/S` if present, query-read length and aligned fraction (`(qe-qs)/qlen`), target-span width, match proportion (`nmatch/alnlen`) and distribution of read lengths (particularly <15,957, 15,957–24,404, ≥24,405bp). The crucial test is whether most candidate-aligning reads are shorter than 24,405bp, the minimum Hybracter-selected ONT read length. Note that length alone cannot fully explain a mixed subsampling strategy.
 
 **Scientific significance:** This is an unusually well-documented example of the **incremental value of Illumina data**: a circular element strongly supported by short reads was present in upstream ONT reads but was lost from downstream long-read selection, while Plassembler failed to report the short-read-derived sequence. The central result concerns assembly workflow and read-selection strategy, **not an intrinsic inability of ONT to sequence small plasmids**. Still confirm plasmid gene markers and isolate provenance before calling it a validated native plasmid.
+
+## 27 December 2026: upstream ONT plasmid matches overwhelmingly shorter than Hybracter selected reads
+
+The user independently summarized the already generated
+`ont_upstream_filtlong_candidate39.paf` (MAPQ ≥20),
+retaining the strongest PAF alignment by matching bases
+for each distinct ONT read name. The resulting counts:
+
+| Measurement | Observed |
+|---|---:|
+| Distinct high-MAPQ upstream ONT read names with candidate alignment | **16,057** |
+| Minimum / median / maximum matching read length | **500 / 7,437 / 27,338 bp** |
+| Matching reads shorter than the 15,957bp candidate | **15,773 (98.23%)** |
+| Matching reads 15,957–24,404bp long | **282 (1.76%)** |
+| Matching reads ≥24,405bp long | **2 (0.01%)** |
+| Candidate-matching reads with ≥1kb aligned query | **14,846** |
+| With ≥5kb aligned query | **9,307** |
+| With ≥10kb aligned query | **4,113** |
+
+These values are **distinct read names**, not the earlier
+24,524 high-MAPQ PAF *alignments*. The reported aligned
+query span is derived from the best candidate alignment
+per read, not the aggregate across split alignments.
+
+**Key numerical inference:** **16,055 / 16,057 = 99.9875%**
+of upstream candidate-aligning ONT read names are below
+the observed minimum length (**24,405bp**) in
+Hybracter's selected `NCPPB_994_filt_trim.fastq.gz`.
+The upstream median is **7,437bp** versus the selected
+dataset median **35,811bp**. The upstream data clearly
+show ONT **did sequence** this candidate extensively;
+its loss from the selected long-read input is thus
+chiefly a *preprocessing/subsampling* phenomenon, **not
+an intrinsic failure of ONT sequencing to capture
+small circular DNA**. Exactly two upstream candidate-
+matching reads are long enough to meet the observed
+selected minimum, and neither was detected in the
+downstream mapping. Upstream minimum vs downstream
+minimum alone **does not prove** that Hybracter used
+an explicit hard 24,405bp length cutoff: the selected
+subset is a deliberately depth-limited, high-length
+subset and other quality/selection rules may apply.
+The two files could also represent slightly different
+processing of reads; inspect retained read IDs/selection
+logs to confirm direct membership before claiming exact
+removed-read counts.
+
+**Combined causal chain:**
+1. Short-read Unicycler recovered a 15,957bp candidate
+   (`circular=true`); original Plassembler internal GFA
+   reconstructs the **exact same circular nucleotide
+   sequence** after reverse-complement circular rotation.
+2. Candidate is absent from original Hybracter chromosome;
+   competitive Illumina reads cover 100% of candidate
+   at ~1,402x, and **1,333 Q20+ junction-spanning read
+   alignments from 911 templates** independently support
+   the circular join.
+3. Upstream Filtlong ONT data have **16,057** MAPQ20+
+   candidate-matching reads, but Hybracter-selected
+   long reads have **zero**. **99.99%** of upstream
+   candidate-matching reads fall below the downstream
+   observed minimum read length.
+4. Plassembler's internally selected `plasmid_long.fastq`
+   was invalid/not FASTA/FASTQ; this caused hybrid
+   Unicycler to fail after assembling the candidate's
+   one-segment circular graph. Plassembler output
+   was empty despite a successful short-read
+   reconstruction stage.
+
+**Implication for the overarching Illumina study:**
+Illumina adds value as a *safety net for plasmid
+retention and reporting*, and an independent
+Illumina-only assembly can rescue circular elements
+lost in a long-read-selected hybrid workflow.
+This is a pipeline/selection failure mode, not
+proof that Illumina is biologically better at
+sequencing such elements. More cases must be tested
+before estimating frequency.
+
+**Outstanding verification:** inspect the ONT
+selection parameters in Hybracter/Filtlong logs;
+quantify selected versus upstream read-ID overlap
+and exact length-selection characteristics;
+check candidate sequence annotation/replication
+genes and homology, potential contaminants, and
+possibly cross-isolate Illumina carryover.
+Candidate should remain described as **strongly
+supported circular DNA / putative plasmid**, not
+a definitively native plasmid until provenance
+checks are complete.
+
+No NCBI record should be updated based on this
+audit alone.
