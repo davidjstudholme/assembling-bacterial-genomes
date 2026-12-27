@@ -1096,3 +1096,29 @@ mappings, ONT read barcode assignment and possible batch contamination.
 
 Use `set -o pipefail`, avoid launching 46-sample analyses,
 and preserve the original candidate and all original FASTQ files.
+
+## 27 December 2026: decisive comparison — abundant plasmid-mapping ONT reads upstream, zero after Hybracter read selection
+
+The user mapped two NCPPB 994 ONT FASTQ datasets
+with `minimap2 -x map-ont --secondary=no -t 8`
+against the **same** chromosome + candidate reference
+(`short-read-first/plasmid-candidates/NCPPB_994/validation/combined_reference.fasta`)
+and retained only PAF alignments whose target was
+`NCPPB994_circular_candidate39`.
+
+| Source ONT file | Input reads | Candidate PAF records | Candidate PAF records MAPQ≥20 |
+|---|---:|---:|---:|
+| Upstream Facility Filtlong `../project-12388/P0272_261208_12388/12_filtlong/12388_NCPPB_994_PBM97466_pass_dtrim_filtlong.fastq.gz` | **716,744** | **24,556** | **24,524** |
+| Downstream selected Hybracter `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_994_filt_trim.fastq.gz` | **12,537** | **0** | **0** |
+
+Plasmid-candidate-only PAF files:
+- `short-read-first/plasmid-candidates/NCPPB_994/validation/ont_upstream_filtlong_candidate39.paf`
+- `short-read-first/plasmid-candidates/NCPPB_994/validation/ont_hybracter_selected_candidate39.paf`
+
+**Interpretation:** This is **direct empirical evidence** that the upstream ONT dataset contains plentiful reads aligning to the **15,957bp circular NCPPB 994 candidate**, while the later Hybracter-selected ONT read subset contains no detectable candidate alignments under the same minimap2 criteria. Therefore a major part of the ONT plasmid information was lost at (or between) these read preprocessing/selection stages. Combined with the previously established original Plassembler short-read circle and its failed hybrid Unicycler due to invalid `plasmid_long.fastq`, there are two related bottlenecks: selected long reads no longer show plasmid sequence, and hybrid Plassembler failed to emit a circular candidate it had reconstructed from Illumina short reads.
+
+**Nuances:** The upstream file was *already processed by Facility Filtlong*; it is **not raw pre-filter ONT**. We have not yet compared original unfiltered ONT reads, and have not proved that length selection *alone* caused the absence. The upstream and downstream datasets differ in both read size and depth; the selected set was dramatically subsampled. PAF records are **alignments, not necessarily independent molecules or uniquely named reads**; `--secondary=no` still permits supplementary/split mappings. The high-MAPQ count is strong evidence of target specificity but not itself a proof of biological plasmid identity. Distinguish **PCR duplicates**, retained ONT barcodes, and library contamination when needed.
+
+**Next audit:** Use a small standard-library PAF summary of upstream candidate mapping, counting **unique read names**, primary/supplementary tag `tp:A:P/S` if present, query-read length and aligned fraction (`(qe-qs)/qlen`), target-span width, match proportion (`nmatch/alnlen`) and distribution of read lengths (particularly <15,957, 15,957–24,404, ≥24,405bp). The crucial test is whether most candidate-aligning reads are shorter than 24,405bp, the minimum Hybracter-selected ONT read length. Note that length alone cannot fully explain a mixed subsampling strategy.
+
+**Scientific significance:** This is an unusually well-documented example of the **incremental value of Illumina data**: a circular element strongly supported by short reads was present in upstream ONT reads but was lost from downstream long-read selection, while Plassembler failed to report the short-read-derived sequence. The central result concerns assembly workflow and read-selection strategy, **not an intrinsic inability of ONT to sequence small plasmids**. Still confirm plasmid gene markers and isolate provenance before calling it a validated native plasmid.
