@@ -354,3 +354,47 @@ existing nonempty output folders. Each resulting
 must retain its `assembly.fasta`, `assembly.gfa`,
 and `unicycler.log`.
 Review the results before any larger cohort survey.
+
+## 27 December 2026: six-isolate fastp/Unicycler pilot finished successfully
+
+User executed
+`scripts/short_read_first_unicycler.py --projects ncppb-dec-26 si-dec-2026 --samples NCPPB_1593 NCPPB_631 NCPPB_2436 NCPPB_994 18 23 --input-source hybracter-fastp --plan short-read-first/plasmid_pilot6_fastp_run.tsv --threads 8 --run --include-complete`
+in the independent `unicycler-sr` Conda environment
+(**Unicycler v0.5.1**; SPAdes available).
+All six runs **completed successfully** in sequence, each with R1/R2 `found/found`, `run_status=assembled`. The plan was written at
+`short-read-first/plasmid_pilot6_fastp_run.tsv`.
+No failures reported.
+
+| Project | Sample | Pilot result directory | Status |
+|---|---|---|---|
+| ncppb-dec-26 | NCPPB_1593 | `ncppb-dec-26/unicycler-short-reads/NCPPB_1593/` | assembled |
+| ncppb-dec-26 | NCPPB_2436 | `ncppb-dec-26/unicycler-short-reads/NCPPB_2436/` | assembled |
+| ncppb-dec-26 | NCPPB_631 | `ncppb-dec-26/unicycler-short-reads/NCPPB_631/` | assembled |
+| ncppb-dec-26 | NCPPB_994 | `ncppb-dec-26/unicycler-short-reads/NCPPB_994/` | assembled |
+| si-dec-2026 | 18 | `si-dec-2026/unicycler-short-reads/18/` | assembled |
+| si-dec-2026 | 23 | `si-dec-2026/unicycler-short-reads/23/` | assembled |
+
+The user supplied the tail of the final Unicycler
+run for Slovenian sample 23:
+`005_final_clean.gfa` had **one incomplete graph
+component**, **228 segments**, **317 links**,
+**5,059,756 bp graph length**, N50 **177,830bp**,
+longest segment **422,877bp**. Do not confuse
+these **graph segment statistics** with
+FASTA contig counts/lengths until `seqkit` runs.
+No plasmid identification or structural
+comparison has yet been carried out.
+
+**Next analysis is screening for independent
+small replicons** (<20kb initially), especially
+`circular=true` FASTA records or disconnected,
+self-looping GFA graph components, followed by
+comparison to the original Hybracter
+chromosome, plasmid and Plassembler outputs.
+Preserve `assembly.fasta`, `assembly.gfa`
+and `unicycler.log` for every isolate.
+Use read-only inventory first, with six sample
+FASTA sequence statistics, FASTA headers,
+GFA segment circular flags and a compact
+candidate list. A short contig alone is
+not proof of a plasmid.
