@@ -715,3 +715,36 @@ If sequences differ, align them with minimap2 and record relationship.
 Also check whether the retained GFA has an explicit self-link (`L` record), which would strengthen the circularity interpretation.
 
 **Independent validation remains essential:** map Illumina reads competitively to chromosome + candidate, test uniform coverage and circular junction and assess ONT support and contamination. A pipeline failure, matching short-read segment length and independent Unicycler `circular=true` together make a strong candidate, but do not prove biological plasmid identity.
+
+## 27 December 2026: EXACT sequence identity established between Plassembler GFA and independent NCPPB 994 circular candidate
+
+The user performed a standard-library read-only GFA/FASTA audit comparing:
+- `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_994/unicycler_output/003_overlaps_removed.gfa`;
+- `short-read-first/plasmid-candidates/NCPPB_994/unicycler_contig_39_15957bp.fasta` (sequence SHA256 `d6ee7e70e400f7f2b8a16de3ebe9dfe75e4a85a4e36a9e9902996ac3c3901095`).
+
+**Observed results:**
+```
+Candidate length: 15957
+GFA segments: 1
+GFA links: 1
+Segment: 1
+Length: 15957
+Exact match: False
+Reverse-complement match: False
+Circular rotation match: False
+Reverse-complement rotation match: True
+GFA links:
+1    +    1    +    0M
+```
+
+Thus the **full 15,957bp sequences are identical under reverse complementation and circular permutation**. This is not merely a length match, approximate alignment, or shared repeat: the complete nucleotide sequence of Plassembler's internal surviving segment matches the independently generated Unicycler circular contig when correctly oriented/re-rotated.
+
+The **GFA self-link** (`L 1 + 1 + 0M`) independently shows a circular graph path in the pre-finishing internal Plassembler Unicycler graph. It does not independently validate the plasmid's physical circular junction via raw read pairs, though this is strong assembly evidence.
+
+Combined with the prior error
+`plasmid_long.fastq is not in either FASTA or FASTQ format`,
+this means **Hybracter/Plassembler recovered the candidate molecule's sequence during the short-read assembly phase but failed to include it in the final plasmid FASTA because the subsequent hybrid Unicycler step failed**. Do not describe this as a completely undetected sequence in Plassembler or as evidence Illumina-only assembly is intrinsically more accurate than hybrid assembly. It is an example of a **plasmid-reporting / pipeline robustness failure when the ONT plasmid input is absent or malformed**; the cause of the invalid file has not been conclusively determined, because the original intermediate FASTQ is missing.
+
+**Best next step:** Validate NCPPB 994 candidate by competitive Illumina mapping to original Hybracter chromosome **plus** candidate, quantifying its nonzero, uniform, unique coverage and paired-end support of the circular junction; independently inspect ONT read support and possible cross-sample contamination. If these checks support it, annotate plasmid-replication/maintenance features or compare with plasmid sequence databases. Mark `candidate, circular assembly supported, sequence recovered internally by Plassembler, read validation pending`, *not* yet confirmed plasmid. Preserve both original and candidate sequences unchanged.
+
+**Publication/analysis framing:** This case illustrates how an Illumina-only complementary workflow can rescue a putative small plasmid that was *already assembled internally* using Illumina reads but was *not emitted in Hybracter's final output* because the hybrid finishing path rejected the selected ONT FASTQ. Quantify similar failures in the other isolates before generalizing.
