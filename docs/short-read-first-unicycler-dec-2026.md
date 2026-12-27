@@ -398,3 +398,38 @@ FASTA sequence statistics, FASTA headers,
 GFA segment circular flags and a compact
 candidate list. A short contig alone is
 not proof of a plasmid.
+
+## 27 December 2026: pilot FASTA screen blocked by unrelated Biopython/NumPy import
+
+The user attempted an inline Python `Bio.SeqIO` six-sample
+FASTA summary under `unicycler-sr` following successful assembly.
+The import failed **before any FASTA processing**:
+
+```
+/data/djs217/.local/lib/python3.11/site-packages/Bio/SeqIO/__init__.py
+Bio.MissingPythonDependencyError: Please install NumPy if you want to use Bio.Align.
+```
+
+This is an **environment dependency issue**:
+user-site Biopython was picked up by Python,
+but NumPy was unavailable in this environment.
+No issue has been demonstrated with any
+Unicycler assemblies or their graph/FASTA files;
+all six prior runs finished with `run_status=assembled`.
+
+The immediate workaround is a tiny **stdlib-only
+FASTA header/length parser**, which avoids
+Biopython/NumPy entirely, counts sequence records,
+`circular=true` header flags, and 1–20kb
+contigs, printing candidate identifiers. Avoid
+modifying the known-good `unicycler-sr`
+environment just to inspect FASTA metadata.
+Record this failure mode so the next reusable
+QC script uses standard Python (or `seqkit`)
+where possible.
+
+When interpreting candidate circular contigs,
+verify they are independent from the entire
+Hybracter assembly (chromosome plus Plassembler),
+and check Illumina/ONT evidence. No candidates
+have yet been characterized.
