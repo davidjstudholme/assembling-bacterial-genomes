@@ -1441,3 +1441,5 @@ The user proposes a broader systematic scan for plasmids missed in **historical 
 6. Preserve historical accession provenance and submitter decisions; **do not replace released NCBI assemblies automatically**. Review candidate and timing of versioned updates on a strain-by-strain basis.
 
 **When to start:** First finish and validate the December 2026 46-genome plasmid survey, develop robust batch candidate-screening and status TSV scripts, then establish the cross-project inventory. A retrospective project scan will be especially valuable for comparing ONT-only/ONT-first hybrid and Illumina-first assembly styles. Avoid broad reassembly until the pilot reveals false-positive and resource cost rates.
+
+**Persistent handover for the future historical audit:** [Retrospective plasmid-recovery audit — roadmap and handover](../polishing-analysis/RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md). This records the NCPPB 994 case, the 46-genome denominator, validation criteria and next steps once the current run finishes.
