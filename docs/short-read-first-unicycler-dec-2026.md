@@ -618,3 +618,70 @@ Next independent **Illumina competitive mapping**:
 - Inspect ONT support and possible contamination; absence of an ONT match alone is not disproof in size-biased libraries.
 
 Do **not** call NCPPB994 a verified plasmid or change its NCBI genome submission based on the initial circular flag and absence of alignment alone.
+
+## 27 December 2026: Plassembler internal Unicycler **failed** for NCPPB 994 (not a confirmed negative assay)
+
+The user's Plassembler directory inspection revealed a crucial
+reason to avoid treating the Hybracter "no plasmids"
+result as a reliable absence test:
+
+`ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_994`
+contains:
+- `plassembler_plasmids.fasta` **0 bytes**
+- `plassembler_plasmids.gfa` **0 bytes**
+- `plassembler_summary.tsv` **0 bytes**
+- `unicycler_output/001_spades_graph_k027.gfa` through
+  `001_spades_graph_k127.gfa`, plus
+  `002_depth_filter.gfa`, `003_overlaps_removed.gfa`,
+  and `unicycler_output/unicycler.log` (**7,058 bytes**).
+- Internal Unicycler stdout/stderr:
+  `logs/unicycler_042b1a5c25019791c6c9792fb45a6434bd3462cebe0f1eb0084a87d778860d68.out`
+  and `.err`.
+
+Plassembler's run log (19 December 2026):
+- Identified a single Flye chromosome, mapped ONT and
+  paired Illumina reads and extracted reads not assigned
+  to the chromosome.
+- Launched
+  `unicycler -1 .../short_read_concat_R1.fastq -2 .../short_read_concat_R2.fastq -l .../plasmid_long.fastq -t 12 -o .../unicycler_output`.
+- At 12:37:26 reported **"Unicycler has failed. This usually means that you have no plasmids. Checking."**.
+- Subsequently **"No plasmids found"** and
+  **"Your sample probably has no plasmids"**, but these
+  are the pipeline's inference **after a failed internal
+  assembler**, not affirmative biological evidence that
+  the isolate lacks plasmids.
+
+The independent Illumina-only Unicycler v0.5.1
+successfully assembled a **15,957bp circular sequence**
+(contig 39; SHA256
+`d6ee7e70e400f7f2b8a16de3ebe9dfe75e4a85a4e36a9e9902996ac3c3901095`).
+It had **no detectable minimap2 asm5 alignment**
+to Hybracter's 5,092,155-bp final chromosome.
+This is a strong rationale for deeper validation,
+but **not yet a confirmed missed plasmid** or proof
+that inadequate ONT reads caused Plassembler failure.
+
+**Highest-priority next action: capture the real
+Unicycler failure reason and selected read supply**,
+using **read-only** commands:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+PL=ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_994
+echo '=== Internal Unicycler stderr ==='
+cat "$PL"/logs/unicycler_*.err
+echo '=== Internal Unicycler stdout tail ==='
+tail -65 "$PL"/logs/unicycler_*.out
+echo '=== Internal Unicycler log tail ==='
+tail -65 "$PL"/unicycler_output/unicycler.log
+echo '=== Selected input FASTQ sizes ==='
+for f in "$PL"/short_read_concat_R{1,2}.fastq "$PL"/plasmid_long.fastq; do
+  if [ -e "$f" ]; then ls -lh "$f"; else echo "Missing: $f"; fi
+done
+```
+
+Only once failure mechanics are understood,
+move to combined-chromosome/candidate competitive
+Illumina mapping (with explicit MAPQ filtering)
+and independent circular-junction validation.
+Keep the original Hybracter and Plassembler
+output unchanged.
