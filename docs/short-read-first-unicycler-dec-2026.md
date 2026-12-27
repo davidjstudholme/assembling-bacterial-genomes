@@ -505,3 +505,83 @@ rather than adding more short-read-only
 assemblies or editing deposited genomes**.
 The six pilot outputs and original FASTQs
 remain local; only text QC/notes are tracked.
+
+## 27 December 2026: NCPPB 994 circular contig has NO detectable alignment to original Hybracter chromosome
+
+User extracted **Unicycler Illumina-only contig 39** as
+`short-read-first/plasmid-candidates/NCPPB_994/unicycler_contig_39_15957bp.fasta`.
+FASTA header:
+`>39 length=15957 depth=3.94x circular=true`.
+Candidate length **15,957 bp**; sequence-only SHA256
+**`d6ee7e70e400f7f2b8a16de3ebe9dfe75e4a85a4e36a9e9902996ac3c3901095`**.
+
+User ran minimap2 v2.24-r1122:
+```bash
+minimap2 -x asm5 -c -N 20 \
+  ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_994_final.fasta \
+  short-read-first/plasmid-candidates/NCPPB_994/unicycler_contig_39_15957bp.fasta \
+  > short-read-first/plasmid-candidates/NCPPB_994/contig39_vs_hybracter.paf
+```
+**Zero PAF alignments returned.** The target index
+comprised **one 5,092,155bp Hybracter chromosome**;
+candidate is not detectably present in that
+assembly under `asm5` settings. Hybracter's
+`NCPPB_994_plasmid.fasta` was already confirmed
+empty. This is stronger evidence for a
+**previously unassembled 15.96kb circular element**,
+but is **not yet enough to call it a plasmid**.
+A distant/short homolog below minimap2
+sensitivity could exist.
+
+**Immediate validation work, not yet performed:**
+1. Inspect Plassembler's own NCPPB_994
+   intermediate report/FASTA and the Unicycler
+   GFA circular path, to establish whether
+   the candidate is *also* absent from any
+   upstream Plassembler plasmid candidates.
+2. Map NCPPB 994 existing processed Illumina
+   mates to a **combined reference**
+   (original Hybracter chromosome PLUS
+   candidate plasmid contig). Use paired
+   BWA-MEM, sorted BAM, per-replicon mapped
+   depth and coverage (preferably MAPQ>=20)
+   and depth uniformity; confirm no alternative
+   chromosomal placement.
+3. Independently check circular junction:
+   align reads against a **two-copy tandem
+   candidate reference**, or a reference
+   reoriented away from the Unicycler breakpoint,
+   and count paired/split reads spanning the
+   original end/start junction. Circularity
+   inferred by Unicycler needs corroboration.
+4. Check filtered ONT dataset support: reads
+   mapping to the 15.96kb candidate, long-read
+   spans/circular junction if available; lack
+   of ONT support may reflect library size
+   biases and should not alone reject a strong
+   short-read-supported plasmid.
+5. Investigate plasmid-replication/mobility
+   markers, related sequences/PLSDB and
+   negative controls/barcode contamination.
+   Use `candidate`, `supported`,
+   `validated`, `rejected`, `unresolved`
+   states rather than assuming all circular
+   contigs are plasmids.
+
+**Immediate read-only reconnaissance command:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+echo "=== Plassembler NCPPB994 paths ==="
+find ncppb-dec-26/hybracter-hybrid -maxdepth 6 \
+  -ipath '*plassembler*' -iname '*994*' -print | head -60
+echo "=== Unicycler circular path details ==="
+grep -nE '(^|[[:space:]])39([[:space:]]|$)|circular' \
+  ncppb-dec-26/unicycler-short-reads/NCPPB_994/unicycler.log | tail -30
+echo "=== Available aligners and FASTQ inputs ==="
+command -v bwa; command -v samtools
+ls -lh ncppb-dec-26/hybracter-hybrid/processing/qc/fastp/NCPPB_994_{1,2}.fastq.gz
+```
+Do not edit an already submitted NCBI assembly
+based on the candidate until independent
+validation and the original submitter's chosen
+release policy are addressed.
