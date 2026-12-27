@@ -1427,3 +1427,17 @@ candidates, (d) unresolved/rejected loci.
 Denominators must exclude incomplete rescue
 samples NCPPB_1106 and NCPPB_4353 from the
 46 complete-hybrid main cohort.
+
+## Longer-term roadmap: retrospective plasmid-recovery audit across historical sequencing projects (27 December 2026)
+
+The user proposes a broader systematic scan for plasmids missed in **historical bacterial genome sequencing projects**, motivated by the NCPPB 994 result. This is a **future programme**, not permission to rerun all projects now. Keep current 46-complete-hybrid cohort and 2 rescue strains as the **first methodological pilot**, with sample- and pipeline-specific failure diagnosis.
+
+**Prioritization and study design:**
+1. Construct a **cross-project inventory** of isolate/strain identifiers, project/repository, taxonomic assignment, ONT/Illumina data availability and read preprocessing paths, sequencing platform/library protocol, assembly version/deposition, plasmid FASTA/GFA, circularity and any known Plassembler failure codes. Avoid duplicating analyses where existing short-read assemblies or plasmid screens already exist.
+2. Prioritize isolates with **paired Illumina reads and ONT long-read-first/hybrid assembly**, particularly **Hybracter plasmid-negative outputs**, failures of internal Plassembler or comparable plasmid assemblers, and high-coverage long-read selections likely to underrepresent small circular molecules. Include **plasmid-positive controls** and diverse projects to reduce ascertainment bias.
+3. Perform resource-managed **Illumina-only Unicycler** or reuse existing short-read-first assemblies. Keep candidate details (size, copy-number proxy, coverage, graph topology), cross-match each against the **full** original assembly and plasmid assembler intermediates. Validate with competitive read mapping, read-pair support for circular junction, upstream vs selected ONT evidence, plasmid-associated marker genes, and searches for identical sequence across samples (contamination control).
+4. Maintain a **candidate registry** with statuses `not_screened / candidate / junction_supported / plasmid_supported / rejected / unresolved`; an isolate with no candidate or no usable data must not be counted as a verified plasmid-negative sample.
+5. Report recovery by **pipeline generation, library-preparation type and taxonomic group**, with confidence intervals when sufficient data; keep independent biological replicates and submitter metadata. Distinguish new sequences never assembled from **internally reconstructed but unreported** plasmids, as for NCPPB 994.
+6. Preserve historical accession provenance and submitter decisions; **do not replace released NCBI assemblies automatically**. Review candidate and timing of versioned updates on a strain-by-strain basis.
+
+**When to start:** First finish and validate the December 2026 46-genome plasmid survey, develop robust batch candidate-screening and status TSV scripts, then establish the cross-project inventory. A retrospective project scan will be especially valuable for comparing ONT-only/ONT-first hybrid and Illumina-first assembly styles. Avoid broad reassembly until the pilot reveals false-positive and resource cost rates.
