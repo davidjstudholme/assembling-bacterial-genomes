@@ -1,0 +1,52 @@
+# Retrospective plasmid-recovery audit — roadmap and handover
+
+*Status: planned future workstream; documented 27 December 2026. Do not start bulk retrospective reassemblies until the current 46-genome survey is evaluated.*
+
+## Scientific question
+
+Across historical bacterial sequencing projects, how often are plasmids or other circular DNA elements supported by raw reads but absent from the submitted assembly, and how does this depend on the sequencing, read selection, plasmid assembler and assembly strategy?
+
+**Separate four different endpoints:**
+1. True plasmid sequences omitted from final reported assemblies.
+2. Candidate sequences reconstructed internally but not emitted after a pipeline failure.
+3. Unresolved plasmid-like or repeated/chromosomal DNA (uncertain origin).
+4. No candidate found (a negative *screen*, not proof of plasmid absence).
+
+**Do not conflate** Illumina polishing's nucleotide-level differences with small-replicon recovery, or interpret output contig count as plasmid count.
+
+## Current motivating case: NCPPB 994
+
+- Independent Illumina-only Unicycler contig 39, **15,957 bp**, `circular=true`, 3.94x relative assembly-graph depth.
+- Original Hybracter final genome has **no plasmid sequences**; candidate produced no `minimap2 -x asm5` alignment to the final 5,092,155-bp chromosome.
+- Hybracter/Plassembler's **internal** Unicycler GFA contains **the same complete circular nucleotide sequence** after reverse-complement and circular rotation, with one self-link; its hybrid finish subsequently failed because `plasmid_long.fastq` was not valid FASTA/FASTQ. Thus a **reporting/finishing failure**, not failure of internal short-read reconstruction.
+- Competitive Illumina mapping: **100% breadth**, ~**1,402x** mean depth (about fourfold chromosome depth), ~MAPQ60; **1,333** high-quality alignments from **911 distinct read-pair templates** span the original circular junction, with balanced strands.
+- Upstream Facility Filtlong ONT: **16,057 distinct read names** with high-MAPQ candidate alignments; Hybracter-selected ~100x ONT subset: **zero**. **16,055/16,057** candidate-aligning upstream reads are below the selected dataset's **observed 24,405-bp minimum length**. The installed Hybracter workflow invokes `filtlong --target_bases ... --min_mean_q ... --min_length ...`; verify actual per-run parameter values before claiming a hard length cutoff.
+- **Biological status:** strongly supported circular DNA, **putative plasmid**; annotation, isolate origin, contamination controls and release decisions pending. Do not assert fully validated native plasmid.
+
+See the [current Unicycler survey and detailed evidence](../docs/short-read-first-unicycler-dec-2026.md).
+
+## Current cohort and required denominator discipline
+
+The primary controlled study is **46 complete Hybracter genomes**: **23 NCPPB plus 23 Slovenian**. Six-sample Unicycler pilot finished; the rest of the project-wide Illumina-only survey was started in a detached screen session on **27 December 2026**. Check the final run TSV before declaring success.
+
+NCPPB **1106 and 4353** were historical short-read rescue cases with *incomplete* Hybracter output, and **must not be included in the primary 46-genome denominator**. NCPPB 4353 has a provisional **40,955-bp** `circular=true` Unicycler contig (relative depth 1.95x); biological identity and comparison to prior assemblies pending. Interim grep in Slovenian isolate outputs found no circular-labelled records, but the survey was still in progress.
+
+## Retrospective cross-project strategy
+
+1. **Inventory before computing:** for each isolate, record project and repository, strain ID and synonyms, taxonomy, Illumina/ONT data accessions and on-disk locations, sequencing protocols, assembly software/versions, read selection settings, plasmid calls and their supporting graph/FASTA, current public assembly accession and submission status.
+2. **Triage by information gain:** prioritize ONT-first/hybrid assemblies with available paired Illumina reads, plasmid-negative final output, known plasmid-finish failures, or long-read read-selection bias. Include previously plasmid-positive isolates as controls. Include historical short-read-only and ONT-only projects as comparison strata if appropriate data exist.
+3. **Reuse existing assemblies:** check historical Unicycler/SPAdes/Plassembler outputs and graphs first; only run new Illumina-only assemblies where necessary. Launch in small batches, with controlled disk use, reproducible manifests, checksums and restart-safe output handling.
+4. **Screen broadly:** retain `circular=true` records, small noncircular candidates and ambiguous GFA components. Compare each candidate against *the full original assembly* and plasmid assembler intermediate outputs to distinguish truly unrecovered from assembled-but-not-reported molecules.
+5. **Validate independently:** competitive read coverage, read-pair junction evidence, upstream/selected ONT reads, marker genes (replication/maintenance), known plasmid similarity, cross-sample sequence comparisons to assess contamination, and any strain history.
+6. **Summarize results:** use a version-controlled candidate registry with values `not_screened`, `candidate`, `junction_supported`, `plasmid_supported`, `rejected` or `unresolved`; retain negative screens and incomplete data flags. Stratify by taxonomic group, library protocol and assembler; report uncertainty rather than treating all calls as confirmed.
+7. **Publication/submission governance:** preserve original submitted FASTAs, archive evidence, and only propose accession version 2 updates once thoroughly reviewed. Do not silently replace public genome assemblies.
+
+## When to resume
+
+**First:** check `short-read-first/plasmid_survey_all46_results.tsv` and `short-read-first/logs/plasmid_survey_all46.log` for completion, failed samples and disk-space stops. Inventory circular and noncircular candidates across all finished assemblies. Validate NCPPB 994 provenance and NCPPB 4353 independently.
+
+**Then:** decide whether the screening/validation pipeline has acceptable false-positive rates and resource use. Build the cross-project sample and accession inventory, with project-specific handovers linking back to this central note. Only then initiate retrospective assembly runs.
+
+**Coordination:** [central Unicycler roadmap](../docs/short-read-first-unicycler-dec-2026.md), [Illumina augmentation synthesis](ILLUMINA_AUGMENTATION_SYNTHESIS_2026-12-26.md), [facility executive summary](../reports/illumina-polishing-executive-summary.md).
+
+**Scope guard:** taxonomy/genome assembly/plasmid presence and computational provenance; no need for pathogenesis-focused analysis.
