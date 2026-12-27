@@ -1392,3 +1392,38 @@ NCPPB_994/assembly.fasta:>39 length=15957 depth=3.94x circular=true
 The user's `grep` covered only the NCPPB short-read directory and only samples with `assembly.fasta` currently present; it did not survey Slovenian outputs or incomplete ongoing jobs. **Do not conclude that these are the only two circular elements in all 46** while the full run is ongoing.
 
 **Next read-only action** while the survey runs: examine Hybracter's NCPPB_4353 outputs and compare candidate against its entire final assembly, then extract and validate it. Keep the current full-cohort Unicycler process untouched, do not run a second resource-heavy assembly in parallel. Wait until the cohort run finishes before calculating discovery fractions and doing systematic cross-isolate screening.
+
+## 27 December 2026: interim whole-project circular-contig grep while full survey runs
+
+User executed a read-only `grep -H 'circular=true'` over
+`ncppb-dec-26/unicycler-short-reads/*/assembly.fasta` and
+`si-dec-2026/unicycler-short-reads/*/assembly.fasta` while
+the **46-genome Unicycler batch was still executing**.
+
+Results available at that moment:
+- NCPPB_4353 contig `24`, 40,955bp, Unicycler relative depth 1.95x, `circular=true`; *previous short-read rescue*, outside 46-complete-hybrid cohort; not yet independently validated.
+- NCPPB_994 contig `39`, 15,957bp, relative depth 3.94x, `circular=true`; **primary cohort**; substantial separate Illumina/ONT mapping and circular-junction support already recorded; plasmid identity/isolate provenance still to be checked.
+- Slovenian project: **none found among the assembly FASTAs existing at the time of grep**; this is an *interim* result, not a completed-cohort absence claim.
+
+User expects fewer missed small plasmids among Slovenian
+`X. campestris` isolates than in diverse NCPPB
+`Xanthomonas` strains. Treat this as a **prior
+hypothesis**, not an established result. The
+cohort difference in taxonomic diversity may be
+relevant but cannot alone establish a difference
+in plasmid recovery.
+
+**After completion**, examine *all* assembly
+FASTAs/GFAs, not only `circular=true`:
+noncircular small contigs, graph components,
+candidate-to-chromosome alignments, Hybracter
+Plassembler internal outputs, high-MAPQ short-read
+coverage, ONT read-selection effects and
+plasmid-associated genes. Distinguish
+(a) pre-existing Hybracter plasmids,
+(b) new candidates absent from final output,
+(c) internally assembled but not reported
+candidates, (d) unresolved/rejected loci.
+Denominators must exclude incomplete rescue
+samples NCPPB_1106 and NCPPB_4353 from the
+46 complete-hybrid main cohort.
