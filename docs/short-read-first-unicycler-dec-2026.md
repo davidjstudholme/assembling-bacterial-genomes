@@ -748,3 +748,84 @@ this means **Hybracter/Plassembler recovered the candidate molecule's sequence d
 **Best next step:** Validate NCPPB 994 candidate by competitive Illumina mapping to original Hybracter chromosome **plus** candidate, quantifying its nonzero, uniform, unique coverage and paired-end support of the circular junction; independently inspect ONT read support and possible cross-sample contamination. If these checks support it, annotate plasmid-replication/maintenance features or compare with plasmid sequence databases. Mark `candidate, circular assembly supported, sequence recovered internally by Plassembler, read validation pending`, *not* yet confirmed plasmid. Preserve both original and candidate sequences unchanged.
 
 **Publication/analysis framing:** This case illustrates how an Illumina-only complementary workflow can rescue a putative small plasmid that was *already assembled internally* using Illumina reads but was *not emitted in Hybracter's final output* because the hybrid finishing path rejected the selected ONT FASTQ. Quantify similar failures in the other isolates before generalizing.
+
+## 27 December 2026: NCPPB 994 competitive Illumina mapping strongly supports independent circular element
+
+The user independently mapped NCPPB 994 paired
+fastp Illumina reads to a combined FASTA of
+the original Hybracter 5,092,155bp chromosome
+and Unicycler circular contig 39 (15,957bp),
+then ran `samtools quickcheck`, `samtools index`,
+and `samtools coverage` both with all reads
+and `-q 20` (minimum MAPQ 20).
+
+**Actual measured output:**
+
+| Competitive Illumina coverage | Hybracter chromosome | Circular candidate 39 |
+|---|---:|---:|
+| Reference length | 5,092,155 bp | **15,957 bp** |
+| Numreads (all alignments) | 13,292,209 | **167,063** |
+| Covered bases (all reads) | 5,092,155 | **15,957** |
+| Reference coverage (all reads) | 100% | **100%** |
+| Mean depth (all reads) | 351.158x | **1,402.35x** |
+| Mean MAPQ (all reads) | 59.4 | **60.0** |
+| Number of MAPQ>=20 mapped reads | 13,161,235 | **167,060** |
+| Reference coverage MAPQ>=20 | 99.6816% | **100%** |
+| Mean depth MAPQ>=20 | 347.794x | **1,402.34x** |
+
+Candidate-to-chromosome mean-depth ratio
+**1402.35/351.158 = approximately 3.994x**.
+The candidate's depth persists essentially
+unchanged under stringent MAPQ filtering,
+making cross-mapping to the chromosome
+unlikely to explain the high Illumina coverage.
+It is consistent with a small multicopy
+circular replicon, but **depth ratio is not
+a quantitative estimate of cellular copy
+number** without addressing sequencing biases,
+and cannot distinguish a genuine isolate
+plasmid from sufficiently abundant
+contaminating circular DNA.
+
+**Evidence already established:**
+- Independent Unicycler assembly:
+  `circular=true` 15,957bp sequence.
+- Original Hybracter internal Plassembler
+  short-read GFA: one 15,957bp segment,
+  self-link `1 + -> 1 +` and *exact same
+  full sequence after reverse-complement and
+  circular permutation*.
+- Plassembler's hybrid Unicycler job then
+  failed because `plasmid_long.fastq` was
+  not valid FASTA/FASTQ, and it emitted
+  empty plasmid FASTA.
+- No `minimap2 -x asm5` alignment of
+  candidate to the original Hybracter chromosome.
+- Combined-reference Illumina mapping:
+  100% breadth at ~1,402x uniquely mapped depth,
+  about 4x chromosomal depth.
+
+**Next:** Independently validate circular
+end/start junction with Illumina reads.
+One rigorous method is to rotate the circular
+candidate by roughly half its length, build
+a new combined chromosome+rotated-candidate
+reference and remap FASTQ pairs; the original
+contig's former end/start junction then lies
+in the *interior* of the rotated molecule and
+can be crossed by ordinary, correctly oriented
+read pairs. Quantify uniquely mapped primary
+reads with alignment CIGAR covering the
+repositioned junction, proper-pair coverage
+and base-quality checks. Confirm sequence
+identity of the rotated reference by exact
+cyclic permutation; do not modify the original
+candidate/Hybracter files.
+
+Thereafter investigate candidate sequence
+annotation for recognizable plasmid replication
+or maintenance genes, compare to known plasmid
+databases, inspect original ONT reads and
+cross-isolate contamination. **Still a strongly
+supported candidate, not yet fully biologically
+validated as an isolate-derived plasmid.**
