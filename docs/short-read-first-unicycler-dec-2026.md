@@ -1308,3 +1308,70 @@ The arithmetic (479,982,206bp selected against
 ~100x target hypothesis, not proof of a particular
 implementation. Avoid changing project FASTQs,
 installations or pipeline state during this inspection.
+
+## 27 December 2026: user approved expansion to all complete-hybrid genomes during break
+
+The user's explicit intention is to run the **entire remaining Illumina-only Unicycler cohort** inside a detached `screen` session while away. Six independent pilot assemblies are already complete (NCPPB 1593, 631, 2436, 994; Slovenian 18 and 23); two separate NCPPB rescue assemblies (1106 and 4353) were already finished. On the 48-manifest project collection, this implies **40 outstanding complete-genome assemblies**, provided those read pairs are present.
+
+I checked the installed repository script
+`scripts/short_read_first_unicycler.py`:
+- `--input-source hybracter-fastp` resolves per-sample reads from
+  `<project>/hybracter-hybrid/processing/qc/fastp/<sample>_{1,2}.fastq.gz`.
+- `--run --include-complete` executes all `plasmid_survey` rows, *sequentially*; defaults to no `--samples` restriction.
+- Existing `assembly.fasta` outputs are skipped and nonempty incomplete output directories are not overwritten.
+- Disk free space is checked before each sample; choose `--min-free-gb 50` instead of the default 20GB given previous total /data 885GB, available 238GB.
+- **Caution:** exceptions from individual Unicycler commands are reported as `run_status=failed_exit_...` and processing continues; the *driver* can nevertheless exit zero. Always inspect per-sample `run_status` in final TSV rather than interpreting `tee` exit status as proof all succeeded.
+- `--threads 8` and single-sample processing are suited to ~62GB RAM; don't add concurrent runs.
+- Keep processed read-only FASTQs, Hybracter references and original genomes untouched.
+
+**Preflight (no assembly execution):**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate unicycler-sr
+mkdir -p short-read-first/logs
+python3 scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --input-source hybracter-fastp \
+  --plan short-read-first/plasmid_survey_all46_preflight.tsv
+```
+
+**Launch in `screen -S unicycler-all`, if available pairs are satisfactory:**
+```bash
+set -o pipefail
+python3 -u scripts/short_read_first_unicycler.py \
+  --projects ncppb-dec-26 si-dec-2026 \
+  --input-source hybracter-fastp \
+  --plan short-read-first/plasmid_survey_all46_results.tsv \
+  --threads 8 --min-free-gb 50 --run --include-complete \
+  2>&1 | tee short-read-first/logs/plasmid_survey_all46.log
+```
+Detach with Ctrl-A, D. Monitor elsewhere using
+`tail -f short-read-first/logs/plasmid_survey_all46.log`,
+`df -h /data`, and `screen -ls`. At completion
+inspect TSV for any `failed_exit_*`,
+`missing_or_ambiguous_reads`,
+`nonempty_output_check_manually`,
+`disk_space_below_threshold`,
+or `finished_missing_assembly`. The actual
+comparison and candidate validation are a
+**separate step** after these assemblies finish;
+do not automatically upload sequence records
+or assign plasmid identity.
+
+**Important new Hybracter workflow finding from user's source grep:** The installed
+`workflow/rules/processing/qc.smk` line 41 explicitly runs
+`filtlong --target_bases {params.target_bases} --min_mean_q {params.qual} --min_length {params.length} {input.fastq} | pigz ...`.
+`workflow/rules/preflight/functions.smk` contains
+`getMinBases` and target-depth logic. The nearly
+exact 480Mb selected from 4.8Mb expected NCPPB994
+genome is therefore directly consistent with a
+**hard `--target_bases` selection to ~100x
+genome coverage**, together with filtering on
+mean Q and a minimum length. The precise
+`params.length` and whether this was a distinct
+24,405bp cutoff must still be checked: 24,405bp
+is the observed minimum retained read length,
+not automatically the configured minimum.
+No changes to Hybracter workflow are currently
+recommended during this survey.
