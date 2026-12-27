@@ -585,3 +585,36 @@ Do not edit an already submitted NCBI assembly
 based on the candidate until independent
 validation and the original submitter's chosen
 release policy are addressed.
+
+## 27 Dec 2026: NCPPB 994 mapping prerequisites and Plassembler directory confirmed
+
+The user inspected the exact NCPPB 994 project and found:
+- `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_994`
+- `ncppb-dec-26/hybracter-hybrid/stderr/plassembler_hybrid/NCPPB_994.log`
+- `ncppb-dec-26/hybracter-hybrid/supplementary_results/plassembler_individual_summaries/NCPPB_994_plassembler_summary.tsv`
+- BWA: `/data/djs217/miniconda3/envs/trycycler_env/bin/bwa`
+- Samtools: `/data/djs217/miniconda3/envs/trycycler_env/bin/samtools`
+- Filtered Illumina reads present:
+  `ncppb-dec-26/hybracter-hybrid/processing/qc/fastp/NCPPB_994_1.fastq.gz` (~386MiB),
+  `NCPPB_994_2.fastq.gz` (~402MiB).
+- `unicycler.log` contains a generic explanation that completed circular contigs may be reoriented; the excerpt does **not** independently demonstrate the circular junction for the specific 15,957bp contig. `assembly.fasta` header **does** explicitly say `circular=true`.
+
+Next **read-only inspection** (separately from expensive mapping):
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+PL=ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_994
+echo '=== Plassembler output inventory ==='
+find "$PL" -maxdepth 3 -type f -printf '%P\t%s bytes\n' | sort | head -90
+echo '=== Plassembler summary ==='
+cat ncppb-dec-26/hybracter-hybrid/supplementary_results/plassembler_individual_summaries/NCPPB_994_plassembler_summary.tsv
+echo '=== Plassembler log end ==='
+tail -70 ncppb-dec-26/hybracter-hybrid/stderr/plassembler_hybrid/NCPPB_994.log
+```
+
+Next independent **Illumina competitive mapping**:
+- Create a separate new FASTA with the *original* Hybracter NCPPB994 chromosome and the contig 39 sequence, renamed `NCPPB994_plasmid_candidate_39`. Original sequences must not be modified; validate length/hash.
+- Run `bwa index`, `bwa mem -t 8 -M` for paired fastp reads, sorted/indexed BAM in `short-read-first/plasmid-candidates/NCPPB_994/validation/` and save `samtools flagstat`, `samtools coverage` and `samtools depth` for both replicons. Use MAPQ>=20 for a separate unique-read view, noting repeat cross-mapping. Check per-base depth uniformity and structural split alignments.
+- Validate original circular breakpoint independently with read pairs or alignments spanning the junction of a two-copy tandem reference or a reoriented candidate; mere BWA mapping of individual Illumina pairs to linear FASTA does not by itself verify circularity.
+- Inspect ONT support and possible contamination; absence of an ONT match alone is not disproof in size-biased libraries.
+
+Do **not** call NCPPB994 a verified plasmid or change its NCBI genome submission based on the initial circular flag and absence of alignment alone.
