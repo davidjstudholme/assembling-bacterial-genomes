@@ -966,3 +966,81 @@ present in other isolates in this batch.
 Do not edit submitted NCBI assemblies or
 claim confirmed plasmid identity without these
 provenance checks.
+
+## 27 December 2026: NCPPB 994 filtered ONT read length strongly suggests small-plasmid size-selection bias
+
+User inspected
+`ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_994_filt_trim.fastq.gz`:
+
+```
+reads: 12,537
+bases: 479,982,206
+minimum read length: 24,405 bp
+average length: 38,285.3 bp
+median length: 35,811 bp
+maximum read length: 106,706 bp
+read N50: 38,074 bp
+GC: 64.79%
+```
+
+The independent, strongly read-supported circular
+candidate is **15,957 bp**. **Every ONT read
+retained at this Hybracter stage is longer than
+the complete circular candidate**, making
+removal of ordinary full-length plasmid-derived
+molecules a plausible explanation for an
+invalid/empty selected `plasmid_long.fastq`
+and loss of candidate from final Plassembler
+output. However, length statistics alone do
+**not** prove the molecule was present among
+original ONT reads and eliminated by filtering;
+longer ONT concatemeric/chimeric reads may
+also contain plasmid sequence.
+
+The user's search found
+`../project-12388/P0272_261208_12388/12_filtlong/12388_NCPPB_994_PBM97466_pass_dtrim_filtlong.fastq.gz`
+as another ONT-derived file, but it is
+**already Filtlong-processed**. Files
+`../project-12388/X0146/01_reads/12388_NCPPB_994_S583_R1_001.fastq.gz`
+and `..._R2_001.fastq.gz` are **Illumina
+paired-end reads, not original ONT files**.
+Do not label either the Filtlong-processed file
+or paired-end files as pre-filter ONT data.
+
+**Next priority: find and measure an actual
+pre-Filtlong/pre-length-selection ONT FASTQ**,
+and (as an independent, more efficient test)
+map the existing *filtered* ONT reads to a
+combined reference to see whether any
+plasmid-derived long/chimeric reads survive.
+Start with a read-only inventory:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+find ../project-12388/P0272_261208_12388 \
+  -type f \( -iname '*NCPPB_994*.fastq*' -o -iname '*994*fastq*' \) \
+  -printf '%p\t%s bytes\n' | sort
+seqkit stats -a \
+  ../project-12388/P0272_261208_12388/12_filtlong/12388_NCPPB_994_PBM97466_pass_dtrim_filtlong.fastq.gz \
+  ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_994_filt_trim.fastq.gz
+```
+If no true pre-filter read file exists in
+the project folder, inspect sequencing
+facility's higher-level `pass` and
+basecalling directories, but avoid a huge
+unbounded recursive crawl across all data
+without need. Compare sequences or map
+reads, and document length-filter thresholds
+in Hybracter/Filtlong logs.
+
+**Scientific provisional conclusion:** the
+case demonstrates a potentially consequential
+bias of **long-read input preprocessing/
+plasmid finishing**, rather than showing
+that ONT sequencing intrinsically cannot
+sequence this molecule. Both original
+Plassembler and independent Unicycler used
+Illumina evidence to reconstruct an identical
+15,957-bp circular sequence; Plassembler's
+hybrid step subsequently failed on unusable
+long-read input. Do not conflate this with
+nucleotide-polishing benefit.
