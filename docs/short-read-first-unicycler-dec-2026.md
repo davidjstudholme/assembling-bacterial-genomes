@@ -1044,3 +1044,55 @@ Illumina evidence to reconstruct an identical
 hybrid step subsequently failed on unusable
 long-read input. Do not conflate this with
 nucleotide-polishing benefit.
+
+## 27 December 2026: Crucial ONT upstream read reservoir located for NCPPB 994
+
+The user found an ONT FASTQ from the Sequencing Facility pipeline which is
+*already Filtlong-processed* but **upstream of Hybracter's selection**:
+
+`../project-12388/P0272_261208_12388/12_filtlong/12388_NCPPB_994_PBM97466_pass_dtrim_filtlong.fastq.gz`
+
+`seqkit stats -a`:
+- **716,744 reads**, **5,883,797,662 bp**, min **500 bp**, median **5,450 bp**,
+  mean **8,209.1 bp**, N50 **13,867 bp**, max 162,574 bp, GC 64.71%.
+- File on disk ~**4,521,119,175 bytes**.
+
+Contrast the Hybracter input downstream of read selection,
+`ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_994_filt_trim.fastq.gz`:
+- **12,537 reads**, **479,982,206 bp**, min **24,405 bp**,
+  median **35,811 bp**, mean **38,285 bp**, N50 **38,074 bp**,
+  max 106,706 bp, GC 64.79%.
+- This is **1.75% of upstream read records** and
+  **8.16% of upstream bases**.
+
+**Interpretation:** The Hybracter long-read input is strongly biased toward
+longer molecules; it is likely a deliberate selected ~90x chromosome
+read subset, not necessarily a problematic filter or sequence loss by accident.
+The candidate 15,957-bp circular DNA is shorter than **every retained
+Hybracter ONT read**, but the earlier Facility Filtlong output contains many
+reads within the relevant size range. **Do not claim yet that those shorter
+reads originate from the plasmid.**
+
+**Most decisive next test:** align each of these **two** ONT read files
+*competitively* with minimap2 map-ont against the existing
+`short-read-first/plasmid-candidates/NCPPB_994/validation/combined_reference.fasta`
+(original 5,092,155-bp Hybracter chromosome plus the exact 15,957-bp
+candidate). Preserve PAF rows **only for candidate mappings**,
+count uniquely mapped read IDs, their query lengths and approximate aligned
+fractions, using MAPQ>=20 as a more conservative subset.
+Retain full context that no significant candidate alignment in the selected
+subset versus candidate alignments upstream would support
+*read selection as the mechanism* of losing plasmid evidence.
+Conversely, if neither ONT set has convincing plasmid matches,
+Illumina-only support remains strong but ONT evidence is lacking,
+without proving plasmid DNA was never present in the ONT library.
+
+For validation, candidate mappings spanning almost the entire circle can
+originate from linearised fragments of plasmid molecules, with an implicit
+breakpoint. A plasmid-origin ONT read mapping to just part of the reference
+is not by itself a validated molecule; check alignment extent, read
+identity, strand, near-circular junction evidence, spurious/chimeric
+mappings, ONT read barcode assignment and possible batch contamination.
+
+Use `set -o pipefail`, avoid launching 46-sample analyses,
+and preserve the original candidate and all original FASTQ files.
