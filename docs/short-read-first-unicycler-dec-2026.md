@@ -1443,3 +1443,8 @@ The user proposes a broader systematic scan for plasmids missed in **historical 
 **When to start:** First finish and validate the December 2026 46-genome plasmid survey, develop robust batch candidate-screening and status TSV scripts, then establish the cross-project inventory. A retrospective project scan will be especially valuable for comparing ONT-only/ONT-first hybrid and Illumina-first assembly styles. Avoid broad reassembly until the pilot reveals false-positive and resource cost rates.
 
 **Persistent handover for the future historical audit:** [Retrospective plasmid-recovery audit — roadmap and handover](../polishing-analysis/RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md). This records the NCPPB 994 case, the 46-genome denominator, validation criteria and next steps once the current run finishes.
+
+
+## Historical Unicycler circular-contig reconnaissance (27 December 2026)
+
+A preliminary scan of historical `*unicycler*/assembly.fasta` files found **43 circular-labelled FASTA records across 16 isolates and eight project directories**. The records include both filtered and unfiltered assembly outputs, so this is not a count of unique replicons or plasmids. A 5.17-Mb circular-labelled NCPPB_2063 sequence is chromosome-scale; small high-depth records in NCPPB_2997/2998 and multiple candidate replicons in NCPPB_3204, NCPPB_536 and NCPPB_646 deserve sequence-level review. See the [dated inventory and priorities](../polishing-analysis/HISTORICAL_CIRCULAR_CONTIG_SCREEN_2026-12-27.md) and [retrospective audit handover](../polishing-analysis/RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md).
