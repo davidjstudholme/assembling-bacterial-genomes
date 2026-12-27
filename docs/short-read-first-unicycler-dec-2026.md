@@ -829,3 +829,52 @@ databases, inspect original ONT reads and
 cross-isolate contamination. **Still a strongly
 supported candidate, not yet fully biologically
 validated as an isolate-derived plasmid.**
+
+## 27 December 2026: NCPPB 994 rotated-reference competitive Illumina mapping completed
+
+The user successfully prepared the rotated chromosome+candidate
+reference and ran `bwa mem` + `samtools sort`,
+index, and `samtools coverage -q 20`
+on the full NCPPB 994 processed Illumina pair.
+
+**Rotated reference mapped coverage:**
+- Original 5,092,155bp Hybracter chromosome:
+  `numreads=13161234`, `covbases=5075943`,
+  `coverage=99.6816%`,
+  `meandepth=347.794x`, `meanmapq=60`.
+- 15,957bp circular candidate, rotated:
+  `numreads=166991`, `covbases=15957`,
+  `coverage=100%`,
+  `meandepth=1402.29x`, `meanmapq=60`.
+- Candidate/chromosome high-MAPQ depth ratio
+  **~4.03**; coverage remains almost identical
+  to original-reference competitive mapping
+  (candidate 1402.34x, 100%, MAPQ60).
+- The BWA command completed normally, sorted BAM
+  and coverage produced. The user has not yet
+  supplied a read-by-read junction-spanning
+  audit. Rotating alone is **not** proof of
+  circular junction support.
+- For a 15,957bp candidate with rotation offset
+  `15957//2 = 7978` (zero-based),
+  the original FASTA end/start junction occurs
+  between **rotated 1-based positions
+  7,979 and 7,980**.
+- Next independent evidence: verify entire rotated
+  candidate equals source circular permutation;
+  inspect uniquely mapped proper-pair primary
+  Illumina reads with alignment CIGAR covering
+  **both** positions 7979 and 7980, require
+  actual matched bases (`M`/`=`/`X` rather
+  than deletion/skip) and ideally base quality
+  >=20 at both; report independent template
+  names, both strands, and reads 1/2.
+  The ~4x depth suggests substantial breakpoint
+  support is likely but this must be measured.
+
+No NCBI genome version or plasmid submission
+has been modified. Candidate is strongly supported
+by whole-sequence assembly concordance,
+circular graph topology and high-coverage
+Illumina reads; final biological validation and
+contamination/plasmid-marker assessment remain.
