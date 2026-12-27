@@ -61,3 +61,7 @@ The original Hybracter v1 output (5,344,271bp) is **already submitted** with raw
 ## Working conclusion
 
 Our observed data **strongly support** a *small typical nucleotide-level impact* of Illumina polishing (combined median **3 changed bases**, **78.3% of assemblies <=5**). They **suggest**, but do **not yet quantify**, a less frequent and potentially much more consequential *structural diagnostic value*. Confirm that with focused analysis of outliers and a systematic scan for structural flags among otherwise low-change assemblies.
+
+## Future extension: retrospective plasmid-recovery audit
+
+A dedicated [historical missed-plasmid audit roadmap and handover](RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md) now captures the long-term multi-project design, including reuse of existing assemblies, stringent plasmid confirmation and sample/NCBI provenance. **Do not expand retrospective analyses before reviewing the 46-complete-hybrid-genome survey**, which is running separately. NCPPB 994 has strong candidate evidence but remains a putative plasmid pending biological provenance checks; the NCPPB 4353 rescue isolate is excluded from the primary 46-genome denominator.
