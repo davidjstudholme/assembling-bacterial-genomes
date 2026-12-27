@@ -685,3 +685,33 @@ Illumina mapping (with explicit MAPQ filtering)
 and independent circular-junction validation.
 Keep the original Hybracter and Plassembler
 output unchanged.
+
+## 27 December 2026: Root cause isolated — Plassembler assembled a 15,957-bp short-read segment but failed on its long-read input
+
+User inspected preserved NCPPB 994 Plassembler internal Unicycler stdout/stderr/log.
+
+**Actual final error:**
+```
+Error: .../processing/plassembler/NCPPB_994/plasmid_long.fastq is not in either FASTA or FASTQ format
+```
+
+**Preceding internal Unicycler stage:**
+- SPAdes assembly ran through k=127.
+- At each selected higher k (53–127), one contig with zero dead ends remained.
+- Depth filtering removed **193 contigs / 45,796bp**, leaving a simple graph.
+- Unicycler reported **`1 anchor segments (15,957 bp) out of 1 total segments (15,957 bp)`**.
+- Only then did the hybrid run fail when attempting to use `plasmid_long.fastq`.
+- Plassembler treated the failed Unicycler step as a negative result, printed `No plasmids found`, and wrote empty `plassembler_plasmids.fasta`, `.gfa` and summary files.
+- The original input `short_read_concat_R1.fastq`, `short_read_concat_R2.fastq` and `plasmid_long.fastq` are now **missing from the original processing directory** (likely removed as intermediate files; actual reason not yet verified). Do not assert that `plasmid_long.fastq` was definitely empty as opposed to malformed/unavailable at original run time.
+
+**Crucial distinction from previous interpretations:** Plassembler's *short-read* pipeline appears to have reconstructed an **exactly 15,957-bp** sequence, matching the independently recovered circular NCPPB 994 candidate's **length**. We have **not yet established sequence identity**, just matching length. Thus this case may demonstrate an **internal hybrid finishing/input handling failure**, not a complete failure to detect the plasmid sequence using Illumina. Do not claim that independent Unicycler found sequence never assembled internally.
+
+**Immediate decisive check:** extract the surviving 15,957-bp segment sequence from `.../unicycler_output/003_overlaps_removed.gfa` (or `002_depth_filter.gfa`) and compare exact sequence and reverse-complement/circular rotation against candidate
+`short-read-first/plasmid-candidates/NCPPB_994/unicycler_contig_39_15957bp.fasta`,
+sequence-only SHA256
+`d6ee7e70e400f7f2b8a16de3ebe9dfe75e4a85a4e36a9e9902996ac3c3901095`.
+For a one-segment GFA `S` line this is straightforward with a standard-library script; verify segment size and whether the GFA sequence uses `*` or actual nucleotides.
+If sequences differ, align them with minimap2 and record relationship.
+Also check whether the retained GFA has an explicit self-link (`L` record), which would strengthen the circularity interpretation.
+
+**Independent validation remains essential:** map Illumina reads competitively to chromosome + candidate, test uniform coverage and circular junction and assess ONT support and contamination. A pipeline failure, matching short-read segment length and independent Unicycler `circular=true` together make a strong candidate, but do not prove biological plasmid identity.
