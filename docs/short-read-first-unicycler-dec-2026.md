@@ -1215,3 +1215,59 @@ checks are complete.
 
 No NCBI record should be updated based on this
 audit alone.
+
+## 27 December 2026: stderr logs empty; Hybracter 4.8Mb manifest provides 100x-depth selection clue
+
+User inspected:
+`ncppb-dec-26/hybracter-hybrid/stderr/filtlong/NCPPB_994.log`
+and
+`.../stderr/porechop/NCPPB_994.log`
+and an `rg` of `stderr` and `logs` for
+`min_length|min_len|keep_percent|target_bases|genome_size|length_weight|filtlong`,
+filtered for `994`. **No matching log text was shown.**
+Empty stderr/log matching is inconclusive; the
+pipeline might not log its complete command line
+in these locations.
+
+The actual NCPPB994 manifest `ncppb-dec-26/hybracter.csv`
+uses **genome_size=4,800,000bp**.
+Hybracter's selected ONT input totals
+**479,982,206bp**, which is almost exactly
+**100 × 4,800,000 = 480,000,000bp** (difference
+17,794bp, ~0.004%). This is **compelling
+numerical evidence for a deliberate target of
+approximately 100x nominal ONT depth**, with a
+preference for retaining longer/high-quality
+reads. It does not by itself identify the
+exact command, version/defaults, filtering
+order or intentional plasmid-read handling.
+
+**Next check local installed workflow rules**
+instead of empty stderr. Read-only command:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate hybracter_env
+ROOT=$(python3 -c 'import hybracter, pathlib; print(pathlib.Path(hybracter.__file__).parent)')
+echo "Hybracter source: $ROOT"
+rg -n -i --glob '*.smk' --glob '*.snakefile' --glob '*.py' \
+  'filtlong|target.bases|keep.percent|length.weight|length_weight|100\*|100 \*|coverage|genome_size' \
+  "$ROOT/workflow" | head -110
+```
+
+**Alternative if workflow rules are unavailable:** Inspect
+`ncppb-dec-26/hybracter-hybrid/` run metadata/config/logs
+and compare high-MAPQ read-name overlap between
+the upstream and selected FASTQs by streaming
+only the 12,537 selected read IDs then one
+upstream pass; avoid reading all FASTQs into memory.
+Potential existence of a fixed 100x limit should
+be described as an inference until the workflow
+rule is verified.
+
+**Strong user-specific caution:** Do not
+advise changing the long-read selection globally
+or re-running all 46 samples based on this
+single case; first test how to keep a second,
+independent short-read plasmid rescue path and
+whether any direct ONT evidence is saved under
+a broader read-selection policy.
