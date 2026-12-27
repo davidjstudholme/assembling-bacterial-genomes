@@ -1375,3 +1375,20 @@ is the observed minimum retained read length,
 not automatically the configured minimum.
 No changes to Hybracter workflow are currently
 recommended during this survey.
+
+## 27 December 2026: full survey running; NCPPB 4353 circular candidate noticed
+
+The user has launched the **full-cohort Illumina-only Unicycler survey in screen**. While it was running, a manual `grep circul */assembly.fasta` in `ncppb-dec-26/unicycler-short-reads` returned:
+
+```
+NCPPB_4353/assembly.fasta:>24 length=40955 depth=1.95x circular=true
+NCPPB_994/assembly.fasta:>39 length=15957 depth=3.94x circular=true
+```
+
+**Important denominator/provenance distinction:** `NCPPB_4353` was already an **incomplete Hybracter rescue** assembled previously (one of two NCPPB rescue cases), **not one of the 46 complete-hybrid primary cohort assemblies** and not necessarily newly assembled during this screen run. It should be tracked as a secondary discovery / rescue analysis, not included in the **46-genome** discovery fraction. `NCPPB_994` remains the well-supported 15,957bp circular candidate in the primary cohort.
+
+**New candidate:** NCPPB 4353 Unicycler sequence `24`, **40,955bp**, graph-relative depth **1.95x**, header `circular=true`. This is an *assembly-defined circular candidate only*. Whether it is plasmid or chromosome-derived, whether Hybracter/Plassembler contained the sequence, its read coverage, circular junction support and annotation have **not** yet been checked. Do **not** claim a second newly confirmed missed plasmid.
+
+The user's `grep` covered only the NCPPB short-read directory and only samples with `assembly.fasta` currently present; it did not survey Slovenian outputs or incomplete ongoing jobs. **Do not conclude that these are the only two circular elements in all 46** while the full run is ongoing.
+
+**Next read-only action** while the survey runs: examine Hybracter's NCPPB_4353 outputs and compare candidate against its entire final assembly, then extract and validate it. Keep the current full-cohort Unicycler process untouched, do not run a second resource-heavy assembly in parallel. Wait until the cohort run finishes before calculating discovery fractions and doing systematic cross-isolate screening.
