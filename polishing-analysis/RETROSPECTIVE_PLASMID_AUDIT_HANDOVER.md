@@ -50,3 +50,12 @@ NCPPB **1106 and 4353** were historical short-read rescue cases with *incomplete
 **Coordination:** [central Unicycler roadmap](../docs/short-read-first-unicycler-dec-2026.md), [Illumina augmentation synthesis](ILLUMINA_AUGMENTATION_SYNTHESIS_2026-12-26.md), [facility executive summary](../reports/illumina-polishing-executive-summary.md).
 
 **Scope guard:** taxonomy/genome assembly/plasmid presence and computational provenance; no need for pathogenesis-focused analysis.
+
+
+## Historical Unicycler reconnaissance (27 December 2026)
+
+A first shell scan of existing `*unicycler*/assembly.fasta` files found **43 circular-labelled FASTA records across 16 isolate identifiers in eight historical project directories**. These are records, not 43 independent plasmids: paired unfiltered/filtered assemblies contain overlapping or changed solutions, and one record is a 5.17-Mb chromosome-scale sequence. The detailed per-isolate inventory and caveats are in [Initial historical Unicycler circular-contig screen](HISTORICAL_CIRCULAR_CONTIG_SCREEN_2026-12-27.md).
+
+Immediate sequence-level priorities include the 1,854-bp high-depth circular records in NCPPB_2997 and NCPPB_2998, multi-replicon candidates in NCPPB_3204/NCPPB_536/NCPPB_646, and reconciliation of assembly-version differences in NCPPB_2494/NCPPB_485. NCPPB_2063's chromosome-sized circular record must not be counted as a plasmid. The NCPPB_1827 header already carries plasmid-name/topology/completeness metadata worth checking against the source records.
+
+This reconnaissance makes it practical to begin with existing assemblies/graphs and a sequence-aware manifest before launching historical reassemblies. The original grep glob is not an exhaustive project inventory; broaden the search systematically after capturing exact file paths, headers, checksums and read accessions.
