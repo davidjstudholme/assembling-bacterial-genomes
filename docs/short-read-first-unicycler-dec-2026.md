@@ -1271,3 +1271,40 @@ single case; first test how to keep a second,
 independent short-read plasmid rescue path and
 whether any direct ONT evidence is saved under
 a broader read-selection policy.
+
+## 27 December 2026: narrow Hybracter source inspection after recursive grep matched embedded Conda files
+
+The user's `grep -RniE` search under the installed
+`hybracter/workflow` was dominated by unrelated
+`workflow/conda/<hash>/lib/python3.13/...` files
+because the search used generic `coverage` and
+descended into the tool's embedded environments.
+The **useful** matched line was
+`hybracter/workflow/hybrid.smk:171`:
+```
+include: os.path.join("rules", "processing", "coverage.smk")
+```
+
+This provides a direct place to inspect workflow
+rules without installing ripgrep:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate hybracter_env
+ROOT=$(python3 -c 'import hybracter,pathlib; print(pathlib.Path(hybracter.__file__).parent)')
+echo "=== Coverage selection rule ==="
+sed -n '1,240p' "$ROOT/workflow/rules/processing/coverage.smk"
+echo "=== Other processing rules ==="
+find "$ROOT/workflow/rules/processing" -maxdepth 1 -type f -print
+echo "=== Narrow workflow search (exclude embedded Conda) ==="
+grep -RniE --exclude-dir=conda \
+  --include='*.smk' --include='*.py' --include='Snakefile' \
+  'target.bases|target_bases|filtlong|seqkit|coverage|length.weight|length_weight|genome_size' \
+  "$ROOT/workflow/rules" "$ROOT/workflow/hybrid.smk" | head -90
+```
+
+No source-code selection rule has yet been verified.
+The arithmetic (479,982,206bp selected against
+4,800,000bp estimated genome) remains a compelling
+~100x target hypothesis, not proof of a particular
+implementation. Avoid changing project FASTQs,
+installations or pipeline state during this inspection.
