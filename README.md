@@ -77,6 +77,8 @@ Paths are relative to the repository root. Review quality, provenance and the ac
 
 ## Genome submission assessment
 
+**28 December 2026 public metadata observation:** The monitoring report retrieved an indexed NCBI BioProject snapshot (approximately 26 December) for PRJNA1437458 reporting 28 assemblies, 29 WGS masters, 53 BioSamples and 106 SRA experiments. Ten strain-level GCA mappings are recorded in [the dated public assembly observations](ncbi_public_assembly_observations_2026-12-28.tsv), cross-checked against the 13 December correspondence inventory. These are report-derived observations, not a fresh direct retrieval during this repository update. NCPPB 151 remains unresolved; the extra WGS master cannot yet be attributed to it. Individual SRA associations, remaining GCA mappings and local-to-public sequence equivalence remain unverified. No new Vibrio count was established. The five coastal Pseudomonas/Ectopseudomonas mappings are documented in the [related deposits inventory](https://github.com/davidjstudholme/vibrio/blob/main/RELATED_PSEUDOMONAS_DEPOSITS.md).
+
 **27 December 2026 release update:** NCBI confirms release of four WGS genomes under [PRJNA742925](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA742925), superseding the [21 December accession and PGAP validation evidence](ncbi_accession_assignments_2026-12-21.tsv). See [release evidence](ncbi_release_2026-12-27.tsv), the [submission tracker](ncbi_submission_status.tsv) and [WGS evidence registry](ncbi_wgs_evidence.tsv).
 
 | Isolate | BioSample | WGS master | Assembly accession reported |
