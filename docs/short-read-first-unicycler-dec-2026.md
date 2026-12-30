@@ -2288,3 +2288,25 @@ Both repeats are 1,218bp, 99.589% identical with five substitutions and occur in
 **Interpretation:** abundant ONT long molecules support the *original Flye* configuration across both repetitive junctions, in combination with the previously demonstrated Illumina-only assembly and approximate single-copy depth. This strongly supports both repeat-copy contexts and genuine omitted DNA. It **does not independently establish excision, inversion, phage/ICE identity or mixed molecular forms**, and MAPQ20 alone cannot exclude all repeat/mapping artifacts. The role of the repeat in triggering Unicycler's post-bridging anchor-pruning algorithm is biologically plausible but not formally observed in an instrumented run.
 
 **Next experimental question:** Do any independent ONT reads support an alternative **inverted interval** between repeats A and B, or an excised circular junction/empty chromosome attachment site? Build candidate junction sequences derived directly from the Flye contig (preserving unique ≥2kb flanks), then competitively align reads for **reference vs alternative** junctions; count independent high-MAPQ molecules spanning *unique sequence on both sides* of each alternative join and characterize support from both ends. Remember inversion between inverted repeats requires two novel junctions, whereas excision into a circle requires appropriate attB and attP (typically direct-repeat-mediated) and attL/attR evidence. Source identity is unknown: do not classify the entire 424kb as a plasmid or the deleted prefix as a prophage on these reads alone. Preserve user-submitted FASTAs.
+
+## 30 December 2026: ONT split-alignment and soft-clipping asymmetry at IS inverted repeat B
+
+User searched `short-read-first/plasmid-candidates/NCPPB_2371/mobile_element_analysis/ont_vs_original_flye.sorted.bam` around each near-identical inverted repeat with `samtools view -F 0x104` (exclude unmapped and secondary, **but retain supplementary**). Each region includes 3kb flanks of a 1218bp repeat. A per-read name scan counted at least one supplementary alignment, ≥1000bp of CIGAR soft/hard clipping (S/H), and SA optional tags:
+```
+Repeat A contig_3:134470–141687:
+  99 distinct mapped ONT names
+  1 with supplementary alignment
+  1 with >=1kb clipping
+  1 with SA tag
+  1 with both supplementary and clipping
+Repeat B contig_3:396838–404055:
+  78 distinct mapped ONT names
+  4 with supplementary alignment
+  28 with >=1kb clipping
+  29 with SA tag
+  4 with both supplementary and clipping
+```
+
+**Interpretation:** A marked asymmetry, with repeat B having much more clipping/SA evidence than repeat A, potentially reflecting a repeat-mediated structural variation or simply mapping complications near the distal IS locus. **DO NOT infer 28 independent inversion/excision molecules**, because clipped and SA-tagged read sets overlap and a CIGAR clipping event may arise from reference limitations, read ends, artifacts or mapping ambiguity. 72 and 54 previous MAPQ20 ONT reads spanning both repeat flanks remain strong support for the original Flye arrangement.
+
+**Next decisive read-level test:** summarize each repeat-B read with clipping/SA tags and actual SA partner locus/strand (including mapping to contig_2 chromosome, contig_3 alternate repeat copy, contig_4), mapQ, CIGAR clip location and length, and count independent read names by partner. Then examine whether breakpoints cluster at repeat B and have consistent orientations. Consider capturing all supplementary alignments from the *whole BAM by read name* (not just reads whose supplementary alignments overlap the local genomic region) or parse each primary's SA:Z tag. To test inversion construct two alternative, uniquely flanked breakpoint junctions and require spanning ONT support for both. To test excision require attB and attP plus occupied-state junctions; geNomad annotation is useful but not dispositive.
