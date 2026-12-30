@@ -1718,3 +1718,25 @@ This supplies **strong long-read adjacency evidence** for **contig22-end → con
 **Important counting caveats:** numbers are **distinct ONT read identifiers per join**, not verified independent DNA molecules; 65 and 73 cannot be added to estimate unique bridging molecules because some reads support both. Seven reads have PAF hits to all three contigs, but meeting this condition alone does not confirm two valid end-to-end joins. The PAF was **filtered to candidate targets**, so no candidate-to-Hybracter chromosome/plasmid links can be detected from that file. The script's join heuristic does not by itself resolve 1.264kb between 22/28 or 60bp between 28/53, nor exclude mapped repeats/chimeras. The 136kb is the *sum* of assembled segments, not a finished replicon length; avoid labelling a complete plasmid/chromosome insertion.
 
 **Next priority**: reconstruct end-to-end link topology including **both unconnected outer ends** (contig22 start and contig53 end), and any links to existing chromosome/plasmid. Map the **same selected ONT reads against the existing six-sequence combined reference without candidate-only PAF filtering**, retain primary and supplementary split alignments, and tabulate candidate-to-known-replicon and outer-end↔outer-end support. Look at the original Unicycler `assembly.gfa` and Flye/Plassembler intermediate graphs. Only pursue graph-guided reconstruction if multiple unambiguous spanning reads and orientation support are present; preserve original deposited assembly unchanged.
+
+## 30 December 2026: 129 selected ONT read names align both missing candidates and known replicons
+
+The user reran minimap2 against the same six-sequence competitive reference but **kept all mappings** (not just candidates):
+`short-read-first/plasmid-candidates/NCPPB_2371/validation/ont_selected_all_replicons.paf`.
+Command: `minimap2 -x map-ont --secondary=no -t 8 combined_reference.fasta NCPPB_2371_filt_trim.fastq.gz`.
+
+**High MAPQ (≥20):**
+| target | alignments | distinct read names |
+|---|---:|---:|
+| candidate_22 | 285 | 284 |
+| candidate_28 | 148 | 148 |
+| candidate_53 | 78 | 78 |
+| chromosome00001 | 11,380 | 11,370 |
+| plasmid00001 | 673 | 672 |
+| plasmid00002 | 1,495 | 810 |
+
+At least 1kb of aligned query and MAPQ ≥20 per hit yielded **129 distinct read names** matching both ≥1 candidate and ≥1 original Hybracter replicon. Observed examples prominently include `candidate_22 + plasmid00001` and `candidate_28 + candidate_53 + chromosome00001` combinations; **these are dual-target read associations, NOT automatically genuine end-to-end structural bridges**. Split alignments can reflect shared repeats, duplicated loci and chimeric ONT reads.
+
+**Interpretation:** The earlier view that the three candidates might be a fully separate plasmid is now especially speculative. Physical linkage to existing replicons is plausible. A contig22/plasmid00001 link and a contig53/chromosome link, if both independently validated, may imply structural differences among chromosomes/plasmids or a more complicated join, not a straightforward single circular missing plasmid. The `plasmid00002` target also has numerous split mappings and deserves caution about repeats.
+
+**Highest-value next experiment:** A *read-only* per-read PAF topology audit for candidate-to-known-replicon alignments, requiring close approach to a candidate outer end (candidate_22 left end or candidate_53 right end, as well as other candidate ends as controls), consistent query ordering, MAPQ≥20, aligned query≥1kb, and bounded query separation/overlap. Report distinct read names and median read gaps for `candidate_22 ↔ plasmid00001`, `candidate_53 ↔ chromosome00001`, and all other candidate/known pairs. Inspect whether the **known-replicon** alignment lies near a terminus or internal coordinate, and whether the same partner coordinates recur on independent molecules. Do NOT infer topology from target-name co-occurrence alone. Consider alternate haplotypes, plasmid integration, strain heterogeneity and contamination before deciding a finished genome replacement. Original submitted sequences must remain intact.
