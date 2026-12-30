@@ -1560,3 +1560,28 @@ Hybracter SHA256: 2ec6101c0392885959555ca2fc5c223440c13994f143104f5d030cea3ad7e3
 **Revised 46-primary-genome circular screen:** exactly two isolates have `circular=true` Unicycler contigs: NCPPB 4273 (known plasmid, exact match) and NCPPB 994 (a strongly read-supported **output omission**, still a putative plasmid pending identity/provenance). Rescue NCPPB 4353 (40,955bp) is separate from the denominator. No Slovenian primary isolate produced a circular-labelled Unicycler contig. **Do not report 1/46 as the total missed-plasmid frequency** until small **noncircular** contigs and graph components have been screened.
 
 **Next priority:** systematically triage the 8,247 contigs smaller than 200kb or circular, first by sequence overlap with all Hybracter assembled replicons, structural/copy-number evidence, and gene content. Avoid 8,247 individual manual validations.
+
+## 30 December 2026: systematic noncircular plasmid-candidate triage — alignment first, interpretation later
+
+After verifying **NCPPB 4273's 52,771-bp circular contig is an exact nucleotide match to Hybracter's reported plasmid**, the next step is to reduce the **8,247 circular-or-≤200kb Unicycler records** to sequences with substantial lack of representation in the full Hybracter final genome.
+
+Committed `scripts/compare_unicycler_vs_hybracter_candidates.py`, a reusable **read-only assembly-comparison script** (Python stdlib + minimap2) which:
+- Reads the finished run plan and candidate inventory created earlier.
+- Includes the **46 primary complete-Hybracter** samples by default, keeping rescue cases separate unless explicitly requested.
+- For each isolate, uses `minimap2 -x asm5 --secondary=no` against the **full original Hybracter final assembly**, including known plasmids, with **all Unicycler contigs** as query to assess their alignment coverage.
+- Writes per-sample PAF files in `short-read-first/plasmid_survey_hybracter_paf/` using atomic temporary files. Existing PAFs are reused and original genome assemblies/FASTQs remain unchanged.
+- Calculates **union of aligned query-coordinate spans**, rather than naive sum of potentially overlapping PAF alignments.
+- Produces one TSV of per-candidate covered/uncovered base counts, coverage fraction, graph-relative depth, circularity, SHA256 and a *screen* flag. The initial screen selects **contigs ≥1kb with ≥500bp unaligned and ≤90% aligned query span**, ranking circular cases first. These are deliberately broad *triage thresholds*, not evidence of a biological replicon.
+- Refuses to produce a misleadingly complete cohort TSV if any sample fails; preserves completed PAFs for safe retry.
+
+**Recommended preflight and full run:**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate trycycler_env
+python3 -m py_compile scripts/compare_unicycler_vs_hybracter_candidates.py
+python3 scripts/compare_unicycler_vs_hybracter_candidates.py --preview-only
+python3 scripts/compare_unicycler_vs_hybracter_candidates.py --threads 8
+```
+
+**Key safeguards:** PAF missing/unaligned sequence may reflect short query fragments, reference divergence, mapping thresholds or repeat copies, and does **not** prove a plasmid or a real novel locus. A circular candidate absent from the final reference still requires read-level and provenance validation. NCPPB994 is the positive omitted-output case; NCPPB4273 is the positive *already present* comparison control. For later analysis of the NCPPB4353 rescue, use `--include-rescues` with a new output file/path and account for incomplete Hybracter targets, rather than misclassifying a rescue as a complete-Hybracter genome. Do not replace NCBI genomes.
