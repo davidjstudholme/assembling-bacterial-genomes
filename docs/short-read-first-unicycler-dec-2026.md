@@ -1965,3 +1965,34 @@ User independently counted `S` segments and total segment sequence lengths in re
 **Next decisive test:** inspect *sequence-level presence* of original missing contig_3 prefix / Unicycler short-read contigs 53 (4,747bp), 28 (37,474bp) and 22 (93,964bp) within the surviving `S` segment strings of the 001, 002, 003, 004, 005 and 006 graphs. Use exact unique k-mer presence in both orientations as a fast, robust first-pass, followed by graph segment alignments and Unicycler logs if the sequence disappears between two specific stages. Include the *entire original Flye suffix* as a positive control for graph reconstruction. Do not treat per-segment k-mer presence as proof a complete locus path or circular replicon exists. Do not rerun or overwrite source assemblies.
 
 If stage 005 has almost all candidate-specific kmers and stage 006 has none, the likely cause is Unicycler's graph cleanup/removal; if already absent in 001, focus Plassembler input extraction/read selection; if partly lost earlier, investigate the transition. Inspect Unicycler log around `Finalising assembly`, `Removing` and component filtering before attributing cause.
+
+## 30 December 2026: decisive graph-marker audit places NCPPB2371 sequence exclusion at 005→006
+
+User ran exact forward/reverse-complement **101bp markers sampled every 250bp** from independently assembled Unicycler contigs 22 (376 markers), 28 (150 markers), 53 (19 markers), plus final retained Hybracter plasmid00001 (1,144 markers), searching the `S` segment strings of Plassembler's internal Unicycler GFAs.
+
+| internal graph stage | contig22 | contig28 | contig53 | retained plasmid00001 |
+|---|---:|---:|---:|---:|
+| 001_spades_graph_k127 | **376/376 (100%)** | **150/150 (100%)** | **19/19 (100%)** | **1144/1144 (100%)** |
+| 002_depth_filter | 376/376 (100%) | 150/150 (100%) | 19/19 (100%) | 1144/1144 (100%) |
+| 003_overlaps_removed | 375/376 (99.7%) | 150/150 (100%) | 19/19 (100%) | 1142/1144 (99.8%) |
+| 004_long_read_assembly | **156/376 (41.5%)** | **0/150 (0%)** | **0/19 (0%)** | **1105/1144 (96.6%)** |
+| **005_bridges_applied** | **375/376 (99.7%)** | **150/150 (100%)** | **19/19 (100%)** | **1142/1144 (99.8%)** |
+| **006_final_clean** | **0/376 (0%)** | **0/150 (0%)** | **0/19 (0%)** | **1144/1144 (100%)** |
+
+**Major finding:** essentially all unique candidate DNA remains in the assembly's **bridged graph (005)** yet **none** of the sampled candidate markers is present within the **final cleaned graph (006)**, whereas retained plasmid00001 recovers to 100% marker presence. Thus **the exclusion is specifically associated with the internal Unicycler 005→006 final cleaning/contig selection transition**, not early SPAdes reconstruction, depth filtering, or lack of available Illumina sequence. The lower marker retention in stage 004 is *not* proof of irreversible loss, because stage 005 contains nearly everything again (different graph representations).
+
+This is a **sampled exact-sequence kmer audit** rather than a nucleotide-by-nucleotide proof of absence; however, 545/545 candidate markers disappear together at 006, strongly localising the problem.
+
+**Distinguish from NCPPB994:** in 994 Plassembler reconstructed a small 15,957bp circular element internally but did not report it; selection of very long ONT reads also removed candidate-specific evidence. In 2371, both platforms provide high-confidence evidence for an original 424,575bp Flye linear contig, with 138,677bp prefix missing from final 285,923bp noncircular plasmid; Plassembler's internal Unicycler apparently excluded its prefix during final graph cleanup despite nearly complete representation at 005.
+
+**Next decisive audit:** inspect `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/unicycler_output/unicycler.log` around **Bridged assembly graph**, **Final graph**, **Removing**, **Components**, **Dead ends**, **Contig cleanup**; inspect 005/006 GFA `S` segments, `L` links, and `P` paths to determine whether candidates were in the same component as retained plasmid or removed as dead-end tips/false branches. Compare overlap in candidate markers and read/graph support before making claims about exact cleaning algorithm or bug. Preserve deposited/authoritative FASTAs and avoid automatic assembly replacement.
+
+Suggested read-only command:
+```bash
+D=ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/unicycler_output
+grep -nEi 'bridg|final|clean|remov|component|tip|dead.end|contig|graph' "$D/unicycler.log" | tail -110
+for f in "$D/005_bridges_applied.gfa" "$D/006_final_clean.gfa"; do
+ echo "=== $f: record counts ==="
+ awk -F '\t' '{counts[$1]++} END {for (x in counts) print x,counts[x]}' "$f" | sort
+done
+```
