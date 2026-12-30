@@ -1539,3 +1539,24 @@ Both files were created locally on the server, not automatically committed to Gi
 ## 30 December 2026: NCPPB 4273 comparison narrowed to exact plasmid-size match
 
 The user checked the full-cohort candidate inventory: **NCPPB_4273 Unicycler contig 21**, `length=52771`, `depth=1.26x`, `circular=true`, uppercase-sequence SHA256 `2ec6101c0392885959555ca2fc5c223440c13994f143104f5d030cea3ad7e3ab`. The Hybracter final plasmid FASTA `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4273_plasmid.fasta` contains **one 52,771-bp sequence**, GC ~54.3%. Exact length agreement strongly suggests an already-reported plasmid; *sequence identity has not yet been tested*. The next check is full-length circular-rotation and reverse-complement identity; if neither is exact, align sequences and quantify differences before concluding. The primary-cohort fraction of *missed* circular elements is **not** 2/46 without this comparison; NCPPB_994 remains the independently established output omission.
+
+## 30 December 2026: NCPPB 4273 circular plasmid — exact nucleotide identity verified
+
+The user performed a direct standard-library FASTA comparison of **Unicycler contig 21** and the **Hybracter-reported plasmid00001** for NCPPB 4273.
+
+```
+Unicycler: 21 length=52771 depth=1.26x circular=true
+Hybracter: plasmid00001 length=52771 plasmid_copy_number_short=1.27x plasmid_copy_number_long=5.32x circular=true
+Both lengths: 52771 52771
+Exact match: True
+Forward circular rotation: True
+Reverse-complement circular rotation: False
+Unicycler SHA256: 2ec6101c0392885959555ca2fc5c223440c13994f143104f5d030cea3ad7e3ab
+Hybracter SHA256: 2ec6101c0392885959555ca2fc5c223440c13994f143104f5d030cea3ad7e3ab
+```
+
+**Final classification for NCPPB 4273: plasmid recovered by both workflows, exactly identical as written (no rotation or reverse complementation required)**. It is **NOT** a missed-plasmid case. Its relative Unicycler graph depth (1.26x) agrees very closely with Hybracter's reported *short-read* copy-number estimate (1.27x); the separate *long-read* estimate is 5.32x and should not be overinterpreted without examining mapping/selection bias.
+
+**Revised 46-primary-genome circular screen:** exactly two isolates have `circular=true` Unicycler contigs: NCPPB 4273 (known plasmid, exact match) and NCPPB 994 (a strongly read-supported **output omission**, still a putative plasmid pending identity/provenance). Rescue NCPPB 4353 (40,955bp) is separate from the denominator. No Slovenian primary isolate produced a circular-labelled Unicycler contig. **Do not report 1/46 as the total missed-plasmid frequency** until small **noncircular** contigs and graph components have been screened.
+
+**Next priority:** systematically triage the 8,247 contigs smaller than 200kb or circular, first by sequence overlap with all Hybracter assembled replicons, structural/copy-number evidence, and gene content. Avoid 8,247 individual manual validations.
