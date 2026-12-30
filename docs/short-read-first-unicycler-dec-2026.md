@@ -1535,3 +1535,7 @@ The script enumerated **8,247** contigs meeting *either* `circular=true` *or* si
 - `short-read-first/plasmid_survey_all46_inventory_samples.tsv`
 - `short-read-first/plasmid_survey_all46_inventory_candidates.tsv`
 Both files were created locally on the server, not automatically committed to GitHub.
+
+## 30 December 2026: NCPPB 4273 comparison narrowed to exact plasmid-size match
+
+The user checked the full-cohort candidate inventory: **NCPPB_4273 Unicycler contig 21**, `length=52771`, `depth=1.26x`, `circular=true`, uppercase-sequence SHA256 `2ec6101c0392885959555ca2fc5c223440c13994f143104f5d030cea3ad7e3ab`. The Hybracter final plasmid FASTA `ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_4273_plasmid.fasta` contains **one 52,771-bp sequence**, GC ~54.3%. Exact length agreement strongly suggests an already-reported plasmid; *sequence identity has not yet been tested*. The next check is full-length circular-rotation and reverse-complement identity; if neither is exact, align sequences and quantify differences before concluding. The primary-cohort fraction of *missed* circular elements is **not** 2/46 without this comparison; NCPPB_994 remains the independently established output omission.
