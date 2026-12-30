@@ -1698,3 +1698,23 @@ The user mapped **Hybracter's selected ONT input** `ncppb-dec-26/hybracter-hybri
 **Critical next step:** quantify **distinct high-MAPQ ONT read names** supporting the 22-end/28-start, 28-end/53-start, and any 53-end/22-start or candidate-to-known-replicon bridges, with **aligned target-end proximity**, consistent orientation and allowable query gaps; inspect `assembly.gfa` connectivity and surviving Flye/Plassembler intermediate graphs. PAF alone cannot establish a complete circular replicon, because split alignments may reflect repeats/chimeras; require multiple independent spanning reads, alignment consistency, and alternate assembly support. Avoid treating all 511 PAF records as independent reads.
 
 Original submitted/Hybracter FASTAs are unchanged. Do not report an additional plasmid or replace public NCBI records pending structural resolution.
+
+## 30 December 2026: NCPPB 2371 supported ONT links — 65 reads 22→28, 73 reads 28→53
+
+User independently ran a first-pass bridge counter on
+`short-read-first/plasmid-candidates/NCPPB_2371/validation/ont_selected_candidates.paf`, filtering MAPQ ≥20 and at least 1,000bp aligned query per record, then requiring query/order and near-contig-terminal placement (≤500bp from inferred ends, allowed query gap -100 to 2,500bp).
+
+**Results:**
+```
+Distinct reads with all three contig names: 7
+candidate_22 -> candidate_28: Independent read names 65
+  Example f6930881-3ddc-4018-b803-f2e85186aac0; inferred read gap 1264bp
+candidate_28 -> candidate_53: Independent read names 73
+  Example 98c2fb7e-20f7-4f8a-b1c2-145d8af1e607; inferred read gap 60bp
+```
+
+This supplies **strong long-read adjacency evidence** for **contig22-end → contig28-start → contig28-end → contig53-start**, consistent with the earlier MAPQ60 example reads and competitive Illumina coverage. The three contigs total 136,185bp of uniquely mapped, high-depth Illumina sequence that is absent from all final Hybracter replicons at asm5/asm20 sensitivity.
+
+**Important counting caveats:** numbers are **distinct ONT read identifiers per join**, not verified independent DNA molecules; 65 and 73 cannot be added to estimate unique bridging molecules because some reads support both. Seven reads have PAF hits to all three contigs, but meeting this condition alone does not confirm two valid end-to-end joins. The PAF was **filtered to candidate targets**, so no candidate-to-Hybracter chromosome/plasmid links can be detected from that file. The script's join heuristic does not by itself resolve 1.264kb between 22/28 or 60bp between 28/53, nor exclude mapped repeats/chimeras. The 136kb is the *sum* of assembled segments, not a finished replicon length; avoid labelling a complete plasmid/chromosome insertion.
+
+**Next priority**: reconstruct end-to-end link topology including **both unconnected outer ends** (contig22 start and contig53 end), and any links to existing chromosome/plasmid. Map the **same selected ONT reads against the existing six-sequence combined reference without candidate-only PAF filtering**, retain primary and supplementary split alignments, and tabulate candidate-to-known-replicon and outer-end↔outer-end support. Look at the original Unicycler `assembly.gfa` and Flye/Plassembler intermediate graphs. Only pursue graph-guided reconstruction if multiple unambiguous spanning reads and orientation support are present; preserve original deposited assembly unchanged.
