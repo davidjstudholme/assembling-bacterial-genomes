@@ -1740,3 +1740,25 @@ At least 1kb of aligned query and MAPQ ≥20 per hit yielded **129 distinct read
 **Interpretation:** The earlier view that the three candidates might be a fully separate plasmid is now especially speculative. Physical linkage to existing replicons is plausible. A contig22/plasmid00001 link and a contig53/chromosome link, if both independently validated, may imply structural differences among chromosomes/plasmids or a more complicated join, not a straightforward single circular missing plasmid. The `plasmid00002` target also has numerous split mappings and deserves caution about repeats.
 
 **Highest-value next experiment:** A *read-only* per-read PAF topology audit for candidate-to-known-replicon alignments, requiring close approach to a candidate outer end (candidate_22 left end or candidate_53 right end, as well as other candidate ends as controls), consistent query ordering, MAPQ≥20, aligned query≥1kb, and bounded query separation/overlap. Report distinct read names and median read gaps for `candidate_22 ↔ plasmid00001`, `candidate_53 ↔ chromosome00001`, and all other candidate/known pairs. Inspect whether the **known-replicon** alignment lies near a terminus or internal coordinate, and whether the same partner coordinates recur on independent molecules. Do NOT infer topology from target-name co-occurrence alone. Consider alternate haplotypes, plasmid integration, strain heterogeneity and contamination before deciding a finished genome replacement. Original submitted sequences must remain intact.
+
+## 30 December 2026: NCPPB 2371 candidate-to-known-replicon end association counts
+
+User ran initial per-read PAF candidate-end association audit
+on `short-read-first/plasmid-candidates/NCPPB_2371/validation/ont_selected_all_replicons.paf` (MAPQ≥20; aligned query span≥1kb; candidate target endpoint within 500bp; query alignment gap/overlap -200 to 2000bp):
+
+```
+candidate_22 start plasmid00001 reads=72
+    example f3e23620-966d-48d0-b703-8cd7ab88d4ac gap=1203
+    plasmid alignment target 6–14144
+candidate_53 end chromosome00001 reads=57
+    example 98c2fb7e-20f7-4f8a-b1c2-145d8af1e607 gap=26
+    chromosome alignment target 4801691–4828824
+candidate_53 start chromosome00001 reads=54
+    same example and chromosome coordinates
+```
+
+**Key caution:** The earlier code tested whether a candidate alignment *reached either reference end*, but did not verify which candidate end was actually **adjacent to the known-replicon alignment on the read**. This double-counts contig53 start and end for long alignments traversing almost the entire 4,747bp contig. The 57 and 54 counts **must NOT be interpreted as independent opposite-end joins**. Mixed target co-occurrence is not yet a validated structural join, and a chromosome–plasmid connection warrants especially cautious structural interpretation.
+
+The examples show an intriguing possibility of **candidate22 start near plasmid00001 start** and **candidate53 end near chromosome00001 end**. Next audit must require (a) alignment adjacency on the read with a nonambiguous side, (b) matching candidate contig end, (c) consistent reference strand/orientation, (d) partner alignment coordinate clustering near the same **reference end or breakpoint**, and (e) multiple independent read IDs with median and range of query gaps. Chromosome end positions are dependent on assembly rotation; do not infer biological structure merely because a reference alignment lies near its sequence end.
+
+The provisional arrangement is `plasmid00001 — candidate22 — candidate28 — candidate53 — chromosome00001`, but it is **a hypothesis only**. Alternative explanations: chimeric reads, repeats, heterogeneous molecules, collapsed/incorrect assembly graph or biological integration/rearrangement. No FASTA joining or NCBI replacement until validated.
