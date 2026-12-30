@@ -1845,3 +1845,27 @@ The candidate contigs cover **136,185bp** of the first **137,477bp** of Flye con
 **Major revision to earlier interpretation:** Mixed PAF reads associating the candidates with plasmid00001 and chromosome may arise from the same original Flye linear contig endpoints/rotation and plasmid reassignment, not necessarily a new chromosome–plasmid integration event. The output sequence loss is a **post-Flye pipeline processing/curation problem**, distinct from NCPPB994 (Plassembler internal circular reconstruction not reported and long-read subset lacking candidate reads). This is directly relevant to the overarching Illumina augmentation study: independent Illumina-only assembly exposed **a substantial loss despite the sequence being assembled correctly by ONT originally**.
 
 **Next decisive test:** align final Hybracter plasmid00001 vs the original Flye `contig_3` using `minimap2 -x asm20 -c` (and consider `asm5` for higher stringency); report target coordinates, aligned fraction, exact matching, gaps and orientation. Then identify **precisely which intermediate Hybracter processing stage** changed or trimmed the original 424,575bp contig. Inspect Plassembler input chromosome and plasmid sequence pre-/post-processing, not only final outputs. Do not change existing public submissions or claim newly discovered plasmids.
+
+## 30 December 2026: NCPPB2371 exact Flye-truncation breakpoint found — 138,677 bp absent after Flye
+
+The user aligned both final Hybracter plasmid sequences to the **original primary Flye assembly** with
+`minimap2 -x asm20 -c --secondary=no`:
+
+```
+plasmid00001  285923  0 285898  +  contig_3  424575  138677 424575  285897 285898  60
+plasmid00002   51767  0  51767  -  contig_4  101833    4340  56107   51767  51767  60
+```
+
+These are **PAF zero-based half-open coordinates**. The key result is that the 285,923bp final `plasmid00001` is almost exactly the **terminal 285,898bp of Flye's original noncircular `contig_3`**, spanning `contig_3[138677:424575]` with **285,897/285,898 matching bases**, MAPQ60. Final plasmid00001 has an extra ~25bp not in this main PAF alignment (terminal difference or other processing, not yet resolved).
+
+All three missing Illumina-only Unicycler contigs had previously mapped **100% identical** to upstream `contig_3`:
+- contig53 (4,747bp) t1..4748
+- contig28 (37,474bp) t4805..42279
+- contig22 (93,964bp) t43513..137477
+The omitted Flye prefix is **138,677bp**, versus **136,185bp** of independent Unicycler contig sequence. Difference **2,492bp** comprises t0..1 (1bp), internal t4748..4805 (**57bp**), t42279..43513 (**1,234bp**), and t137477..138677 (**1,200bp**). These lengths sum to 2,492bp.
+
+**This establishes at nucleotide resolution** that the 136kb of Illumina-supported sequence **was originally assembled correctly by the primary ONT Flye assembler but was omitted later from Hybracter's final released-candidate assembly**. The final noncircular 285.9kb plasmid is a near-exact downstream suffix of the original 424.6kb linear Flye contig. This is a **post-Flye processing/truncation issue**, not missing ONT input. It is not evidence for three separate novel plasmids.
+
+Also `plasmid00002` (51,767bp) maps exactly on the reverse strand to part of circular, repetitive Flye `contig_4` (101,833bp), t4340..56107. Distinguish this normal plasmid reconstruction from the linear `contig_3` truncation.
+
+**Next action:** identify precisely which Hybracter stage removed original contig_3 prefix 138,677bp by comparing stage-wise source FASTAs and their Flye-contig_3 alignments. Start by inspecting the primary `processing/assemblies/NCPPB_2371/` and `processing/plassembler/NCPPB_2371/` directories, `processing/plassembler/` FASTA files and sample-specific logs/flags/assembly summaries. In particular, determine if Plassembler's chromosome/plasmid extraction or LRGE-style trimming/reorientation pruned the prefix; do not assign blame before inspecting files. Any revised assembly requires independent structure/topology and sequence validation; preserve original deposited assembly versions.
