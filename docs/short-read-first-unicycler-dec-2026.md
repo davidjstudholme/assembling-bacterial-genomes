@@ -2010,3 +2010,31 @@ User inspected `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/
 **Crucial next distinction:** determine if missing segment markers reside in **a separate disconnected component** at 005 or are in **the same component as the retained plasmid00001**. Count connected components on `S` and `L` records of `005_bridges_applied.gfa`, sum unique segment lengths per component, classify which components contain candidate-marker matches and retained-plasmid marker matches; inspect original log lines 305–335 for the table and bridge decisions. If a disconnected component containing ~136kb is omitted from the final clean graph, investigate final-component filtering rules; if part of the same component as plasmid, investigate branch-pruning/path selection and possible read-supported alternative topology. Unicycler hybrid finish did not necessarily report failure, but false deletion of read-supported DNA warrants broader QC.
 
 **Caveat:** The reduction from 27/28 to 2/1 in GFA does **not** alone quantify the 138kb excluded since segment merging/overlaps and branch pruning can change graph counts and total segment bp.
+
+## 30 December 2026: component-level audit shows missing NCPPB2371 DNA is in SAME 005 graph component as retained plasmid
+
+User inspected `005_bridges_applied.gfa` by unioning undirected graph `L` edges and asking which components contain 101bp markers from Unicycler contigs 22,28,53. Also read `unicycler.log` lines 305–345.
+
+**Bridged-graph components:**
+```
+component 1: 12 segments, 12 links, sum(segment lengths)=425,669bp
+   segment IDs: 1,2,5,6,8,11,12,13,18,20,21,24
+   contig22 markers 375/376, contig28 markers 150/150, contig53 markers 19/19
+component 2: 10 segments, 10 links, sum length=51,767bp
+   IDs: 3,4,7,9,10,22,23,25,26,27
+   candidate marker counts 0
+component 3: 4 segments, 6 links, sum length 408bp; no candidate markers
+component 4: 1 segment, 0 links, length 170bp; no candidate markers
+```
+
+Final `006_final_clean.gfa` Unicycler summary:
+```
+total 2 segments, 1 link, total length 337,690bp
+component 1: 1 segment, 0 links, 285,923bp, incomplete
+component 2: 1 segment, 1 link, 51,767bp, complete
+```
+**IMPORTANT:** The ~136kb omitted prefix and ~285kb retained plasmid sequence were very likely in the **same large connected graph component before final cleaning**, rather than being discarded because they were a separate disconnected component. The component's total 425,669bp is close to original Flye linear contig_3 424,575bp, but *summed GFA segment lengths are not a reconstructed path length* (overlaps, repeated branches, etc.). Confirm retained plasmid1 markers also fall inside component 1 rather than relying only on length.
+
+**Narrowed hypothesis:** the internal Unicycler `005→006` transition **selected/pruned one path or branch within the large component**, omitting the authentic 138,677bp prefix. The exact final-cleaning routine, path topology, and whether a graph tip/alternative path was excluded are **not proven**. Do not call this a distinct missing plasmid or assert circularity of component 1. No NCBI replacement.
+
+**Next high-value check:** per-segment marker presence for retained plasmid1 and each of the three candidates on 005 graph, and an oriented adjacency list with each segment's length/depth and endpoint degrees. Determine if the excluded sequence is a linear tip attached to the retained 285kb path or an alternative bubble; then inspect Unicycler source final clean implementation, logs around stage 005→006 and intermediate graph paths. The user's directed/undirected interpretation should remain explicit.
