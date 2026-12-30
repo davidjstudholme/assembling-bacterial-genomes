@@ -1869,3 +1869,46 @@ The omitted Flye prefix is **138,677bp**, versus **136,185bp** of independent Un
 Also `plasmid00002` (51,767bp) maps exactly on the reverse strand to part of circular, repetitive Flye `contig_4` (101,833bp), t4340..56107. Distinguish this normal plasmid reconstruction from the linear `contig_3` truncation.
 
 **Next action:** identify precisely which Hybracter stage removed original contig_3 prefix 138,677bp by comparing stage-wise source FASTAs and their Flye-contig_3 alignments. Start by inspecting the primary `processing/assemblies/NCPPB_2371/` and `processing/plassembler/NCPPB_2371/` directories, `processing/plassembler/` FASTA files and sample-specific logs/flags/assembly summaries. In particular, determine if Plassembler's chromosome/plasmid extraction or LRGE-style trimming/reorientation pruned the prefix; do not assign blame before inspecting files. Any revised assembly requires independent structure/topology and sequence validation; preserve original deposited assembly versions.
+
+## 30 December 2026, 17:16 UTC: NCPPB2371 intermediate-file and Plassembler-log audit narrows loss stage
+
+User inspected the complete on-server workflow file inventory and logs. The main Flye assembler produced all three contigs at 09:59:28 on 20 December 2026, final main Flye assembly:
+`ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2371/assembly.fasta` (**5,355,234bp across 3 sequences**, including `contig_3` at 424,575bp).
+
+Key **on-disk stage files**:
+- `processing/plassembler/NCPPB_2371/flye_output/assembly.fasta` (copy of original main Flye, file size 5,444,520 bytes) and matching `assembly_info.txt`.
+- `processing/plassembler/NCPPB_2371/unicycler_output/assembly.fasta` (342,586 bytes).
+- `processing/plassembler/NCPPB_2371/plassembler_plasmids.fasta` (343,491 bytes) and `plassembler_plasmids.gfa`.
+- `processing/pre_polish/NCPPB_2371_chromosome_plus_plasmids.fasta` (5,252,808 bytes).
+- `processing/complete/medaka_rd_1`, `medaka_rd_2`, `polypolish`, `pypolca`: subsequent full-genome outputs around 5.17Mbp, after the sequence reduction.
+- Original Flye subdirectories and original `assembly_graph.gfa` still available.
+
+**Plassembler log (20 December 2026)**:
+- Short reads partitioned by `non_chromosome.bed` and `chromosome.bed`; inspect these BEDs carefully.
+- Plassembler called internal hybrid Unicycler with `short_read_concat_R1.fastq`, `short_read_concat_R2.fastq`, `plasmid_long.fastq`; start 10:10:51, **successfully finished 10:23:06**.
+- `Unicycler identified plasmids. Calculating Plasmid Copy Numbers.`
+- `Filtering contigs below depth filter: 0.25` followed explicitly by **`No plasmids were filtered due to low depth.`**
+- Plassembler successfully finished at 10:25:06. No sign of failure or low-depth rejection from these logs.
+- Dnaapler ran later (14:35) on one chromosome assembly; cannot explain the **pre-polish** plasmid candidate already shortened.
+
+**Updated, better-scoped conclusion:** the 138,677bp beginning of original Flye `contig_3`, perfectly supported by three Illumina-only Unicycler contigs and ONT, was absent **by the Plassembler final-output/pre-polishing stage**. It is plausible that partitioning/selection before or inside Plassembler internal hybrid Unicycler contributed, but its exact mechanism is **not established**. Specifically, we have NOT yet compared Plassembler's internal `unicycler_output/assembly.fasta` with the full Flye reference, and we have NOT examined `non_chromosome.bed` or `chromosome.bed`. Do not assert the entire issue is a Plassembler bug until those controls are checked. This is a different failure mode from NCPPB994's internal circular candidate being reconstructed but unreported.
+
+**Next targeted read-only check**:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+conda activate trycycler_env
+D=ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371
+FLYE=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2371/assembly.fasta
+echo "=== Read partition BEDs ==="
+for f in "$D"/non_chromosome.bed "$D"/chromosome.bed; do
+ if [ -f "$f" ]; then echo "$f"; head -30 "$f"; fi
+done
+echo "=== Internal and output FASTA contigs ==="
+for f in "$D"/unicycler_output/assembly.fasta "$D"/plassembler_plasmids.fasta; do
+ if [ -s "$f" ]; then echo "$f"; seqkit stats -a "$f"; grep '^>' "$f"; fi
+done
+echo "=== Plassembler internal Unicycler vs main Flye ==="
+minimap2 -x asm20 -c --secondary=no -t 4 "$FLYE" "$D/unicycler_output/assembly.fasta" \
+  | awk -F '\t' 'BEGIN{OFS="\t"} {print $1,$2,$5,$6,$8,$9,$10,$11,$12}' | head -50
+```
+Check whether internal Unicycler captures the original t0..138677 region; if not, work backward from the read partition, `plasmid_long.fastq` and Unicycler input FASTQs. Do not mutate original assembly files or NCBI records.
