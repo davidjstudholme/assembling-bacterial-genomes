@@ -67,3 +67,10 @@ The user reports that the full Illumina-only Unicycler survey has finished. The 
 **Resume now:** pull GitHub and run `scripts/inventory_unicycler_plasmid_candidates.py` on `short-read-first/plasmid_survey_all46_results.tsv` to produce `short-read-first/plasmid_survey_all46_inventory_samples.tsv` and `..._candidates.tsv`, preserving exact sequence hashes and sample/cohort labels. This parser uses Python's standard library, not Biopython, and never overwrites existing outputs.
 
 Separate **46 complete-hybrid primary cases** from **NCPPB 1106/4353 rescue cases**. Prioritize circular contigs absent from original Hybracter final assemblies, but also inspect small noncircular contigs and graph components; then reuse the NCPPB994 competitive Illumina/ONT validation workflow. Do not initiate the broader historical screening until the 46-genome candidate inventory has been assessed.
+
+
+## 30 December 2026: full pilot-screen results and next decision
+
+The complete 48-sample Illumina-only Unicycler run and inventory are now verified: **40 new assemblies plus 8 previous**, zero missing/invalid FASTAs, with **46 primary complete-Hybracter isolates** and **2 rescue isolates**. Circular-labelled contigs occurred in **NCPPB_994 and NCPPB_4273 (2/46 primary)** and **NCPPB_4353 (1/2 rescues)**; **none** were detected in 23 Slovenian primary-cohort assemblies. The screen produced **8,247 records** matching circularity or ≤200-kb length and therefore requires robust triage, not 8,247 individual plasmid validation attempts. Note that Hybracter already reported a **52,771-bp plasmid for NCPPB_4273**, making comparison to that sequence the immediate high-value check. The NCPPB_994 plasmid omission remains the mechanistic exemplar, but its identity as a native plasmid is still pending biological provenance checks.
+
+Proceed with a sequence-aware comparison to full Hybracter outputs for the two primary circular contigs and the rescue candidate; next develop prioritization for small *noncircular* fragments (coverage, uniqueness, plasmid markers and graph components). Only after assessing the systematic primary cohort should we expand retrospective analyses.
