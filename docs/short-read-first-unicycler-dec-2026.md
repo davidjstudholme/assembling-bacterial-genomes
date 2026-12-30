@@ -1604,3 +1604,22 @@ The three NCPPB 2371 contigs together total **136,185bp**, have normal (~0.93–
 The NCPPB 3374 and 631 differences are small *partial query-span gaps* and may reflect alignment edges or divergence; lower priority until NCPPB 2371 is understood. The script's output `short-read-first/plasmid_survey_all46_hybracter_comparison.tsv` and 46 PAFs remain **on the user's server** and are not automatically tracked in GitHub. There are **no flagged Slovenian** primary-cohort contigs under this threshold, but that is not proof all Slovenian plasmid sequences are represented.
 
 **Immediate next step:** run a read-only targeted summary of NCPPB 2371's three contigs (header, GC%, sequence hashes), Hybracter final replicons (length, GC) and coverage information, followed by targeted reference and raw-read checks. Preserve original assemblies and avoid updates to NCBI until validated.
+
+## 30 December 2026: NCPPB 2371 three unmatched Unicycler contigs resemble resident Xanthomonas sequence in GC/depth
+
+User inspected `ncppb-dec-26/unicycler-short-reads/NCPPB_2371/assembly.fasta` and the complete hybrid `NCPPB_2371_final.fasta`, finding:
+
+| Sequence | Length bp | GC% | Relative Unicycler short-read depth / Hybracter copy |
+|---|---:|---:|---|
+| Unicycler 22 | 93,964 | **64.46** | 0.93x |
+| Unicycler 28 | 37,474 | **65.36** | 0.93x |
+| Unicycler 53 | 4,747 | **64.46** | 0.98x |
+| Hybracter chromosome00001 | 4,828,826 | **64.93** | — |
+| Hybracter plasmid00001 | 285,923 | **64.32** | short-read copy=0.9x, long-read copy=0.89x |
+| Hybracter plasmid00002 | 51,767 | **61.21** | short-read copy=1.27x, long-read copy=8.07x, circular |
+
+The three unaligned short-read contigs have bacterial-like 64–65% GC and approximately unit relative depth, **similar to chromosome and existing large plasmid00001**, though GC/depth alone are non-diagnostic. Their approximately equal depth suggests possible common single-copy component; not proven, and they lack `circular=true`.
+
+**Next step:** more sensitive alignment (e.g. `minimap2 -x asm20`, then if needed `blastn` if installed) against the *full* Hybracter assembly. Inspect any mapping in detail. If still no homology, competitively map raw/fastp Illumina reads to Hybracter full assembly plus the three queries and quantify uniform coverage and MAPQ; inspect GFA connectivity and compare to close references. Existing Hybracter plasmid00001 is 285,923bp with similar GC/copy estimate, so test whether the three contigs relate to plasmid structural alternatives or paralogues; avoid prematurely declaring three new plasmids.
+
+Safety: no original submitted assembly replacement. Keep new comparison files distinct and versioned.
