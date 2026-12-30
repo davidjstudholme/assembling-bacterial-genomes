@@ -6,6 +6,16 @@
 
 The [13 December 2026 catalogue snapshot](https://github.com/davidjstudholme/assembling-bacterial-genomes/blob/e7cb67cfd4abfac0c4046cec4b40ea72111ad4d6/GENOME_CATALOGUE.md) contains 59 isolate rows with 23 explicit pathovar labels. Of these, 33 still use *X. axonopodis*. The review table also includes NCPPB 1061, identified in a paper but missing a recorded label. Other blank and species-only records remain outside this initial screen.
 
+## 0. Unblock current NCBI submissions (30 December 2026)
+
+- [ ] Reply to the NCPPB 2228 chromosome-completeness query by **27 January 2027**; verify terminal continuity before stating circularity.
+- [ ] Follow up the NCPPB 481 Fix request and verify chromosome/plasmid topology, identity and names; investigate the 391 bp sequence.
+- [ ] Reconcile original chromosome accessions and previous plasmid submissions for NCPPB 577 and 885; respond to the joint NCBI inquiry.
+- [ ] Resolve NCPPB 557 submission ownership/login access; correct the existing submission rather than creating a duplicate.
+- [ ] Check NCPPB 840 and 2368 public release on/after 2 January 2027; record versioned WGS/GCA accessions and compare released sequences with submission FASTAs. Automated PGAP validation is not final release.
+
+Detailed evidence and strain IDs: [30 December NCBI checkpoint](docs/ncbi-submission-checkpoint-2026-12-30.md). These are archive-curation actions, not taxonomic determinations.
+
 ## 1. Reconcile the strongest published matches
 
 | Priority | Evidence | Deliverable |

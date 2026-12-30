@@ -58,3 +58,7 @@ The fingerprint ignores FASTA headers, case, wrapping and sequence order, but pr
 ## Interpretation and limitations
 
 The submitted FASTA is a reproducible curated combination of Hybracter and Unicycler outputs. It is a candidate preferred curated assembly, distinct from a preferred unmodified assembler output. Exact reconstruction verifies provenance, not biological accuracy. The 38 kb circular contig has relatively low reported Unicycler depth; equivalence to the removed Hybracter contig has not been established by alignment. Circularity and plasmid identity have not been independently validated. No assembly recommendation or public release status is changed by this note.
+
+## NCBI status update (28 December 2026)
+
+GenBank assigned a WGS accession to SUB16686620 (PRJNA742925; SAMN42280123), and PGAP output passed automated release validation. The PGAP notice specifies 2 January 2027 or earlier if accession/sequence becomes public; final manual review and release remain unverified. The newly assigned accession is withheld from public GitHub pending release verification. When released, compare the deposited sequences with the recovered submission using the fingerprint above; do not assume sequence identity or revise assembly preference solely because PGAP validation passed. See [NCBI checkpoint](../../docs/ncbi-submission-checkpoint-2026-12-30.md).

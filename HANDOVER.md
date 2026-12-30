@@ -2,6 +2,10 @@
 
 [Roadmap](ROADMAP.md) · [Review table](pathovar_review.tsv) · [Catalogue maintenance](CONTRIBUTING.md)
 
+## NCBI submission checkpoint (30 December 2026)
+
+See [correspondence-derived status and actions](docs/ncbi-submission-checkpoint-2026-12-30.md) and [submission tracker](ncbi_submission_status.tsv). Prioritise the NCPPB 2228 chromosome query (reply by **27 January 2027**), NCPPB 481 replicon metadata and the 577/885 plasmid-history query. The 481 Fix request is awaiting response. Resolve the cross-project NCBI account-access blocker for 557 before attempting correction or resubmission. Monitor 840 and 2368 for public release on/after 2 January 2027, then reconcile exact accessions and sequence versions. No new species assignments or assembly preferences are implied.
+
 ## Resume here
 
 Start with **NCPPB 1063**. Badel et al. explicitly link the *ricini* pathotype to ICMP 5747. Record the versioned assembly from their PRJNA814626 separately from the repository’s PRJNA1129907 assembly. Determine whether the two holdings agree before extending the published interpretation to the remaining eight records. Next reconcile 1827 and 1061, then the *cassiae* cohort.
