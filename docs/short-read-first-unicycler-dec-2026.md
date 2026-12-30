@@ -1912,3 +1912,22 @@ minimap2 -x asm20 -c --secondary=no -t 4 "$FLYE" "$D/unicycler_output/assembly.f
   | awk -F '\t' 'BEGIN{OFS="\t"} {print $1,$2,$5,$6,$8,$9,$10,$11,$12}' | head -50
 ```
 Check whether internal Unicycler captures the original t0..138677 region; if not, work backward from the read partition, `plasmid_long.fastq` and Unicycler input FASTQs. Do not mutate original assembly files or NCBI records.
+
+## 30 December 2026: pinpointed NCPPB2371 loss to Plassembler internal hybrid Unicycler or its upstream read selection
+
+User inspected `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/unicycler_output/assembly.fasta` and `plassembler_plasmids.fasta`. They are **both 2 sequences totaling 337,690bp**:
+- internal contig `1 length=285923 depth=1.00x`; final plasmid copy-number-short 0.9x, long 0.89x, noncircular.
+- internal contig `2 length=51767 depth=1.44x circular=true`; final plasmid copy-number-short 1.27x, long 8.07x, circular.
+
+Direct `minimap2 -x asm20 -c --secondary=no` of the internal Unicycler FASTA against original main Flye assembly gave:
+```
+1  285923  + contig_3  138677 424575  285897 285898 60
+2   51767  - contig_4    4340  56107   51767  51767 60
+```
+The **internal Unicycler contig 1 already corresponds only to the terminal 285,898bp of the original 424,575bp Flye contig_3**. The missing Flye prefix `contig_3[0:138677]` was absent before Plassembler's final reporting. Thus **Plassembler's final export/copy-number/depth filter and subsequent Hybracter polishing did NOT cause this loss**. The causal stage is **either upstream Plassembler read extraction/selection or Plassembler's internal hybrid Unicycler assembly**. Do not assert a particular software bug or filtered read mechanism yet.
+
+`non_chromosome.bed` and `chromosome.bed` files were not present at the checked paths (their loop printed no content), possibly due to intermediate cleanup. Avoid treating this as evidence extraction was not performed; contemporaneous Plassembler log records their use.
+
+**Most important next experiment:** quantify whether reads supplied to Plassembler's internal Unicycler support *each portion* of the original Flye contig_3 (0..138677 versus 138677..424575). Inventory the available `plasmid_long.fastq`, `short_read_concat_R1.fastq`/`R2.fastq`, plus `non_chromosome.bed` if preserved elsewhere. These may be large; use fast file existence/size check before remapping. Plassembler command executed 20 Dec 10:10–10:23 and completed successfully; no plasmids removed by low-depth filter. A strong distinction between coverage of the 138kb prefix and remaining suffix in the *Plassembler-selected* reads would implicate selection, whereas uniformly good coverage of both would implicate internal assembly behavior.
+
+**Do not use this finding to identify the 138kb as a new autonomous plasmid**: long reads physically connect the prefix to the suffix of the same original Flye linear contig. Structural relationship to the chromosome remains provisional; no NCBI edits or sequence replacement until carefully reviewed.
