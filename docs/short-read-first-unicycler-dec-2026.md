@@ -1796,3 +1796,34 @@ Contig22, 28, 53 total 136,185bp and have high-MAPQ coverage from **both** platf
 1. Summarize end-specific partner alignments with partner strand, target-end distance, query gap distribution and consistency per read. In particular split chromosome-reference-start and chromosome-reference-end alignments.
 2. Review original Flye and Plassembler `assembly_info.txt`, `assembly_graph.gfa`, contig path, and NCPPB2371 hybrid final FASTA status; try to locate a separate connection for *plasmid00001's other end*, which is needed for any full structural model.
 3. Audit independent ONT/Illumina support of every proposed junction, candidate GFA topology, and possible alternate haplotypes or contaminants. Preserve all submitted sequence files; no NCBI version update from the current preliminary connectivity alone.
+
+## 30 December 2026: Flye 424,575-bp linear contig points to potential post-Flye loss of NCPPB 2371 sequence
+
+The user inspected the original Hybracter Flye summary
+`ncppb-dec-26/hybracter-hybrid/supplementary_results/flye_individual_summaries/NCPPB_2371_assembly_info.txt`, the final sample summary and Plassembler summary.
+
+**Flye:**
+```
+contig_2   4,828,826bp  cov85  circ=N  repeat=N  multiplicity=1  graph_path=-1,2,1
+contig_3     424,575bp  cov76  circ=N  repeat=N  multiplicity=1  graph_path=3
+contig_4     101,833bp  cov325 circ=Y  repeat=Y  multiplicity=3  graph_path=4
+```
+**Final Hybracter:**
+- chromosome00001 **4,828,826bp**, chromosome listed circular in Plassembler summary; Flye original `contig_2` had circ=N. Beware inconsistent stage-specific circularity claims.
+- plasmid00001 **285,923bp**, `not_circular`, long-read mean depth **76.09x**, short-read mean depth **287.04x**, 0.89–0.90x relative copy.
+- plasmid00002 **51,767bp**, `circular`, long-read mean depth **688.64x**, short-read mean depth **405.6x**, with database hit to X. campestris plasmid sequence.
+
+**New numerical clue:** Flye linear contig_3 **424,575bp** minus final plasmid00001 **285,923bp** = **138,652bp**. Three Illumina-only Unicycler **noncircular** contigs 22/28/53 sum to **136,185bp**; difference **2,467bp**. The lengths are highly suggestive of the three missing sequences being part of the *same original* Flye linear contig, or another change to that contig during post-Flye processing. Likewise Flye contig_3 cover ~76x is near plasmid00001 long-read cover ~76x. **However, numerical length matching is NOT sequence evidence**: need nucleotide alignment before stating those contigs were present in Flye and then omitted.
+
+Potentially crucial distinction: the assembly graph `ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2371/assembly_graph.gfa` and `assembly_info.txt` are available. Plassembler has its own `processing/plassembler/NCPPB_2371/flye_output/assembly_info.txt`, which must **not** be conflated with the main Flye assembly.
+
+**Immediate decisive alignment:** determine the original main Flye `assembly.fasta` path; align final Hybracter plasmid00001 and Unicycler contigs 22/28/53 as *queries* onto original Flye `contig_3` using `minimap2 -x asm20 -c`, report mapped coordinates and alignment breadth. If all segments align to `contig_3` in the suggested order, pinpoint at which downstream stage 138kb was lost; if they do not, investigate different assembly paths. Do not assert chromosome/plasmid integration based solely on mixed ONT read matches.
+
+**Next command (read-only):**
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+D=ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2371
+ls -lh "$D"/assembly.fasta "$D"/assembly_info.txt "$D"/assembly_graph.gfa
+head -15 "$D/assembly_info.txt"
+grep '^>' "$D/assembly.fasta"
+```
