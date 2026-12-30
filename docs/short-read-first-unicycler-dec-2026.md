@@ -2038,3 +2038,29 @@ component 2: 1 segment, 1 link, 51,767bp, complete
 **Narrowed hypothesis:** the internal Unicycler `005→006` transition **selected/pruned one path or branch within the large component**, omitting the authentic 138,677bp prefix. The exact final-cleaning routine, path topology, and whether a graph tip/alternative path was excluded are **not proven**. Do not call this a distinct missing plasmid or assert circularity of component 1. No NCBI replacement.
 
 **Next high-value check:** per-segment marker presence for retained plasmid1 and each of the three candidates on 005 graph, and an oriented adjacency list with each segment's length/depth and endpoint degrees. Determine if the excluded sequence is a linear tip attached to the retained 285kb path or an alternative bubble; then inspect Unicycler source final clean implementation, logs around stage 005→006 and intermediate graph paths. The user's directed/undirected interpretation should remain explicit.
+
+## 30 December 2026: per-segment markers place missing NCPPB2371 sequence directly on oriented graph path into retained plasmid
+
+User analyzed individual `S` segments and `L` links in Plassembler internal Unicycler `005_bridges_applied.gfa` using sampled exact 101-mer markers (step=250 bp), plus a retained-plasmid control.
+
+**Sequence localization:**
+- **Segment 2**: 132,671bp; contains **375/376 markers from Unicycler contig22** and **150/150 from contig28**, but no contig53 or retained plasmid1 markers.
+- **Segment 8**: 4,773bp; contains **19/19 markers from contig53**, no retained plasmid markers.
+- **Segment 1**: 261,170bp; contains **1,045 sampled markers of retained 285,923bp plasmid1** and no omitted candidate markers.
+- Segments 5 (13,976bp), 6 (6,818bp), 11 (2,418bp), 12 (1,201bp) and several tiny segments contain additional retained-plasmid1 marker matches.
+
+Relevant oriented links within the 425,669bp main graph component:
+```
+8+ -> 2-
+12- -> 2+   (reverse-complement traversal gives 2- -> 12+)
+12+ -> 1+
+8+ -> 18+
+18+ -> 2-
+13+ -> 12-
+...
+```
+Therefore **an orientation-consistent path exists `8+ -> 2- -> 12+ -> 1+`**, traversing the segment containing contig53, then the segment containing contigs28/22, then into the segment containing the final retained plasmid. An alternative small path `8+ -> 18+ -> 2-` includes a **57bp** segment18, strikingly close to the **57bp gap** between the contig53 and contig28 perfect matches on original Flye `contig_3` (but verify overlap/sequence before asserting direct equivalence). The direct 8->2 link and via18 route may represent a small repeat/alternative bubble; do not infer the exact finished sequence solely from links.
+
+**Interpretation:** the missing 136kb region was not merely disconnected or omitted because its own separate component was rejected. It appears to occupy the **same large component and a terminal extension leading into the retained 285kb sequence**. The final 006-clean graph (two segments, one 51.8kb self-loop) lacks all candidate markers and retains ~285.9kb suffix. A **final graph path/branch-selection or pruning event** is strongly implicated, but which Unicycler function or decision caused it still needs source/log inspection. Circularity and chromosome/plasmid classification of Flye contig3 remain unproven.
+
+**Next step:** display *all* 005 graph links touching segments 8,18,2,12,1, with segment coverage/depth tags; then inspect installed Unicycler source for the operation between saving `005_bridges_applied.gfa` and `006_final_clean.gfa`. Identify whether removing dead ends, pruning graph components, choosing contigs, or discarding low-depth branches is involved. Preserve original outputs; after diagnosis, consider a targeted validation against the full original 424,575bp Flye contig3 rather than regenerating from scratch.
