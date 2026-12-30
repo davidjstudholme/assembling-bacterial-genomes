@@ -1585,3 +1585,22 @@ python3 scripts/compare_unicycler_vs_hybracter_candidates.py --threads 8
 ```
 
 **Key safeguards:** PAF missing/unaligned sequence may reflect short query fragments, reference divergence, mapping thresholds or repeat copies, and does **not** prove a plasmid or a real novel locus. A circular candidate absent from the final reference still requires read-level and provenance validation. NCPPB994 is the positive omitted-output case; NCPPB4273 is the positive *already present* comparison control. For later analysis of the NCPPB4353 rescue, use `--include-rescues` with a new output file/path and account for incomplete Hybracter targets, rather than misclassifying a rescue as a complete-Hybracter genome. Do not replace NCBI genomes.
+
+## 30 December 2026: 46-genome Unicycler-vs-Hybracter assembly alignment completed
+
+User ran `scripts/compare_unicycler_vs_hybracter_candidates.py --preview-only` (46/46 input files available), then `--threads 8`. All **46 primary complete-Hybracter genomes** were compared; **7,364** Unicycler circular-or-≤200kb contigs evaluated. Flag counts: **7,357** not shortlisted, **1** circular with Hybracter match (NCPPB 4273, independently established exact nucleotide identity), **1** absent circular (NCPPB 994), **5** potentially unrepresented noncircular contigs. **Six** candidate contigs in **four** isolates met the broad screen thresholds.
+
+| Isolate | Unicycler contig | bp | Unaligned query bp | Aligned fraction | Relative graph depth | Circular |
+|---|---:|---:|---:|---:|---:|---|
+| NCPPB 994 | 39 | 15,957 | 15,957 | 0 | 3.94x | yes |
+| **NCPPB 2371** | **22** | **93,964** | **93,964** | **0** | **0.93x** | no |
+| **NCPPB 2371** | **28** | **37,474** | **37,474** | **0** | **0.93x** | no |
+| **NCPPB 2371** | **53** | **4,747** | **4,747** | **0** | **0.98x** | no |
+| NCPPB 3374 | 41 | 5,401 | 679 | 0.874283 | 0.32x | no |
+| NCPPB 631 | 57 | 2,507 | 644 | 0.743119 | 2.40x | no |
+
+The three NCPPB 2371 contigs together total **136,185bp**, have normal (~0.93–0.98x) relative short-read depth, and have **no minimap2 `asm5` alignments**, but this is a *screen*, not evidence of three missing plasmids. Its existing Hybracter final assembly contains multiple replicons (two plasmid FASTA records, total ~337,690bp); full assembly was already used as reference by the script. Important alternatives: isolate mix-up, contamination, plasmid divergence, graph/assembly artefact or substantive missing bacterial sequence. Investigate the exact Unicycler contig headers, graph neighborhoods, base composition, paired-read evidence, and potentially broader `asm10` or `map-ont` sensitivity before assigning a plasmid label.
+
+The NCPPB 3374 and 631 differences are small *partial query-span gaps* and may reflect alignment edges or divergence; lower priority until NCPPB 2371 is understood. The script's output `short-read-first/plasmid_survey_all46_hybracter_comparison.tsv` and 46 PAFs remain **on the user's server** and are not automatically tracked in GitHub. There are **no flagged Slovenian** primary-cohort contigs under this threshold, but that is not proof all Slovenian plasmid sequences are represented.
+
+**Immediate next step:** run a read-only targeted summary of NCPPB 2371's three contigs (header, GC%, sequence hashes), Hybracter final replicons (length, GC) and coverage information, followed by targeted reference and raw-read checks. Preserve original assemblies and avoid updates to NCBI until validated.
