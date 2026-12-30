@@ -1637,3 +1637,28 @@ minimap2 -x asm20 -c --secondary=no -t 4 \
 mapped three query sequences but produced **0 PAF alignments**; this reproduces the earlier negative `asm5` comparison with a more permissive preset. The reference includes all three final Hybracter replicons (chromosome 4,828,826bp; plasmid00001 285,923bp; plasmid00002 51,767bp). Thus the three sequences have **no detected asm20-level homology to the full published-candidate assembly**. Do not conclude absolute novelty or plasmid status from aligner absence alone.
 
 **Immediate next action:** Build a new combined reference by appending the three candidate contigs under unique names to the complete Hybracter final FASTA and map the **same NCPPB 2371 fastp Illumina reads** competitively with BWA-MEM (paired reads). Report coverage/breadth at MAPQ≥20 for each candidate versus the chromosome and both known plasmids. For each candidate examine uniformity of per-base depth, uniquely placed reads, strand/mate balance, and coverage relative to the host chromosome. Also inspect ONT upstream/selected evidence and possible sample contamination if high-depth evidence persists. Do not modify the originals or submit to NCBI prematurely.
+
+## 30 December 2026: NCPPB 2371 competitively mapped Illumina reads decisively support three unmatched contigs
+
+User successfully constructed a six-sequence reference in
+`short-read-first/plasmid-candidates/NCPPB_2371/validation/combined_reference.fasta`:
+the three original Hybracter final sequences plus Unicycler contigs renamed `candidate_22`, `candidate_28`, `candidate_53`. BWA-MEM mapped the *same* filtered NCPPB 2371 paired Illumina dataset from Hybracter's fastp output, then samtools sorted and indexed
+`short-read-first/plasmid-candidates/NCPPB_2371/validation/illumina_competitive.sorted.bam`.
+The run completed successfully.
+
+**samtools coverage -q 20 results:**
+
+| reference | bp | covered at MAPQ≥20 | breadth % | mean depth × | mean MAPQ |
+|---|---:|---:|---:|---:|---:|
+| chromosome00001 | 4,828,826 | 4,797,913 | 99.3598 | 313.88 | 60 |
+| plasmid00001 | 285,923 | 285,585 | 99.8818 | 283.792 | 59.9 |
+| plasmid00002 | 51,767 | 50,364 | 97.2898 | 367.772 | 59.7 |
+| **candidate_22** | **93,964** | **93,964** | **100.0** | **285.392** | **60** |
+| **candidate_28** | **37,474** | **37,474** | **100.0** | **285.743** | **60** |
+| **candidate_53** | **4,747** | **4,747** | **100.0** | **300.388** | **60** |
+
+Earlier `minimap2 -x asm5` and `-x asm20 -c` yielded no alignment of any of these three sequences to any of the Hybracter final chromosome/plasmid sequences. Thus the 136,185bp of **noncircular** Unicycler sequence is completely covered by competitively, uniquely placed high-MAPQ Illumina data at near-one-copy chromosomal depth, **strong evidence of genuine sequence represented in the input Illumina dataset but omitted from the final Hybracter assembly**. Depth of contigs 22/28 (~285x) is nearly identical to Hybracter's plasmid00001 (~284x), possibly implying membership in the same replicon or copy-number class, but not establishing plasmid linkage. Contig53 (~300x) is also close.
+
+**Interpretation precautions:** high MAPQ and 100% breadth do not independently prove even per-base depth, strand balance, full unambiguously correct assembly or biological provenance. This is an **omitted DNA sequence** finding, not proof of one/three missing plasmids. The unaligned segments may be assembled in distinct graph components and could be contamination or unusual plasmid/chromosomal structures. Do not alter submitted assemblies.
+
+**Next high-value check:** map available upstream (Facility Filtlong) **and selected Hybracter** ONT read files *competitively* to the same six-sequence reference with `minimap2 -x map-ont --secondary=no` and inspect candidate-only PAFs. Because the three candidates are much larger than NCPPB994's 15.9kb plasmid, long ONT reads could directly validate chromosomal/plasmid junctions, contig adjacency or absence in selected long reads. Check query lengths, aligned lengths, MAPQ and candidate-spanning read identities; later examine Unicycler assembly.gfa connectivity and bacterial/plasmid marker annotation. The fact that `candidate_22`/28 have ~285x high-MAPQ short-read depth equivalent to plasmid00001 suggests prioritizing possible linkage to that **285,923-bp known replicon**, without assuming linkage.
