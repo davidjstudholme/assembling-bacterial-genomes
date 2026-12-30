@@ -1762,3 +1762,37 @@ candidate_53 start chromosome00001 reads=54
 The examples show an intriguing possibility of **candidate22 start near plasmid00001 start** and **candidate53 end near chromosome00001 end**. Next audit must require (a) alignment adjacency on the read with a nonambiguous side, (b) matching candidate contig end, (c) consistent reference strand/orientation, (d) partner alignment coordinate clustering near the same **reference end or breakpoint**, and (e) multiple independent read IDs with median and range of query gaps. Chromosome end positions are dependent on assembly rotation; do not infer biological structure merely because a reference alignment lies near its sequence end.
 
 The provisional arrangement is `plasmid00001 — candidate22 — candidate28 — candidate53 — chromosome00001`, but it is **a hypothesis only**. Alternative explanations: chimeric reads, repeats, heterogeneous molecules, collapsed/incorrect assembly graph or biological integration/rearrangement. No FASTA joining or NCBI replacement until validated.
+
+## 30 December 2026: strand-aware NCPPB2371 end-to-replicon ONT bridges identify fixed reference boundaries
+
+The user ran a stricter **strand-aware read adjacency** audit on `short-read-first/plasmid-candidates/NCPPB_2371/validation/ont_selected_all_replicons.paf`. Filters: MAPQ>=20, >=1kb aligned query, candidate end within 500bp, side of ONT read correctly selected using strand, and gap/overlap -200 to 2000bp.
+
+**Results:**
+```
+candidate_22 start -> plasmid00001: 72 distinct ONT read names
+  median query gap: 1211bp
+  plasmid00001 target alignment start range: 6–17
+  plasmid00001 target alignment end range: 1,313–56,070
+  example f3e23620-966d-48d0-b703-8cd7ab88d4ac
+    gap 1203bp, plasmid00001 target 6–14,144 of 285,923bp,
+    candidate strand +, plasmid strand -
+
+candidate_53 end -> chromosome00001: 57 distinct ONT read names
+  median query gap: 20bp
+  chromosome target alignment start range: 2–4,821,849
+  chromosome target alignment end range: 10,445–4,828,824
+  example 98c2fb7e-20f7-4f8a-b1c2-145d8af1e607
+    gap 26bp, chromosome target 4,801,691–4,828,824 of 4,828,826bp,
+    candidate strand -, chromosome strand +
+```
+
+**Interpretation:** The 72 plasmid-side alignments consistently start within ~17bp of the **beginning of plasmid00001**, strongly suggesting a reproducible *reference breakpoint*. The 57 chromosome-side alignments involve reference sequence near its start and/or end, potentially consistent with chromosome-origin circular rotation (or different mapping placements); split by *partner strand and which terminal coordinate* before concluding they all hit the same physical junction. The earlier candidate_53 start/chromosome count was an **end double count** and is *not* present in strand-aware results.
+
+The chain hypothesis is
+`plasmid00001(start) -- [~1.2kb unresolved] -- candidate22(start) -- candidate28 -- candidate53(end) -- chromosome00001(circular boundary)`.
+Contig22, 28, 53 total 136,185bp and have high-MAPQ coverage from **both** platforms. **Important tentative structural hypothesis:** Hybracter `plasmid00001` is **285,923bp and not marked circular** in its FASTA header; it may instead represent a **misassigned chromosomal segment or complex chromosomal accessory region**, not an independent plasmid. This must *not* be asserted as fact until read breakpoint orientation, both ends of plasmid00001, graph adjacency and chromosome topology are thoroughly audited.
+
+**Immediate next checks:**
+1. Summarize end-specific partner alignments with partner strand, target-end distance, query gap distribution and consistency per read. In particular split chromosome-reference-start and chromosome-reference-end alignments.
+2. Review original Flye and Plassembler `assembly_info.txt`, `assembly_graph.gfa`, contig path, and NCPPB2371 hybrid final FASTA status; try to locate a separate connection for *plasmid00001's other end*, which is needed for any full structural model.
+3. Audit independent ONT/Illumina support of every proposed junction, candidate GFA topology, and possible alternate haplotypes or contaminants. Preserve all submitted sequence files; no NCBI version update from the current preliminary connectivity alone.
