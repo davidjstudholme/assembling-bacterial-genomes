@@ -2222,3 +2222,31 @@ N2371M_00364 IS3 family transposase ISXca2 (267bp)
 The first Prokka log indicates tRNA clusters around **52.6–54.6kb** (5 genes) and **92.5–93.3kb** (4 genes), both inside missing 1–138,677bp Flye prefix. These are potential genomic island integration-site neighbourhoods but can reflect normal bacterial tRNA architecture. No obvious named phage capsid/terminase/portal/tail, integrase, relaxase, or conjugation protein in the user's regexp search of Prokka .tsv: **this does not rule out mobile elements** because many proteins are hypothetical and Prokka is not dedicated prophage/ICE predictor.
 
 **Next analyses:** parse Prokka GFF, not just TSV, for genomic start/end coordinates of all 10 annotated transposase CDS and 9 tRNAs, stratify counts across omitted Flye 1–138,677bp vs retained 138,678–424,575bp. Inspect gene neighbourhoods near positions 1, 138677 and 424575, and optional 52–55kb and 92–93kb tRNA clusters. Then use pre-existing `genomad_env` v1.11.2 with a verified database, plus ICE/conjugation protein domain search if useful. Annotation supports IS-rich region, **not confirmed excision or prophage/ICE**. For testing subpopulation dynamics require evidence of occupied attL/attR and empty attB/circular attP junctions among independent ONT reads. Don't assert circularity or change submitted assembly without further validation.
+
+## 30 December 2026 ~21:15 UTC: Prokka GFF coordinates reveal an IS3 transposase immediately before NCPPB2371 omission boundary
+
+User parsed original 424575bp Flye `contig_3` Prokka GFF with boundary after **1-based position 138677**:
+- **omitted region 1–138677**: **127 CDS, 9 tRNAs**.
+- **retained region 138678–424575**: **241 CDS, no tRNAs**.
+- **no CDS spans boundary**.
+
+**Transposase CDS positions (1-based inclusive):**
+```
+omitted  42343–42615   +  N2371M_00041 IS3 ISXac3
+omitted  42633–43487   +  N2371M_00042 IS3 ISXac3
+omitted 137545–137808  +  N2371M_00135 IS3 IS1389
+omitted 137826–138647  +  N2371M_00136 IS3 IS1404
+retained 168812–169774 + N2371M_00174 IS1595 family
+retained 399581–399796 - N2371M_00360 IS3 ISXca2
+retained 399878–400699 - N2371M_00361 IS3 IS1404
+retained 400717–400980 - N2371M_00362 IS3 IS1389
+retained 401025–401264 - N2371M_00363 IS3 ISXca2
+retained 401630–401896 - N2371M_00364 IS3 ISXca2
+```
+An **IS1404-family transposase ends only 30bp before the 138677 split**, immediately preceded by IS1389-family CDS. An additional paired IS1404/IS1389 annotation near **399878–400980bp** lies on opposite strand with reversed gene order, potentially indicating homologous/inverted IS sequence copies. This is a compelling *testable* explanation for repeat-mediated graph complexity, potentially IS-mediated genome rearrangement. **It is NOT proof of an excision breakpoint**, since position 138677 comes from a software pruning decision, not necessarily biological boundary. Nor do transposase labels alone establish these proteins are intact or actively mobile.
+
+**tRNA clusters:** 52560–54643 and 92502–93321 (all within omitted region); their presence may be compatible with integration-site neighborhoods but is nonspecific.
+
+**Next priority:** direct nucleotide **self-comparison** of contig3 around 137545–138647 vs around 399581–401896 (both orientations), quantify identical inverted repeats, length, percent identity and overlap relative to boundary. Use `blastn -task blastn` against whole contig3 or exact pairwise alignment, with a query window ~137200–139200 and an appropriate result table; do not infer rearrangements from protein labels. Afterwards use read-level junction evidence to distinguish biological mixed structures (attB/attP) from simple repeat-mediated assembly confusion. Retain geNomad viral/plasmid annotation in roadmap, database not located yet.
+
+**Caveat:** Earlier shorthand saying five IS in each region conflicts with precise parsed GFF list here: the omitted region currently has **four named IS3 CDS** (00041,00042,00135,00136); retained has **six transposase CDS** (00174 and 00360–00364), total ten. Future descriptions should use **4 omitted / 6 retained**, not 5/5. The line-by-line data are authoritative.
