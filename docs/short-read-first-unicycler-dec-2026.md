@@ -1931,3 +1931,17 @@ The **internal Unicycler contig 1 already corresponds only to the terminal 285,8
 **Most important next experiment:** quantify whether reads supplied to Plassembler's internal Unicycler support *each portion* of the original Flye contig_3 (0..138677 versus 138677..424575). Inventory the available `plasmid_long.fastq`, `short_read_concat_R1.fastq`/`R2.fastq`, plus `non_chromosome.bed` if preserved elsewhere. These may be large; use fast file existence/size check before remapping. Plassembler command executed 20 Dec 10:10–10:23 and completed successfully; no plasmids removed by low-depth filter. A strong distinction between coverage of the 138kb prefix and remaining suffix in the *Plassembler-selected* reads would implicate selection, whereas uniformly good coverage of both would implicate internal assembly behavior.
 
 **Do not use this finding to identify the 138kb as a new autonomous plasmid**: long reads physically connect the prefix to the suffix of the same original Flye linear contig. Structural relationship to the chromosome remains provisional; no NCBI edits or sequence replacement until carefully reviewed.
+
+## 30 December 2026, 18:31 UTC: Plassembler per-run Unicycler inputs no longer on disk
+
+User checked the following files under
+`ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/`:
+`plasmid_long.fastq`,
+`short_read_concat_R1.fastq`,
+`short_read_concat_R2.fastq`, and
+`chopper_long_reads.fastq.gz`.
+**All four are missing or zero-sized** as checked with `[ -s ]` and the log indicates they were used during a successful Plassembler run on 20 Dec 2026. Likely pipeline intermediate cleanup; not proof of an absent input at execution time.
+
+Original Flye `contig_3` remains intact, length **424,575bp**, **64.43% GC**. Its first **138,677bp** were omitted by Plassembler internal Unicycler reconstruction but 136,185bp match independent Illumina Unicycler contigs exactly. The selected Hybracter ONT reads also contain many high-MAPQ hits and bridging reads to this omitted region. Hence absence from **Plassembler's later output** is strongly supported; **whether reads entering Plassembler were deficient or the internal assembly algorithm discarded sequence cannot be proven from the now-absent input FASTQs**.
+
+Recommended non-destructive next investigation: inspect Plassembler's actual read-partitioning source and saved `unicycler_output` graph (particularly early `001_spades_graph_k*.gfa` and final `assembly.gfa`) for sequence from original Flye `contig_3[0:138677]`. If the early graph contains the region but the final graph does not, infer removal during graph simplification/reassembly. Otherwise check Plassembler's extraction logic and, if necessary, carry out a *small controlled reproduction in a separate directory* using preserved upstream reads, explicit provenance and resource safeguards; do not blindly rerun main Hybracter or alter submitted FASTAs. The original linear Flye contig has GC resembling resident chromosome/plasmid, so **classification as a true plasmid remains unresolved**.
