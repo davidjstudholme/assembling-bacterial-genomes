@@ -2064,3 +2064,27 @@ Therefore **an orientation-consistent path exists `8+ -> 2- -> 12+ -> 1+`**, tra
 **Interpretation:** the missing 136kb region was not merely disconnected or omitted because its own separate component was rejected. It appears to occupy the **same large component and a terminal extension leading into the retained 285kb sequence**. The final 006-clean graph (two segments, one 51.8kb self-loop) lacks all candidate markers and retains ~285.9kb suffix. A **final graph path/branch-selection or pruning event** is strongly implicated, but which Unicycler function or decision caused it still needs source/log inspection. Circularity and chromosome/plasmid classification of Flye contig3 remain unproven.
 
 **Next step:** display *all* 005 graph links touching segments 8,18,2,12,1, with segment coverage/depth tags; then inspect installed Unicycler source for the operation between saving `005_bridges_applied.gfa` and `006_final_clean.gfa`. Identify whether removing dead ends, pruning graph components, choosing contigs, or discarding low-depth branches is involved. Preserve original outputs; after diagnosis, consider a targeted validation against the full original 424,575bp Flye contig3 rather than regenerating from scratch.
+
+## 30 December 2026, evening: NCPPB2371 graph edge details and depths
+
+User examined `005_bridges_applied.gfa` per-segment depth tags and key oriented links:
+
+```
+segment1  261170bp dp:f:1.000000  CL:z:forestgreen
+segment2  132671bp dp:f:0.9965907465622873 CL:z:gold
+segment8    4773bp dp:f:1.03657942130258   CL:z:gold
+segment12   1201bp dp:f:2.6877346959257715 CL:z:gold
+segment18     57bp dp:f:0.43564012527838825 CL:z:forestgreen
+
+12- -> 2+  0M
+12+ -> 1+  0M
+8+ -> 2-   0M
+8+ -> 18+  0M
+18+ -> 2-  0M
+13+ -> 12- 0M
+1+ -> 24+  0M
+```
+
+**Interpretation:** missing large segment2 and smaller segment8 have approximately the same relative graph depth as retained segment1 (0.997/1.037 vs 1.000), so a simple global low-depth filter cannot explain their complete absence. Segment12 has elevated depth ~2.688x, consistent with potential repeat/ambiguous bridge handling, but its copy origin is not proven; the two paths involving 8 and 18 may reflect alternative graph representations. The `CL:z:gold` GFA color tags should not be treated as an established semantic status without inspecting Unicycler source. Oriented path from missing to retained DNA: `8+ -> 2- -> 12+ -> 1+`.
+
+The `005→006` change removes all 545 sampled missing-DNA markers but preserves retained-plasmid1; yet source code and full graph path selection still need auditing. **Next targeted question:** what exactly does installed Unicycler v0.5.1 do between writing `005_bridges_applied.gfa` and `006_final_clean.gfa`? Search `unicycler/unicycler.py` for names `005_bridges_applied` and `006_final_clean`, inspect surrounding code with line numbers, and identify called graph cleanup functions. Then inspect only those called functions (without modifying installed environment). Preserve previous confident findings but do not claim causation or software bug until source behavior is verified.
