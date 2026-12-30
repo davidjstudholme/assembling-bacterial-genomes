@@ -1662,3 +1662,39 @@ Earlier `minimap2 -x asm5` and `-x asm20 -c` yielded no alignment of any of thes
 **Interpretation precautions:** high MAPQ and 100% breadth do not independently prove even per-base depth, strand balance, full unambiguously correct assembly or biological provenance. This is an **omitted DNA sequence** finding, not proof of one/three missing plasmids. The unaligned segments may be assembled in distinct graph components and could be contamination or unusual plasmid/chromosomal structures. Do not alter submitted assemblies.
 
 **Next high-value check:** map available upstream (Facility Filtlong) **and selected Hybracter** ONT read files *competitively* to the same six-sequence reference with `minimap2 -x map-ont --secondary=no` and inspect candidate-only PAFs. Because the three candidates are much larger than NCPPB994's 15.9kb plasmid, long ONT reads could directly validate chromosomal/plasmid junctions, contig adjacency or absence in selected long reads. Check query lengths, aligned lengths, MAPQ and candidate-spanning read identities; later examine Unicycler assembly.gfa connectivity and bacterial/plasmid marker annotation. The fact that `candidate_22`/28 have ~285x high-MAPQ short-read depth equivalent to plasmid00001 suggests prioritizing possible linkage to that **285,923-bp known replicon**, without assuming linkage.
+
+## 30 December 2026: long-read mapping reveals candidate 22 -> 28 -> 53 linkage in NCPPB 2371
+
+The user mapped **Hybracter's selected ONT input** `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2371_filt_trim.fastq.gz` against a **six-sequence competitive reference** (3 original Hybracter replicons + Unicycler candidate_22, candidate_28, candidate_53) using `minimap2 -x map-ont --secondary=no -t 8`, writing `short-read-first/plasmid-candidates/NCPPB_2371/validation/ont_selected_candidates.paf`.
+
+**All candidate alignments were MAPQ >=20:**
+- candidate_22 (93,964bp): **285 PAF records**, **264** aligned query stretches >=5kb.
+- candidate_28 (37,474bp): **148 PAF records**, **133** >=5kb.
+- candidate_53 (4,747bp): **78 PAF records**. Its 0 alignments >=5kb is expected because the contig itself is <5kb.
+
+**Crucial observation:** Multiple **individual ONT reads have split/supplementary alignments mapping near different candidate contig ends**, suggesting long-range adjacency. Concrete examples from the supplied 12-column PAF lines:
+
+- ONT read `41c9c510-4f6d-4bbc-92c6-978eca2b7fec`, read length 47,011bp, all MAPQ60, **forward strand**:
+  - candidate_22: query 8–2400, target **91,560–93,958** (near contig22's 93,964bp end)
+  - candidate_28: query 3643–41100, target **3–37,474** (nearly full-length contig28)
+  - candidate_53: query 41160–45891, target **3–4,740** (almost full contig53).
+  This read supports **22-end → 28-start → 28-end → 53-start** ordering, albeit the ~**1,243bp query gap** between contig22 and contig28 and ~**60bp** query gap between 28 and 53 mean the joins are not yet sequence-resolved or exactly established.
+
+- `98c2fb7e-20f7-4f8a-b1c2-145d8af1e607`, 42,063bp, **reverse strand**:
+  - candidate_53 q27,147–31,873 → target 3–4,733
+  - candidate_28 q31,933–42,055 → target 27,350–37,474
+  Supports reverse-complement orientation consistent with contig28-end adjacent to contig53-start.
+- `21207e3e-14cb-4319-b32c-a839f5455b68`, 27,760bp, **reverse**:
+  - candidate_28 q12,133–27,759 → target 21,851–37,474
+  - candidate_53 q7,336–12,073 → target 3–4,740.
+  Also supports 28-end–53-start linkage.
+- `f6930881-3ddc-4018-b803-f2e85186aac0`, 36,707bp, **reverse**:
+  - candidate_28 q9–26,806 → target 24–26,820
+  - candidate_22 q28,070–36,698 → target 85,332–93,958.
+  Supports contig22-end–28-start ordering.
+
+**Revised causal interpretation:** In sharp contrast to NCPPB994, NCPPB2371's additional DNA is strongly supported by **both Illumina (~285–300×, 100% MAPQ20 breadth)** and Hybracter-selected ONT. Therefore its omission from the final hybrid assembly **cannot be explained by ONT read-selection removal**. This may be an assembler/graph/replicon handling failure rather than three independent plasmid omissions. The long-read evidence suggests **one larger linked locus**, but topology, genome origin and exact intervening sequence remain unresolved.
+
+**Critical next step:** quantify **distinct high-MAPQ ONT read names** supporting the 22-end/28-start, 28-end/53-start, and any 53-end/22-start or candidate-to-known-replicon bridges, with **aligned target-end proximity**, consistent orientation and allowable query gaps; inspect `assembly.gfa` connectivity and surviving Flye/Plassembler intermediate graphs. PAF alone cannot establish a complete circular replicon, because split alignments may reflect repeats/chimeras; require multiple independent spanning reads, alignment consistency, and alternate assembly support. Avoid treating all 511 PAF records as independent reads.
+
+Original submitted/Hybracter FASTAs are unchanged. Do not report an additional plasmid or replace public NCBI records pending structural resolution.
