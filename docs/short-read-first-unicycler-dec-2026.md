@@ -1827,3 +1827,21 @@ ls -lh "$D"/assembly.fasta "$D"/assembly_info.txt "$D"/assembly_graph.gfa
 head -15 "$D/assembly_info.txt"
 grep '^>' "$D/assembly.fasta"
 ```
+
+## 30 December 2026: DECISIVE NCPPB2371 finding — all three missing contigs already present perfectly in original Flye contig_3
+
+User aligned the exact extracted three Illumina-only Unicycler candidate sequences to the **original primary Flye assembly** `ncppb-dec-26/hybracter-hybrid/processing/assemblies/NCPPB_2371/assembly.fasta` using `minimap2 -x asm20 -c --secondary=no`. There are **three full-length, 100%-identity, MAPQ60 reverse-strand PAF alignments**, *all* on Flye's original linear `contig_3` (424,575bp):
+
+```
+query contig53:  4,747bp  q0..4747   strand -  Flye contig_3 t1..4748       nmatch/alnlen 4747/4747  MAPQ60
+query contig28: 37,474bp  q0..37474  strand -  Flye contig_3 t4805..42279   nmatch/alnlen 37474/37474 MAPQ60
+query contig22: 93,964bp  q0..93964  strand -  Flye contig_3 t43513..137477 nmatch/alnlen 93964/93964 MAPQ60
+```
+
+Target intervals are **0-based half-open**, as required by PAF. Their genomic order along contig_3 is **53 → 28 → 22**, reverse orientation (so biological read path across the candidates is compatible with previous contig22 → 28 → 53 alignments). Between t4748 and t4805 is a **57-bp** gap; between t42279 and t43513 is a **1,234-bp** gap, closely agreeing with observed 60bp and ~1,211–1,264bp ONT read alignment gaps.
+
+The candidate contigs cover **136,185bp** of the first **137,477bp** of Flye contig_3, which was entirely lost from the three replicons of final Hybracter output at asm5/asm20. Flye contig_3 remaining segment t137477..424575 is **287,098bp** versus final Hybracter noncircular plasmid00001 **285,923bp**, a difference of **1,175bp**. This is an *exceptionally compelling numerical/sequence explanation*: **the main long-read assembly contained all 136kb of 'missing' sequence; its absence from final Hybracter is due to subsequent processing, trimming, or retaining only part of Flye's linear contig_3**. Do not yet assert the exact stage or final-plasmid interval until direct reference-alignment confirms its coordinates.
+
+**Major revision to earlier interpretation:** Mixed PAF reads associating the candidates with plasmid00001 and chromosome may arise from the same original Flye linear contig endpoints/rotation and plasmid reassignment, not necessarily a new chromosome–plasmid integration event. The output sequence loss is a **post-Flye pipeline processing/curation problem**, distinct from NCPPB994 (Plassembler internal circular reconstruction not reported and long-read subset lacking candidate reads). This is directly relevant to the overarching Illumina augmentation study: independent Illumina-only assembly exposed **a substantial loss despite the sequence being assembled correctly by ONT originally**.
+
+**Next decisive test:** align final Hybracter plasmid00001 vs the original Flye `contig_3` using `minimap2 -x asm20 -c` (and consider `asm5` for higher stringency); report target coordinates, aligned fraction, exact matching, gaps and orientation. Then identify **precisely which intermediate Hybracter processing stage** changed or trimmed the original 424,575bp contig. Inspect Plassembler input chromosome and plasmid sequence pre-/post-processing, not only final outputs. Do not change existing public submissions or claim newly discovered plasmids.
