@@ -2124,3 +2124,23 @@ In `assembly_graph.py`:
 **Evidence-calibrated hypothesis:** omitted NCPPB2371 graph segments **2 (132,671bp)** and **8 (4,773bp)**, with approximately unit depth, might have formed a non-bridging terminal extension that failed to connect two selected anchor segments, causing `remove_unbridging_segments` or subsequent cleanup to prune them despite strong sequence support. The exact culprit **has not been demonstrated** from source alone. This is compatible with the observed graph link `8+→2−→12+→1+` and absent candidate markers in `006_final_clean.gfa`, but a terminal attachment of genuine chromosomal/plasmid DNA is not the same as a false sequence.
 
 **Next decisive and inexpensive test**: inspect `unicycler.py` lines **140–180** to capture *all* calls and optional intermediate saves; inspect `assembly_graph.py` lines **1490–1560** for exact `remove_unbridging_segments` logic. Search the source for anchor selection routines; inspect `unicycler.log` lines **88–106** to identify anchors and any more detailed cleanup log (possibly at verbosity level > saved log). If possible use a **read-only in-memory** `AssemblyGraph` object loaded from 005 GFA, run cleanup functions separately *only in a disposable output directory*, retaining snapshots for before/after candidate marker comparison. Do not alter the original reference FASTA, GFA, or deposited genome.
+
+## 30 December 2026, 20:01 UTC: confirmed Unicycler unbridging deletion rule and cleanup call order
+
+User inspected **actual installed** Unicycler v0.5.1 source:
+
+**`unicycler/unicycler.py` lines 147–173**: save `005_bridges_applied.gfa` (line 151); run `graph.clean_up_after_bridging_1(anchor_segments, seg_nums_used_in_bridges)` (154); run `graph.clean_up_after_bridging_2(...)` (155–156); optionally save intermediate `cleaned.gfa` and `merged.gfa` **only if `args.keep > 2`** (157–163); `graph.merge_all_possible` (161); `graph.final_clean()` (171); save `006_final_clean.gfa` (173). The existing run did not expose intermediate `cleaned`/`merged` snapshots under its original keep setting.
+
+**`assembly_graph.py:1498–1512`** `remove_unbridging_segments(anchor_seg_nums)` contains the following explicit deletion condition for **each non-anchor segment**:
+```python
+if not (self.search(seg_num, anchor_seg_nums) and
+        self.search(-seg_num, anchor_seg_nums)):
+    segment_nums_to_remove.append(seg_num)
+...
+self.remove_segments(segment_nums_to_remove)
+```
+Thus a graph segment must be able to reach anchors from **both orientations** to avoid removal; a normal-depth terminal extension reachable from only one side can be deleted. The function is invoked in both cleanup passes. **This is a plausible causal mechanism**, not yet proved for NCPPB2371 segments 2 and 8 because their **anchor membership is unknown** and other deletion rules are also present.
+
+**Original log** at `unicycler.log:93`: **9 anchor segments totaling 329,336bp from 19 pre-bridge segments totaling 469,660bp**. They are chosen by `get_anchor_segments(graph,args.min_anchor_seg_len)` in `unicycler.py:93`, function implementation begins at **line 495**. Inspect `unicycler.py:495–565` and original `003_overlaps_removed.gfa` (anchors selected at this stage); segment IDs may change through bridging, so cannot assume numeric IDs remain constant without checking.
+
+**Next high-value check:** identify original 9 anchor segment IDs from the selection function, graph at stage003 and/or log at full verbosity; check whether the long omitted 132,671bp stage005 segment2 and 4,773bp stage005 segment8 were considered anchors, and whether oriented search for each reaches anchors on both sides. If not, the `remove_unbridging_segments` criterion itself may fully explain their exclusion. Alternatively, a post-bridging used-up segment path rule may remove them. Do not yet declare software error or change an official genome.
