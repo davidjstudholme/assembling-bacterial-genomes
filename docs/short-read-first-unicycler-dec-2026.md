@@ -2157,3 +2157,27 @@ Original `003_overlaps_removed.gfa` lengths (bp):
 In particular both original GFA **segment 2 (132,671bp, carrying virtually all candidate22/28)** and **segment 8 (4,773bp, carrying candidate53)** are **not anchors**. This conclusion is based on exact original segment lengths plus reported count/total; nonetheless confirm anchor labels in source when feasible.
 
 As shown in the `005_bridges_applied.gfa` oriented edge list, 8+→2−→12+→1+ exists, so segments8/2 form a non-anchor extension connected towards anchor1; the opposite orientation of 8 may have no path to any selected anchor. Unicycler `remove_unbridging_segments` deletes a non-anchor if `search(seg_num,anchors)` **or** `search(-seg_num,anchors)` fails; the function is called immediately after 005 snapshot. **High-confidence mechanistic hypothesis:** the algorithm prunes genuinely supported terminal non-anchor DNA because it does not bridge two anchors. Next step is a direct read-only strand-aware reachability simulation on 005 GFA, using exactly the nine deduced anchors, to test predicted removal and distinguish other cleanup mechanisms. Do not prematurely assert code caused loss without reachability verification. Do not change user-assembled or deposited FASTAs.
+
+## 30 December 2026: two-sided anchor reachability confirms predicted post-bridging deletion of genuine NCPPB2371 extension
+
+User executed a read-only oriented GFA graph simulation on the **saved `005_bridges_applied.gfa`**, using GFA `L` records as directional connections plus reverse-complement links and the exactly inferred original nine Unicycler anchor IDs `{1,3,4,5,6,7,9,10,11}`. A BFS enumerated anchor IDs reachable from **each segment orientation separately**, matching the conceptual criterion in `assembly_graph.py:1503–1512` `remove_unbridging_segments()`: keep non-anchors only if both `search(seg_num,anchors)` and `search(-seg_num,anchors)` find an anchor.
+
+**Observed:**
+```
+segment 1 (261170bp, retained): anchor=True
+  forward reaches anchors [5,6,11]; reverse reaches none
+  not deleted by nonanchor rule
+segment 2 (132671bp, omitted contigs 22+28): anchor=False
+  forward reaches none; reverse reaches [1,5,6,11]
+  predicted remove_unbridging_segments deletion=True
+segment 8 (4773bp, omitted contig53): anchor=False
+  forward reaches [1,5,6,11]; reverse reaches none
+  predicted deletion=True
+segment 12 (1201bp repeat/junction): anchor=False
+  forward reaches [1,5,6,11]; reverse reaches none
+  predicted deletion=True
+```
+
+**Mechanistic conclusion (high confidence, but not directly instrumented):** the original main Flye linear `contig_3` (424575bp) contained 138677bp that is subsequently absent from final Hybracter output. Virtually all of that region was retained in Plassembler's 005 hybrid Unicycler bridged graph in segments **2 + 8**, with approximately unit read depth and abundant independent Illumina/ONT evidence; the segments were **not selected as anchors** and fail one side of two-sided anchor reachability, meaning the actual installed Unicycler v0.5.1 `remove_unbridging_segments` rule would delete them. Final 006 graph lacks all 545 sampled missing-sequence markers and retains the downstream ~285.9kb segment. Therefore **post-bridging unbridging-segment pruning of a genuine linear terminal extension is the strongly supported cause**. The exact point inside the code path is yet to be confirmed with logging/instrumentation; no need to label as a confirmed bug without deeper understanding of Plassembler's treatment of linear plasmid candidates.
+
+This is an important example of why **independent short-read-first assembly is useful even when Flye assembled the sequence correctly**: it can reveal major postassembly sequence loss that polishing/QV does not reveal. Do not update NCBI/replace previously submitted Hybracter FASTA automatically. Potential next actions: use actual Unicycler `AssemblyGraph` object in-memory to execute `remove_unbridging_segments` on a disposable clone of 005 and measure marker loss; inspect the original 424575bp Flye contig for correct ONT/Illumina supported termini and links to chromosome before producing a reviewed assembly; add pipeline-level completeness safeguards comparing initial Flye and final Hybracter genome coverage and flagging large lost high-depth contigs/intervals.
