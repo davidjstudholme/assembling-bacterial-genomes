@@ -59,3 +59,11 @@ A first shell scan of existing `*unicycler*/assembly.fasta` files found **43 cir
 Immediate sequence-level priorities include the 1,854-bp high-depth circular records in NCPPB_2997 and NCPPB_2998, multi-replicon candidates in NCPPB_3204/NCPPB_536/NCPPB_646, and reconciliation of assembly-version differences in NCPPB_2494/NCPPB_485. NCPPB_2063's chromosome-sized circular record must not be counted as a plasmid. The NCPPB_1827 header already carries plasmid-name/topology/completeness metadata worth checking against the source records.
 
 This reconnaissance makes it practical to begin with existing assemblies/graphs and a sequence-aware manifest before launching historical reassemblies. The original grep glob is not an exhaustive project inventory; broaden the search systematically after capturing exact file paths, headers, checksums and read accessions.
+
+## 30 December 2026 handover: 48-sample Unicycler output ready for audit
+
+The user reports that the full Illumina-only Unicycler survey has finished. The driver printed `Counts: 48 total, 2 rescue candidates, 48 matched read pairs` and the displayed end-of-run rows were all `assembled` or `already_assembled`. The **complete TSV has not yet been independently inspected for failed samples**, so a success rate of 48/48 is provisional.
+
+**Resume now:** pull GitHub and run `scripts/inventory_unicycler_plasmid_candidates.py` on `short-read-first/plasmid_survey_all46_results.tsv` to produce `short-read-first/plasmid_survey_all46_inventory_samples.tsv` and `..._candidates.tsv`, preserving exact sequence hashes and sample/cohort labels. This parser uses Python's standard library, not Biopython, and never overwrites existing outputs.
+
+Separate **46 complete-hybrid primary cases** from **NCPPB 1106/4353 rescue cases**. Prioritize circular contigs absent from original Hybracter final assemblies, but also inspect small noncircular contigs and graph components; then reuse the NCPPB994 competitive Illumina/ONT validation workflow. Do not initiate the broader historical screening until the 46-genome candidate inventory has been assessed.
