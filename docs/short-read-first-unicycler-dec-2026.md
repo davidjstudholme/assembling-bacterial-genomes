@@ -1623,3 +1623,17 @@ The three unaligned short-read contigs have bacterial-like 64–65% GC and appro
 **Next step:** more sensitive alignment (e.g. `minimap2 -x asm20`, then if needed `blastn` if installed) against the *full* Hybracter assembly. Inspect any mapping in detail. If still no homology, competitively map raw/fastp Illumina reads to Hybracter full assembly plus the three queries and quantify uniform coverage and MAPQ; inspect GFA connectivity and compare to close references. Existing Hybracter plasmid00001 is 285,923bp with similar GC/copy estimate, so test whether the three contigs relate to plasmid structural alternatives or paralogues; avoid prematurely declaring three new plasmids.
 
 Safety: no original submitted assembly replacement. Keep new comparison files distinct and versioned.
+
+## 30 December 2026: NCPPB 2371 candidate contigs have NO minimap2 asm20 match
+
+User successfully extracted exact-length Unicycler contigs **22 (93,964bp), 28 (37,474bp), 53 (4,747bp)** into
+`short-read-first/plasmid-candidates/NCPPB_2371/unicycler_contigs_22_28_53.fasta` (136,185bp total). Running
+```
+minimap2 -x asm20 -c --secondary=no -t 4 \
+ ncppb-dec-26/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2371_final.fasta \
+ short-read-first/plasmid-candidates/NCPPB_2371/unicycler_contigs_22_28_53.fasta \
+ > short-read-first/plasmid-candidates/NCPPB_2371/three_contigs_vs_hybracter_asm20.paf
+```
+mapped three query sequences but produced **0 PAF alignments**; this reproduces the earlier negative `asm5` comparison with a more permissive preset. The reference includes all three final Hybracter replicons (chromosome 4,828,826bp; plasmid00001 285,923bp; plasmid00002 51,767bp). Thus the three sequences have **no detected asm20-level homology to the full published-candidate assembly**. Do not conclude absolute novelty or plasmid status from aligner absence alone.
+
+**Immediate next action:** Build a new combined reference by appending the three candidate contigs under unique names to the complete Hybracter final FASTA and map the **same NCPPB 2371 fastp Illumina reads** competitively with BWA-MEM (paired reads). Report coverage/breadth at MAPQ≥20 for each candidate versus the chromosome and both known plasmids. For each candidate examine uniformity of per-base depth, uniquely placed reads, strand/mate balance, and coverage relative to the host chromosome. Also inspect ONT upstream/selected evidence and possible sample contamination if high-depth evidence persists. Do not modify the originals or submit to NCBI prematurely.
