@@ -2270,3 +2270,21 @@ The first IS-rich locus has predicted IS1389 transposase 137,545–137,808 and I
 **Next priority:** build an explicit strand-aware test for alternative structural haplotypes across both repeat copies and junctions using ONT reads, including **unique flanks** on both sides of both repeats. Detect primary/secondary/supplementary maps and compare read support for reference (Flye contig3) and inversion/excision candidate arrangements. Also check `geNomad` when database available for prophage/plasmid-specific functions, but repeat/junction ONT mapping is now stronger immediate mechanistic test.
 
 Original submitted Hybracter files remain unchanged. Record this as a case of independent Illumina assembly exposing a ~139kb post-Flye truncation associated with an inverted IS repeat and post-bridging graph pruning, not a proved circular chromosome sequence omission or in vivo excision event.
+
+## 30 December 2026: independent ONT read support for both 1,218bp inverted IS repeats
+
+User mapped Hybracter-selected, filtered ONT reads
+`ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2371_filt_trim.fastq.gz`
+to **original unmodified Flye assembly of NCPPB2371** with `minimap2 -ax map-ont --secondary=no -t 8 | samtools sort`; indexed BAM:
+`short-read-first/plasmid-candidates/NCPPB_2371/mobile_element_analysis/ont_vs_original_flye.sorted.bam`.
+
+A read-only CIGAR-aware *reference-span* audit of primary aligned reads (samtools `-F 0x904 -q 20`) required alignment spanning from ≥1,000bp before to ≥1,000bp after each inverted-repeat copy, counting distinct read names. Observed:
+```
+Repeat A: original Flye contig_3 1-based 137470..138687 -> 72 high-MAPQ spanning ONT reads
+Repeat B: original Flye contig_3 1-based 399838..401055 -> 54 high-MAPQ spanning ONT reads
+```
+Both repeats are 1,218bp, 99.589% identical with five substitutions and occur in opposite orientations; the post-Flye truncation at 138677/138678 lies within copy A.
+
+**Interpretation:** abundant ONT long molecules support the *original Flye* configuration across both repetitive junctions, in combination with the previously demonstrated Illumina-only assembly and approximate single-copy depth. This strongly supports both repeat-copy contexts and genuine omitted DNA. It **does not independently establish excision, inversion, phage/ICE identity or mixed molecular forms**, and MAPQ20 alone cannot exclude all repeat/mapping artifacts. The role of the repeat in triggering Unicycler's post-bridging anchor-pruning algorithm is biologically plausible but not formally observed in an instrumented run.
+
+**Next experimental question:** Do any independent ONT reads support an alternative **inverted interval** between repeats A and B, or an excised circular junction/empty chromosome attachment site? Build candidate junction sequences derived directly from the Flye contig (preserving unique ≥2kb flanks), then competitively align reads for **reference vs alternative** junctions; count independent high-MAPQ molecules spanning *unique sequence on both sides* of each alternative join and characterize support from both ends. Remember inversion between inverted repeats requires two novel junctions, whereas excision into a circle requires appropriate attB and attP (typically direct-repeat-mediated) and attL/attR evidence. Source identity is unknown: do not classify the entire 424kb as a plasmid or the deleted prefix as a prophage on these reads alone. Preserve user-submitted FASTAs.
