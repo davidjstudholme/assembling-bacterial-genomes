@@ -1945,3 +1945,23 @@ User checked the following files under
 Original Flye `contig_3` remains intact, length **424,575bp**, **64.43% GC**. Its first **138,677bp** were omitted by Plassembler internal Unicycler reconstruction but 136,185bp match independent Illumina Unicycler contigs exactly. The selected Hybracter ONT reads also contain many high-MAPQ hits and bridging reads to this omitted region. Hence absence from **Plassembler's later output** is strongly supported; **whether reads entering Plassembler were deficient or the internal assembly algorithm discarded sequence cannot be proven from the now-absent input FASTQs**.
 
 Recommended non-destructive next investigation: inspect Plassembler's actual read-partitioning source and saved `unicycler_output` graph (particularly early `001_spades_graph_k*.gfa` and final `assembly.gfa`) for sequence from original Flye `contig_3[0:138677]`. If the early graph contains the region but the final graph does not, infer removal during graph simplification/reassembly. Otherwise check Plassembler's extraction logic and, if necessary, carry out a *small controlled reproduction in a separate directory* using preserved upstream reads, explicit provenance and resource safeguards; do not blindly rerun main Hybracter or alter submitted FASTAs. The original linear Flye contig has GC resembling resident chromosome/plasmid, so **classification as a true plasmid remains unresolved**.
+
+## 30 December 2026: internal Plassembler Unicycler graph stage counts; focus on final cleanup
+
+User independently counted `S` segments and total segment sequence lengths in retained graphs of
+`ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/unicycler_output/`:
+
+| stage | segments | summed segment bp | longest segment bp |
+|---|---:|---:|---:|
+| 001_spades_graph_k127.gfa | 30 | 474,643 | 261,416 |
+| 002_depth_filter.gfa | 28 | 474,236 | 261,416 |
+| 003_overlaps_removed.gfa | 19 | 469,660 | 261,170 |
+| 004_long_read_assembly.gfa | 2 | 411,828 | 345,747 |
+| 005_bridges_applied.gfa | 27 | 478,014 | 261,170 |
+| 006_final_clean.gfa | 2 | 337,690 | 285,923 |
+
+**Significant clue:** summed graph segment sequence decreases **140,324bp** from stage 005 to final stage 006, close to the **138,677bp** beginning of original Flye `contig_3` that is absent from final Hybracter. **This is NOT proof of the loss occurring exactly in stage 006**, as GFA stage graphs contain overlapping, redundant/reconstructed segments and contig structures. Similarly stage 004 graph has a different representation; raw bp totals cannot be compared as unique genome content.
+
+**Next decisive test:** inspect *sequence-level presence* of original missing contig_3 prefix / Unicycler short-read contigs 53 (4,747bp), 28 (37,474bp) and 22 (93,964bp) within the surviving `S` segment strings of the 001, 002, 003, 004, 005 and 006 graphs. Use exact unique k-mer presence in both orientations as a fast, robust first-pass, followed by graph segment alignments and Unicycler logs if the sequence disappears between two specific stages. Include the *entire original Flye suffix* as a positive control for graph reconstruction. Do not treat per-segment k-mer presence as proof a complete locus path or circular replicon exists. Do not rerun or overwrite source assemblies.
+
+If stage 005 has almost all candidate-specific kmers and stage 006 has none, the likely cause is Unicycler's graph cleanup/removal; if already absent in 001, focus Plassembler input extraction/read selection; if partly lost earlier, investigate the transition. Inspect Unicycler log around `Finalising assembly`, `Removing` and component filtering before attributing cause.
