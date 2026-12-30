@@ -1518,3 +1518,20 @@ circular junctions and biological provenance.
 
 Do not change the existing submitted
 NCBI assembly versions automatically.
+
+## 30 December 2026: COMPLETE 48/48 Unicycler inventory results
+
+User successfully ran `scripts/inventory_unicycler_plasmid_candidates.py` on the full-batch manifest `short-read-first/plasmid_survey_all46_results.tsv`. **All 48 FASTAs exist and passed parser checks**. Reported run statuses: **40 `assembled`, 8 `already_assembled`, zero missing or invalid FASTAs**. The 48 comprise **46 primary complete-Hybracter genomes** plus the **2 NCPPB short-read rescue isolates 1106 and 4353**. All 48 had matched pairs of cleaned Illumina reads.
+
+**Circular-labelled Unicycler contigs:** primary cohort **2/46 genomes, 2 contigs**, specifically **NCPPB_4273** and **NCPPB_994**, both in the NCPPB project. Rescue stratum **1/2 genomes, 1 contig**, specifically **NCPPB_4353**. No circular-labelled Unicycler contigs were reported for the **23 Slovenian primary-cohort genomes**. This is a *screen result*, not proof that the other isolates lack plasmids. Circularity under Unicycler is not a plasmid annotation.
+
+The script enumerated **8,247** contigs meeting *either* `circular=true` *or* size **≤200 kb**. Most are ordinary short-read chromosome fragments and must be **triaged** by assembly differences/graph topology/read evidence, not sent through expensive per-contig validation.
+
+**Important known baseline:** earlier Hybracter plasmid inventory shows `NCPPB_4273_plasmid.fasta` contains **one 52,771-bp contig**. Determine whether the newly identified NCPPB_4273 circular Unicycler contig matches that already-reported replicon, rather than assuming it is a newly missed plasmid. NCPPB_994 remains the primary confirmed *assembly-output omission* with strong but not yet complete biological identification. NCPPB_4353, a 40,955-bp circular-labelled rescue contig, must **not** inflate the primary 46-genome candidate frequency.
+
+**Next actions:** (1) inspect exact NCPPB_4273 and NCPPB_994 contig lengths/depth/hashes from `short-read-first/plasmid_survey_all46_inventory_candidates.tsv`; (2) align each to *full* Hybracter output, not chromosome alone, with `minimap2 -x asm5`; (3) establish evidence levels: already reported, internally reconstructed but not emitted, new unresolved; (4) prioritize noncircular contigs by unique sequence absent from final Hybracter assembly, anomalous depth, graph independence and plasmid genes. Preserve NCBI submission originals unchanged.
+
+**Output paths:**
+- `short-read-first/plasmid_survey_all46_inventory_samples.tsv`
+- `short-read-first/plasmid_survey_all46_inventory_candidates.tsv`
+Both files were created locally on the server, not automatically committed to GitHub.
