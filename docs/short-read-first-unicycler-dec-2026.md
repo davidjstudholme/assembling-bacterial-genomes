@@ -2088,3 +2088,25 @@ segment18     57bp dp:f:0.43564012527838825 CL:z:forestgreen
 **Interpretation:** missing large segment2 and smaller segment8 have approximately the same relative graph depth as retained segment1 (0.997/1.037 vs 1.000), so a simple global low-depth filter cannot explain their complete absence. Segment12 has elevated depth ~2.688x, consistent with potential repeat/ambiguous bridge handling, but its copy origin is not proven; the two paths involving 8 and 18 may reflect alternative graph representations. The `CL:z:gold` GFA color tags should not be treated as an established semantic status without inspecting Unicycler source. Oriented path from missing to retained DNA: `8+ -> 2- -> 12+ -> 1+`.
 
 The `005→006` change removes all 545 sampled missing-DNA markers but preserves retained-plasmid1; yet source code and full graph path selection still need auditing. **Next targeted question:** what exactly does installed Unicycler v0.5.1 do between writing `005_bridges_applied.gfa` and `006_final_clean.gfa`? Search `unicycler/unicycler.py` for names `005_bridges_applied` and `006_final_clean`, inspect surrounding code with line numbers, and identify called graph cleanup functions. Then inspect only those called functions (without modifying installed environment). Preserve previous confident findings but do not claim causation or software bug until source behavior is verified.
+
+## 30 December 2026: installed Unicycler source exposes potential post-bridging graph-cleanup functions
+
+User located source at `/data/djs217/miniconda3/envs/unicycler-sr/lib/python3.11/site-packages/unicycler`. A grep for literal `005_bridges_applied` and `006_final_clean` in Python source gave **no results**; these may be file constants defined elsewhere. However relevant functions were identified in `assembly_graph.py`:
+- `final_clean` line ~878;
+- `clean_up_after_bridging_1` line ~1323;
+- `clean_up_after_bridging_2` line ~1344;
+- `remove_components_without_anchor_segments` line ~1464;
+- `remove_components_entirely_used_in_bridges` line ~1481;
+- `remove_small_components` line ~447;
+- `remove_small_dead_ends` line ~468.
+
+**Do not assume from function names alone which one caused the loss**: trace their actual call order in `unicycler.py` and inspect the code between the two graph saves. The user's `grep -n -C28 ... "$SRC/unicycler.py"` produced no lines because file basenames appear to be expressed symbolically or stored in a constants module.
+
+Suggested inspection:
+```bash
+SRC=/data/djs217/miniconda3/envs/unicycler-sr/lib/python3.11/site-packages/unicycler
+grep -Rn -E 'clean_up_after_bridging|final_clean\(|final_clean|bridges_applied|save_to_gfa|save.*gfa' "$SRC" --include='*.py' | head -100
+sed -n '860,920p' "$SRC/assembly_graph.py"
+sed -n '1310,1505p' "$SRC/assembly_graph.py"
+```
+Seek evidence of retained anchor selection, dead-end pruning, per-component path choice, and whether graph segment2 and segment8 would qualify; reserve definitive attribution until code and graph state agree. Existing evidence independently identifies complete loss at 005→006 with almost unit graph depth and graph connectivity to retained sequence.
