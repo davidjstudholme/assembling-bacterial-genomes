@@ -1996,3 +1996,17 @@ for f in "$D/005_bridges_applied.gfa" "$D/006_final_clean.gfa"; do
  awk -F '\t' '{counts[$1]++} END {for (x in counts) print x,counts[x]}' "$f" | sort
 done
 ```
+
+## 30 December 2026: Unicycler stage 005 graph has 27 S and 28 L; final stage 006 has 2 S and 1 L
+
+User inspected `ncppb-dec-26/hybracter-hybrid/processing/plassembler/NCPPB_2371/unicycler_output/unicycler.log` and the GFA record counts. Relevant trace:
+- "Applying bridges" ~10:22:44, then `005_bridges_applied.gfa`.
+- "Bridged assembly graph": "The assembly is now mostly finished and no more structural changes will be made. Ideally the assembly graph should now have one contig per replicon and no erroneous contigs ... If there are more contigs, then the assembly is not complete."
+- Immediately saves `006_final_clean.gfa` and prints a "Component Segments Links Length N50 Longest segment Status" table.
+- In GFA: **005 = 27 segments, 28 links**; **006 = 2 segments, 1 link**.
+- Previous exact 101-bp marker audit: essentially *all* missing 136,185bp candidate sequence present at 005 but **0/545 sampled candidate markers** at 006. Retained final plasmid candidate markers present at both.
+- No obvious explicit removal message in user's grep output explaining why the sequence was excluded.
+
+**Crucial next distinction:** determine if missing segment markers reside in **a separate disconnected component** at 005 or are in **the same component as the retained plasmid00001**. Count connected components on `S` and `L` records of `005_bridges_applied.gfa`, sum unique segment lengths per component, classify which components contain candidate-marker matches and retained-plasmid marker matches; inspect original log lines 305–335 for the table and bridge decisions. If a disconnected component containing ~136kb is omitted from the final clean graph, investigate final-component filtering rules; if part of the same component as plasmid, investigate branch-pruning/path selection and possible read-supported alternative topology. Unicycler hybrid finish did not necessarily report failure, but false deletion of read-supported DNA warrants broader QC.
+
+**Caveat:** The reduction from 27/28 to 2/1 in GFA does **not** alone quantify the 138kb excluded since segment merging/overlaps and branch pruning can change graph counts and total segment bp.
