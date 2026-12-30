@@ -2199,3 +2199,26 @@ This is an important example of why **independent short-read-first assembly is u
 User extracted original primary Flye `contig_3` into `short-read-first/plasmid-candidates/NCPPB_2371/mobile_element_analysis/NCPPB_2371_Flye_contig3_424575bp.fasta`. Confirmed **424,575bp**, SHA256 of unwrapped uppercase sequence **`510ac4e6bcfa060cbee5e39f43cd1574a95fbe6efb040156cebe45b6cb2b4acc`**. Original Flye 0-based deleted prefix 0..138677 corresponds to 1-based inclusive positions **1–138,677**; retained region starts at **138,678**. The sequence is a *linear Flye contig*, not independently proven complete/circular plasmid or prophage.
 
 Current `trycycler_env` has `/usr/bin/prodigal`, `/usr/bin/blastn`, `/usr/bin/diamond`. No `bakta`, `genomad` or `macsyfinder` on current PATH. However conda environments **`genomad_env`**, **`prokka_env`**, plus PhageBoost environments exist. Next step is activate `genomad_env`, check `genomad --version` and locate existing geNomad DB (`GENOMAD_DB` or a nearby genomic database directory); check Prokka availability in `prokka_env`. Avoid new installation or large database download until current database availability is verified. If present, run `genomad end-to-end INPUT OUTPUT DB --threads 8` into a separate report directory without `--cleanup` so provenance/intermediate annotations are retained. Following geNomad, run Prokka with strain-aware, linear-contig annotation and screen CDS/GFF for phage, integrase, conjugation and replication hallmarks near the deletion breakpoint. Note mobile-element classification alone is not evidence for dynamic excision; independently require attP/attB junction reads and integrated occupied junctions.
+
+## 30 December 2026 ~21:03 UTC: Prokka annotation of full NCPPB2371 Flye contig3 completed
+
+The user successfully ran **Prokka v1.15.6** on `short-read-first/plasmid-candidates/NCPPB_2371/mobile_element_analysis/NCPPB_2371_Flye_contig3_424575bp.fasta` (one original Flye linear contig, length 424,575bp, SHA256 `510ac4e6bcfa060cbee5e39f43cd1574a95fbe6efb040156cebe45b6cb2b4acc`) with `--kingdom Bacteria --genus Xanthomonas --cpus 8 --prefix NCPPB2371_contig3 --locustag N2371M`.
+
+**Outputs** under `short-read-first/plasmid-candidates/NCPPB_2371/mobile_element_analysis/prokka_contig3/` including `NCPPB2371_contig3.{tsv,gff,gbk,faa,ffn,txt}`.
+
+**Annotation summary:** 368 CDS, 9 tRNA, no rRNA or CRISPR detected; **164 hypothetical proteins** and **10 transposase-annotated CDS**. Reported mobile gene labels and locus tags:
+```
+N2371M_00041 IS3 family transposase ISXac3 (273bp)
+N2371M_00042 IS3 family transposase ISXac3 (855bp)
+N2371M_00135 IS3 family transposase IS1389 (264bp)
+N2371M_00136 IS3 family transposase IS1404 (822bp)
+N2371M_00174 IS1595 family transposase IS1595 (963bp)
+N2371M_00360 IS3 family transposase ISXca2 (216bp)
+N2371M_00361 IS3 family transposase IS1404 (822bp)
+N2371M_00362 IS3 family transposase IS1389 (264bp)
+N2371M_00363 IS3 family transposase ISXca2 (240bp)
+N2371M_00364 IS3 family transposase ISXca2 (267bp)
+```
+The first Prokka log indicates tRNA clusters around **52.6–54.6kb** (5 genes) and **92.5–93.3kb** (4 genes), both inside missing 1–138,677bp Flye prefix. These are potential genomic island integration-site neighbourhoods but can reflect normal bacterial tRNA architecture. No obvious named phage capsid/terminase/portal/tail, integrase, relaxase, or conjugation protein in the user's regexp search of Prokka .tsv: **this does not rule out mobile elements** because many proteins are hypothetical and Prokka is not dedicated prophage/ICE predictor.
+
+**Next analyses:** parse Prokka GFF, not just TSV, for genomic start/end coordinates of all 10 annotated transposase CDS and 9 tRNAs, stratify counts across omitted Flye 1–138,677bp vs retained 138,678–424,575bp. Inspect gene neighbourhoods near positions 1, 138677 and 424575, and optional 52–55kb and 92–93kb tRNA clusters. Then use pre-existing `genomad_env` v1.11.2 with a verified database, plus ICE/conjugation protein domain search if useful. Annotation supports IS-rich region, **not confirmed excision or prophage/ICE**. For testing subpopulation dynamics require evidence of occupied attL/attR and empty attB/circular attP junctions among independent ONT reads. Don't assert circularity or change submitted assembly without further validation.
