@@ -2144,3 +2144,16 @@ Thus a graph segment must be able to reach anchors from **both orientations** to
 **Original log** at `unicycler.log:93`: **9 anchor segments totaling 329,336bp from 19 pre-bridge segments totaling 469,660bp**. They are chosen by `get_anchor_segments(graph,args.min_anchor_seg_len)` in `unicycler.py:93`, function implementation begins at **line 495**. Inspect `unicycler.py:495–565` and original `003_overlaps_removed.gfa` (anchors selected at this stage); segment IDs may change through bridging, so cannot assume numeric IDs remain constant without checking.
 
 **Next high-value check:** identify original 9 anchor segment IDs from the selection function, graph at stage003 and/or log at full verbosity; check whether the long omitted 132,671bp stage005 segment2 and 4,773bp stage005 segment8 were considered anchors, and whether oriented search for each reaches anchors on both sides. If not, the `remove_unbridging_segments` criterion itself may fully explain their exclusion. Alternatively, a post-bridging used-up segment path rule may remove them. Do not yet declare software error or change an official genome.
+
+## 30 December 2026 ~20:04 UTC: uniquely identified nine original anchors — omitted segments 2 and 8 are NON-ANCHORS
+
+The user inspected Unicycler v0.5.1 `get_anchor_segments()` at `unicycler.py:495–565`. It selects candidate anchors based on single-copy status and Nxx thresholds, completed components, long uncertain-copy segments and long segments overall, plus additional special cases. The original log reports **9 anchor segments, total length 329,336bp, from 19 segments, 469,660bp**, after `003_overlaps_removed.gfa`.
+
+Original `003_overlaps_removed.gfa` lengths (bp):
+`1:261170, 2:132671, 3:17053, 4:15711, 5:13976, 6:6818, 7:5857, 8:4773, 9:3773, 10:2560, 11:2418, 12:1201, 13:1044, 14:174, 15:170, 16:102, 17:102, 18:57, 19:30`.
+
+**Exact combinatorial audit:** among all 9-of-19 combinations, there is **one and only one** set of original segments whose sequence lengths sum to the logged **329,336 bp**:
+`{1, 3, 4, 5, 6, 7, 9, 10, 11}`.
+In particular both original GFA **segment 2 (132,671bp, carrying virtually all candidate22/28)** and **segment 8 (4,773bp, carrying candidate53)** are **not anchors**. This conclusion is based on exact original segment lengths plus reported count/total; nonetheless confirm anchor labels in source when feasible.
+
+As shown in the `005_bridges_applied.gfa` oriented edge list, 8+→2−→12+→1+ exists, so segments8/2 form a non-anchor extension connected towards anchor1; the opposite orientation of 8 may have no path to any selected anchor. Unicycler `remove_unbridging_segments` deletes a non-anchor if `search(seg_num,anchors)` **or** `search(-seg_num,anchors)` fails; the function is called immediately after 005 snapshot. **High-confidence mechanistic hypothesis:** the algorithm prunes genuinely supported terminal non-anchor DNA because it does not bridge two anchors. Next step is a direct read-only strand-aware reachability simulation on 005 GFA, using exactly the nine deduced anchors, to test predicted removal and distinguish other cleanup mechanisms. Do not prematurely assert code caused loss without reachability verification. Do not change user-assembled or deposited FASTAs.
