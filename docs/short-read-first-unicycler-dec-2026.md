@@ -1448,3 +1448,73 @@ The user proposes a broader systematic scan for plasmids missed in **historical 
 ## Historical Unicycler circular-contig reconnaissance (27 December 2026)
 
 A preliminary scan of historical `*unicycler*/assembly.fasta` files found **43 circular-labelled FASTA records across 16 isolates and eight project directories**. The records include both filtered and unfiltered assembly outputs, so this is not a count of unique replicons or plasmids. A 5.17-Mb circular-labelled NCPPB_2063 sequence is chromosome-scale; small high-depth records in NCPPB_2997/2998 and multiple candidate replicons in NCPPB_3204, NCPPB_536 and NCPPB_646 deserve sequence-level review. See the [dated inventory and priorities](../polishing-analysis/HISTORICAL_CIRCULAR_CONTIG_SCREEN_2026-12-27.md) and [retrospective audit handover](../polishing-analysis/RETROSPECTIVE_PLASMID_AUDIT_HANDOVER.md).
+
+## 30 December 2026: full Illumina-only Unicycler 48-sample batch has apparently finished
+
+User shared the end of the full-batch
+`scripts/short_read_first_unicycler.py` output,
+ending in:
+
+```
+Counts: 48 total, 2 rescue candidates, 48 matched read pairs.
+Input source: hybracter-fastp (hybracter-fastp inputs are cleaned Illumina reads)
+```
+
+The shown rows include completed `assembled` and
+previously completed `already_assembled`
+samples in both `ncppb-dec-26` and
+`si-dec-2026`. **Before asserting all 48
+successful**, audit the entire generated TSV:
+`short-read-first/plasmid_survey_all46_results.tsv`.
+The command-line driver can continue after a
+per-isolate Unicycler failure, and a zero exit
+status is not equivalent to all-success.
+
+The **primary population** consists of
+**46 complete-hybrid genomes (23 NCPPB,
+23 Slovenian)**. The additional **two NCPPB
+rescue isolates (NCPPB_1106, NCPPB_4353)**
+are a *separate stratum*.
+
+A reusable read-only standard-library script has
+been committed:
+`scripts/inventory_unicycler_plasmid_candidates.py`.
+It reads the final full-batch plan, checks
+every `assembly.fasta`, and writes:
+- per-sample TSV: assembly count/bp, count of
+  circular and small contigs, main-vs-rescue
+  cohort, run status and missing-file errors;
+- per-candidate TSV: original contig header,
+  sequence length, circular label,
+  relative Unicycler graph depth, uppercase
+  sequence SHA256, original path and category.
+
+Use it with:
+```bash
+cd ~/PROJECTS/02_assembling-bacterial-genomes
+git pull --ff-only
+conda activate unicycler-sr
+python3 -m py_compile scripts/inventory_unicycler_plasmid_candidates.py
+python3 scripts/inventory_unicycler_plasmid_candidates.py \
+  --plan short-read-first/plasmid_survey_all46_results.tsv \
+  --output-prefix short-read-first/plasmid_survey_all46_inventory \
+  --small-max 200000
+```
+
+**Interpretation safeguards:** circularity is
+an Unicycler FASTA-header annotation, not proof
+of extrachromosomal identity. The 200kb
+screening threshold is inclusive and is a
+candidate-recall choice, not a strict plasmid
+size criterion. The completed pilot's
+NCPPB_994 (15,957bp) and rescue NCPPB_4353
+(40,955bp) should appear. Scan smaller
+noncircular contigs and GFA components
+subsequently. Compare sequences to *all*
+Hybracter replicons and original Plassembler
+intermediates before claiming novel missed
+plasmids; case-by-case validate read depth,
+circular junctions and biological provenance.
+
+Do not change the existing submitted
+NCBI assembly versions automatically.
