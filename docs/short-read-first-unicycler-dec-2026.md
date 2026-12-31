@@ -2453,3 +2453,19 @@ Both complementary configurations have compelling molecule-level local junction 
 User specifically asks whether the candidate inversion is opposite oriC, citing Kojic et al. (2020), *Microbiological Research* 241:126583, doi:10.1016/j.micres.2020.126583 (PMID 32919223). That paper documented inversion boundaries in homologous prophage-like repeats on opposite replichores and an inversion asymmetric about the origin–terminus axis; a valuable mechanistic precedent, not evidence of the mechanism here. The candidate inversion boundaries now implicated are near the original contig_2/contig_3 terminal junctions, not automatically the internal 1,218bp IS pair or post-Flye deleted-prefix boundary.
 
 **Next:** annotate the original entire Flye FASTA (or locate verified dnaA coordinates from existing annotations and map them back to original contig_2/3). Prokka v1.15.6 available in `prokka_env`; existing contig3-only annotation does not locate oriC on contig2. Identify dnaA and ori-neighbourhood (dnaN, recF, gyrB where applicable), confirm via cumulative GC skew and ideally oriC/dif context or reference synteny; dnaA alone is only a proxy. A provisional test-only arrangement A = contig2 + 10bp left motif + contig3 + 11bp right motif has length 5,253,422bp, ignoring other contigs and assuming no additional duplicated/unrepresented bases; contig3 midpoint ~5,041,124 (1-based), its geometric opposite ~2,414,413 on contig2. If oriC lies near that coordinate, candidate inversion is approximately terminus-centered. If oriC lies elsewhere, quantify asymmetry/circular distances to both boundaries. Do not assume Flye coordinate 1 is oriC nor modify submitted sequences.
+
+
+## 31 December 2026: dnaA and conserved replication-gene neighbourhood locate candidate inversion across the opposite-origin region
+
+User annotated complete original Flye assembly with Prokka (v1.15.6 environment; successful in 2.37 min, outputs `mobile_element_analysis/prokka_original_flye/NCPPB2371_Flye.gff` etc.) and identified four contiguous replication-neighbourhood genes on contig_2, all reverse strand (1-based inclusive):
+
+| Gene | Start | End | Strand |
+|---|---:|---:|---|
+| gyrB | 2566071 | 2568515 | - |
+| recF | 2568630 | 2569736 | - |
+| dnaN | 2570785 | 2571885 | - |
+| dnaA | 2572162 | 2573490 | - |
+
+Transcriptional order dnaA–dnaN–recF–gyrB supports the replication-origin neighbourhood. Using dnaA midpoint 2,572,826 as an **approximate oriC proxy**, candidate A length 5,253,422bp predicts its geometric antipode at 5,199,537bp. In candidate A the contig_3 segment occupies 4,828,837..5,253,411 (1-based inclusive), placing this antipode **inside contig_3**, at original contig_3 base 370,701, ~370.7kb from its left boundary and ~53.9kb from its right. The candidate inversion midpoint 5,041,124 is ~158.4kb from the geometric antipode. Thus a terminus-region-spanning but asymmetric inversion is a strong positional hypothesis, intriguingly analogous to Kojic et al. (2020), DOI 10.1016/j.micres.2020.126583. Do not equate geometric antipode with experimentally established ter or assert precise breakpoints inside the shared homologous repeat. Both proposed configurations are still test-only; no assembly changes.
+
+Next calculate windowed GC skew and cumulative G-C excess for both provisional configurations, rotated at dnaA midpoint. Arrangement A = contig2 + left motif + contig3 + right motif; B = contig2 + RC(right motif) + RC(contig3) + RC(left motif). Compare skew polarity and extrema relative to estimated ori/ter and contig3 boundaries; consider dif site and comparative reference synteny to refine replication terminus, and independently validate local junctions with Illumina. Original sequence versions remain intact.
