@@ -301,3 +301,16 @@ User retrieved the three historical short-read runs via SRA Toolkit 3.1.1 prefet
 | NCPPB3204 | SRR29655430 | 2,208,244 | 1,104,122,000 | 250 |
 
 All mate counts match retained original R1 trimming reports exactly; this is read-count verification, not a byte-for-byte comparison with the previously deleted FASTQs. Next validate read support for original candidate circular junctions with appropriately rotated reference candidate in context of entire corresponding assembly; count distinct high-MAPQ read templates, consider ambiguity and independent library provenance. Same sequencing material as assembly, not independent biological replication. Do not commit FASTQ/SRA or BAM files; retain concise summaries. No assembly change or submission.
+
+
+## 31 December 2026: Illumina read support for historical small circular elements
+
+Using recovered original paired-end reads, user rotated only the candidate sequence by half its length within its own complete set of Unicycler assembly contigs, renamed candidate_circle, and mapped reads with BWA-MEM 0.7.18-r1243-dirty, sorted/indexed BAM via samtools. Original FASTA junction is internal at 0-based boundary927 (2997/2998) or929 (3204). `samtools coverage -q 20 -Q 20 -r candidate_circle` and distinct-template counting across >=30 reference bp each side in a single CIGAR M/=/X operation (MAPQ>=20, exclude 0xF04) yielded:
+
+| Isolate | Candidate bp | Mapped reads (coverage tool) | Breadth % | Mean depth | Mean base Q | Mean MAPQ | Spanning alignments | Distinct read names | Forward | Reverse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| NCPPB2997 | 1854 | 59926 | 100 | 6978.02 | 36.3 | 59.9 | 6116 | 5054 | 3030 | 3086 |
+| NCPPB2998 | 1854 | 15499 | 100 | 1741.38 | 36.3 | 60 | 1449 | 1203 | 679 | 770 |
+| NCPPB3204 | 1858 | 49929 | 100 | 5131.84 | 36.4 | 60 | 726 | 720 | 65 | 661 |
+
+Outputs `short-read-first/historical-audit/cyamopsidis/read_mapping/candidate_coverage.txt`, `junction_support.tsv`, rotated references and BAMs. Strong same-library support for circular adjacency in all three, not independent biological replication. Distinct read names are templates, not deduplicated molecules (no UMI/duplicate marking), and M may contain mismatches; exact high-quality junction sequence confirmation remains useful. NCPPB3204 shows marked strand imbalance (65 forward vs661 reverse; ~91% reverse) plus fewer junction alignments despite high whole-candidate depth. Investigate local depth, aligned start diversity and exact Q20 junction anchors before equating support with other two. Do not infer absolute plasmid copy number from coverage or exclude cross-library contamination. No sequences changed or new submission.
