@@ -1,0 +1,16 @@
+
+=== ont: MAPQ >= 0 ===
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+chromosome_candidate_A	2256814	2395490	382	138677	100	75.6386	44.8	59.8
+
+=== ont: MAPQ >= 20 ===
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+chromosome_candidate_A	2256814	2395490	381	138677	100	75.6362	44.8	60
+
+=== illumina: MAPQ >= 0 ===
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+chromosome_candidate_A	2256814	2395490	282701	138677	100	286.639	40.3	59
+
+=== illumina: MAPQ >= 20 ===
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+chromosome_candidate_A	2256814	2395490	278075	138180	99.6416	281.994	40.3	60

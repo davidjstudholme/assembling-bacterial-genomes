@@ -1,0 +1,5 @@
+flank_bp	spanning	no_large_indels	median_identity
+1000	677	676	99.695
+2000	647	647	99.693
+5000	580	580	99.692
+10000	422	422	99.688

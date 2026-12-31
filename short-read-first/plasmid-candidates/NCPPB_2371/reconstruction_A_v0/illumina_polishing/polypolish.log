@@ -1,0 +1,65 @@
+
+[1;4;93mStarting Polypolish polish[0m [2m(2026-12-31 10:14:26)[0m
+[2m    Polypolish is a tool for polishing genome assemblies with short reads.
+Unlike other tools in this category, Polypolish uses SAM files where each read
+has been aligned to all possible locations (not just a single best location).
+This allows it to repair errors in repeat regions that other alignment-based
+polishers cannot fix.[0m
+
+Polypolish version: 0.6.0
+
+Input assembly:
+  short-read-first/plasmid-candidates/NCPPB_2371/reconstruction_A_v0/candidate_A_for_mapping.fasta
+
+Input short-read alignments:
+  short-read-first/plasmid-candidates/NCPPB_2371/reconstruction_A_v0/illumina_polishing/filtered_1.sam
+  short-read-first/plasmid-candidates/NCPPB_2371/reconstruction_A_v0/illumina_polishing/filtered_2.sam
+
+Settings:
+  --fraction_invalid 0.2
+  --fraction_valid 0.5
+  --max_errors 10
+  --min_depth 5
+  not logging debugging information
+
+
+[1;4;93mLoading assembly[0m [2m(2026-12-31 10:14:26)[0m
+chromosome_candidate_A (5,253,422 bp)
+plasmid00002_candidate (51,767 bp)
+
+
+[1;4;93mLoading alignments[0m [2m(2026-12-31 10:14:26)[0m
+short-read-first/plasmid-candidates/NCPPB_2371/reconstruction_A_v0/illumina_polishing/filtered_1.sam: 6,949,607 alignments from 5,953,401 reads
+short-read-first/plasmid-candidates/NCPPB_2371/reconstruction_A_v0/illumina_polishing/filtered_2.sam: 6,945,408 alignments from 5,949,645 reads
+
+Filtering for high-quality end-to-end alignments:
+  13,316,623 alignments kept
+  578,392 alignments discarded
+
+
+[1;4;93mPolishing assembly sequences[0m [2m(2026-12-31 10:15:15)[0m
+[2m    For each position in the assembly, Polypolish determines the read depth
+at that position and collects all aligned bases. It then polishes the assembly
+by looking for positions where the pileup unambiguously supports a different
+sequence than the assembly.[0m
+
+Polishing chromosome_candidate_A (5,253,422 bp):
+  mean read depth: 307.5x
+  3 bp have a depth of zero (99.9999% coverage)
+  0 positions changed (0.0000% of total positions)
+  estimated pre-polishing sequence accuracy: 100.0000% (Q∞)
+
+Polishing plasmid00002_candidate (51,767 bp):
+  mean read depth: 393.4x
+  2 bp have a depth of zero (99.9961% coverage)
+  0 positions changed (0.0000% of total positions)
+  estimated pre-polishing sequence accuracy: 100.0000% (Q∞)
+
+
+[1;4;93mFinished![0m [2m(2026-12-31 10:15:16)[0m
+Polished sequence (to stdout):
+  chromosome_candidate_A_polypolish (5,253,422 bp)
+  plasmid00002_candidate_polypolish (51,767 bp)
+
+Time to run: 0:00:49.611545
+
