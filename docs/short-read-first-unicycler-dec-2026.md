@@ -2653,3 +2653,20 @@ CheckM2 1.1.0 in `checkm2-validated` successfully ran `checkm2 predict --threads
 | GC fraction (rounded) | 0.65 | 0.65 |
 
 Both used neural network specific model and translation table 11. Net genome size gain 138,673bp (distinct from 138,677bp removed prefix because of small differences in junction representation), CDS count gain 127 (not necessarily all unique recovered genes). Completeness difference just 0.01 percentage points and unchanged contamination despite the documented large chromosome deficiency; illustrates limitations of these summary metrics as structural/sequence-content QC. Candidate A is ready for final taxonomic and submission provenance checks after VCF inspection. No NCBI submission.
+
+## 31 December 2026: eight raw SNP candidates are reference-genotype records, not corrections
+
+User inspected eight non-header VCF records. All are chromosomal SNPs with haploid GT=0, AC=0, AF=0, QUAL 0 or approximately 3–10e-14, reference observations outnumber alternative observations. FILTER is '.', not a PASS claim. Raw alternative read fractions (AO/(RO+AO)) range 20.4–38.1%, and ALT:REF ratios all <1 (far below Pypolca careful threshold 3). Six have essentially complete ALT strand imbalance (SAF/SAR), often low ALT mean base quality (QA/AO). Two (1,635,382 and 1,941,220) have ALT support on both strands, but reference remains strongly supported and haploid call reference; possible minor variants or mapping/sequencing artefacts, not proven polymorphisms. No consensus changes warranted on these data.
+
+| Position (candidate A, 1-based) | REF | ALT | RO | AO | ALT forward | ALT reverse |
+|---:|---|---|---:|---:|---:|---:|
+| 750196 | C | T | 249 | 83 | 83 | 0 |
+| 1635382 | C | T | 236 | 78 | 44 | 34 |
+| 1788636 | T | G | 219 | 56 | 0 | 56 |
+| 1941220 | T | C | 207 | 97 | 54 | 43 |
+| 2843817 | C | T | 243 | 78 | 78 | 0 |
+| 3547747 | A | G | 210 | 129 | 128 | 1 |
+| 4126379 | G | C | 210 | 64 | 0 | 64 |
+| 4680254 | G | A | 270 | 72 | 0 | 72 |
+
+Thus raw FreeBayes VCF contains eight records, but Pypolca report and independently confirmed sequence equality establish zero applied changes; prior claim of no raw calls corrected. Search of local assembling-bacterial-genomes tree for NCPPB 2371 in *bac120.summary.tsv returned no matches. Next verify taxonomy with existing GTDB-Tk installation/database (or relevant existing separate project records), then prepare submission. No NCBI submission.
