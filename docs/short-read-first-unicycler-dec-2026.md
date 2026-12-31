@@ -2618,3 +2618,14 @@ User checked `cg:Z:` PAF CIGAR strings of MAPQ20 primary junction-spanning ONT a
 | 10000 | 422 | 422 | 99.688 |
 
 Very strong local evidence for plasmid circular junction/representative 51,767bp unit (422 alignments with at least 10kb reference on each side, no indel >100bp within that window). Median identity is full-alignment PAF matches/block length, not window-specific. Physical multimeric forms not excluded. Retain plasmid in representative assembly. Structural evidence sufficient to proceed to conservative sequence polishing and final QC, preserving v0, documenting changes and inspecting ambiguous repeats and manual chromosome joins before acceptance. No sequence editing or NCBI submission yet.
+
+## 31 December 2026: Polypolish reports zero corrections to candidate A
+
+User confirmed both polishing tools available in trycycler_env (Polypolish 0.6.0, Pypolca 0.3.1; 232GB free on /data). Used existing BWA index, mapped fastp R1 and R2 separately with `bwa mem -t 8 -a` against `reconstruction_A_v0/candidate_A_for_mapping.fasta`; ran Polypolish filter on the two SAMs and Polypolish polish with default settings (fraction_invalid 0.2, fraction_valid 0.5, max_errors 10, min_depth 5). Files under `reconstruction_A_v0/illumina_polishing`: alignments_1.sam, alignments_2.sam, filtered_1.sam, filtered_2.sam, polypolish_filter.log, polypolish.log, candidate_A_v1_polypolish.fasta. Filter reported 13,895,015 alignments before and 13,636,261 after filtering; polish stage reported 13,316,623 high-quality end-to-end alignments retained. Per-contig results:
+
+| Replicon | Length (bp) | Polypolish mean depth | Zero-depth bases | Positions changed |
+|---|---:|---:|---:|---:|
+| chromosome | 5,253,422 | 307.5x | 3 | 0 |
+| plasmid | 51,767 | 393.4x | 2 | 0 |
+
+Output sequence IDs append _polypolish. Seqkit stats unchanged: 2 records, 5,305,189bp, no gaps, GC 64.85%. Polypolish's estimated accuracy 100% (Q infinity) reflects its lack of proposed changes, not proof of perfect sequence. Verify sequence-only equality ignoring FASTA IDs, then run Pypolca 0.3.1 in careful mode on the Polypolish output with the same paired reads, retain logs/intermediate assemblies and inspect corrections before accepting. Strong example of different contributions of Illumina assembly-based QC versus consensus polishing. No NCBI submission.
