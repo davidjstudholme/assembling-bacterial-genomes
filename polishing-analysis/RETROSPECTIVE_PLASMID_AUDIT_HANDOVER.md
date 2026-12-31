@@ -158,3 +158,20 @@ The three 1854bp records have different raw hashes but equal length and GC; like
 ## 31 December 2026: circular-aware identity resolves small historical duplicate records
 
 User verified lengths and sequence-only SHA256 against inventory and compared equal-length small circular records using exact rotation/reverse-complement rotation. All three 1,854bp records are **identical circular sequences**: NCPPB2997 unfiltered contig14 vs filtered contig10 reverse-complement rotation; NCPPB2997 unfiltered contig14 vs NCPPB2998 contig26 reverse-complement rotation; NCPPB2997 filtered contig10 vs NCPPB2998 contig26 forward rotation. NCPPB2063 9,244bp unfiltered contig5 vs filtered contig4 likewise exact forward rotation. Output `short-read-first/historical-audit/circular_identity.tsv`. Thus ten small circular FASTA records reduce to seven distinct exact circular sequences under this screen, but sequence identity across isolates is not proof of shared biology rather than contamination; retain separate isolate observations. 1,858bp NCPPB3204 candidate is different length; relationship untested. Next locate corresponding original/final assembly versions and accession provenance for NCPPB2997/2998/3204 first, then compare candidates to full replicon sets and verify support if omissions detected. No new sequence deposition.
+
+
+## 31 December 2026: three related small circular elements absent from historical Hybracter outputs
+
+For PRJNA1130018-cyamopsidis, all three original Hybracter outputs are in FINAL_OUTPUT/incomplete: NCPPB2997 (4,356,161 bp; 56 contigs), NCPPB2998 (3,293,349 bp; 49 contigs), NCPPB3204 (5,093,142 bp; 10 contigs). Keep this incomplete-assembly stratum separate from the primary 46 complete-genome cohort. Existing submission records refer to SUB15769269; released assembly accessions have not been established by this comparison.
+
+Local BLASTN (default task, -dust no) of NCPPB3204 filtered contig6 (1,858 bp) against doubled NCPPB2997 filtered contig10 (1,854 bp) aligns all 1,858 query bases in reverse orientation at 99.785% identity, zero mismatches and four gap columns (subject 2682–829). Thus the two length variants differ by four inserted bases in total in this alignment, not necessarily a single insertion. NCPPB2997 and 2998 variants were already shown to be exact circular equivalents.
+
+BLASTN of each doubled candidate against its own filtered, unfiltered and final Hybracter assemblies (-dust no -evalue 1e-5) found:
+
+| Isolate | Length | Filtered Unicycler | Unfiltered Unicycler | Final Hybracter |
+|---|---:|---|---|---|
+| NCPPB2997 | 1854 | exact full length, contig10 | exact full length RC rotation, contig14 | no hit |
+| NCPPB2998 | 1854 | exact full length, contig26 | no hit | no hit |
+| NCPPB3204 | 1858 | exact full length, contig6 | no hit | no hit |
+
+Local outputs: `short-read-first/historical-audit/cyamopsidis/2997_vs_3204.blastn.tsv` and `small_circular_elements_vs_assemblies.txt`. Three isolate-level assembly omissions, two exact circular sequence variants of one closely related sequence family. These are assembly-level findings only: circular graph labels, depth and high sequence similarity do not establish biological plasmid identity, independent occurrence, or the reason for loss. In particular, the filtered/unfiltered differences call for verifying the actual input reads and historical run parameters before assigning a causal role to read filtering or read technology. Check original read provenance and whether the shared element occurs in unrelated libraries; avoid treating three isolates as independent confirmed plasmids without validation. No assembly update or sequence deposition performed.
