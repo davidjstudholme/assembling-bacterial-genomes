@@ -101,3 +101,19 @@ User recovered B_left 30 and B_right 28 full-junction reads and separately remap
 | B_right | 9766 | +gtatgtcggct | 27 | 15 | 12 | 28 |
 
 All detected recurrent events are at or immediately adjacent to repeat boundaries. A and B each have 21 bp inserted and one base deleted (net +20 bp; predicted corrected chromosomal length 4,744,653 bp). Insertion motifs are closely related and reverse-complement-related across inversion contexts; apparent one-base shifts may reflect alignment placement and flank sequence context rather than genuine sequence differences. Shared left deletion at invariant edge_1- to edge_2+ boundary is present in both configurations. No recurrent internal repeat substitutions reported at present thresholds, not proof of exact identity. Independently count raw read motifs with both exact unique/context flanks and old versus corrected local sequence, assert reference alleles and map junction references uniquely into each candidate before applying provisional patches. Validate patched paths, then polish/QC. No actual sequence correction or NCBI submission change yet.
+
+
+## 31 December 2026: alignment-independent exact-motif evidence supports all six boundary edits
+
+User counted raw FASTQ read names in each previously flank-assigned ONT group containing exact 20 bp flanks plus old or proposed allele, with reverse-complement motif search. No base-quality filter applied; neither category can also include other read errors. Output `repeat_boundary_exact_support.tsv`:
+
+| Junction | 1-based junction pos | Ref | Alt | Old only | Corrected only | Both | Neither | Corrected + | Corrected - |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| A_left | 3001 | - | CAGCCGACATA | 0 | 43 | 0 | 5 | 24 | 19 |
+| A_left | 9765 | A | - | 0 | 47 | 0 | 1 | 26 | 21 |
+| A_right | 9767 | - | TATGTCGGCT | 0 | 42 | 0 | 7 | 19 | 23 |
+| B_left | 3001 | - | AGCCGACATA | 0 | 25 | 0 | 5 | 18 | 7 |
+| B_left | 9765 | A | - | 0 | 27 | 0 | 3 | 21 | 6 |
+| B_right | 9766 | - | GTATGTCGGCT | 0 | 25 | 0 | 3 | 13 | 12 |
+
+Strong raw-read evidence in both orientations for all local corrections, with no old-only or ambiguous exact matches. These are computational cross-checks using the same ONT read groups (not independent sequencing or biological replication). Appropriate to generate provisional corrected A_v1 and B_v1, each predicted 4,744,653 bp chromosome + unchanged 40,955 bp plasmid = 4,785,608 bp. Map each complete original junction reference uniquely into the corresponding v0 chromosome; check reference context, apply in descending coordinate order with insertion before reported 1-based position; preserve original v0 FASTAs and write a coordinate/allele audit. Verify patched junction sequences and lengths. Compare A/B, then use Polypolish/Pypolca on representative A following established NCPPB2371 procedure and inspect any repeat-associated changes against anchored ONT evidence. No corrections actually applied as of this checkpoint; no NCBI changes.
