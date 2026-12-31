@@ -61,3 +61,15 @@ User mapped upstream Facility Filtlong ONT reads to A + plasmid using minimap2 `
 | plasmid_candidate | 40955 | 7517 | 40955 | 100% | 1916.48 | 44.6 | 60 |
 
 Approximately 7.3-fold plasmid:chromosome depth ratio in this ONT dataset, not absolute biological copy number. Coverage tool read counts need not be distinct names. 100% breadth does not validate circular adjacency, repeat-copy-specific bases or correct orientation of individual molecules. Next rotate both sequences and map ONT to explicitly check original FASTA boundary spanning reads; inspect repeat copy-specific evidence from anchored reads before short-read polishing; orient at dnaA after structural verification, perform independent QC and reconcile SUB16735238. No original sequence/submission modifications.
+
+
+## 31 December 2026: direct ONT support for circular assembly boundaries
+
+User rotated candidate_A_v0 chromosome left by 100,000 bp and plasmid candidate left by 20,000 bp to place original FASTA boundaries at 0-based coordinates 4,644,633 and 20,955 respectively. Mapped upstream Facility Filtlong ONT reads to rotated whole-genome reference using minimap2 2.24-r1122 `-x map-ont -c --secondary=no -t 8`. Required one alignment MAPQ>=20, match/block-length >=0.95, >=1 kb reference span either side of original boundary, CIGAR present and no I/D/N operation >500 bp. Counts from `circular_closure_support.tsv`:
+
+| Replicon | Forward | Reverse | Distinct names |
+|---|---:|---:|---:|
+| chromosome_A | 108 | 107 | 215 |
+| plasmid_candidate | 875 | 897 | 1770 |
+
+This supplies strong, strand-balanced support for both original boundary adjacencies, in addition to previously verified repeat junctions and 100% coverage. It does not itself establish exact sequence or whole-molecule phase. Local `candidate_A_rotated.fasta` and `candidate_A_rotated_ont.paf` retained. Next compare repeat copies using A_left/A_right reads spanning unique flanks and full repeat, examine per-copy alleles/indels before accepting duplicated graph repeat consensus or Illumina polishing; then orientation and final QC. No sequence or NCBI changes.
