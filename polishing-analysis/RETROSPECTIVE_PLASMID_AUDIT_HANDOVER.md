@@ -175,3 +175,16 @@ BLASTN of each doubled candidate against its own filtered, unfiltered and final 
 | NCPPB3204 | 1858 | exact full length, contig6 | no hit | no hit |
 
 Local outputs: `short-read-first/historical-audit/cyamopsidis/2997_vs_3204.blastn.tsv` and `small_circular_elements_vs_assemblies.txt`. Three isolate-level assembly omissions, two exact circular sequence variants of one closely related sequence family. These are assembly-level findings only: circular graph labels, depth and high sequence similarity do not establish biological plasmid identity, independent occurrence, or the reason for loss. In particular, the filtered/unfiltered differences call for verifying the actual input reads and historical run parameters before assigning a causal role to read filtering or read technology. Check original read provenance and whether the shared element occurs in unrelated libraries; avoid treating three isolates as independent confirmed plasmids without validation. No assembly update or sequence deposition performed.
+
+
+## 31 December 2026: original historical Unicycler input provenance verified from logs
+
+All six runs for NCPPB2997/2998/3204 were hybrid Unicycler v0.4.8 with SPAdes 3.13.1 (11–12 November 2025), not Illumina-only assemblies. Each paired comparison has the same declared long-read FASTQ and differs in the short-read file names: unfiltered `<SRR>_1.fastq.gz` and `<SRR>_2.fastq.gz` versus preprocessed `<SRR>_1_val_1.fq.gz` and `<SRR>_2_val_2.fq.gz`. The suffix suggests Trim Galore processing, but exact tool/version/options require separate provenance. Both historical logs for each sample give the same original output directory name (unfiltered directory evidently renamed or copied later; do not infer exact relocation procedure). Input paths from the command lines:
+
+| Isolate | Short-read run | Long-read FASTQ run | Internal depth filter: preprocessed contigs/bp removed | Internal depth filter: unfiltered contigs/bp removed |
+|---|---|---|---:|---:|
+| NCPPB2997 | SRR29655432 | SRR30037605 | 26 / 10,408 | 158 / 62,116 |
+| NCPPB2998 | SRR29655431 | SRR30037604 | 107 / 46,119 | 402 / 160,014 |
+| NCPPB3204 | SRR29655430 | SRR30037603 | 10 / 3,915 | 1,348 / 526,897 |
+
+All selected k=127. Preprocessed/unfiltered selected-graph contig counts respectively 381/418, 394/394, 473/593. These depth-filter removal counts are aggregate; they do not demonstrate removal of any particular candidate. This comparison establishes association with preprocessing and assembly workflow, not the biological origin of the element or causal attribution to ONT selection. Next examine retained early SPAdes graphs (`001_best_spades_graph.gfa`, generated after internal depth filtering and before graph cleaning/long-read bridging) if present, for candidate representation before long-read use; lack of a hit there cannot distinguish never assembled from earlier removal. Preserve original files and record only candidate-level summaries.
