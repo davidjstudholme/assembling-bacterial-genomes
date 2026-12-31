@@ -88,3 +88,20 @@ The full primary-cohort comparison finished successfully: **46 genomes**, **7,36
 ## 30 December 2026: NCPPB 2371 demonstrates substantial noncircular missing sequence
 
 The competitive BWA-MEM Illumina alignment of NCPPB 2371 to original Hybracter chromosome plus its two reported plasmids **and** Unicycler contigs 22/28/53 shows **100% high-MAPQ coverage** of all three candidate sequences. At MAPQ≥20 the three candidate depths are **285.392× (93,964bp)**, **285.743× (37,474bp)** and **300.388× (4,747bp)**, against **313.88× chromosome**, **283.792× 285,923bp plasmid00001**, and **367.772× 51,767bp plasmid00002**. The 136,185bp of candidate sequence has **no detected asm5 or asm20 Minimap2 homology** to the entire Hybracter final output. This is strongly supported **missing sequence**, but the three contigs are *noncircular*; their plasmid identity, physical linkage, assembly accuracy and sample provenance are unverified. Follow up with **competitive ONT mapping of both upstream and selected long reads**, graph connectivity and potentially plasmid gene annotation, rather than declaring newly discovered plasmids. This expands the report beyond a narrow circular-only screen.
+
+## 31 December 2026: return to small circular plasmid objective after NCPPB 2371 submission
+
+NCPPB 2371 investigation resolved the three noncircular screen hits as an omitted chromosome region, not three plasmids. Restored 138,677-bp chromosome prefix and corrected former plasmid00001 classification, representative configuration A (5,253,422bp chromosome + 51,767bp already-reported plasmid, zero polishing changes, CheckM2 100%/0.22%, GTDB species X. euvesicatoria). Submitted SUB16754103, awaiting review. Do not include this as a newly recovered small circular plasmid. Detailed evidence in [central handover](../docs/short-read-first-unicycler-dec-2026.md).
+
+Resume the original 46-genome survey; no new assemblies needed immediately. Candidate disposition:
+
+| Cohort | Isolate | Unicycler contig | bp | Current status | Next decision |
+|---|---|---|---:|---|---|
+| Primary | NCPPB 994 | 39 | 15957 | strongly circular-junction-supported, omitted from final Hybracter despite identical Plassembler intermediate | establish isolate provenance and putative plasmid identity; review original submission status |
+| Primary | NCPPB 4273 | 21 | 52771 | exact match to existing plasmid | positive agreement control |
+| Primary | NCPPB 2371 | 22/28/53 | 136185 combined | resolved chromosome-derived omitted sequence | separate structural assembly case study |
+| Primary | NCPPB 3374 | 41 | 5401 | partial alignment gap 679bp, noncircular | quick alignment triage |
+| Primary | NCPPB 631 | 57 | 2507 | partial alignment gap 644bp, noncircular | quick alignment triage |
+| Rescue | NCPPB 4353 | 24 | 40955 | unvalidated circular-labelled contig | compare against its own original incomplete assembly and verify independently |
+
+Immediate priority: finish the NCPPB 994 provenance assessment (existing candidate FASTA and validation evidence, no rerun of Unicycler), check the separately stratified NCPPB 4353 circular candidate, and close out 3374/631 alignment-edge candidates before expanding historical audit. For the 46-primary denominator, one directly demonstrated circular element omitted from final Hybracter (NCPPB 994), but the screen is not a census of all possible missed plasmids. No confirmed missed-plasmid fraction beyond this screen-specific observation. Keep historical audit as next stage, not a broad reassembly yet.
