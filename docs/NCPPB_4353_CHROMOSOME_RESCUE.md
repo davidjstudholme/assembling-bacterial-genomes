@@ -73,3 +73,15 @@ User rotated candidate_A_v0 chromosome left by 100,000 bp and plasmid candidate 
 | plasmid_candidate | 875 | 897 | 1770 |
 
 This supplies strong, strand-balanced support for both original boundary adjacencies, in addition to previously verified repeat junctions and 100% coverage. It does not itself establish exact sequence or whole-molecule phase. Local `candidate_A_rotated.fasta` and `candidate_A_rotated_ont.paf` retained. Next compare repeat copies using A_left/A_right reads spanning unique flanks and full repeat, examine per-copy alleles/indels before accepting duplicated graph repeat consensus or Illumina polishing; then orientation and final QC. No sequence or NCBI changes.
+
+
+## 31 December 2026: preliminary flank-anchored repeat-copy indel evidence
+
+User extracted A_left 48 and A_right 49 previously validated full-repeat junction read names from competitive PAF, retrieved original upstream ONT FASTQ records via SeqKit, and separately aligned each group to its own 12,766 bp junction reference using minimap2 2.24-r1122 `-x map-ont -c --cs=long --secondary=no -t 4`. Preliminary screen using `cs` operations, MAPQ>=20, identity>=0.95 and target span >=1 kb beyond both repeat ends, one best nmatch alignment per read, position/allele screen >=5 names and >=25% approximate depth at depth>=10, no per-base quality filter. Output `repeat_copy_variant_screen.tsv`:
+
+| Copy | Junction coordinate (reported 1-based) | Event | Names | Forward | Reverse | Approx depth |
+|---|---:|---|---:|---:|---:|---:|
+| A_left | 3001 (insertion before first repeat base) | +cagccgacata (11 bp) | 46 | 26 | 20 | 48 |
+| A_left | 9765 | -a (1 bp) | 48 | 26 | 22 | 48 |
+
+No reported A_right events. These are strong preliminary boundary-indel signals, not yet validated copy-specific alleles; reported Python regex in pasted terminal output appears to contain excess escaping of the substitution marker, so unparsed cs tokens could shift coordinates and omit substitutions. Revalidate with strict full-token parse and PAF span check; screen all four A/B junction contexts including nearby unique flanks, examine strand-specific support and exact sequence context; do not modify candidate sequences until confirmed. If exact reported indels alone were confirmed, their net effect would be +10 bp in A, but this is not a final corrected length. No NCBI changes.
