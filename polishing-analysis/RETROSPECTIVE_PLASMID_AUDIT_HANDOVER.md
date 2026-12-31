@@ -135,3 +135,22 @@ The circular-labelled cohort survey and follow-up establishes only one detected 
 User ran local BLASTN -task blastn -dust no -evalue 1e-5 against full original assemblies. NCPPB 3374 contig41: six nearly identical ~2,944-column alignments covering query 2302–5230 at ~85.46–85.53% identity plus six nearby alignments of query 203–1746/1901 (~85.5–87.5%), and short repeats. Supports multicopy/divergent chromosomal repeat interpretation; specific repeat identity and remaining discrepancies unresolved, not a new independent circular plasmid. NCPPB 631 contig57: single BLASTN hit query 1–1899 to plasmid00003 1–1899, 99.789% identity; residual 608bp suffix unaligned. Not sufficient evidence for another plasmid, residual discrepancy remains unresolved (keep for later separate assembly QC). Outputs `contig41_vs_hybracter.blastn.tsv` and `contig57_vs_hybracter.blastn.tsv` under corresponding candidate directories.
 
 Primary 46-genome screen: one detected omitted circular element (NCPPB994, strong putative plasmid), one circular plasmid recovered by both workflows (NCPPB4273); not an exhaustive missed-plasmid frequency estimate. One rescue circular element (NCPPB4353) was already represented. NCPPB2371 resolved as chromosomal omission. Move to historical existing Unicycler output inventory before new assemblies, see [historical reconnaissance](HISTORICAL_CIRCULAR_CONTIG_SCREEN_2026-12-27.md). Start with ~1–2kb high-depth candidates in NCPPB2997, 2998, 3204, 2368, 2832; include assembly version and full paths, deduplicate by circular-aware sequence identity and compare against corresponding complete final/public assembly rather than comparing lengths alone. No new NCBI submission.
+
+## 31 December 2026: historical circular inventory generated
+
+User generated `short-read-first/historical-audit/circular_inventory.tsv` by scanning `*/*unicycler*/assembly.fasta` for circular=true or topology=circular; columns source FASTA path, contig ID, actual length, GC percentage, SHA256 of uppercase sequence as written, full header. User output confirms 43 records across 16 isolate identifiers and 8 project directories; ten records <=10kb (including duplicates from filtered/unfiltered versions). This glob is not an exhaustive historical inventory. Small records:
+
+| Isolate | Assembly version | Contig | bp | GC % | Relative depth |
+|---|---|---:|---:|---:|---|
+| NCPPB1827 | unicycler | 63 | 3765 | 52.48 | not in header; p3.7 metadata |
+| NCPPB2997 | unfiltered | 14 | 1854 | 56.90 | 33.58x |
+| NCPPB2997 | filtered | 10 | 1854 | 56.90 | 36.30x |
+| NCPPB2998 | unicycler | 26 | 1854 | 56.90 | 45.09x |
+| NCPPB3204 | filtered | 6 | 1858 | 57.00 | 29.66x |
+| NCPPB2063 | unfiltered | 5 | 9244 | 57.82 | 7.54x |
+| NCPPB2063 | filtered | 4 | 9244 | 57.82 | 7.51x |
+| NCPPB2182 | unicycler | 233 | 9613 | 67.40 | 1.00x |
+| NCPPB2368 | unicycler | 36 | 1147 | 65.65 | 24.23x |
+| NCPPB2832 | unicycler | 163 | 1911 | 60.91 | 38.76x |
+
+The three 1854bp records have different raw hashes but equal length and GC; likewise the paired 9244bp records. Test exact circular rotations and reverse complements before inferring sequence differences. Compare 1858bp candidate separately (length differs). Then identify full original/public assembly for each isolate to classify represented vs omitted. No new assembly or submission performed.
