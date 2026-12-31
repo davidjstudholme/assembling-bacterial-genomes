@@ -2469,3 +2469,23 @@ User annotated complete original Flye assembly with Prokka (v1.15.6 environment;
 Transcriptional order dnaA–dnaN–recF–gyrB supports the replication-origin neighbourhood. Using dnaA midpoint 2,572,826 as an **approximate oriC proxy**, candidate A length 5,253,422bp predicts its geometric antipode at 5,199,537bp. In candidate A the contig_3 segment occupies 4,828,837..5,253,411 (1-based inclusive), placing this antipode **inside contig_3**, at original contig_3 base 370,701, ~370.7kb from its left boundary and ~53.9kb from its right. The candidate inversion midpoint 5,041,124 is ~158.4kb from the geometric antipode. Thus a terminus-region-spanning but asymmetric inversion is a strong positional hypothesis, intriguingly analogous to Kojic et al. (2020), DOI 10.1016/j.micres.2020.126583. Do not equate geometric antipode with experimentally established ter or assert precise breakpoints inside the shared homologous repeat. Both proposed configurations are still test-only; no assembly changes.
 
 Next calculate windowed GC skew and cumulative G-C excess for both provisional configurations, rotated at dnaA midpoint. Arrangement A = contig2 + left motif + contig3 + right motif; B = contig2 + RC(right motif) + RC(contig3) + RC(left motif). Compare skew polarity and extrema relative to estimated ori/ter and contig3 boundaries; consider dif site and comparative reference synteny to refine replication terminus, and independently validate local junctions with Illumina. Original sequence versions remain intact.
+
+
+## 31 December 2026: GC skew transition maps to same locus in both alternative orientations; configuration B has more balanced putative replichores
+
+User produced `mobile_element_analysis/candidate_gc_skew.tsv` and `candidate_gc_skew.pdf`, using 10kb nonoverlapping windows rotated at dnaA midpoint (original contig_2 base 2,572,826). Reviewed both uploads: 1,052 records (526 windows per configuration, including final partial window), length 5,253,422bp each. Both have strong positive skew on first stable replichore and negative on second, with cumulative G-C maximum inside contig_3 in both.
+
+| Metric | A | B |
+|---|---:|---:|
+| Cumulative G-C max distance from dnaA | 2,410,000 | 2,530,000 |
+| Maximum cumulative G-C | 38,507 | 40,296 |
+| Geometric antipode distance from dnaA | 2,626,711 | 2,626,711 |
+| Peak offset from antipode | 216,711 | 96,711 |
+| Opposing arc length | 2,843,422 | 2,723,422 |
+| Total G-C excess | -3,696 | -342 |
+| Whole sequence GC skew (G-C)/(G+C) | -0.001084 | -0.000100 |
+| Approximate original contig_3 boundary coordinate corresponding to peak (A forward/B reverse) | 153,989 | 150,587 |
+
+Linear detrending by subtracting the total G-C imbalance distributed over sequence length does not change either peak window. Both extrema correspond within 3.4kb on original contig_3, finer than the 10kb window resolution, and are roughly 12–15kb downstream of post-Flye truncation at contig_3 base 138,677. Thus the skew transition tracks the same underlying sequence region during its reversal; alternative configuration B places it 120kb closer to geometric antipode, producing putative replichore lengths 2.530/2.723Mb (vs A 2.410/2.843Mb). B has near-zero global G-C excess, consistent with more balanced strand compositional bias. However A has greater ONT local junction support, and these are sequence-composition proxies rather than observed replication termination, differential fitness, ancestral orientation, or population frequencies. Both orientations can be recent/ongoing relative to long-term GC skew and no biological reversibility yet demonstrated. Actual dif/ter locus should be refined; the association with the prior IS/truncation boundary remains spatial only.
+
+Next inspect the original contig_3 neighbourhood ~130–175kb, use confirmed closely related Xanthomonas dif site/reference synteny to test the ~150–154kb GC-skew transition, and independently test nucleotide-level junctions with Illumina reads. Short reads cannot phase across the ~10kb terminal repeat by themselves. Preserve submitted assemblies and separate sequence-recovery benefit from structural-diagnosis and polishing outcomes.
