@@ -2419,3 +2419,17 @@ All four combinations have support at the 1kb threshold. The complementary leftâ
 User also checked the additional ten bases in exceptional 21bp right-gap read `0e814eb9-1820-40b3-8d13-28373c39cba6`. Original chr last ten bases = TATGTCGGCT; reverse complement = AGCCGACATA; observed extra gap sequence = AGCCAGCGTG. **Not an exact match** (four matching initial positions, then a difference-rich tail; do not label as an exact chromosome-terminal continuation). One read is insufficient evidence for a distinct insertion; sequencing/alignment differences or local polymorphism remain possible. The 11bp consensus prefix remains supported by all 37 reads.
 
 Next extract left 10bp motif from full primary read SEQ including reads for which contig_3 is supplementary, expressing sequences in contig_3 orientation. Then construct four junction hypotheses using adequate chromosome-arm and contig_3 flanks plus consensus junction sequences, competitively map ONT reads and evaluate continuous unique-flank alignments; validate local junctions independently against Illumina reads/Unicycler assembly, noting short reads cannot by themselves phase across the long inverted repeat. Inspect Flye graph before assembly changes. Preserve original submitted sequences.
+
+
+## 31 December 2026: left junction consensus is the reverse complement of the right motif minus one base
+
+User extracted full primary BAM SEQ for the left-end junction reads, transformed to contig_3 orientation when primary and contig_3 alignment strands differed, and computed the intervening query bases from CIGARs. Output `mobile_element_analysis/contig3_left_junction_sequences.tsv`:
+
+| Gap | Motif (contig_3 orientation) | Distinct reads | Both MAPQ >=20 |
+|---|---|---:|---:|
+| 10bp | GAACCCCGTG | 72 | 58 |
+| 10bp | GAATCCCATG | 1 | 0 |
+
+The 72/73 consensus motif is particularly striking: reverse complement of right junction consensus `ACACGGGGTTC` is `GAACCCCGTGT`, i.e. precisely the left 10bp motif followed by T. This almost exact inverted relationship suggests a shared terminal sequence/repeat boundary, consistent with the chromosome-terminal inverted homology. Inspect adjoining bases in the original Flye contigs to see whether the 1bp length difference is an alignment-boundary effect. The one low-MAPQ discrepant left motif is not sufficient evidence for another haplotype.
+
+Next build four *test-only* junction sequences with 50kb flanks: (A-left) chr end + GAACCCCGTG + contig3 start; (B-left) reverse complement chr start + GAACCCCGTG + contig3 start; (A-right) contig3 end + ACACGGGGTTC + chr start; (B-right) contig3 end + ACACGGGGTTC + reverse complement chr end. Use ONT reads competitively against all four candidates, retaining secondary hits in PAF for comparison. Require uninterrupted candidate alignments crossing both junction and homologous terminal tract and reaching >=1/5kb into chromosome-arm flank and >=2kb into contig3; screen long indels and inspect alternative alignments. Candidate mapping is independent of the original split-alignment classification but uses the same ONT reads; independent Illumina junction support remains a subsequent test. Reevaluate alternate structures and Flye graph before any proposed assembly updates. No changes to submitted sequences.
