@@ -319,3 +319,19 @@ Outputs `short-read-first/historical-audit/cyamopsidis/read_mapping/candidate_co
 ## 31 December 2026: per-base depth profile localises NCPPB3204 junction anomaly
 
 User generated per-base depth with samtools depth -aa -q20 -Q20 -r candidate_circle from corresponding rotated-reference BAMs and R PDF `short-read-first/historical-audit/cyamopsidis/read_mapping/candidate_depth_profiles.pdf` plus per-isolate `NCPPB_<ID>_candidate_depth.tsv`. Uploaded plot visually inspected: NCPPB2997 junction lies on high plateau (~7,700x), NCPPB2998 junction near ~1,800x with a separate broad downstream dip, NCPPB3204 has pronounced broad trough centred around original junction (boundary929), sharp local minimum approximately several hundred to ~1,000x from visual plot, surrounding plateau ~5,000–6,500x. These are approximate plot-read values, not exact TSV statistics. Together with marked reverse-strand excess in spanning reads this supports unusual local coverage, not absence of junction support. No mechanism inferred. The original junctions are arbitrary assembly coordinates and the three profiles are not necessarily homologous-coordinate aligned. Next count exact high-quality 60bp junction anchors and distinct aligned start positions by orientation from BAMs, then test sequence-variant support if needed. Preserve same-library versus independent-replication distinction; no sequence changes.
+
+
+## 31 December 2026: exact high-quality junction test distinguishes NCPPB3204
+
+User applied MAPQ>=20 primary non-QCfail/nonduplicate/non-supplementary alignment selection (exclude 0xF04), contiguous 60-reference-base anchor spanning original junction (30bp each side within a single M/=/X operation), exact reference match across all 60 bases plus every base Q>=20, distinct read names and distinct aligned 5-prime coordinates by strand. Local output `short-read-first/historical-audit/cyamopsidis/read_mapping/exact_junction_support.tsv`.
+
+| Isolate | Strand | Spanning alignments | Exact Q20 alignments/templates (within strand) | Distinct aligned 5-prime positions | Maximum reads at one position |
+|---|---|---:|---:|---:|---:|
+| 2997 | + | 3030 | 1661 | 168 | 55 |
+| 2997 | - | 3086 | 1985 | 185 | 43 |
+| 2998 | + | 679 | 426 | 107 | 29 |
+| 2998 | - | 770 | 460 | 112 | 21 |
+| 3204 | + | 65 | 0 | 0 | 0 |
+| 3204 | - | 661 | 1 | 1 | 1 |
+
+Strong exact-junction support across both strands and many start sites for 2997/2998. NCPPB3204 only one exact all-Q20 alignment among 726 geometrically spanning alignments; markedly different from other two despite high average depth. Previous permissive spanning counts cannot certify exact junction sequence. Exact criterion conflates base qualities and sequence mismatches, and excludes reads with indels within anchor; assess separate quality-only/exact-only pass counts and per-position high-quality base disagreements before inferring local assembly error or biological heterogeneity. Treat 3204 candidate as strongly abundant and circular graph-labelled but exact junction/length variant unresolved. No correction, biological identity claim, or new deposition.
