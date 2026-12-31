@@ -210,3 +210,18 @@ User inspected original early GFA segment sequences and all links incident on se
 Unprocessed NCPPB2997 graph contains an oriented cycle 99+ -> 316+ -> 145+ -> 99+, each link 127M; segment lengths 1519,133,583 bp yield cycle length 1854 bp after deducting three overlaps. Additional links incident on segments145/316 indicate branching (171+ ->145-, 316+ ->175-, 316- ->177+). The final circle was recovered despite these branches. Exact path sequence has not yet been independently reconstructed. Unprocessed NCPPB2998 graph segment95 (1981 bp) has identical terminal 127 bp, self-loop 95+ ->95+ (127M), and branch 95+ ->188+ (127M); 297+ ->188- is another link. In contrast, preprocessed segment90 is isolated. The unprocessed candidate was lost from final assembly; this graph difference suggests additional connectivity, but does not establish causal loss or whether connections reflect biological homology or read/graph artefact. NCPPB3204 unprocessed segment138 (700 bp) lacks identical termini and has 127M links 192+ ->138+ and 422+ ->138-. Full unprocessed candidate path remains unresolved.
 
 All five NCPPB2998 unprocessed graph stages retained: 001_best_spades_graph.gfa, 002_overlaps_removed.gfa, 003_bridges_applied.gfa, 004_final_clean.gfa, assembly.gfa. Next trace candidate sequence and its incident links across these saved stages to localise disappearance (without assuming stage-specific causation). No assembly modifications.
+
+
+## 31 December 2026: NCPPB2998 circular element disappears during final graph cleaning
+
+User traced doubled 1854-bp candidate against all five retained unprocessed hybrid Unicycler graph stages with BLASTN (-task blastn -dust no -evalue 1e-5), inspecting links incident on full-length matches. Local output `short-read-first/historical-audit/cyamopsidis/NCPPB_2998_unfiltered_graph_progression.txt`.
+
+| Stage | Candidate-bearing segment | Full-length identity | Incident links |
+|---|---|---|---|
+| 001_best_spades_graph | 95, 1981 bp incl. terminal overlap | 100% | 95+ ->95+ and 95+ ->188+, 127M |
+| 002_overlaps_removed | 95, 1854 bp | 100% | 95+ ->95+ and 95+ ->219+, 0M |
+| 003_bridges_applied | 95, 1854 bp | 100% | 95+ ->95+ and 95+ ->219+, 0M |
+| 004_final_clean | no detectable hit | — | — |
+| assembly.gfa | no detectable hit | — | — |
+
+Thus candidate sequence and branch survive both overlap removal and long-read bridge application, and disappear between saved stages 003 and 004 (final graph cleaning), before final assembly. BLAST warnings flag empty subject sequences at stages 002/003; exact full-length segment95 alignments are nevertheless present. The original preprocessed run initially has an isolated circular component and recovers the final candidate, whereas unprocessed run retains an additional link. Association is strong, but the specific final-cleaning operation that removed segment95 and whether the branch itself caused loss are not yet demonstrated. Inspect end of original run log for explicit messages before attributing mechanism. This is an assembly workflow observation, not proof of biological plasmid status. No genome sequence changed.
