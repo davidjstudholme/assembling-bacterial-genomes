@@ -275,3 +275,16 @@ Ten circular-labelled records <=10 kb (eight isolate-level observations; seven d
 | NCPPB2832 | 1911 | 163 | no matching Hybracter assembly | exact in local submission FASTA | short-only recovery, no paired omission comparison |
 
 Across primary and historical screens there are six observed circular-sequence absences from existing Hybracter outputs (one primary complete NCPPB994, five historical incomplete including the globally failing NCPPB1827; 26,435 bp across the six isolate observations). Report strata separately and do not interpret this as six confirmed missing biological plasmids; NCPPB1827 not evidence of a selective small-element omission in an otherwise adequate assembly. NCPPB2182 and 2832 excluded from omission counts. Primary positive comparison NCPPB4273; rescue positive NCPPB4353; NCPPB2371 chromosomal omission separately resolved. This closes first-pass historical <=10kb triage; next prioritise independent validation/provenance of strongest omitted circular elements and decide whether to broaden survey beyond this size threshold. No sequence changes or NCBI submissions performed.
+
+
+## 31 December 2026: retained preprocessing reports and missing local read files
+
+Original historical Illumina mate-1 trimming reports for SRR29655432 (NCPPB2997), SRR29655431 (NCPPB2998), SRR29655430 (NCPPB3204) confirm Trim Galore 0.6.10, Cutadapt 4.4, paired-end mode, Phred cutoff 30, ASCII+33, minimum pair read length 20 bp, auto-detected Illumina adapter, minimum adapter overlap 1 bp, maximum error rate 0.1, gzip output. Cutadapt individual mate command parameters `-j 1 -e 0.1 -q 30 -O 1 -a AGATCGGAAGAGC`; these are report provenance, not a reconstructed complete Trim Galore command.
+
+| Isolate | R1 input reads | R1 input bp | R1 adapter calls | R1 quality-trimmed bp | R1 retained bp |
+|---|---:|---:|---:|---:|---:|
+| NCPPB2997 | 2222335 | 555583750 | 665829 (30.0%) | 6591488 (1.2%) | 535685195 (96.4%) |
+| NCPPB2998 | 496455 | 124113750 | 157430 (31.7%) | 1515550 (1.2%) | 118213497 (95.2%) |
+| NCPPB3204 | 2208244 | 552061000 | 1090081 (49.4%) | 7271404 (1.3%) | 493755194 (89.4%) |
+
+These are R1 intermediate Cutadapt summary statistics, not final paired-end validation counts; adapter calls with one-base minimum overlap should not be interpreted as measured proportion of genuinely adapter-contaminated reads. NCPPB2998 has substantially fewer reads than the other two. Targeted search under ~/PROJECTS for all six run accessions returned only six trimming report text files (matched broad FASTQ glob), no original FASTQ/SRA files. Other storage locations unsearched. Original SRA accessions remain available as identifiers; no downloads attempted. Before any optional retrieval, check disk space and SRA Toolkit availability; prioritise short-read datasets and preserve raw input provenance. No changes to assemblies or submissions.
