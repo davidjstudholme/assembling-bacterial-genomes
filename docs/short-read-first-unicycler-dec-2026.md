@@ -2592,3 +2592,16 @@ Both platforms cover every candidate base before MAPQ filtering; selected ONT re
 All-MAPQ mean depths are 89.5% (ONT) and 90.6% (Illumina) of whole-chromosome means (84.5291x and 316.379x). Thus no evidence that this sequence was omitted because of gross read scarcity. Note these are mappings of the datasets used in the workflow, not independent biological samples. Independent Illumina-only de novo contigs provide additional corroboration. File `recovered_region_coverage.txt`.
 
 User generated `illumina_MAPQ20_gaps.tsv` (1-based inclusive intervals of zero depth, `samtools depth -aa -Q 20`, sorted descending). Four of six largest chromosomal gaps fall in the opposing chromosome terminal-repeat arms adjacent to the reconstructed joins: 2251203–2256332 (5130bp), 2681946–2686899 (4954bp), 2247150–2248934 (1785bp), 2688084–2689813 (1730bp). Combined 13,599bp. Other large chromosomal intervals 5052131–5056766 (4636bp) and 622204–626801 (4598bp) need annotation/alignment if attributing to particular repeats; don't infer repeat identity from size. Largest plasmid interval 51009–51767 (759bp) reaches original linearization point; check alternate rotation; not necessarily caused by linearization alone. Other small plasmid gaps include 29543–29777 (235bp), 22285–22493 (209bp). Coverage at MAPQ0 was complete, and high-MAPQ ONT coverage complete on both replicons. Next use circular junction QC, keeping the original reference unchanged. No sequence changes or submission performed.
+
+## 31 December 2026: retained plasmid circular junction span support
+
+User rotated only `plasmid00002_candidate` (length 51,767bp) by 25,883bp in separate two-replicon QC reference `candidate_A_plasmid_rotated_qc.fasta` (chromosome unchanged, original plasmid junction now at 0-based boundary 25,884). Mapped same QC-selected ONT FASTQ competitively to both sequences with minimap2 2.24-r1122 `-t 8 -x map-ont -c`, PAF `ont_vs_plasmid_rotated_qc.paf`; 13,017 reads processed. Counted unique read names with primary (tp:A:P) alignment to plasmid, MAPQ >=20, spanning junction with specified minimum reference span each side:
+
+| Flank on each side (bp) | Unique spanning ONT reads |
+|---:|---:|
+| 1000 | 677 |
+| 2000 | 647 |
+| 5000 | 580 |
+| 10000 | 422 |
+
+Very strong evidence for the candidate plasmid end-to-start adjacency, subject to CIGAR continuity audit (reference span alone does not exclude large indels). This is not proof of exclusive physical monomeric topology; tandem plasmid multimers could also support the junction. Combined with original Flye contig4 near-two-copy redundancy and 100% both-platform coverage, supports the 51,767bp representative plasmid unit. Next inspect junction-spanning CIGARs for large indels and alignment identities, before polishing/QC. No candidate sequence changes or submission performed.
