@@ -2560,3 +2560,20 @@ Original final Hybracter chromosome fully exact (same 4,828,826bp as Flye, split
 
 Independent short-read Unicycler contigs 22 (93,964), 28 (37,474), 53 (4,747) all align **100% exact end-to-end** MAPQ60 to chromosome, restoring all 136,185bp of previously omitted contig sequence; contig29 (30,042bp containing dif) also exact end-to-end. These are de novo short-read assembly corroboration; perfect Flye recovery is expected by construction. Still validate all read coverage, topology, base accuracy and partial/other independent short-read contigs before calling complete.
 Next map same Hybracter-selected ONT and fastp paired Illumina reads to rotated candidate A including plasmid candidate, get MAPQ20 coverage/breadth and evaluate both chromosome joins (B structural reads should not be forced onto A) and original plasmid linearization junction by rotating/doubling candidate plasmid for separate QC. Review sequence discrepancy and polish representative only after read-level checks. No NCBI submission yet.
+
+## 31 December 2026: candidate A raw-read coverage audit
+
+User successfully mapped Hybracter QC-selected ONT reads (13,017 input sequences; minimap2 2.24-r1122, `-ax map-ont -t 8`) and fastp-filtered paired Illumina reads (BWA-MEM 0.7.18-r1243-dirty, `-t 8`) competitively to both sequences of `reconstruction_A_v0/candidate_A_for_mapping.fasta`. Input paths: `ncppb-dec-26/hybracter-hybrid/processing/qc/NCPPB_2371_filt_trim.fastq.gz` and `processing/qc/fastp/NCPPB_2371_{1,2}.fastq.gz` under the same Hybracter directory. Sorted/indexed BAMs `ont_vs_A.sorted.bam` and `illumina_vs_A.sorted.bam`; summary `read_coverage_summary.txt` in reconstruction directory. `samtools coverage -q 0` and `-q 20` (mapping quality):
+
+| Technology | Replicon | MAPQ cutoff | Covered bases | Breadth (%) | Mean depth | Mean baseQ | Mean MAPQ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ONT | chromosome | 0 | 5253422 | 100 | 84.5291 | 44.6 | 59.9 |
+| ONT | chromosome | 20 | 5253422 | 100 | 84.5251 | 44.6 | 60 |
+| ONT | plasmid | 0 | 51767 | 100 | 688.405 | 43.4 | 60 |
+| ONT | plasmid | 20 | 51767 | 100 | 688.405 | 43.4 | 60 |
+| Illumina | chromosome | 0 | 5253422 | 100 | 316.379 | 40.3 | 59 |
+| Illumina | chromosome | 20 | 5222691 | 99.415 | 311.413 | 40.3 | 60 |
+| Illumina | plasmid | 0 | 51767 | 100 | 405.445 | 40.3 | 54 |
+| Illumina | plasmid | 20 | 50364 | 97.2898 | 367.748 | 40.3 | 59.7 |
+
+Both platforms cover every candidate base before MAPQ filtering; selected ONT retained 100% breadth on both replicons at MAPQ >=20. Illumina MAPQ20 breadth excludes 30,731 chromosomal and 1,403 plasmid bases, consistent with possible repeat mapping ambiguity, not absence of supporting sequence; localize these intervals and assess local depth before interpreting. Plasmid/chromosome mean depth ratios (all MAPQ) are approximately 8.14 ONT and 1.28 Illumina; do not equate these with biological copy number since library and read selection biases can differ. This is strong sequence-content support, not proof of base-level accuracy, circularity or whole-molecule phasing. The BAMs are QC mappings, not dedicated polishing inputs. Next examine recovered region and MAPQ20 coverage gaps, then independently evaluate plasmid circularity and finalize sequence quality. No sequence changes or submission performed.
