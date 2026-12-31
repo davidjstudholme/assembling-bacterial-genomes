@@ -2605,3 +2605,16 @@ User rotated only `plasmid00002_candidate` (length 51,767bp) by 25,883bp in sepa
 | 10000 | 422 |
 
 Very strong evidence for the candidate plasmid end-to-start adjacency, subject to CIGAR continuity audit (reference span alone does not exclude large indels). This is not proof of exclusive physical monomeric topology; tandem plasmid multimers could also support the junction. Combined with original Flye contig4 near-two-copy redundancy and 100% both-platform coverage, supports the 51,767bp representative plasmid unit. Next inspect junction-spanning CIGARs for large indels and alignment identities, before polishing/QC. No candidate sequence changes or submission performed.
+
+## 31 December 2026: plasmid circular junction continuity confirmed
+
+User checked `cg:Z:` PAF CIGAR strings of MAPQ20 primary junction-spanning ONT alignments against the separate rotated QC reference, excluding alignments having an insertion >100bp within the test window or deletion/skipped reference segment >100bp overlapping the window. Results (`plasmid_junction_continuity.tsv`):
+
+| Minimum flank each side (bp) | Distinct spanning reads | Distinct reads without large indels | Median full-alignment identity (%) |
+|---:|---:|---:|---:|
+| 1000 | 677 | 676 | 99.695 |
+| 2000 | 647 | 647 | 99.693 |
+| 5000 | 580 | 580 | 99.692 |
+| 10000 | 422 | 422 | 99.688 |
+
+Very strong local evidence for plasmid circular junction/representative 51,767bp unit (422 alignments with at least 10kb reference on each side, no indel >100bp within that window). Median identity is full-alignment PAF matches/block length, not window-specific. Physical multimeric forms not excluded. Retain plasmid in representative assembly. Structural evidence sufficient to proceed to conservative sequence polishing and final QC, preserving v0, documenting changes and inspecting ambiguous repeats and manual chromosome joins before acceptance. No sequence editing or NCBI submission yet.
