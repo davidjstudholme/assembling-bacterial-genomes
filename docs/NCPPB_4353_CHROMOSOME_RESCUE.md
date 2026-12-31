@@ -117,3 +117,21 @@ User counted raw FASTQ read names in each previously flank-assigned ONT group co
 | B_right | 9766 | - | GTATGTCGGCT | 0 | 25 | 0 | 3 | 13 | 12 |
 
 Strong raw-read evidence in both orientations for all local corrections, with no old-only or ambiguous exact matches. These are computational cross-checks using the same ONT read groups (not independent sequencing or biological replication). Appropriate to generate provisional corrected A_v1 and B_v1, each predicted 4,744,653 bp chromosome + unchanged 40,955 bp plasmid = 4,785,608 bp. Map each complete original junction reference uniquely into the corresponding v0 chromosome; check reference context, apply in descending coordinate order with insertion before reported 1-based position; preserve original v0 FASTAs and write a coordinate/allele audit. Verify patched junction sequences and lengths. Compare A/B, then use Polypolish/Pypolca on representative A following established NCPPB2371 procedure and inspect any repeat-associated changes against anchored ONT evidence. No corrections actually applied as of this checkpoint; no NCBI changes.
+
+
+## 31 December 2026: patched A/B v1 sequences and first Illumina polishing result
+
+User executed asserted unique-junction placement and descending-coordinate patch script; all corrected junction sequence checks succeeded. Both v1 chromosomes 4,744,653 bp (+20 bp each), plasmid candidate retained 40,955 bp, total 4,785,608 bp, GC 68.17%, no gaps. Local `manual_corrections_v0_to_v1.tsv`:
+
+| Configuration | Junction | v0 1-based position | Ref | Alt |
+|---|---|---:|---|---|
+| A | A_left | 2505397 | - | CAGCCGACATA |
+| A | A_left | 2512161 | A | - |
+| A | A_right | 2239239 | - | TATGTCGGCT |
+| B | B_left | 2505397 | - | AGCCGACATA |
+| B | B_left | 2512161 | A | - |
+| B | B_right | 2239238 | - | GTATGTCGGCT |
+
+Insertions before stated base; deletions at stated base. `candidate_A_v1.fasta` and `candidate_B_v1.fasta` preserve v0 separate. Minimap2 2.24-r1122 `-x asm5 -c --secondary=no` B query vs A target, equal coordinates in both chromosomes; exact match lengths for all three chromosome alignments: [2505424,4744653) plus 2,239,229 bp; [0,2239096) plus 2,239,096 bp; [2232472,2512183) minus 279,711 bp (0-based half-open). The overlapping alignments reflect inverted-repeat ambiguity; test direct exact equality of B and the segment-reversed A at the full minus alignment, not necessarily uniquely identifiable biological inversion boundaries. Plasmid full-length exact 40,955 bp match.
+
+Representative A v1 independently Illumina-polished by BWA 0.7.18-r1243-dirty `mem -t 8 -a` for each fastp mate separately; Polypolish 0.6.0 filter and polish defaults (fraction_invalid 0.2, fraction_valid 0.5, max_errors 10, min_depth 5), 25,464,852 high-quality end-to-end alignments retained. Chromosome mean depth 342.7x, 38 zero-depth positions (99.9992% breadth), **9 positions changed** (algorithm estimate not number of true errors), final length 4,744,646 bp (net -7). Plasmid depth 662.5x, 2 zero-depth positions (99.9951%), no changes, 40,955 bp. Total v2 4,785,601 bp, 0 gaps, GC 68.17%. Output `illumina_polishing/candidate_A_v2_polypolish.fasta`; 3min24s polish time. Pypolca 0.3.1 available but not run. Next identify exact sequence changes via full-alignment cs, locate them relative to confirmed repeat/junction alleles, and review position-specific evidence before accepting v2 or using Pypolca. No NCBI changes. Source: user-uploaded terminal output 31 December 2026.
