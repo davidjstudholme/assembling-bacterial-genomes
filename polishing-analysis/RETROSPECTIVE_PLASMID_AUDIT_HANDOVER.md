@@ -288,3 +288,16 @@ Original historical Illumina mate-1 trimming reports for SRR29655432 (NCPPB2997)
 | NCPPB3204 | 2208244 | 552061000 | 1090081 (49.4%) | 7271404 (1.3%) | 493755194 (89.4%) |
 
 These are R1 intermediate Cutadapt summary statistics, not final paired-end validation counts; adapter calls with one-base minimum overlap should not be interpreted as measured proportion of genuinely adapter-contaminated reads. NCPPB2998 has substantially fewer reads than the other two. Targeted search under ~/PROJECTS for all six run accessions returned only six trimming report text files (matched broad FASTQ glob), no original FASTQ/SRA files. Other storage locations unsearched. Original SRA accessions remain available as identifiers; no downloads attempted. Before any optional retrieval, check disk space and SRA Toolkit availability; prioritise short-read datasets and preserve raw input provenance. No changes to assemblies or submissions.
+
+
+## 31 December 2026: original Illumina reads retrieved and count-verified
+
+User retrieved the three historical short-read runs via SRA Toolkit 3.1.1 prefetch (normalized files with full base-quality scores, validated downloads), fasterq-dump --split-files -e 6, gzip -1. Local directory `short-read-first/historical-audit/cyamopsidis/reads/` with download.log and read_stats.tsv, retained sra/ (~780 MB), fastq/ (~1.4 GB), tmp/ empty. No long reads retrieved.
+
+| Isolate | Run | Read pairs | Total bases in both mates | Read length |
+|---|---|---:|---:|---:|
+| NCPPB2997 | SRR29655432 | 2,222,335 | 1,111,167,500 | 250 |
+| NCPPB2998 | SRR29655431 | 496,455 | 248,227,500 | 250 |
+| NCPPB3204 | SRR29655430 | 2,208,244 | 1,104,122,000 | 250 |
+
+All mate counts match retained original R1 trimming reports exactly; this is read-count verification, not a byte-for-byte comparison with the previously deleted FASTQs. Next validate read support for original candidate circular junctions with appropriately rotated reference candidate in context of entire corresponding assembly; count distinct high-MAPQ read templates, consider ambiguity and independent library provenance. Same sequencing material as assembly, not independent biological replication. Do not commit FASTQ/SRA or BAM files; retain concise summaries. No assembly change or submission.
