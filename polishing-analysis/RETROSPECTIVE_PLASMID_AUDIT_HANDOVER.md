@@ -240,3 +240,12 @@ For NCPPB2368 (PRJNA742925), original Unicycler 87 contigs, 4,968,886 bp; origin
 - Output `short-read-first/historical-audit/NCPPB_2368/circular_elements_vs_assemblies.txt`.
 
 NCPPB2832 (PRJNA742925) inventory identifies contig163, 1,911 bp, depth38.76x, GC60.91%, circular=true. Local files `PRJNA742925/NCPPB_2832.unicycler/assembly.fasta` and `submitted-assemblies/NCPPB_2832.unicycler.fasta`; no matching Hybracter final file found in targeted search. assembly_runs.tsv labels this Unicycler assembly short_only (271 contigs, 5,170,013 bp). Existing local submission records associate SUB16681625, SAMN42278575, JCIGBU000000000, GCA_062139415.1, release confirmed by correspondence dated 2026-12-27 (not independently rechecked in this step). Do not count as a Hybracter omission; verify circular candidate representation in local submission FASTA, then continue remaining historical circle audit. No new sequences or submission records modified.
+
+
+## 31 December 2026: exact comparison of NCPPB2368 and NCPPB2832 submission FASTAs
+
+User compared uppercase nucleotide sequences as multisets (ignoring headers/line wrapping but not rotations or strand) between original NCPPB2368 incomplete Hybracter and local submission FASTA. Only original record not retained exactly: contig00022 (37,992 bp). Only new/changed submission records: Unicycler contig18 (38,001 bp) and contig36 (1,147 bp). All other 25 original records exactly retained, confirming replacement and addition account for the entire +1,156 bp net length change. No further assembly correction indicated specifically for the previously omitted 1,147-bp circle.
+
+NCPPB2832 doubled contig163 against local submission FASTA yielded two equivalent 1,911-bp exact 100% alignments to contig163 (each copy of doubled query). Thus the circular sequence is represented unchanged in local submission FASTA, not evidence of a Hybracter omission. Output `short-read-first/historical-audit/NCPPB_2832/contig163_vs_submission.tsv`.
+
+Next remaining historical <=10kb candidates: NCPPB1827 (3765 bp), NCPPB2063 (9244 bp, exact filtered/unfiltered rotation), NCPPB2182 (9613 bp, header depth 1.00x; interpret cautiously). Identify their full original/alternative/submission assembly provenance and compare sequences before classifying representation. Five detected isolate-level omissions unchanged: one primary complete and four historical incomplete Hybracter outputs. No new submission or genome modification.
