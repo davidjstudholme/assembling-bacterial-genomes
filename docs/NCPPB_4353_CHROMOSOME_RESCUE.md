@@ -85,3 +85,19 @@ User extracted A_left 48 and A_right 49 previously validated full-repeat junctio
 | A_left | 9765 | -a (1 bp) | 48 | 26 | 22 | 48 |
 
 No reported A_right events. These are strong preliminary boundary-indel signals, not yet validated copy-specific alleles; reported Python regex in pasted terminal output appears to contain excess escaping of the substitution marker, so unparsed cs tokens could shift coordinates and omit substitutions. Revalidate with strict full-token parse and PAF span check; screen all four A/B junction contexts including nearby unique flanks, examine strand-specific support and exact sequence context; do not modify candidate sequences until confirmed. If exact reported indels alone were confirmed, their net effect would be +10 bp in A, but this is not a final corrected length. No NCBI changes.
+
+
+## 31 December 2026: strict cs parsing confirms six repeat-boundary indel observations
+
+User recovered B_left 30 and B_right 28 full-junction reads and separately remapped `--cs=long` to respective junction references. Revised parser tokenized full cs string including substitutions, asserted exact PAF target and query span consumption for every retained alignment, and screened repeat plus +/-200 bp flanks (positions [2800,9966) 0-based). Validated read counts A_left 48, A_right 49, B_left 30, B_right 28. Output `repeat_copy_variant_screen_v2.tsv`:
+
+| Junction | Reported 1-based coordinate (insertion is before this base) | Event | Names | Forward | Reverse | Approx depth |
+|---|---:|---|---:|---:|---:|---:|
+| A_left | 3001 | +cagccgacata | 46 | 26 | 20 | 48 |
+| A_left | 9765 | -a | 48 | 26 | 22 | 48 |
+| A_right | 9767 | +tatgtcggct | 48 | 22 | 26 | 49 |
+| B_left | 3001 | +agccgacata | 28 | 20 | 8 | 30 |
+| B_left | 9765 | -a | 28 | 22 | 6 | 30 |
+| B_right | 9766 | +gtatgtcggct | 27 | 15 | 12 | 28 |
+
+All detected recurrent events are at or immediately adjacent to repeat boundaries. A and B each have 21 bp inserted and one base deleted (net +20 bp; predicted corrected chromosomal length 4,744,653 bp). Insertion motifs are closely related and reverse-complement-related across inversion contexts; apparent one-base shifts may reflect alignment placement and flank sequence context rather than genuine sequence differences. Shared left deletion at invariant edge_1- to edge_2+ boundary is present in both configurations. No recurrent internal repeat substitutions reported at present thresholds, not proof of exact identity. Independently count raw read motifs with both exact unique/context flanks and old versus corrected local sequence, assert reference alleles and map junction references uniquely into each candidate before applying provisional patches. Validate patched paths, then polish/QC. No actual sequence correction or NCBI submission change yet.
