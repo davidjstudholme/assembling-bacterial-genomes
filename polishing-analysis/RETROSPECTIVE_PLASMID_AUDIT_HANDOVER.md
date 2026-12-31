@@ -345,3 +345,29 @@ Among 726 contiguous MAPQ>=20 60bp spanning alignments, separating exact sequenc
 ## 31 December 2026: four-base historical variant is a local cytosine indel
 
 User aligned full 1858bp NCPPB3204 candidate to doubled 1854bp NCPPB2997 candidate with BLASTN, parsing full-length alignment columns. The only four gap columns are C bases at original NCPPB3204 positions 27–30 inclusive, corresponding to rotated positions 956–959 inclusive (1-based). All four lie at the right edge of the 60bp exact-junction test interval (rotated 900–959, original junction boundary929), so the length difference and junction-quality anomaly are spatially associated, not demonstrated to be causally linked. Check total contiguous C-run length in both candidate sequences, and count reads matching both exact flanks plus observed run length directly from original FASTQs in both orientations, with/without Q20 across motif (separately report read/template counts). Do not infer genuine strain-specific insertion or sequencing/assembly error until supported, and do not modify sequences. Output `short-read-first/historical-audit/cyamopsidis/3204_vs_2997_detailed_alignment.tsv`.
+
+
+## 31 December 2026: raw Illumina reads support different dominant C-tract lengths
+
+User confirmed four-C difference is within a 15-C tract in NCPPB3204 versus 11-C tract in NCPPB2997/2998. Counted exact 20bp flanks and variable homopolymer tract length directly in both mates of retrieved raw FASTQs (forward/reverse-complement motifs, no mapping/reference allele selection), distinct read names per tract length and Q20 across entire motif. Local `short-read-first/historical-audit/cyamopsidis/C_run_length_support.tsv`.
+
+| Isolate | C-run length | Forward reads | Reverse reads | Distinct templates | All-Q20 templates |
+|---|---:|---:|---:|---:|---:|
+| 2997 | 8 | 2 | 0 | 2 | 0 |
+| 2997 | 9 | 0 | 3 | 3 | 1 |
+| 2997 | 10 | 65 | 59 | 101 | 36 |
+| 2997 | 11 | 661 | 1357 | 1848 | 473 |
+| 2997 | 12 | 8 | 49 | 56 | 14 |
+| 2998 | 9 | 1 | 0 | 1 | 1 |
+| 2998 | 10 | 11 | 12 | 21 | 5 |
+| 2998 | 11 | 148 | 343 | 464 | 114 |
+| 2998 | 12 | 3 | 20 | 22 | 5 |
+| 2998 | 13 | 0 | 1 | 1 | 0 |
+| 3204 | 12 | 0 | 3 | 3 | 2 |
+| 3204 | 13 | 0 | 12 | 12 | 3 |
+| 3204 | 14 | 0 | 60 | 60 | 7 |
+| 3204 | 15 | 0 | 213 | 213 | 2 |
+| 3204 | 16 | 0 | 16 | 16 | 0 |
+| 3204 | 17 | 0 | 3 | 3 | 0 |
+
+Modal raw template-length observations: 11C 1848/2010 (~91.9%) in 2997, 11C 464/509 (~91.2%) in 2998, 15C 213/307 (~69.4%) in 3204. Denominators are sums of per-length distinct read names, potentially overlapping between lengths, not unique molecules. Q20 mode 11C in 2997/2998 (473/524;114/125); NCPPB3204 all 307 matching templates are reverse orientation, only 14 all-Q20 across exact flanks and run (mode 14C 7; 15C 2); absence of 11C exact-flank observations in 3204 is evidence for a longer tract in that library, not proof of precise 15C biological length given systematic quality/strand effects. 2997/2998 support stronger and consistent across qualities/orientations. This association distinguishes the libraries but cannot exclude systematic sequencing artefact, shared contaminant, or other sample-provenance problem. No change to assemblies. Consider independent ONT sequence support using original run accessions, particularly whether short elements appear in original long-read libraries; ONT homopolymer lengths also error-prone and should not alone resolve exact tract length. No new sequence submission.
