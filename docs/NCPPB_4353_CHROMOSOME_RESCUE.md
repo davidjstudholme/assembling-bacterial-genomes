@@ -47,3 +47,17 @@ User generated four 12,766 bp junction references (3 kb edge_2/edge_3 flanks plu
 A = 97/155 (62.6%) vs B = 58/155 (37.4%) of summed junction-specific read-name observations. Compare earlier split-edge test A 102, B 59. Both methods are applied to the same ONT library and are corroborative computational tests, not independent preparations; counts are not phased whole-chromosome molecules or proportions of cells. Both configurations have support on both strands and both complementary junctions. B_left has strand imbalance, but nonzero support in both orientations. Strong evidence for inversion-compatible alternative local adjacencies spanning both inverted repeats; cannot establish whole-molecule phasing or discriminate true biological inversion from shared library/sample provenance without further evidence. No exact repeat copy consensus proven. Files `junction_references.fasta`, `ont_vs_junctions.paf`, `junction_validation_summary.tsv` remain on server.
 
 Proceed with provisional graph paths A and B (4,744,633 bp each before further polishing/verification) with edge_2 midpoint as temporary start, allowing both repeat joins to remain internal. Keep final 40,955 bp plasmid candidate separately and verify its circular correspondence with graph edge_4. Choose A as representative because it has majority junction support, retain B for comparative analysis. Establish repeat-copy sequence accuracy, read coverage including original closure, dnaA/oriC orientation, CheckM2 and taxonomy before considering NCBI. Do not replace original draft or alter existing submission pending reconciliation.
+
+
+## 31 December 2026: both provisional graph reconstructions generated; A completely covered by ONT
+
+User reconstructed both graph paths with two 6,766 bp repeat copies; temporary start at floor(len(edge_2)/2)=2,232,471 (0-based) within edge_2. Local `candidate_A_v0.fasta` and `candidate_B_v0.fasta` each contain 4,744,633 bp chromosome and 40,955 bp plasmid candidate (total 4,785,588 bp, GC 68.17%, no gaps). Final Hybracter contig00001 and graph edge_4 verified exact circular/RC-aware identity (boolean True); candidate files retain final Hybracter plasmid sequence unchanged. Candidate total is 12 bp greater than original final Hybracter output; graph assembly content is not yet base-level polished or copy-resolved. A is provisional representative based on majority junction support; B preserved separately.
+
+User mapped upstream Facility Filtlong ONT reads to A + plasmid using minimap2 `-ax map-ont --secondary=no -t 8`, sorted/indexed with samtools. `samtools coverage -q 20 -Q 20` reported:
+
+| Replicon | Length | Reported reads | Covered bases | Breadth | Mean depth | Mean base Q | Mean MAPQ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| chromosome_A | 4744633 | 167777 | 4744633 | 100% | 263.925 | 45.1 | 60 |
+| plasmid_candidate | 40955 | 7517 | 40955 | 100% | 1916.48 | 44.6 | 60 |
+
+Approximately 7.3-fold plasmid:chromosome depth ratio in this ONT dataset, not absolute biological copy number. Coverage tool read counts need not be distinct names. 100% breadth does not validate circular adjacency, repeat-copy-specific bases or correct orientation of individual molecules. Next rotate both sequences and map ONT to explicitly check original FASTA boundary spanning reads; inspect repeat copy-specific evidence from anchored reads before short-read polishing; orient at dnaA after structural verification, perform independent QC and reconcile SUB16735238. No original sequence/submission modifications.
