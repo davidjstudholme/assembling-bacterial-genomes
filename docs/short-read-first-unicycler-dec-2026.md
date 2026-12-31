@@ -2670,3 +2670,14 @@ User inspected eight non-header VCF records. All are chromosomal SNPs with haplo
 | 4680254 | G | A | 270 | 72 | 0 | 72 |
 
 Thus raw FreeBayes VCF contains eight records, but Pypolca report and independently confirmed sequence equality establish zero applied changes; prior claim of no raw calls corrected. Search of local assembling-bacterial-genomes tree for NCPPB 2371 in *bac120.summary.tsv returned no matches. Next verify taxonomy with existing GTDB-Tk installation/database (or relevant existing separate project records), then prepare submission. No NCBI submission.
+
+## 31 December 2026: final GTDB species confirmation
+
+User activated existing gtdbtk Conda environment and ran GTDB-Tk 2.8.0, R232 reference data (/data/djs217/databases/gtdbtk/release232), skani 0.4.0, 8 CPUs, `gtdbtk ani_rep --batchfile "$DIR/gtdbtk_batch.tsv" --out_dir "$DIR/gtdbtk_ani_comparison" --cpus 8`. Batch compared original Hybracter and candidate A. Completed successfully; `gtdbtk.ani_closest.tsv`:
+
+| Assembly | Closest GTDB representative | skani ANI (%) | AF | GTDB species | Circumscription criteria |
+|---|---|---:|---:|---|---|
+| Original Hybracter | GCF_020880415.1 | 98.43 | 0.8651 | Xanthomonas euvesicatoria | True |
+| Reconstructed A | GCF_020880415.1 | 98.41 | 0.8652 | Xanthomonas euvesicatoria | True |
+
+Both assigned to same species, compatible with existing BioSample name X. euvesicatoria pv. amorphophalli (pathovar identity based on metadata, not ANI). Minor ANI/AF differences do not indicate reduced assembly accuracy. Final structural, coverage, polishing (zero applied changes), CheckM2 and taxonomic QC completed. Configuration A final sequence 5,305,189bp (5,253,422bp chromosome + 51,767bp plasmid), 0 Ns; use original mapping FASTA as source since verified nucleotide-identical to both polished outputs. Prepare a separate NCBI non-WGS FASTA with chromosome/location and complete/circular topology metadata, plasmid unnamed (no established name), strain/organism matching BioSample SAMN66384710 and BioProject PRJNA1437458. NCBI guide https://www.ncbi.nlm.nih.gov/genbank/genomesubmit/ . Verify sequence-only identity after formatting. Check the Submission Portal for a pending or existing assembly first; new version-1 submission if none. No upload or submission performed. Preserve all original pipeline files and alternative-configuration evidence.
