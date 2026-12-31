@@ -31,3 +31,19 @@ Facility Filtlong dataset: 172,950 reads, 1,448,553,611 bp, N50 14,878 bp, max 1
 | edge_2_R--edge_3_R | 28 | B |
 
 A (edge_3+) total 102 junction/read-name observations and B (edge_3-) 59, ~63.4% vs ~36.6% of summed junction-specific counts, not directly an estimate of cells or a whole-chromosome phased haplotype proportion. Near-balanced complementary junction support strongly suggests two inversion-compatible configurations, but split mapping, actual repeat sequence, potential read artifacts and repeat-copy consensus still require checking. Next construct four explicit junction references with 3 kb unique flanks and 6,766 bp repeat, competitively map supporting reads and require a single alignment extending >=1 kb into both flanks, assess orientation and large gaps. Choose major path provisionally only after checking; do not treat inversion as fully proven, or modify original assemblies/submission.
+
+
+## 31 December 2026: explicit junction-reference mapping corroborates both configurations
+
+User generated four 12,766 bp junction references (3 kb edge_2/edge_3 flanks plus full 6,766 bp edge_1 repeat in the path-specific orientation), then mapped the same upstream Facility Filtlong ONT dataset with minimap2 `-x map-ont -c --secondary=yes -N 10 -t 8`. Single PAF alignment must be MAPQ>=20, nmatch/alignment-block-length >=0.95, target start <=2000, end >=10766 (>=1 kb of both unique flanks), CIGAR present and no single I/D/N operation >500 bp. Distinct read names per target and strand:
+
+| Junction | Forward | Reverse | Distinct |
+|---|---:|---:|---:|
+| A_left | 26 | 22 | 48 |
+| A_right | 22 | 27 | 49 |
+| B_left | 22 | 8 | 30 |
+| B_right | 15 | 13 | 28 |
+
+A = 97/155 (62.6%) vs B = 58/155 (37.4%) of summed junction-specific read-name observations. Compare earlier split-edge test A 102, B 59. Both methods are applied to the same ONT library and are corroborative computational tests, not independent preparations; counts are not phased whole-chromosome molecules or proportions of cells. Both configurations have support on both strands and both complementary junctions. B_left has strand imbalance, but nonzero support in both orientations. Strong evidence for inversion-compatible alternative local adjacencies spanning both inverted repeats; cannot establish whole-molecule phasing or discriminate true biological inversion from shared library/sample provenance without further evidence. No exact repeat copy consensus proven. Files `junction_references.fasta`, `ont_vs_junctions.paf`, `junction_validation_summary.tsv` remain on server.
+
+Proceed with provisional graph paths A and B (4,744,633 bp each before further polishing/verification) with edge_2 midpoint as temporary start, allowing both repeat joins to remain internal. Keep final 40,955 bp plasmid candidate separately and verify its circular correspondence with graph edge_4. Choose A as representative because it has majority junction support, retain B for comparative analysis. Establish repeat-copy sequence accuracy, read coverage including original closure, dnaA/oriC orientation, CheckM2 and taxonomy before considering NCBI. Do not replace original draft or alter existing submission pending reconciliation.
