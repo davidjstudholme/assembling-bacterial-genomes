@@ -2577,3 +2577,18 @@ User successfully mapped Hybracter QC-selected ONT reads (13,017 input sequences
 | Illumina | plasmid | 20 | 50364 | 97.2898 | 367.748 | 40.3 | 59.7 |
 
 Both platforms cover every candidate base before MAPQ filtering; selected ONT retained 100% breadth on both replicons at MAPQ >=20. Illumina MAPQ20 breadth excludes 30,731 chromosomal and 1,403 plasmid bases, consistent with possible repeat mapping ambiguity, not absence of supporting sequence; localize these intervals and assess local depth before interpreting. Plasmid/chromosome mean depth ratios (all MAPQ) are approximately 8.14 ONT and 1.28 Illumina; do not equate these with biological copy number since library and read selection biases can differ. This is strong sequence-content support, not proof of base-level accuracy, circularity or whole-molecule phasing. The BAMs are QC mappings, not dedicated polishing inputs. Next examine recovered region and MAPQ20 coverage gaps, then independently evaluate plasmid circularity and finalize sequence quality. No sequence changes or submission performed.
+
+## 31 December 2026: restored chromosome interval has strong independent read coverage
+
+`samtools coverage -r chromosome_candidate_A:2256814-2395490` on the existing competitive ONT/Illumina BAMs confirms the entire previously discarded 138,677bp interval (candidate 1-based inclusive) is covered:
+
+| Technology | MAPQ cutoff | Covered bases | Breadth (%) | Mean depth | Mean baseQ | Mean MAPQ |
+|---|---:|---:|---:|---:|---:|---:|
+| ONT | 0 | 138677 | 100 | 75.6386 | 44.8 | 59.8 |
+| ONT | 20 | 138677 | 100 | 75.6362 | 44.8 | 60 |
+| Illumina | 0 | 138677 | 100 | 286.639 | 40.3 | 59 |
+| Illumina | 20 | 138180 | 99.6416 | 281.994 | 40.3 | 60 |
+
+All-MAPQ mean depths are 89.5% (ONT) and 90.6% (Illumina) of whole-chromosome means (84.5291x and 316.379x). Thus no evidence that this sequence was omitted because of gross read scarcity. Note these are mappings of the datasets used in the workflow, not independent biological samples. Independent Illumina-only de novo contigs provide additional corroboration. File `recovered_region_coverage.txt`.
+
+User generated `illumina_MAPQ20_gaps.tsv` (1-based inclusive intervals of zero depth, `samtools depth -aa -Q 20`, sorted descending). Four of six largest chromosomal gaps fall in the opposing chromosome terminal-repeat arms adjacent to the reconstructed joins: 2251203–2256332 (5130bp), 2681946–2686899 (4954bp), 2247150–2248934 (1785bp), 2688084–2689813 (1730bp). Combined 13,599bp. Other large chromosomal intervals 5052131–5056766 (4636bp) and 622204–626801 (4598bp) need annotation/alignment if attributing to particular repeats; don't infer repeat identity from size. Largest plasmid interval 51009–51767 (759bp) reaches original linearization point; check alternate rotation; not necessarily caused by linearization alone. Other small plasmid gaps include 29543–29777 (235bp), 22285–22493 (209bp). Coverage at MAPQ0 was complete, and high-MAPQ ONT coverage complete on both replicons. Next use circular junction QC, keeping the original reference unchanged. No sequence changes or submission performed.
