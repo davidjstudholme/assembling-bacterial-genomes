@@ -76,6 +76,8 @@ awk -F '\t' 'NR > 1 && ($5 == "assembler_preference" ||
 Paths are relative to the repository root. Review quality, provenance and the accompanying flags before using any selected sequence. The curated NCPPB 2368 assembly and its limitations are documented in [assembly_curation/NCPPB_2368/README.md](assembly_curation/NCPPB_2368/README.md).
 
 ## Genome submission assessment
+**31 December 2026 GenBank follow-up — NCPPB 2228:** For SUB16687078 (SAMN42280121), the submitter confirmed that the chromosome contig is not demonstrably contiguous around a circle and may be incomplete because assembly failed to circularise. NCBI has been asked to reopen Fix submission so the assembly can be corrected. NCBI's deadline is 27 January 2027; no corrected sequence, accession assignment or release is confirmed. See [the correspondence checkpoint](docs/ncbi-correspondence-2026-12-31-NCPPB-2228.md) and [submission tracker](ncbi_submission_status.tsv).
+
 **31 December 2026 GenBank follow-up:** The submitter clarified the missing-plasmid queries for NCPPB 577 (SUB16687087; new submission contains the missing circular plasmid) and NCPPB 885 (SUB16687095; contains the missing circular plasmid but also three sequences that are not circular and complete). NCBI has been asked to reopen Fix submission for NCPPB 885 so those three sequences can be removed or corrected. Neither replacement is confirmed released or accessioned; retain the older public assemblies pending corrected public records and sequence comparison. See [the 31 December correspondence checkpoint](docs/ncbi-correspondence-2026-12-31-NCPPB-577-885.md), [dated evidence](ncbi_correspondence_2026-12-31_NCPPB_577_885.tsv) and [submission tracker](ncbi_submission_status.tsv).
 
 
