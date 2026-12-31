@@ -188,3 +188,16 @@ All six runs for NCPPB2997/2998/3204 were hybrid Unicycler v0.4.8 with SPAdes 3.
 | NCPPB3204 | SRR29655430 | SRR30037603 | 10 / 3,915 | 1,348 / 526,897 |
 
 All selected k=127. Preprocessed/unfiltered selected-graph contig counts respectively 381/418, 394/394, 473/593. These depth-filter removal counts are aggregate; they do not demonstrate removal of any particular candidate. This comparison establishes association with preprocessing and assembly workflow, not the biological origin of the element or causal attribution to ONT selection. Next examine retained early SPAdes graphs (`001_best_spades_graph.gfa`, generated after internal depth filtering and before graph cleaning/long-read bridging) if present, for candidate representation before long-read use; lack of a hit there cannot distinguish never assembled from earlier removal. Preserve original files and record only candidate-level summaries.
+
+
+## 31 December 2026: candidate sequences in early short-read SPAdes graphs
+
+User queried doubled final candidate sequences against all segment sequences extracted from the retained `001_best_spades_graph.gfa` files (BLASTN -task blastn -dust no -evalue 1e-5). These graphs precede long-read bridging but follow internal depth filtering. Output `short-read-first/historical-audit/cyamopsidis/small_elements_vs_early_spades_graphs.tsv`.
+
+| Isolate | Preprocessed graph | Unprocessed graph |
+|---|---|---|
+| NCPPB2997 | segment83, 1,981 bp, entirely exact to doubled 1,854 bp candidate | segments99 (1,519 bp),145 (583 bp),316 (133 bp), exact matches; several additional 127 bp hits |
+| NCPPB2998 | segment90, 1,981 bp, entirely exact to doubled 1,854 bp candidate | segment95, 1,981 bp, entirely exact to doubled candidate; additional segment188 (318 bp) has a 130 bp 99.231% match |
+| NCPPB3204 | segment84, 1,985 bp, exact alignments to doubled 1,858 bp candidate spanning the entire segment collectively | longest exact segment138, 700 bp, numerous shorter exact/near-exact matches |
+
+For each preprocessed graph, the single candidate-bearing segment length equals final circular length plus 127 bp (selected k). This is consistent with a terminal k-mer overlap in a circular graph segment; inspect original segment end equality and GFA link topology before inferring an isolated self-loop. The NCPPB2998 unprocessed graph also contains a full-length equivalent candidate-bearing segment despite no detectable final assembly hit, indicating disappearance after the saved graph stage. The 2997 and 3204 unprocessed graphs distribute candidate sequence across multiple segments; short exact HSPs are not themselves proof of a single valid graph path. NCPPB2997 ultimately recovered the circle; NCPPB3204 did not. This supplies evidence that the candidate sequences can be represented by short-read graph assembly before long-read scaffolding. It does not establish independent biological plasmid identity or graph connectivity. Next inspect segment terminal 127 bp identity and incident GFA links, then trace retained intermediate graphs if necessary. No sequence changes or new deposition.
