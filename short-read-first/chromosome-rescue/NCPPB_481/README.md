@@ -69,13 +69,36 @@ Submitter confirmed that `candidate_v0_two_replicons.fasta` contains 4,951,664 b
 
 Illumina read pairs: 2,236,479 (2 × 250 bp); combined input bases 1,118,239,500. Nanopore maximum read length 153,563 bp. Nominal input depth, calculated using the two-contig candidate size: Illumina 224.87×, ONT 23.53× (not aligned depth or the depth used by Hybracter). Raw reads reside on the submitter's server outside the repository. Checksums and mapping validation remain outstanding.
 
+## Read-mapping evidence (1 January 2027)
+
+Submitter-supplied mapping and depth output: minimap2 2.24-r1122 (`-ax sr` and `-ax map-ont`, 12 threads) and samtools 1.21. Both original four-contig and provisional two-contig assemblies were mapped independently with the same raw reads.
+
+| Metric | Original | Trial |
+|---|---:|---:|
+| Illumina primary mapped reads | 4440309 (99.27%) | 4440317 (99.27%) |
+| Illumina properly paired reads | 3885308 (86.86%) | 3885376 (86.86%) |
+| Mate on different reference sequence | 736 | 318 |
+| Mate on different reference sequence (MAPQ>=5) | 524 | 146 |
+| ONT primary mapped reads | 38277 (95.88%) | 38277 (95.88%) |
+
+The 72.1% reduction in high-MAPQ cross-reference mate mappings is consistent with the reconstruction, but a reduction in the number of reference sequences changes how this metric is counted; it is not independent proof of biological topology.
+
+Depth screen: samtools depth -aa -Q 30 -G 0x800, base quality threshold 20 for Illumina and 0 for ONT, region 3940638–3952164 (1-based inclusive; 11,527 bp). Illumina mean/min/max 172.54/66/261; ONT 10.66/5/18. No zero-depth positions for either dataset.
+
+A screen of primary ONT alignments (-F 0x904 -q 30) found one full-patch spanning read, SRR30016545.36430, reference positions 3933362–3955814 (1-based inclusive; length 22,453 bp), MAPQ 60. Parsing the supplied CIGAR gives M=22,258, I=120, D=195, soft-clipped=106 bases; maximum individual I=8 and D=9 bp. All three junctions lie inside M operations: J1 in a 168M segment, J2 and J3 in the same 545M segment. No large deletion/skip across the patch. M includes mismatches; exact identity requires the NM tag. This establishes strong direct read support for the reconstructed region, not independent proof of every aspect of replicon topology. See [transcribed CIGAR](ont_full_patch_spanning_candidates.tsv).
+
+![Observed spanning read](spanning_read_evidence.svg)
+
+*Figure: the observed full-patch spanning alignment, with 22,453 bp reference span and MAPQ 60.*
+
 ## Next steps
 
 - [x] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; both non-circular plasmid-labelled contigs match the candidate junction exactly.
 - [x] Recover raw Illumina SRR29692761 and ONT SRR30016545; versions and read yields recorded. Record checksums with the validation evidence.
 - [x] Verify exact anchors and construct rotated trial chromosome.
 - [x] Assemble trial chromosome plus unchanged plasmid00001; confirmed total and replicon lengths.
-- [ ] Compare raw-read mapping against original four-contig and trial two-contig reference sets; inspect coverage, unique junction support, discordance and alternative arrangements. Test both joins, the internal fragment boundary, and full-interval spanning if read lengths permit.
+- [x] Compare raw-read mapping against original four-contig and trial two-contig reference sets; record coverage and full-interval spanning support.
+- [ ] Examine exact identity of spanning read and how it maps to original four-contig assembly; count individual junction-supporting reads and screen for discordance/alternative arrangements.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [ ] Validate sequence accuracy, replicon topology and CheckM2; retain the original FASTA and archive the supporting evidence. Document whether closure is proven or inferred.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
