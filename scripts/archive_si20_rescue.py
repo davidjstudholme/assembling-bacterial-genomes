@@ -137,6 +137,25 @@ def main():
         selected = [r for r in csv.DictReader(f, delimiter="\t") if r["isolate_key"] == KEY]
     if len(selected)!=1 or selected[0]["analysis_recommendation_status"]!="approved_curated" or selected[0]["preferred_analysis_fasta"]!=str(CUR/FASTA):
         raise SystemExit("Analysis registry validation failed")
+    # Record completed archival only after the registry validates.
+    for path, before, after in [
+        (repo / DIR.parent / "README.md",
+         "final FASTA archival and registry handover pending",
+         "final FASTA archived and registered as preferred analysis assembly"),
+        (repo / CUR / "README.md",
+         "Archive and registry selection require verification of the actual server FASTA.",
+         "Exact server FASTA checksum verified; approved archive and analysis registry updated."),
+        (repo / DIR / "README.md",
+         "registry selection follows verified FASTA archival",
+         "registry selection verified following FASTA archival"),
+        (repo / "ncbi_submission_status.tsv",
+         "verified server FASTA archival and registry integration pending",
+         "server FASTA checksum verified, archived and registered as preferred analysis assembly"),
+    ]:
+        value = path.read_text()
+        if value.count(before) != 1:
+            raise SystemExit("Expected unique archival checkpoint missing: " + str(path))
+        path.write_text(value.replace(before, after))
     print("Approved SI-20:", entry["sequence_content_sha256"])
     print("Archive and registry staged in worktree; inspect before committing.")
 
