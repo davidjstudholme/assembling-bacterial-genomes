@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img" aria-labelledby="title desc">
+<title id="title">NCPPB 481: two putative plasmids are contiguous chromosome sequence in trial candidate</title>
+<desc id="desc">Unicycler contig 31 perfectly bridges the original chromosome end and start. Putative plasmids 2 and 3 align exactly and consecutively across the intervening sequence, overlapping the original flanks by 66 and 65 bp. Read validation remains outstanding.</desc>
+<rect width="1000" height="550" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1c2835">
+<text x="42" y="38" font-weight="bold" font-size="24">NCPPB 481 — apparent chromosome fragmentation</text>
+<text x="42" y="64" font-size="15" fill="#526273">Assembly-level evidence: 100% identity across all 32,569 bp of Unicycler contig 31</text>
+<text x="42" y="108" font-size="18" font-weight="bold">A. Proposed chromosome reconstruction</text>
+<rect x="42" y="125" width="420" height="34" rx="3" fill="#287891"/>
+<rect x="462" y="125" width="292" height="34" fill="#f0b957"/>
+<rect x="754" y="125" width="192" height="34" rx="3" fill="#6a71aa"/>
+<text x="252" y="147" text-anchor="middle" font-size="15" fill="white">Original end: 15,116 bp</text>
+<text x="608" y="147" text-anchor="middle" font-size="15" font-weight="bold">Insertion: 10,527 bp</text>
+<text x="850" y="147" text-anchor="middle" font-size="15" fill="white">Start: 6,926 bp</text>
+<text x="42" y="180" font-size="14" fill="#526273">Full contig 31: exact continuous alignment to the rotated trial candidate (MAPQ 60)</text>
+<text x="42" y="223" font-size="18" font-weight="bold">B. Detail of the junction (schematic; overlaps enlarged)</text>
+<text x="170" y="252" font-size="14" text-anchor="middle">66 bp overlap</text>
+<text x="823" y="252" font-size="14" text-anchor="middle">65 bp overlap</text>
+<rect x="42" y="263" width="151" height="30" rx="3" fill="#287891"/>
+<rect x="193" y="263" width="614" height="30" fill="#f0b957"/>
+<rect x="807" y="263" width="139" height="30" rx="3" fill="#6a71aa"/>
+<text x="95" y="283" font-size="13" fill="white" text-anchor="middle">End</text>
+<text x="500" y="283" font-size="14" font-weight="bold" text-anchor="middle">10,527 bp restored</text>
+<text x="890" y="283" font-size="13" fill="white" text-anchor="middle">Start</text>
+<path d="M170 257 V321 M193 257 V321 M807 257 V321 M830 257 V321" stroke="#526273" stroke-dasharray="3 3" fill="none"/>
+<rect x="170" y="321" width="588" height="36" rx="4" fill="#39846e"/>
+<rect x="758" y="321" width="72" height="36" rx="4" fill="#9d5890"/>
+<text x="464" y="344" font-size="15" fill="white" text-anchor="middle">plasmid00002: 10,267 bp</text>
+<text x="794" y="344" font-size="12" fill="white" text-anchor="middle">391 bp</text>
+<path d="M794 358 V375 H844" stroke="#9d5890" stroke-width="1.5" fill="none"/>
+<text x="848" y="379" font-size="13">plasmid00003</text>
+<text x="42" y="392" font-size="14">Both full sequences match exactly, directly adjacent, with MAPQ 60. No gap between them.</text>
+<rect x="42" y="416" width="904" height="96" rx="7" fill="#f4f6f8" stroke="#dce2e7"/>
+<text x="58" y="439" font-size="16" font-weight="bold">Provisional assembly: 4,951,664 bp chromosome + 21,101 bp circular plasmid</text>
+<text x="58" y="463" font-size="15">Total 4,972,765 bp; reduction of 131 bp = duplicated terminal bases.</text>
+<text x="58" y="486" font-size="14" fill="#526273">Classification as chromosome fragments strongly supported; raw-read junction and independent</text>
+<text x="58" y="503" font-size="14" fill="#526273">replicon topology validation still required. Original assembly retained.</text>
+</g></svg>
