@@ -58,6 +58,10 @@ original[2095:1000000]
 
 The two plasmids were not modified.
 
+![NCPPB 2228 terminal replacement schematic](terminal_replacement.svg)
+
+*Figure: terminal replacement guided by short-read assembly. Schematic, not to scale; reliable full-junction Nanopore spanning evidence remains inconclusive.*
+
 ## Validation
 
 Unicycler contig 1 aligned continuously to the corrected chromosome
