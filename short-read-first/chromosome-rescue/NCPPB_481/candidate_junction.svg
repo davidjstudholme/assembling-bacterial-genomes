@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 475" role="img" aria-labelledby="title desc">
+<title id="title">NCPPB 481: Illumina assembly bridges the chromosome termini</title>
+<desc id="desc">Two exact forward alignments link Unicycler contig 31 to the end and start of the original Hybracter chromosome, separated by a 10,527 bp unaligned interval. The proposed junction is not yet validated.</desc>
+<rect width="1000" height="475" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1c2835">
+<text x="48" y="40" font-size="25" font-weight="bold">NCPPB 481 — candidate chromosome junction</text>
+<text x="48" y="66" font-size="15" fill="#526273">Original assembly: 4,941,137 bp chromosome; circularity not established</text>
+<text x="48" y="110" font-size="18" font-weight="bold">Hybracter chromosome (terminal segments)</text>
+<text x="48" y="134" font-size="14">End: [4,926,021, 4,941,137)</text>
+<text x="784" y="134" font-size="14" text-anchor="middle">Start: [0, 6,926)</text>
+<rect x="48" y="148" width="355" height="34" rx="4" fill="#287891"/>
+<rect x="650" y="148" width="163" height="34" rx="4" fill="#6a71aa"/>
+<text x="225" y="170" font-size="15" fill="white" text-anchor="middle">15,116 bp</text>
+<text x="731" y="170" font-size="15" fill="white" text-anchor="middle">6,926 bp</text>
+<path d="M403 148 L403 182 M650 148 L650 182" stroke="#1c2835" stroke-dasharray="4 4"/>
+<text x="526" y="163" text-anchor="middle" font-size="15" fill="#6e4c11">Unresolved junction</text>
+<path d="M48 189 L48 231 L403 231 L403 189 M650 189 L650 231 L813 231 L813 189" fill="#cbdce9" opacity=".65"/>
+<text x="225" y="218" text-anchor="middle" font-size="14">100% identity</text>
+<text x="731" y="218" text-anchor="middle" font-size="14">100% identity</text>
+<text x="48" y="257" font-size="18" font-weight="bold">Illumina-only Unicycler contig 31 — 32,569 bp</text>
+<rect x="48" y="273" width="355" height="38" rx="3" fill="#287891"/>
+<rect x="403" y="273" width="247" height="38" fill="#f0b957"/>
+<rect x="650" y="273" width="163" height="38" rx="3" fill="#6a71aa"/>
+<text x="225" y="297" fill="white" font-size="15" text-anchor="middle">End match</text>
+<text x="526" y="297" font-size="15" text-anchor="middle" font-weight="bold">10,527 bp</text>
+<text x="731" y="297" fill="white" font-size="15" text-anchor="middle">Start match</text>
+<g font-size="13" fill="#334659"><text x="48" y="332">0</text><text x="403" y="332" text-anchor="middle">15,116</text><text x="650" y="332" text-anchor="middle">25,643</text><text x="813" y="332" text-anchor="end">32,569</text></g>
+<rect x="48" y="355" width="904" height="83" rx="7" fill="#f4f6f8" stroke="#dce2e7"/>
+<text x="66" y="378" font-size="16" font-weight="bold">Testable model: insert the intervening sequence between existing chromosome ends</text>
+<text x="66" y="401" font-size="15">Predicted length: 4,951,664 bp. Test both joins with raw Illumina and Nanopore reads.</text>
+<text x="66" y="422" font-size="14" fill="#526273">Do not infer closure or plasmid identity from these alignments alone. Coordinates: 0-based, half-open.</text>
+</g></svg>
