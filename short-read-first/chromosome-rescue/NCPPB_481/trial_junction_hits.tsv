@@ -1,0 +1,6 @@
+comparison	query	query_length	query_start	query_end	strand	target	target_length	target_start	target_end	matching_bases	alignment_block_length	mapq
+plasmids_vs_contig31	plasmid00002	10267	0	10267	+	contig31	32569	15050	25317	10267	10267	60
+plasmids_vs_contig31	plasmid00003	391	0	391	+	contig31	32569	25317	25708	391	391	60
+plasmids_vs_candidate	plasmid00002	10267	0	10267	+	NCPPB_481_candidate_v0	4951664	3941071	3951338	10267	10267	60
+plasmids_vs_candidate	plasmid00003	391	0	391	+	NCPPB_481_candidate_v0	4951664	3951338	3951729	391	391	60
+contig31_vs_candidate	contig31	32569	0	32569	+	NCPPB_481_candidate_v0	4951664	3926021	3958590	32569	32569	60
