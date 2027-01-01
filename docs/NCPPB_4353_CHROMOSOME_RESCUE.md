@@ -216,3 +216,27 @@ Temporarily rotated A_v3 dnaA-oriented chromosome by 100000 bp and plasmid by 20
 | Illumina | plasmid | 198590 | 40955 | 100 | 672.543 | 40.5 | 59.9 |
 
 All 4,785,600 bp have qualifying ONT coverage. 78,566 chromosome positions lack qualifying short-read coverage at MAPQ/baseQ20; distinguish multi-mapping or base-quality filtering from absent physical short-read coverage with relaxed thresholds. ONT coverage alone is not a demonstration of every junction or base-level correctness. Next count distinct continuous high-quality ONT reads spanning the internalized circular ends, and run CheckM2 in the detected checkm2-validated environment. No assembly or submission modification. Source: user terminal transcript.
+
+### Final read-based and CheckM2 QC passed (1 January 2027)
+
+Illumina competitive coverage threshold sensitivity (chromosome / plasmid, all bases of plasmid covered in each case):
+
+| Minimum MAPQ | Minimum base Q | Chromosome covered bases | Chromosome breadth % | Chromosome mean depth | Plasmid mean depth |
+|---:|---:|---:|---:|---:|---:|
+|0|0|4744645|100|353.695|686.303|
+|0|20|4744645|100|350.389|680.060|
+|20|0|4666284|98.3484|330.532|678.621|
+|20|20|4666079|98.3441|327.382|672.543|
+
+All reference bases have Illumina Q20 coverage when low-MAPQ alignments are included. The apparent 78,566-bp deficit at MAPQ/baseQ20 is attributable to the MAPQ filter at that base quality, not absent short-read coverage. This is consistent with ambiguous/repetitive mapping, though the individual regions have not been classified.
+
+Final original FASTA end/start junctions internally positioned on temporary rotated reference, distinct ONT read names from single continuous alignments spanning at least 1 kb each side, MAPQ>=20, estimated identity >=95% (1-NM/alignment length), no individual I/D/N >500 bp, unmapped and secondary excluded:
+
+| Replicon | Junction after base | Forward | Reverse | Distinct reads |
+|---|---:|---:|---:|---:|
+| chromosome_A |4644645|103|124|227|
+| plasmid_candidate |20955|875|897|1770|
+
+Combined with prior graph-bridge evidence and exact structural transformations, these support the circular representative chromosome and circular plasmid; the alternative inversion evidence remains separately documented.
+
+CheckM2 1.1.0 ran on the unrotated-for-QC, dnaA-oriented selected consensus (`checkm2-validated`, 8 threads), 08:56:44 to 08:59:07, successful. Completeness 100.0%, contamination 0.07%, Neural Network (Specific Model), translation table 11, coding density 0.842, N50 4,744,645 bp, genome 4,785,600 bp, 4,467 predicted CDS, two contigs, no additional notes. These are model estimates, not proof of absolute absence of contamination. Source: user terminal output. Final QC passed; representative sequence remains unchanged, with known residual homopolymer and inversion-phase limitations. Prepare submission package, reconcile existing SUB16735238 before changing NCBI.
