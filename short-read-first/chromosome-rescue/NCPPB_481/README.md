@@ -38,11 +38,31 @@ The intervening [15116, 25643) interval is 10,527 bp. It is unaligned **between 
 
 A simple trial inserts the interval between the existing chromosome end and start, without trimming either exact flank. Predicted chromosome length: 4,951,664 bp. Verify the exact matching anchors directly on FASTA before constructing a rotated candidate. The original Flye assembly_info.txt was not found at the expected path in the diagnostic command; do not infer missing or failed Flye data from that alone.
 
+## Trial junction and fragment classification (1 January 2027)
+
+The submitter verified both exact terminal anchors directly on the FASTA and generated a rotated chromosome candidate (original sequence from base 1,000,000 to end, contig 31 [15116,25643), original first 1,000,000 bp). Original sequence unchanged apart from insertion and rotation. The patch is [3941137,3951664) in the 4,951,664 bp candidate. Minimap2 asm5 (2.24-r1122) returned no PAF alignment of the patch to the original chromosome. This is not proof of absence of every shorter or divergent subsequence.
+
+Minimap2 asm5 with -k11 -w5 -m30 -s30 -n2 -N50 -c --eqx identified exact, full-length, adjacent alignments of both non-circular plasmid-labelled contigs (MAPQ 60):
+
+| Sequence | Length | Unicycler contig 31 interval | Rotated candidate interval |
+|---|---:|---|---|
+| plasmid00002 | 10267 | [15050,25317) | [3941071,3951338) |
+| plasmid00003 | 391 | [25317,25708) | [3951338,3951729) |
+
+Both are forward, 100% identity, no gap between the two hits. Their concatenation (10,658 bp) covers the 10,527 bp patch, plus 66 bp of the preceding original chromosome end and 65 bp of the following original chromosome start. Contig 31 aligns continuously across [3926021,3958590), with 32,569/32,569 matching bases, MAPQ 60. Plasmid00001 (21,101 bp) shows only repeated partial ~1,201 bp matches to the candidate (MAPQ 0); retain it unchanged pending read-based validation of its topology. The full reported PAF is local; [selected transcribed PAF fields](trial_junction_hits.tsv) are not the complete alignments.
+
+![Fragment reintegration schematic](fragment_reintegration.svg)
+
+*Figure: assembly-level evidence strongly supports chromosome fragment classification rather than independent plasmids; raw-read support and closure remain to be tested. The close-up enlarges the short overlaps for legibility.*
+
+Proposed two-replicon trial assembly: 4,951,664 bp chromosome + 21,101 bp unchanged plasmid00001 = 4,972,765 bp. Compared with the original total 4,972,896 bp, this is a reduction of 131 bp (=66+65). The trial chromosome is 10,527 bp longer than the original. Do not remove contigs from the original assembly or approve this candidate until raw-read support for the joins and lack of evidence of additional independent copies are checked.
+
 ## Next steps
 
-- [ ] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; investigate possible duplication or misclassification (especially the 10,267 bp contig).
+- [x] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; both non-circular plasmid-labelled contigs match the candidate junction exactly.
 - [ ] Recover raw Illumina SRR29692761 and ONT SRR30016545, which are specified by the tracked manifest. The initial depth-limited find command returned no FASTQs; locate other local copies or recover from SRA. Record actual versions, read yields and checksums.
-- [ ] Construct a provisional candidate only after checking the inferred exact sequence anchors. Map raw reads competitively against the trial chromosome and unmodified plasmid-labelled contigs; inspect coverage, unique read junction support, discordance and alternative arrangements. Test both joins plus full-interval spanning if read lengths permit.
+- [x] Verify exact anchors and construct rotated trial chromosome.
+- [ ] Assemble trial chromosome plus unchanged plasmid00001. Compare raw-read mapping against original four-contig and trial two-contig reference sets; inspect coverage, unique junction support, discordance and alternative arrangements. Test both joins, the internal fragment boundary, and full-interval spanning if read lengths permit.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [ ] Validate sequence accuracy, replicon topology and CheckM2; retain the original FASTA and archive the supporting evidence. Document whether closure is proven or inferred.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
