@@ -91,6 +91,26 @@ A screen of primary ONT alignments (-F 0x904 -q 30) found one full-patch spannin
 
 *Figure: the observed full-patch spanning alignment, with 22,453 bp reference span and MAPQ 60.*
 
+### Same molecule, original versus trial assembly
+
+Submitter-supplied `samtools view -N` output and script summary (1 January 2027): identity estimated as 100 × (1 − NM / sum(M,I,D,=,X)). All alignments MAPQ 60, reverse strand. Flag 16 primary; flag 2064 supplementary.
+
+| Assembly | Reference | Flag | Reference interval (1-based inclusive) | NM | Identity (%) |
+|---|---|---:|---|---:|---:|
+| Original | chromosome00001 | 2064 | 1–4150 | 101 | 97.580 |
+| Original | chromosome00001 | 2064 | 4933362–4941137 | 197 | 97.482 |
+| Original | plasmid00002 | 16 | 1–10267 | 250 | 97.576 |
+| Original | plasmid00003 | 2064 | 1–391 | 1 | 99.744 |
+| Trial | NCPPB_481_candidate_v0 | 16 | 3933362–3955814 | 547 | 97.577 |
+
+Four original reference spans sum to 22,584 bp (4,150 + 7,776 + 10,267 + 391); trial reference span 22,453 bp. Difference 131 bp is consistent with 66+65 bp redundant terminal sequence. This is a single molecule with four alignments, not four independent reads. It now aligns continuously to one chromosome with comparable nucleotide identity, directly supporting the physical adjacency of both fragments and chromosome ends. The data do not alone exclude an independent duplicate replicon in the sample.
+
+[Transcribed alignment summaries](spanning_read_comparison.tsv).
+
+![Same read against original and reconstructed assemblies](spanning_read_comparison.svg)
+
+*Figure: comparison of the same molecule's alignments, not an independent read count. Segments are shown in reference orientation; the mapped read is reverse strand.*
+
 ## Next steps
 
 - [x] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; both non-circular plasmid-labelled contigs match the candidate junction exactly.
@@ -98,7 +118,8 @@ A screen of primary ONT alignments (-F 0x904 -q 30) found one full-patch spannin
 - [x] Verify exact anchors and construct rotated trial chromosome.
 - [x] Assemble trial chromosome plus unchanged plasmid00001; confirmed total and replicon lengths.
 - [x] Compare raw-read mapping against original four-contig and trial two-contig reference sets; record coverage and full-interval spanning support.
-- [ ] Examine exact identity of spanning read and how it maps to original four-contig assembly; count individual junction-supporting reads and screen for discordance/alternative arrangements.
+- [x] Examine exact identity and comparative mapping of the spanning read to original and trial assemblies.
+- [ ] Count individual junction-supporting reads and screen for discordance/alternative arrangements.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [ ] Validate sequence accuracy, replicon topology and CheckM2; retain the original FASTA and archive the supporting evidence. Document whether closure is proven or inferred.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
