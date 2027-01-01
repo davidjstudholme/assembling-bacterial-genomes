@@ -4,7 +4,7 @@ Vector illustrations are maintained alongside the case documentation for reuse i
 
 | Case | Status | Documentation and figure |
 |---|---|---|
-| NCPPB 481 | Candidate junction, not validated | [Initial screen](NCPPB_481/README.md) · [SVG](NCPPB_481/candidate_junction.svg) |
+| NCPPB 481 | Exact fragment reintegration evidence; raw-read validation pending | [Case documentation](NCPPB_481/README.md) · [Initial junction SVG](NCPPB_481/candidate_junction.svg) · [Fragment reintegration SVG](NCPPB_481/fragment_reintegration.svg) |
 | NCPPB 2228 | Approved curated assembly; reliable full-junction ONT evidence inconclusive | [Curation](../../assembly_curation/NCPPB_2228/README.md) · [SVG](../../assembly_curation/NCPPB_2228/terminal_replacement.svg) |
 
 Future additions: NCPPB 4353, NCPPB 2436, and other rescue cases as sequence versions, coordinates and validation evidence are reconciled.
