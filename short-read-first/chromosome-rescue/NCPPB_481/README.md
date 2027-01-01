@@ -131,7 +131,7 @@ CheckM2 1.1.0 in checkm2-validated, 8 threads, both assemblies processed togethe
 | Contig N50 (bp) | 4941137 | 4951664 |
 | Total bp | 4972896 | 4972765 |
 
-The predicted CDS count difference is an automated gene-call observation, not evidence of gain of biological genes. The reconstructed region has direct continuous spanning-read support, complete depth coverage, and no Illumina variant calls. Retain the sequence unchanged. Three low-depth variants elsewhere remain uncertain; evidence does not independently exclude separate copies of the fragments/plasmid topology alternatives. Local candidate and QC results are confirmed by submitter output; archival of actual FASTAs and local evidence, explicit approval and submission handover remain outstanding.
+The predicted CDS count difference is an automated gene-call observation, not evidence of gain of biological genes. The reconstructed region has direct continuous spanning-read support, complete depth coverage, and no Illumina variant calls. Retain the sequence unchanged. Three low-depth variants elsewhere remain uncertain; evidence does not independently exclude separate copies of the fragments/plasmid topology alternatives. Candidate and QC results are confirmed by submitter output. On 1 January 2027 the FASTA checksum was verified locally and the candidate, original Hybracter and Unicycler assemblies, trial assembly, patch, evidence and read checksums were archived in [commit 33f32123](https://github.com/davidjstudholme/assembling-bacterial-genomes/commit/33f321231f6375b3ebed6443769fcca812ed7efa). See [candidate and evidence](../../../assembly_curation/NCPPB_481/README.md) and [archive manifest](archived_assemblies/manifest.tsv). The remote checksum record and manifest agree with the submitter's successful archival log; the sequence file is accessible. Formal approval and submission handover remain outstanding.
 
 ## Next steps
 
@@ -145,7 +145,8 @@ The predicted CDS count difference is an automated gene-call observation, not ev
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [x] Screen candidate with Illumina haploid variant calling; no convincing candidate corrections, no variants in reconstructed region.
 - [x] Orient chromosome to dnaA and verify exact sequence equivalence; compare CheckM2.
-- [ ] Archive original and trial/curated sequence with supporting evidence; inspect low-depth sites and individual junction counts if further confirmation desired; preserve limitations and obtain approval before changing assembly preference.
+- [x] Archive original and trial sequences, patch, candidate and supporting evidence including read checksums (commit 33f32123).
+- [ ] Obtain submitter approval before changing assembly preference; retain low-depth and topology limitations.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
 
 No assembly preference, taxonomy, original assembly, or submission status has been changed.
