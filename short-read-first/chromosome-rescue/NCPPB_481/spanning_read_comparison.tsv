@@ -1,0 +1,6 @@
+read	assembly	reference	flag	start_1based	end_1based_inclusive	mapq	NM	identity_pct
+SRR30016545.36430	original	chromosome00001	2064	1	4150	60	101	97.580
+SRR30016545.36430	original	chromosome00001	2064	4933362	4941137	60	197	97.482
+SRR30016545.36430	original	plasmid00002	16	1	10267	60	250	97.576
+SRR30016545.36430	original	plasmid00003	2064	1	391	60	1	99.744
+SRR30016545.36430	candidate	NCPPB_481_candidate_v0	16	3933362	3955814	60	547	97.577
