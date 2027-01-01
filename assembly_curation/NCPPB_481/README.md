@@ -32,7 +32,7 @@ No NCBI replacement upload or accession assignment has been confirmed.
 - Replacement filename: `NCPPB_481_final.fasta`; retain IDs `chromosome00001` and `plasmid00001`.
 - Organism as in existing correspondence: *Xanthomonas axonopodis* pv. *biophyti*; strain NCPPB 481.
 - Chromosome: circular, complete (read-supported inferred topology); retained plasmid: circular, complete as previously annotated. Remove separate entries for plasmid00002 and plasmid00003, whose sequence is incorporated into the chromosome.
-- Original archived assembly file SHA256: `4aa63370f820802df2c6c18a9c14d24b9d9035748314e9ade2d69966d3ac22f6`; registry sequence-content SHA256: `d0beccc05683296f4cdb8f0818167f616cff954fe6d1c70e94bda76916cbefd9`.
+- Approved archived assembly file SHA256: `4aa63370f820802df2c6c18a9c14d24b9d9035748314e9ade2d69966d3ac22f6`; registry sequence-content SHA256: `d0beccc05683296f4cdb8f0818167f616cff954fe6d1c70e94bda76916cbefd9`.
 
 A replacement FASTA was prepared on 1 January 2027 with unchanged sequence bases and NCBI source/topology modifiers. The existing plasmid name was not available in the correspondence: the prepared file uses `unnamed` provisionally (replace with the existing portal name if different). The replacement file SHA256 with that placeholder is `4105b7528d71289ce0a37b2b340ae7a299135aa5babc5c66e2cc9ab711e4a366`.
 
