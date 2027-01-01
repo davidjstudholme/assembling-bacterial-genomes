@@ -1,0 +1,3 @@
+query	query_length	query_start	query_end	strand	target	target_length	target_start	target_end	matching_bases	alignment_block_length	mapq
+31	32569	0	15116	+	chromosome00001	4941137	4926021	4941137	15116	15116	60
+31	32569	25643	32569	+	chromosome00001	4941137	0	6926	6926	6926	60
