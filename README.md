@@ -37,6 +37,8 @@ It contains genome sequences, assembly outputs, software logs, provenance inform
 
 ## Current status
 
+[Chromosome rescue documentation and vector illustrations](short-read-first/chromosome-rescue/README.md) — evidence-based schematics for NCPPB 2228 and provisional NCPPB 481 junction analysis.
+
 Catalogue snapshot: 11 December 2026. These counts describe a curated working inventory, not a formally validated reference genome collection.
 
 | Metric | Count |
