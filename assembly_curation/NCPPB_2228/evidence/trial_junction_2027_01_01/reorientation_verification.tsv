@@ -1,0 +1,11 @@
+Chromosome_circular_equivalence	PASS
+Orientation	-
+Rotation_offset_0based	1841741
+Chromosome_length	4948751
+First_codon	ATG
+plasmid00001_sequence_identity	PASS
+plasmid00002_sequence_identity	PASS
+Total_genome_length	5032161
+Total_replicons	3
+Final_FASTA	short-read-first/chromosome-rescue/NCPPB_2228/trial_junction_2027_01_01/NCPPB_2228_curated_dnaa.fasta
+SHA256	994208409678d83e7aaea5ee946028c4e289603925e25486dd7dfb452d00baff

@@ -26,3 +26,18 @@ The submitter replied on 29 December requesting that NCBI reopen the Fix submiss
 5. Ensure NCBI receives a response before the 27 January 2027 queue-deletion deadline if the Fix workflow remains unresolved.
 
 Source: submitter's replies dated 29 and 31 December 2026 to GenBank inquiry for SUB16687078.
+
+
+## Local curation update — 1 January 2027
+
+A 5,032,161 bp curated assembly has been approved locally,
+comprising a 4,948,751 bp dnaA-oriented chromosome and two
+unchanged plasmids.
+
+See the [curation documentation](../assembly_curation/NCPPB_2228/README.md)
+for exact sequence changes, read validation, CheckM2 results
+and the remaining chromosome topology limitation.
+
+The curated FASTA is prepared for the existing SUB16687078.
+Fix submission access, replacement upload, accession assignment
+and public release remain unconfirmed.

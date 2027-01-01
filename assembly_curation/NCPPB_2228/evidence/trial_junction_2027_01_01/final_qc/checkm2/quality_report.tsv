@@ -1,0 +1,4 @@
+Name	Completeness	Contamination	Completeness_Model_Used	Translation_Table_Used	Coding_Density	Contig_N50	Average_Gene_Length	Genome_Size	GC_Content	Total_Coding_Sequences	Total_Contigs	Max_Contig_Length	Additional_Notes
+NCPPB_2228_curated	100.0	0.08	Neural Network (Specific Model)	11	0.86	4948751	334.9082271147161	5032161	0.65	4315	3	4948751	None
+NCPPB_2228_hybracter_original	100.0	0.08	Neural Network (Specific Model)	11	0.86	4950232	335.01437181270285	5033642	0.65	4314	3	4950232	None
+NCPPB_2228_illumina_only	100.0	0.05	Neural Network (Specific Model)	11	0.86	219307	334.74673938819063	4917423	0.65	4217	107	503451	None

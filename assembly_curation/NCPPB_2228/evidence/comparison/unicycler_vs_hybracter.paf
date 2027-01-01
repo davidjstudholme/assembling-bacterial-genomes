@@ -1,0 +1,196 @@
+1	503451	149423	503451	+	chromosome00001	4950232	218	354318	354028	354100	60	NM:i:72	ms:i:353970	AS:i:353875	nn:i:0	tp:A:P	cm:i:35383	s1:i:354006	s2:i:384	de:f:0.0000	rl:i:0	cg:Z:80447M72D273581M
+1	503451	0	150682	+	chromosome00001	4950232	4799546	4950232	150677	150690	60	NM:i:13	ms:i:150438	AS:i:150427	nn:i:0	tp:A:P	cm:i:15009	s1:i:150611	s2:i:0	de:f:0.0000	rl:i:0	cg:Z:49350M4I8M4D100278M1D6M2D61M1D975M
+2	410595	0	410595	-	chromosome00001	4950232	458718	869313	410595	410595	60	NM:i:0	ms:i:410595	AS:i:410595	nn:i:0	tp:A:P	cm:i:41040	s1:i:410578	s2:i:187	de:f:0	rl:i:0	cg:Z:410595M
+3	394522	0	394522	+	chromosome00001	4950232	2345569	2740091	394522	394522	60	NM:i:0	ms:i:394522	AS:i:394522	nn:i:0	tp:A:P	cm:i:39530	s1:i:394512	s2:i:76	de:f:0	rl:i:0	cg:Z:394522M
+4	301948	0	301948	+	chromosome00001	4950232	1735144	2037092	301948	301948	60	NM:i:0	ms:i:301948	AS:i:301948	nn:i:0	tp:A:P	cm:i:30365	s1:i:301924	s2:i:89	de:f:0	rl:i:0	cg:Z:301948M
+5	261610	0	261610	-	chromosome00001	4950232	3961560	4223170	261610	261610	60	NM:i:0	ms:i:261610	AS:i:261610	nn:i:0	tp:A:P	cm:i:26142	s1:i:261598	s2:i:52	de:f:0	rl:i:0	cg:Z:261610M
+6	251102	0	251102	-	chromosome00001	4950232	3184445	3435547	251102	251102	60	NM:i:0	ms:i:251102	AS:i:251102	nn:i:0	tp:A:P	cm:i:25055	s1:i:251084	s2:i:80	de:f:0	rl:i:0	cg:Z:251102M
+7	250435	0	250435	+	chromosome00001	4950232	4420671	4671106	250435	250435	60	NM:i:0	ms:i:250435	AS:i:250435	nn:i:0	tp:A:P	cm:i:25005	s1:i:250409	s2:i:0	de:f:0	rl:i:0	cg:Z:250435M
+8	219307	0	219307	+	chromosome00001	4950232	3735640	3954947	219307	219307	60	NM:i:0	ms:i:219307	AS:i:219307	nn:i:0	tp:A:P	cm:i:22025	s1:i:219286	s2:i:67	de:f:0	rl:i:0	cg:Z:219307M
+9	190018	0	190018	+	chromosome00001	4950232	4229270	4419288	190018	190018	60	NM:i:0	ms:i:190018	AS:i:190018	nn:i:0	tp:A:P	cm:i:18985	s1:i:189998	s2:i:974	de:f:0	rl:i:0	cg:Z:190018M
+10	174000	8	174000	-	chromosome00001	4950232	2900208	3074200	173992	173992	60	NM:i:0	ms:i:173992	AS:i:173992	nn:i:0	tp:A:P	cm:i:17333	s1:i:173979	s2:i:384	de:f:0	rl:i:0	cg:Z:173992M
+11	164381	0	164381	+	chromosome00001	4950232	1044894	1209275	164381	164381	60	NM:i:0	ms:i:164381	AS:i:164381	nn:i:0	tp:A:P	cm:i:16425	s1:i:164369	s2:i:974	de:f:0	rl:i:0	cg:Z:164381M
+12	163667	0	163667	+	chromosome00001	4950232	870536	1034203	163667	163667	60	NM:i:0	ms:i:163667	AS:i:163667	nn:i:0	tp:A:P	cm:i:16399	s1:i:163660	s2:i:1122	de:f:0	rl:i:0	cg:Z:163667M
+13	144837	0	144837	-	chromosome00001	4950232	1385969	1530806	144837	144837	60	NM:i:0	ms:i:144837	AS:i:144837	nn:i:0	tp:A:P	cm:i:14436	s1:i:144811	s2:i:237	de:f:0	rl:i:0	cg:Z:144837M
+14	141061	0	141061	-	chromosome00001	4950232	3463673	3604734	141061	141061	60	NM:i:0	ms:i:141061	AS:i:141061	nn:i:0	tp:A:P	cm:i:14209	s1:i:141052	s2:i:0	de:f:0	rl:i:0	cg:Z:141061M
+15	129318	0	129318	+	chromosome00001	4950232	3605100	3734418	129318	129318	60	NM:i:0	ms:i:129318	AS:i:129318	nn:i:0	tp:A:P	cm:i:12783	s1:i:129304	s2:i:72	de:f:0	rl:i:0	cg:Z:129318M
+16	128408	0	128408	+	chromosome00001	4950232	1210498	1338906	128408	128408	60	NM:i:0	ms:i:128408	AS:i:128408	nn:i:0	tp:A:P	cm:i:12819	s1:i:128381	s2:i:187	de:f:0	rl:i:0	cg:Z:128408M
+17	121106	0	121106	-	chromosome00001	4950232	4677206	4798312	121106	121106	60	NM:i:0	ms:i:121106	AS:i:121106	nn:i:0	tp:A:P	cm:i:12140	s1:i:121099	s2:i:59	de:f:0	rl:i:0	cg:Z:121106M
+18	110561	0	110561	+	chromosome00001	4950232	2233772	2344333	110561	110561	60	NM:i:0	ms:i:110561	AS:i:110561	nn:i:0	tp:A:P	cm:i:11037	s1:i:110542	s2:i:0	de:f:0	rl:i:0	cg:Z:110561M
+19	99923	0	99923	+	chromosome00001	4950232	2132626	2232549	99923	99923	60	NM:i:0	ms:i:99923	AS:i:99923	nn:i:0	tp:A:P	cm:i:10106	s1:i:99895	s2:i:0	de:f:0	rl:i:0	cg:Z:99923M
+20	99002	0	99002	-	chromosome00001	4950232	3074467	3173469	99002	99002	60	NM:i:0	ms:i:99002	AS:i:99002	nn:i:0	tp:A:P	cm:i:9862	s1:i:98987	s2:i:0	de:f:0	rl:i:0	cg:Z:99002M
+21	87871	0	87871	-	chromosome00001	4950232	1538621	1626492	87871	87871	60	NM:i:0	ms:i:87871	AS:i:87871	nn:i:0	tp:A:P	cm:i:8834	s1:i:87863	s2:i:56	de:f:0	rl:i:0	cg:Z:87871M
+22	74562	0	74562	+	chromosome00001	4950232	2741325	2815887	74562	74562	60	NM:i:0	ms:i:74562	AS:i:74562	nn:i:0	tp:A:P	cm:i:7467	s1:i:74544	s2:i:614	de:f:0	rl:i:0	cg:Z:74562M
+23	69479	0	69479	+	chromosome00001	4950232	388016	457495	69479	69479	60	NM:i:0	ms:i:69479	AS:i:69479	nn:i:0	tp:A:P	cm:i:6891	s1:i:69462	s2:i:140	de:f:0	rl:i:0	cg:Z:69479M
+24	67189	0	67189	+	chromosome00001	4950232	1627714	1694903	67189	67189	60	NM:i:0	ms:i:67189	AS:i:67189	nn:i:0	tp:A:P	cm:i:6732	s1:i:67170	s2:i:397	de:f:0	rl:i:0	cg:Z:67189M
+25	57746	0	57746	-	chromosome00001	4950232	2038314	2096060	57746	57746	60	NM:i:0	ms:i:57746	AS:i:57746	nn:i:0	tp:A:P	cm:i:5773	s1:i:57729	s2:i:49	de:f:0	rl:i:0	cg:Z:57746M
+26	41032	0	41032	-	chromosome00001	4950232	2857953	2898985	41032	41032	60	NM:i:0	ms:i:41032	AS:i:41032	nn:i:0	tp:A:P	cm:i:4077	s1:i:41004	s2:i:1122	de:f:0	rl:i:0	cg:Z:41032M
+27	38145	0	38145	+	chromosome00001	4950232	1340129	1378274	38145	38145	60	NM:i:0	ms:i:38145	AS:i:38145	nn:i:0	tp:A:P	cm:i:3858	s1:i:38118	s2:i:112	de:f:0	rl:i:0	cg:Z:38145M
+28	30955	0	30955	-	chromosome00001	4950232	2817109	2848064	30955	30955	60	NM:i:0	ms:i:30955	AS:i:30955	nn:i:0	tp:A:P	cm:i:3074	s1:i:30953	s2:i:105	de:f:0	rl:i:0	cg:Z:30955M
+29	25618	0	25618	-	chromosome00001	4950232	355554	381172	25618	25618	60	NM:i:0	ms:i:25618	AS:i:25618	nn:i:0	tp:A:P	cm:i:2595	s1:i:25590	s2:i:237	de:f:0	rl:i:0	cg:Z:25618M
+30	25215	0	25215	+	chromosome00001	4950232	2097662	2122877	25215	25215	60	NM:i:0	ms:i:25215	AS:i:25215	nn:i:0	tp:A:P	cm:i:2511	s1:i:25195	s2:i:0	de:f:0	rl:i:0	cg:Z:25215M
+31	15100	0	15100	+	plasmid00001	62800	3433	18533	15100	15100	60	NM:i:0	ms:i:15100	AS:i:15100	nn:i:0	tp:A:P	cm:i:1514	s1:i:15083	s2:i:203	de:f:0	rl:i:0	cg:Z:15100M
+32	13442	0	13442	-	plasmid00001	62800	48412	61854	13442	13442	60	NM:i:0	ms:i:13442	AS:i:13442	nn:i:0	tp:A:P	cm:i:1356	s1:i:13433	s2:i:140	de:f:0	rl:i:0	cg:Z:13442M
+33	11008	0	11008	-	plasmid00001	62800	20958	31966	11008	11008	60	NM:i:0	ms:i:11008	AS:i:11008	nn:i:0	tp:A:P	cm:i:1113	s1:i:10977	s2:i:144	de:f:0	rl:i:0	cg:Z:11008M
+34	10534	0	10534	-	chromosome00001	4950232	1698107	1708641	10534	10534	60	NM:i:0	ms:i:10534	AS:i:10534	nn:i:0	tp:A:P	cm:i:1038	s1:i:10523	s2:i:0	de:f:0	rl:i:0	cg:Z:10534M
+35	9275	0	9275	+	chromosome00001	4950232	1709864	1719139	9275	9275	60	NM:i:0	ms:i:9275	AS:i:9275	nn:i:0	tp:A:P	cm:i:927	s1:i:9270	s2:i:0	de:f:0	rl:i:0	cg:Z:9275M
+36	8226	0	8226	+	chromosome00001	4950232	3174841	3183067	8226	8226	60	NM:i:0	ms:i:8226	AS:i:8226	nn:i:0	tp:A:P	cm:i:821	s1:i:8216	s2:i:0	de:f:0	rl:i:0	cg:Z:8226M
+37	6100	0	6100	+	chromosome00001	4950232	4223170	4229270	6100	6100	0	NM:i:0	ms:i:6100	AS:i:6100	nn:i:0	tp:A:P	cm:i:600	s1:i:6074	s2:i:6074	de:f:0	rl:i:0	cg:Z:6100M
+37	6100	0	6100	+	chromosome00001	4950232	4671106	4677206	6100	6100	0	NM:i:0	ms:i:6100	AS:i:6100	nn:i:0	tp:A:S	cm:i:600	s1:i:6074	de:f:0	rl:i:0	cg:Z:6100M
+38	5360	0	5360	-	chromosome00001	4950232	1532039	1537399	5360	5360	60	NM:i:0	ms:i:5360	AS:i:5360	nn:i:0	tp:A:P	cm:i:527	s1:i:5339	s2:i:614	de:f:0	rl:i:0	cg:Z:5360M
+39	5193	0	5193	+	chromosome00001	4950232	3436770	3441963	5193	5193	60	NM:i:0	ms:i:5193	AS:i:5193	nn:i:0	tp:A:P	cm:i:519	s1:i:5170	s2:i:75	de:f:0	rl:i:0	cg:Z:5193M
+40	4385	0	4385	-	chromosome00001	4950232	3443069	3447454	4385	4385	60	NM:i:0	ms:i:4385	AS:i:4385	nn:i:0	tp:A:P	cm:i:439	s1:i:4362	s2:i:144	de:f:0	rl:i:0	cg:Z:4385M
+41	4306	0	4306	+	chromosome00001	4950232	2126364	2130670	4306	4306	60	NM:i:0	ms:i:4306	AS:i:4306	nn:i:0	tp:A:P	cm:i:431	s1:i:4294	s2:i:0	de:f:0	rl:i:0	cg:Z:4306M
+42	4306	0	4306	+	chromosome00001	4950232	3956181	3960487	4306	4306	60	NM:i:0	ms:i:4306	AS:i:4306	nn:i:0	tp:A:P	cm:i:415	s1:i:4278	s2:i:0	de:f:0	rl:i:0	cg:Z:4306M
+43	4240	0	4240	+	chromosome00001	4950232	1729937	1734177	4240	4240	0	NM:i:0	ms:i:4240	AS:i:4240	nn:i:0	tp:A:P	cm:i:426	s1:i:4213	s2:i:4213	de:f:0	rl:i:0	cg:Z:4240M
+43	4240	0	4240	-	plasmid00001	62800	32933	37173	4240	4240	0	NM:i:0	ms:i:4240	AS:i:4240	nn:i:0	tp:A:S	cm:i:426	s1:i:4213	de:f:0	rl:i:0	cg:Z:4240M
+43	4240	0	4240	+	plasmid00001	62800	43205	47445	4240	4240	0	NM:i:0	ms:i:4240	AS:i:4240	nn:i:0	tp:A:S	cm:i:426	s1:i:4213	de:f:0	rl:i:0	cg:Z:4240M
+44	3295	0	3295	-	chromosome00001	4950232	1381452	1384747	3295	3295	60	NM:i:0	ms:i:3295	AS:i:3295	nn:i:0	tp:A:P	cm:i:314	s1:i:3280	s2:i:0	de:f:0	rl:i:0	cg:Z:3295M
+45	3209	0	3209	+	plasmid00001	62800	39872	43081	3209	3209	60	NM:i:0	ms:i:3209	AS:i:3209	nn:i:0	tp:A:P	cm:i:310	s1:i:3201	s2:i:47	de:f:0	rl:i:0	cg:Z:3209M
+46	2896	0	2896	-	chromosome00001	4950232	1725058	1727954	2896	2896	60	NM:i:0	ms:i:2896	AS:i:2896	nn:i:0	tp:A:P	cm:i:302	s1:i:2877	s2:i:203	de:f:0	rl:i:0	cg:Z:2896M
+47	2631	0	2631	+	chromosome00001	4950232	1038273	1040904	2631	2631	0	NM:i:0	ms:i:2631	AS:i:2631	nn:i:0	tp:A:P	cm:i:248	s1:i:2615	s2:i:2615	de:f:0	rl:i:0	cg:Z:2631M
+47	2631	0	2631	-	chromosome00001	4950232	2851252	2853883	2631	2631	0	NM:i:0	ms:i:2631	AS:i:2631	nn:i:0	tp:A:S	cm:i:248	s1:i:2615	de:f:0	rl:i:0	cg:Z:2631M
+48	1977	0	1977	+	chromosome00001	4950232	1034724	1036701	1977	1977	0	NM:i:0	ms:i:1977	AS:i:1977	nn:i:0	tp:A:P	cm:i:203	s1:i:1962	s2:i:1962	de:f:0	rl:i:0	cg:Z:1977M
+48	1977	0	1977	-	chromosome00001	4950232	2855455	2857432	1977	1977	0	NM:i:0	ms:i:1977	AS:i:1977	nn:i:0	tp:A:S	cm:i:203	s1:i:1962	de:f:0	rl:i:0	cg:Z:1977M
+49	1415	0	1415	-	chromosome00001	4950232	1036702	1038117	1415	1415	0	NM:i:0	ms:i:1415	AS:i:1415	nn:i:0	tp:A:P	cm:i:134	s1:i:1399	s2:i:1399	de:f:0	rl:i:0	cg:Z:1415M
+49	1415	0	1415	+	chromosome00001	4950232	2854039	2855454	1415	1415	0	NM:i:0	ms:i:1415	AS:i:1415	nn:i:0	tp:A:S	cm:i:134	s1:i:1399	de:f:0	rl:i:0	cg:Z:1415M
+50	1383	0	1383	+	chromosome00001	4950232	4419288	4420671	1383	1383	0	NM:i:0	ms:i:1383	AS:i:1383	nn:i:0	tp:A:P	cm:i:134	s1:i:1353	s2:i:1353	de:f:0	rl:i:0	cg:Z:1383M
+50	1383	0	1383	+	chromosome00001	4950232	1694903	1696286	1383	1383	0	NM:i:0	ms:i:1383	AS:i:1383	nn:i:0	tp:A:S	cm:i:134	s1:i:1353	de:f:0	rl:i:0	cg:Z:1383M
+51	1334	0	1334	-	chromosome00001	4950232	3448676	3450010	1334	1334	60	NM:i:0	ms:i:1334	AS:i:1334	nn:i:0	tp:A:P	cm:i:136	s1:i:1315	s2:i:0	de:f:0	rl:i:0	cg:Z:1334M
+52	1164	0	1164	+	plasmid00001	62800	37297	38461	1164	1164	60	NM:i:0	ms:i:1164	AS:i:1164	nn:i:0	tp:A:P	cm:i:114	s1:i:1146	s2:i:0	de:f:0	rl:i:0	cg:Z:1164M
+53	1101	0	1101	-	chromosome00001	4950232	2131105	2132206	1101	1101	0	NM:i:0	ms:i:1101	AS:i:1101	nn:i:0	tp:A:P	cm:i:110	s1:i:1087	s2:i:1087	de:f:0	rl:i:0	cg:Z:1101M
+53	1101	0	1101	-	chromosome00001	4950232	2124843	2125944	1101	1101	0	NM:i:0	ms:i:1101	AS:i:1101	nn:i:0	tp:A:S	cm:i:110	s1:i:1087	de:f:0	rl:i:0	cg:Z:1101M
+54	1049	0	1049	-	chromosome00001	4950232	2848064	2849113	1049	1049	0	NM:i:0	ms:i:1049	AS:i:1049	nn:i:0	tp:A:P	cm:i:95	s1:i:1016	s2:i:1016	de:f:0	rl:i:0	cg:Z:1049M
+54	1049	0	1049	+	chromosome00001	4950232	1041962	1043011	1049	1049	0	NM:i:0	ms:i:1049	AS:i:1049	nn:i:0	tp:A:S	cm:i:95	s1:i:1016	de:f:0	rl:i:0	cg:Z:1049M
+55	966	0	966	-	chromosome00001	4950232	1728971	1729937	966	966	60	NM:i:0	ms:i:966	AS:i:966	nn:i:0	tp:A:P	cm:i:94	s1:i:949	s2:i:0	de:f:0	rl:i:0	cg:Z:966M
+56	893	0	893	+	chromosome00001	4950232	3461547	3462440	893	893	60	NM:i:0	ms:i:893	AS:i:893	nn:i:0	tp:A:P	cm:i:85	s1:i:864	s2:i:70	de:f:0	rl:i:0	cg:Z:893M
+57	788	0	788	-	chromosome00001	4950232	3451630	3452418	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:P	cm:i:83	s1:i:773	s2:i:773	de:f:0	rl:i:0	cg:Z:788M
+57	788	0	788	+	chromosome00001	4950232	3453940	3454728	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:S	cm:i:83	s1:i:773	de:f:0	rl:i:0	cg:Z:788M
+57	788	0	788	-	plasmid00001	62800	667	1455	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:S	cm:i:83	s1:i:773	de:f:0	rl:i:0	cg:Z:788M
+57	788	0	788	+	chromosome00001	4950232	1720511	1721299	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:S	cm:i:83	s1:i:773	de:f:0	rl:i:0	cg:Z:788M
+57	788	0	788	-	chromosome00001	4950232	3460709	3461497	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:S	cm:i:83	s1:i:773	de:f:0	rl:i:0	cg:Z:788M
+57	788	0	788	+	chromosome00001	4950232	384292	385080	788	788	0	NM:i:0	ms:i:788	AS:i:788	nn:i:0	tp:A:S	cm:i:83	s1:i:773	de:f:0	rl:i:0	cg:Z:788M
+58	735	0	735	+	plasmid00001	62800	62058	62793	735	735	0	NM:i:0	ms:i:735	AS:i:735	nn:i:0	tp:A:P	cm:i:73	s1:i:703	s2:i:703	de:f:0	rl:i:0	cg:Z:735M
+58	735	0	735	+	chromosome00001	4950232	3458688	3459423	735	735	0	NM:i:0	ms:i:735	AS:i:735	nn:i:0	tp:A:S	cm:i:73	s1:i:703	de:f:0	rl:i:0	cg:Z:735M
+58	735	0	735	-	chromosome00001	4950232	3456932	3457667	735	735	0	NM:i:0	ms:i:735	AS:i:735	nn:i:0	tp:A:S	cm:i:73	s1:i:703	de:f:0	rl:i:0	cg:Z:735M
+58	735	0	735	+	chromosome00001	4950232	3450427	3451161	734	735	0	NM:i:1	ms:i:708	AS:i:692	nn:i:0	tp:A:S	cm:i:71	s1:i:692	de:f:0.0014	rl:i:0	cg:Z:371M1I363M
+58	735	0	735	-	chromosome00001	4950232	1722687	1723419	722	735	0	NM:i:13	ms:i:445	AS:i:484	nn:i:0	tp:A:S	cm:i:64	s1:i:625	de:f:0.0150	rl:i:0	cg:Z:285M3I447M
+58	735	0	735	-	chromosome00001	4950232	387284	388016	721	735	0	NM:i:14	ms:i:419	AS:i:464	nn:i:0	tp:A:S	cm:i:62	s1:i:616	de:f:0.0164	rl:i:0	cg:Z:285M3I447M
+59	709	0	709	-	chromosome00001	4950232	1379509	1380218	709	709	60	NM:i:0	ms:i:709	AS:i:709	nn:i:0	tp:A:P	cm:i:71	s1:i:693	s2:i:0	de:f:0	rl:i:0	cg:Z:709M
+60	707	0	707	+	chromosome00001	4950232	3173469	3174176	707	707	0	NM:i:0	ms:i:707	AS:i:707	nn:i:0	tp:A:P	cm:i:72	s1:i:694	s2:i:694	de:f:0	rl:i:0	cg:Z:707M
+60	707	0	707	+	chromosome00001	4950232	3183067	3183774	707	707	0	NM:i:0	ms:i:707	AS:i:707	nn:i:0	tp:A:S	cm:i:72	s1:i:694	de:f:0	rl:i:0	cg:Z:707M
+61	660	0	660	-	chromosome00001	4950232	1043011	1043671	660	660	60	NM:i:0	ms:i:660	AS:i:660	nn:i:0	tp:A:P	cm:i:68	s1:i:650	s2:i:105	de:f:0	rl:i:0	cg:Z:660M
+62	632	0	632	-	chromosome00001	4950232	1041330	1041962	632	632	0	NM:i:0	ms:i:632	AS:i:632	nn:i:0	tp:A:P	cm:i:59	s1:i:620	s2:i:620	de:f:0	rl:i:0	cg:Z:632M
+62	632	0	632	+	chromosome00001	4950232	2850194	2850826	632	632	0	NM:i:0	ms:i:632	AS:i:632	nn:i:0	tp:A:S	cm:i:59	s1:i:620	de:f:0	rl:i:0	cg:Z:632M
+63	586	0	586	+	chromosome00001	4950232	3435913	3436499	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:P	cm:i:52	s1:i:568	s2:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	plasmid00001	62800	18899	19485	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	1708912	1709498	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	2096331	2096917	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	1724107	1724693	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	2123387	2123973	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	1537670	1538256	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	2232820	2233406	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	382505	383091	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	457861	458447	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	1339177	1339763	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	1209641	1210227	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	1385112	1385698	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	1697250	1697836	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	1044037	1044623	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	plasmid00001	62800	38920	39506	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	2899256	2899842	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	869679	870265	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	3447819	3448405	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	2816158	2816744	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	+	chromosome00001	4950232	3734783	3735369	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	2037363	2037949	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+63	586	0	586	-	chromosome00001	4950232	1626763	1627349	586	586	0	NM:i:0	ms:i:586	AS:i:586	nn:i:0	tp:A:S	cm:i:52	s1:i:568	de:f:0	rl:i:0	cg:Z:586M
+64	584	0	584	-	chromosome00001	4950232	3442485	3443069	584	584	0	NM:i:0	ms:i:584	AS:i:584	nn:i:0	tp:A:P	cm:i:54	s1:i:566	s2:i:566	de:f:0	rl:i:0	cg:Z:584M
+64	584	0	584	-	plasmid00001	62800	20374	20958	584	584	0	NM:i:0	ms:i:584	AS:i:584	nn:i:0	tp:A:S	cm:i:54	s1:i:566	de:f:0	rl:i:0	cg:Z:584M
+65	516	0	516	+	chromosome00001	4950232	2849113	2849629	516	516	0	NM:i:0	ms:i:516	AS:i:516	nn:i:0	tp:A:P	cm:i:53	s1:i:506	s2:i:506	de:f:0	rl:i:0	cg:Z:516M
+65	516	0	516	+	chromosome00001	4950232	3960487	3961003	516	516	0	NM:i:0	ms:i:516	AS:i:516	nn:i:0	tp:A:S	cm:i:53	s1:i:506	de:f:0	rl:i:0	cg:Z:516M
+66	479	0	479	-	plasmid00001	62800	2838	3317	479	479	0	NM:i:0	ms:i:479	AS:i:479	nn:i:0	tp:A:P	cm:i:44	s1:i:452	s2:i:452	de:f:0	rl:i:0	cg:Z:479M
+66	479	0	479	+	chromosome00001	4950232	1728492	1728971	479	479	0	NM:i:0	ms:i:479	AS:i:479	nn:i:0	tp:A:S	cm:i:44	s1:i:452	de:f:0	rl:i:0	cg:Z:479M
+67	453	0	453	-	chromosome00001	4950232	1696286	1696739	453	453	60	NM:i:0	ms:i:453	AS:i:453	nn:i:0	tp:A:P	cm:i:40	s1:i:442	s2:i:0	de:f:0	rl:i:0	cg:Z:453M
+68	422	0	422	-	chromosome00001	4950232	1728070	1728492	422	422	60	NM:i:0	ms:i:422	AS:i:422	nn:i:0	tp:A:P	cm:i:38	s1:i:394	s2:i:0	de:f:0	rl:i:0	cg:Z:422M
+69	419	0	419	-	chromosome00001	4950232	2132207	2132626	419	419	0	NM:i:0	ms:i:419	AS:i:419	nn:i:0	tp:A:P	cm:i:36	s1:i:400	s2:i:400	de:f:0	rl:i:0	cg:Z:419M
+69	419	0	419	-	chromosome00001	4950232	2125945	2126364	419	419	0	NM:i:0	ms:i:419	AS:i:419	nn:i:0	tp:A:S	cm:i:36	s1:i:400	de:f:0	rl:i:0	cg:Z:419M
+70	399	0	399	+	plasmid00001	62800	2329	2728	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:P	cm:i:38	s1:i:381	s2:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	3453292	3453691	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	4799037	4799436	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	3463164	3463563	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	1531530	1531929	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	1719863	1720262	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	355043	355442	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	2740815	2741214	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	3955672	3956071	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	2345057	2345456	399	399	0	NM:i:0	ms:i:399	AS:i:399	nn:i:0	tp:A:S	cm:i:38	s1:i:381	de:f:0	rl:i:0	cg:Z:399M
+70	399	0	399	+	chromosome00001	4950232	1378999	1379398	398	399	0	NM:i:1	ms:i:379	AS:i:379	nn:i:0	tp:A:S	cm:i:35	s1:i:369	de:f:0.0025	rl:i:0	cg:Z:399M
+70	399	0	399	-	chromosome00001	4950232	1380328	1380727	398	399	0	NM:i:1	ms:i:379	AS:i:379	nn:i:0	tp:A:S	cm:i:35	s1:i:369	de:f:0.0025	rl:i:0	cg:Z:399M
+71	385	0	385	+	chromosome00001	4950232	3441963	3442348	385	385	0	NM:i:0	ms:i:385	AS:i:385	nn:i:0	tp:A:P	cm:i:33	s1:i:366	s2:i:366	de:f:0	rl:i:0	cg:Z:385M
+71	385	0	385	+	plasmid00001	62800	19852	20237	385	385	0	NM:i:0	ms:i:385	AS:i:385	nn:i:0	tp:A:S	cm:i:33	s1:i:366	de:f:0	rl:i:0	cg:Z:385M
+72	370	0	370	+	chromosome00001	4950232	383773	384143	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:P	cm:i:34	s1:i:349	s2:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	1378274	1378644	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	354318	354688	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	2344333	2344703	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	4798312	4798682	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	+	chromosome00001	4950232	1381082	1381452	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	1719139	1719509	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	1530806	1531176	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	plasmid00001	62800	1604	1974	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	+	chromosome00001	4950232	2097292	2097662	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	2740091	2740461	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	3462440	3462810	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	3452567	3452937	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+72	370	0	370	-	chromosome00001	4950232	3954947	3955317	370	370	0	NM:i:0	ms:i:370	AS:i:370	nn:i:0	tp:A:S	cm:i:34	s1:i:349	de:f:0	rl:i:0	cg:Z:370M
+73	364	0	364	+	chromosome00001	4950232	2130670	2131034	364	364	0	NM:i:0	ms:i:364	AS:i:364	nn:i:0	tp:A:P	cm:i:34	s1:i:338	s2:i:338	de:f:0	rl:i:0	cg:Z:364M
+73	364	0	364	+	chromosome00001	4950232	2124408	2124772	364	364	0	NM:i:0	ms:i:364	AS:i:364	nn:i:0	tp:A:S	cm:i:34	s1:i:338	de:f:0	rl:i:0	cg:Z:364M
+74	363	0	363	-	chromosome00001	4950232	3961047	3961410	363	363	0	NM:i:0	ms:i:363	AS:i:363	nn:i:0	tp:A:P	cm:i:32	s1:i:336	s2:i:336	de:f:0	rl:i:0	cg:Z:363M
+74	363	0	363	-	chromosome00001	4950232	2849673	2850036	363	363	0	NM:i:0	ms:i:363	AS:i:363	nn:i:0	tp:A:S	cm:i:32	s1:i:336	de:f:0	rl:i:0	cg:Z:363M
+75	362	0	362	-	plasmid00001	62800	47926	48288	362	362	0	NM:i:0	ms:i:362	AS:i:362	nn:i:0	tp:A:P	cm:i:35	s1:i:359	s2:i:359	de:f:0	rl:i:0	cg:Z:362M
+75	362	0	362	+	plasmid00001	62800	32090	32452	362	362	0	NM:i:0	ms:i:362	AS:i:362	nn:i:0	tp:A:S	cm:i:35	s1:i:359	de:f:0	rl:i:0	cg:Z:362M
+75	362	0	362	+	chromosome00001	4950232	381296	381658	362	362	0	NM:i:0	ms:i:362	AS:i:362	nn:i:0	tp:A:S	cm:i:35	s1:i:359	de:f:0	rl:i:0	cg:Z:362M
+75	362	0	362	-	chromosome00001	4950232	1734658	1735020	362	362	0	NM:i:0	ms:i:362	AS:i:362	nn:i:0	tp:A:S	cm:i:35	s1:i:359	de:f:0	rl:i:0	cg:Z:362M
+76	319	0	319	+	chromosome00001	4950232	3457879	3458198	319	319	60	NM:i:0	ms:i:319	AS:i:319	nn:i:0	tp:A:P	cm:i:32	s1:i:314	s2:i:57	de:f:0	rl:i:0	cg:Z:319M
+77	301	0	301	+	chromosome00001	4950232	1040905	1041206	301	301	0	NM:i:0	ms:i:301	AS:i:301	nn:i:0	tp:A:P	cm:i:29	s1:i:295	s2:i:295	de:f:0	rl:i:0	cg:Z:301M
+77	301	0	301	-	chromosome00001	4950232	2850950	2851251	301	301	0	NM:i:0	ms:i:301	AS:i:301	nn:i:0	tp:A:S	cm:i:29	s1:i:295	de:f:0	rl:i:0	cg:Z:301M
+78	268	0	268	+	chromosome00001	4950232	3174427	3174695	268	268	60	NM:i:0	ms:i:268	AS:i:268	nn:i:0	tp:A:P	cm:i:23	s1:i:255	s2:i:182	de:f:0	rl:i:0	cg:Z:268M
+79	268	0	268	-	chromosome00001	4950232	3184031	3184299	268	268	60	NM:i:0	ms:i:268	AS:i:268	nn:i:0	tp:A:P	cm:i:25	s1:i:258	s2:i:182	de:f:0	rl:i:0	cg:Z:268M
+80	263	0	263	-	chromosome00001	4950232	2857690	2857953	263	263	0	NM:i:0	ms:i:263	AS:i:263	nn:i:0	tp:A:P	cm:i:27	s1:i:249	s2:i:249	de:f:0	rl:i:0	cg:Z:263M
+80	263	0	263	+	chromosome00001	4950232	1034203	1034466	263	263	0	NM:i:0	ms:i:263	AS:i:263	nn:i:0	tp:A:S	cm:i:27	s1:i:249	de:f:0	rl:i:0	cg:Z:263M
+81	256	0	256	+	chromosome00001	4950232	2857433	2857689	256	256	0	NM:i:0	ms:i:256	AS:i:256	nn:i:0	tp:A:P	cm:i:19	s1:i:244	s2:i:244	de:f:0	rl:i:0	cg:Z:256M
+81	256	0	256	-	chromosome00001	4950232	1034467	1034723	256	256	0	NM:i:0	ms:i:256	AS:i:256	nn:i:0	tp:A:S	cm:i:19	s1:i:244	de:f:0	rl:i:0	cg:Z:256M
+82	251	0	251	-	chromosome00001	4950232	1724800	1725051	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:P	cm:i:21	s1:i:229	s2:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	plasmid00001	62800	18541	18792	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	2233513	2233764	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	2038056	2038307	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	1627456	1627707	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	1339870	1340121	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	1696892	1697143	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	2123029	2123280	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	457503	457754	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	3447461	3447712	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	2097024	2097275	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	1209283	1209534	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	2899949	2900200	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	2816851	2817102	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	1538363	1538614	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	1384754	1385005	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	3734425	3734676	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	869321	869572	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	plasmid00001	62800	39613	39864	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	-	chromosome00001	4950232	1709605	1709856	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	1043679	1043930	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	3435555	3435806	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+82	251	0	251	+	chromosome00001	4950232	382147	382398	251	251	0	NM:i:0	ms:i:251	AS:i:251	nn:i:0	tp:A:S	cm:i:21	s1:i:229	de:f:0	rl:i:0	cg:Z:251M
+83	243	0	243	-	plasmid00001	62800	32690	32933	243	243	0	NM:i:0	ms:i:243	AS:i:243	nn:i:0	tp:A:P	cm:i:20	s1:i:221	s2:i:221	de:f:0	rl:i:0	cg:Z:243M
+83	243	0	243	-	chromosome00001	4950232	381896	382139	243	243	0	NM:i:0	ms:i:243	AS:i:243	nn:i:0	tp:A:S	cm:i:20	s1:i:221	de:f:0	rl:i:0	cg:Z:243M
+83	243	0	243	+	plasmid00001	62800	47445	47688	243	243	0	NM:i:0	ms:i:243	AS:i:243	nn:i:0	tp:A:S	cm:i:20	s1:i:221	de:f:0	rl:i:0	cg:Z:243M
+83	243	0	243	+	chromosome00001	4950232	1734177	1734420	243	243	0	NM:i:0	ms:i:243	AS:i:243	nn:i:0	tp:A:S	cm:i:20	s1:i:221	de:f:0	rl:i:0	cg:Z:243M
+84	226	0	226	+	chromosome00001	4950232	3459430	3459656	226	226	0	NM:i:0	ms:i:226	AS:i:226	nn:i:0	tp:A:P	cm:i:19	s1:i:216	s2:i:216	de:f:0	rl:i:0	cg:Z:226M
+84	226	0	226	+	plasmid00001	62800	0	226	226	226	0	NM:i:0	ms:i:226	AS:i:226	nn:i:0	tp:A:S	cm:i:19	s1:i:216	de:f:0	rl:i:0	cg:Z:226M
+84	226	0	226	-	chromosome00001	4950232	1722454	1722680	226	226	0	NM:i:0	ms:i:226	AS:i:226	nn:i:0	tp:A:S	cm:i:19	s1:i:216	de:f:0	rl:i:0	cg:Z:226M
+84	226	0	226	-	chromosome00001	4950232	3456699	3456925	226	226	0	NM:i:0	ms:i:226	AS:i:226	nn:i:0	tp:A:S	cm:i:19	s1:i:216	de:f:0	rl:i:0	cg:Z:226M
+84	226	0	226	-	chromosome00001	4950232	387051	387277	225	226	0	NM:i:1	ms:i:206	AS:i:206	nn:i:0	tp:A:S	cm:i:17	s1:i:211	de:f:0.0044	rl:i:0	cg:Z:226M
+85	205	0	205	+	chromosome00001	4950232	1723631	1723836	205	205	0	NM:i:0	ms:i:205	AS:i:205	nn:i:0	tp:A:P	cm:i:20	s1:i:177	s2:i:177	de:f:0	rl:i:0	cg:Z:205M
+85	205	0	205	-	chromosome00001	4950232	3450010	3450215	205	205	0	NM:i:0	ms:i:205	AS:i:205	nn:i:0	tp:A:S	cm:i:20	s1:i:177	de:f:0	rl:i:0	cg:Z:205M

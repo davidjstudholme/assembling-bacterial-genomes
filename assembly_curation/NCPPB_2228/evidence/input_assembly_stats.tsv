@@ -1,0 +1,3 @@
+file	format	type	num_seqs	sum_len	min_len	avg_len	max_len	Q1	Q2	Q3	sum_gap	N50	Q20(%)	Q30(%)	GC(%)
+PRJNA742925/hybracter-hybrid/FINAL_OUTPUT/complete/NCPPB_2228_final.fasta	FASTA	DNA	3	5033642	20610	1677880.7	4950232	41705.0	62800.0	2506516.0	0	4950232	0.00	0.00	64.89
+PRJNA742925/NCPPB_2228.unicycler/assembly.fasta	FASTA	DNA	107	4917423	100	45957.2	503451	259.5	1049.0	34550.0	0	219307	0.00	0.00	64.97

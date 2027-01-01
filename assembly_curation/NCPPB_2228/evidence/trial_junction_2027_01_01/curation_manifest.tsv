@@ -1,0 +1,12 @@
+original_chromosome_bp	4950232
+original_left_cut_0based	4948396
+original_right_cut_0based	2095
+unicycler_patch_start_0based	148850
+unicycler_patch_end_0based_exclusive	151300
+removed_bp	3931
+inserted_bp	2450
+net_length_change_bp	-1481
+candidate_chromosome_bp	4948751
+temporary_rotation_original_0based	1000000
+candidate_patch_start_0based	3948396
+candidate_patch_end_0based_exclusive	3950846
