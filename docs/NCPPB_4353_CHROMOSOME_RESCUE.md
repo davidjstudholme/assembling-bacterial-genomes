@@ -154,3 +154,17 @@ User aligned A_v2 Polypolish vs A_v1 via minimap2 2.24-r1122 `-x asm5 -c --cs=sh
 | 3814666 | GG | - |
 
 Eight bases deleted in six events, one base inserted in one event (net -7 bp); zero substitutions and no plasmid changes. Insertion before cited base. The nine affected-base count reconciles the Polypolish stage report; these are proposed changes, not independently demonstrated corrections or confirmed homopolymer contexts. Proceed to Pypolca careful mode using A_v2 and same fastp pairs, then audit net A_v1-to-final differences and examine ONT/Illumina support at changed positions, including repeat-copy-specific evidence if any new changes occur there. No original assembly/submission changes.
+
+
+## 1 January 2027: Pypolca careful mode completed; candidate changes pending adjudication
+
+Pypolca 0.3.1 `run -a "$POL/candidate_A_v2_polypolish.fasta" -1 "$R1" -2 "$R2" -t 8 -o "$POL/pypolca_careful" --careful` completed at 00:24:19 (371.07 s). Pre-polishing report: 0 substitution errors, 5 indel-error bases, input 4,785,601 bp, estimated QV 59.81 (rounded consensus quality 100.0%, not a demonstration of perfection). Output `illumina_polishing/pypolca_careful/pypolca_corrected.fasta`: 4,744,645-bp chromosome, 40,955-bp plasmid, total 4,785,600 bp (net -1), no gaps. Identical plasmid length does not establish sequence identity.
+
+Two indel-containing VCF records with alternate genotype (positions relative to A_v2):
+
+| Position (1-based) | REF | ALT | Alt forward/reverse | REF observations | DP |
+|---:|---|---|---:|---:|---:|
+| 3812624 | CTCCCCCCCGCCGCAA | CCTCCCCCCCCGCCGCAA | 0/11 | 0 | 21 |
+| 3905206 | TCCCCCCCCCCCCCCCCCCCCCGCGGTCGGC | TCCCCCCCCCCCCCCCCCCGCGGTCGGC | 0/25 | 0 | 41 |
+
+Both are in C-rich contexts outside the known inversion regions; alternate support is exclusively reverse strand. The first is complex (net +2 bp); the second net -3 bp. An additional alternate-genotype SNP at 2316402 (G>A; RO 312, AO 81, both reference and alternate mean MAPQ 0, all alternate observations reverse, effectively zero QUAL) is not necessarily incorporated; Pypolca reports zero substitutions. Genotypes do not by themselves establish the applied changes. Direct comparison of output versus input and read-level validation are required. Keep A_v2 as provisional representative pending adjudication; preserve all versions, do not automatically accept Pypolca edits. Exact allele-spanning motifs on independent ONT and Illumina data, with strand and quality stratification, are an initial check; absence of exact support in a long homopolymer is inconclusive. No assembly submission changed. Source: user-uploaded shell transcript, 1 January 2027.
