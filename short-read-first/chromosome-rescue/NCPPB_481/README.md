@@ -57,12 +57,25 @@ Both are forward, 100% identity, no gap between the two hits. Their concatenatio
 
 Proposed two-replicon trial assembly: 4,951,664 bp chromosome + 21,101 bp unchanged plasmid00001 = 4,972,765 bp. Compared with the original total 4,972,896 bp, this is a reduction of 131 bp (=66+65). The trial chromosome is 10,527 bp longer than the original. Do not remove contigs from the original assembly or approve this candidate until raw-read support for the joins and lack of evidence of additional independent copies are checked.
 
+## Raw-read recovery and trial assembly (1 January 2027)
+
+Submitter confirmed that `candidate_v0_two_replicons.fasta` contains 4,951,664 bp candidate chromosome plus unchanged 21,101 bp plasmid00001 (4,972,765 bp total, 2 contigs, 64.95% GC, no gaps). The two original SRA runs were recovered using prefetch and fasterq-dump 3.1.1 (--split-files, 8 threads), gzip compression, and SeqKit stats -a.
+
+| Read file | Reads | Bases | Read N50 (bp) | Q20 (%) | Q30 (%) |
+|---|---:|---:|---:|---:|---:|
+| SRR29692761_1.fastq.gz | 2236479 | 559119750 | 250 | 97.12 | 92.92 |
+| SRR29692761_2.fastq.gz | 2236479 | 559119750 | 250 | 96.13 | 91.32 |
+| SRR30016545.fastq.gz | 39922 | 117013503 | 9797 | 86.79 | 77.2 |
+
+Illumina read pairs: 2,236,479 (2 × 250 bp); combined input bases 1,118,239,500. Nanopore maximum read length 153,563 bp. Nominal input depth, calculated using the two-contig candidate size: Illumina 224.87×, ONT 23.53× (not aligned depth or the depth used by Hybracter). Raw reads reside on the submitter's server outside the repository. Checksums and mapping validation remain outstanding.
+
 ## Next steps
 
 - [x] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; both non-circular plasmid-labelled contigs match the candidate junction exactly.
-- [ ] Recover raw Illumina SRR29692761 and ONT SRR30016545, which are specified by the tracked manifest. The initial depth-limited find command returned no FASTQs; locate other local copies or recover from SRA. Record actual versions, read yields and checksums.
+- [x] Recover raw Illumina SRR29692761 and ONT SRR30016545; versions and read yields recorded. Record checksums with the validation evidence.
 - [x] Verify exact anchors and construct rotated trial chromosome.
-- [ ] Assemble trial chromosome plus unchanged plasmid00001. Compare raw-read mapping against original four-contig and trial two-contig reference sets; inspect coverage, unique junction support, discordance and alternative arrangements. Test both joins, the internal fragment boundary, and full-interval spanning if read lengths permit.
+- [x] Assemble trial chromosome plus unchanged plasmid00001; confirmed total and replicon lengths.
+- [ ] Compare raw-read mapping against original four-contig and trial two-contig reference sets; inspect coverage, unique junction support, discordance and alternative arrangements. Test both joins, the internal fragment boundary, and full-interval spanning if read lengths permit.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [ ] Validate sequence accuracy, replicon topology and CheckM2; retain the original FASTA and archive the supporting evidence. Document whether closure is proven or inferred.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
