@@ -168,3 +168,20 @@ Two indel-containing VCF records with alternate genotype (positions relative to 
 | 3905206 | TCCCCCCCCCCCCCCCCCCCCCGCGGTCGGC | TCCCCCCCCCCCCCCCCCCGCGGTCGGC | 0/25 | 0 | 41 |
 
 Both are in C-rich contexts outside the known inversion regions; alternate support is exclusively reverse strand. The first is complex (net +2 bp); the second net -3 bp. An additional alternate-genotype SNP at 2316402 (G>A; RO 312, AO 81, both reference and alternate mean MAPQ 0, all alternate observations reverse, effectively zero QUAL) is not necessarily incorporated; Pypolca reports zero substitutions. Genotypes do not by themselves establish the applied changes. Direct comparison of output versus input and read-level validation are required. Keep A_v2 as provisional representative pending adjudication; preserve all versions, do not automatically accept Pypolca edits. Exact allele-spanning motifs on independent ONT and Illumina data, with strand and quality stratification, are an initial check; absence of exact support in a long homopolymer is inconclusive. No assembly submission changed. Source: user-uploaded shell transcript, 1 January 2027.
+
+### Exact applied alleles and raw-read motif screen
+
+1 January 2027: user applied the two indel-containing VCF alleles (3812624 and 3905206) in descending v2 coordinates and directly compared both resulting sequences with the Pypolca output. Both matched exactly; plasmid unchanged by direct sequence comparison. The alternate-genotype SNP was not applied. Thus no additional Pypolca sequence differences are present.
+
+Exact 20-bp-flank + allele + 20-bp-flank raw-read string search, forward/reverse relative to v2 chromosome orientation:
+
+| Coordinate | Dataset | v2 forward/reverse | v3 forward/reverse |
+|---:|---|---:|---:|
+|3812624|ONT|10/2|2/20|
+|3812624|Illumina R1|0/0|0/5|
+|3812624|Illumina R2|0/0|0/0|
+|3905206|ONT|11/16|14/19|
+|3905206|Illumina R1|0/0|0/3|
+|3905206|Illumina R2|0/0|0/0|
+
+Only one exact v3 reverse R1 record at 3812624 had every motif base Q20 or higher; zero all-Q20 motif matches in other categories. These are read-record counts, not independent molecule counts, and are restricted to two exact allele strings. At 3812624 the direction-dependent ONT preference (forward v2, reverse v3) is particularly concerning for systematic sequencing error. At 3905206 both alleles occur with both orientations and a modest overall v3 excess. Sparse, one-direction Illumina exact matches do not resolve either site. Neither proposed correction accepted yet. Next enumerate all intervening strings between short exact flanking anchors by platform/read mate/orientation, including other homopolymer lengths, examine quality, and compare with v2/v3; use v2 provisionally pending resolution. Source: user's terminal output. No submission changes.
