@@ -111,6 +111,10 @@ Four original reference spans sum to 22,584 bp (4,150 + 7,776 + 10,267 + 391); t
 
 *Figure: comparison of the same molecule's alignments, not an independent read count. Segments are shown in reference orientation; the mapped read is reverse strand.*
 
+## Final sequence accuracy screen (1 January 2027)
+
+Submitter ran bcftools/htslib 1.21, `mpileup -q 30 -Q 20 --ff 0xF04 -d 1000 -a FORMAT/DP,FORMAT/AD` against the two-replicon candidate, using the Illumina mapping BAM; `bcftools call --ploidy 1 -mv`. Three SNPs were called genome-wide and no indels, MNPs or multiallelic sites. None is in the reconstructed region and 500 bp flanks (3940638–3952164, inclusive). The three [transcribed candidate calls](illumina_variant_screen.tsv) have filtered depth 1, 2 and 1, respectively. No high-depth variant evidence justifies correcting these bases. Recommend retaining the candidate sequence unchanged; the low-depth positions are not independently validated by this screen. No new polishing was performed. DnaA orientation and final CheckM2 pending.
+
 ## Next steps
 
 - [x] Compare contig 31 and the intervening segment against the whole original chromosome and all three plasmid-labelled contigs; both non-circular plasmid-labelled contigs match the candidate junction exactly.
@@ -121,7 +125,8 @@ Four original reference spans sum to 22,584 bp (4,150 + 7,776 + 10,267 + 391); t
 - [x] Examine exact identity and comparative mapping of the spanning read to original and trial assemblies.
 - [ ] Count individual junction-supporting reads and screen for discordance/alternative arrangements.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
-- [ ] Validate sequence accuracy, replicon topology and CheckM2; retain the original FASTA and archive the supporting evidence. Document whether closure is proven or inferred.
+- [x] Screen candidate with Illumina haploid variant calling; no convincing candidate corrections, no variants in reconstructed region.
+- [ ] Verify low-depth sites and junction-support counts; orient chromosome to dnaA, compare CheckM2, archive original and trial/curated sequence with supporting evidence. Document whether closure is proven or inferred.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
 
 No assembly preference, taxonomy, original assembly, or submission status has been changed.
