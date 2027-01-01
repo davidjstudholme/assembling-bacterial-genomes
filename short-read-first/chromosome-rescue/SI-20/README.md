@@ -32,4 +32,4 @@ CheckM2 1.1.0, validated environment: original 100% complete, 0.25% contaminatio
 
 ![Evidence for SI-20 rescue](evidence_summary.svg)
 
-The approved reconstruction is strongly supported, but biological circularity is inferred without a uniquely anchored full-array-spanning molecule. A 17 C tract remains a best-supported estimate. Preserve original and intermediate versions; registry selection follows verified FASTA archival. No NCBI replacement, amended submission type, or release is confirmed. 
+The approved reconstruction is strongly supported, but biological circularity is inferred without a uniquely anchored full-array-spanning molecule. A 17 C tract remains a best-supported estimate. Preserve original and intermediate versions; registry selection verified following FASTA archival. No NCBI replacement, amended submission type, or release is confirmed. 

@@ -1,6 +1,6 @@
 # SI-20 (CZ-AB-23-16) approved reconstructed assembly
 
-Approval: 1 January 2027. Submitter explicitly approved for preferred analysis and public GitHub FASTA archival. Archive and registry selection require verification of the actual server FASTA. Do not infer NCBI upload or release.
+Approval: 1 January 2027. Submitter explicitly approved for preferred analysis and public GitHub FASTA archival. Exact server FASTA checksum verified; approved archive and analysis registry updated. Do not infer NCBI upload or release.
 
 - 5,128,394 bp, one chromosome, 64.97% GC, dnaA oriented.
 - SHA256 (exact local FASTA bytes): `f4b06b348c855ca95e3084aca3e9e95555fcd14c38600a3911915d9ae87f4e22`.

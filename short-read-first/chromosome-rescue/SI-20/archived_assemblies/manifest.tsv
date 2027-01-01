@@ -1,0 +1,7 @@
+Archive	Original_path	Uncompressed_SHA256
+original_hybracter.fasta.gz	short-read-first/chromosome-rescue/SI-20/chromosome.fasta	a078f1e606546068539d458c97613973dfe6cfdc81220f0f871273bd6e4324d1
+original_unicycler.fasta.gz	short-read-first/chromosome-rescue/SI-20/unicycler-short-only/assembly.fasta	2ddc6dc61017ea614c9bc1142a9fadb1e8afbda9b13fc65b138c61d364164c26
+junction_patch.fasta.gz	short-read-first/chromosome-rescue/SI-20/trial_junction/junction_patch.fasta	23def173e83d0c772910cb82876b090c878b77888fbc4349f5ee610588aa7648
+candidate_v0.fasta.gz	short-read-first/chromosome-rescue/SI-20/trial_junction/candidate_v0.fasta	f326f8070ac012f701ada02283d6ff59490fd504266050f30fb25a5f11c8b386
+candidate_v1.fasta.gz	short-read-first/chromosome-rescue/SI-20/trial_junction/candidate_v1.fasta	1bdce70b5a7bcf398f19fe07ac29af76717e2b7f64467d2dbdde6003aa9dedaa
+candidate_v2.fasta.gz	short-read-first/chromosome-rescue/SI-20/trial_junction/candidate_v2.fasta	be7925285535832e1490c7a22b48eb59c4fe3f0667d71bdffa4464a01e3b8908

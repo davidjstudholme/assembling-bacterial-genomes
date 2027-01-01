@@ -1,0 +1,5 @@
+edge_1	3222	0	3222	+	SI20_candidate_v0	5128397	4112729	4115951	3222	3222	48	NM:i:0	ms:i:3222	AS:i:3222	nn:i:0	tp:A:P	cm:i:313	s1:i:3193	s2:i:3094	de:f:0	rl:i:0	cg:Z:3222=
+edge_1	3222	0	3197	+	SI20_candidate_v0	5128397	4125175	4128372	3192	3197	0	NM:i:5	ms:i:3067	AS:i:3097	nn:i:0	tp:A:S	cm:i:302	s1:i:3094	de:f:0.0016	rl:i:0	cg:Z:95=1X3=1X14=1X2=1X17=1X3061=
+edge_1	3222	0	3197	+	SI20_candidate_v0	5128397	4118952	4122149	3192	3197	0	NM:i:5	ms:i:3067	AS:i:3097	nn:i:0	tp:A:S	cm:i:302	s1:i:3094	de:f:0.0016	rl:i:0	cg:Z:95=1X3=1X14=1X2=1X17=1X3061=
+edge_2	3001	0	3001	-	SI20_candidate_v0	5128397	4115952	4118953	3001	3001	32	NM:i:0	ms:i:3001	AS:i:3001	nn:i:0	tp:A:P	cm:i:302	s1:i:2981	s2:i:2907	de:f:0	rl:i:0	cg:Z:3001=
+edge_2	3001	0	2916	-	SI20_candidate_v0	5128397	4122260	4125176	2916	2916	0	NM:i:0	ms:i:2916	AS:i:2916	nn:i:0	tp:A:S	cm:i:296	s1:i:2907	de:f:0	rl:i:0	cg:Z:2916=
