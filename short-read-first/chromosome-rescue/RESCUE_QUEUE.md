@@ -4,7 +4,7 @@ Screened 159 preferred Hybracter assemblies excluding approved curated cases, re
 
 | Priority | Isolate | Chromosome bp | Longest contig coverage | Contigs | Recorded Illumina source |
 |---|---|---:|---:|---:|---|
-| 1 | NCPPB 2064 | 5269038 | 84x | 3 | 12037_2064_S60_R1/R2 FASTP-trimmed facility pair |
+| 1 | NCPPB 2064 | 5269038 | 84x | 3 | 12037_2064_S60_R1/R2 FASTP-trimmed facility pair (deleted); SRR37629092 fallback |
 | 2 | NCPPB 2352 | 5005593 | 54x | 5 | SRR29695343 |
 | 3 | NCPPB 488 | 5203800 | 27x | 3 | SRR29654670 |
 | 4 | NCPPB 3086 | 4991678 | 13x | 29 | SRR29692758 |
@@ -14,6 +14,18 @@ Priorities are pragmatic based on coverage and contiguity, not estimates of prob
 
 ## Batch Illumina-only assemblies
 
-[Batch workflow](../../scripts/batch_rescue_unicycler.py) uses the exact paired Illumina filenames found in the original project Hybracter manifests. It checks that the local manifest matches; if both local mates are available it uses them, otherwise recovers both mates of a specified SRA run to a separate external cache. It does not substitute a different facility sample. The software environments are `trycycler_env` (SRA Toolkit and SeqKit) and `unicycler_env` (Unicycler); use 12 threads serially with normal mode. If the 2064 files are missing, supply the exact original filenames with `--facility-r1` and `--facility-r2`. Each sample gets a separate unicycler-short-only directory under this rescue folder, input statistics, checksums, assembly log and output statistics. Existing output directories are not overwritten. The batch continues after individual failures, with a timestamped TSV status report and nonzero exit code if any attempt fails. `--prepare-only` validates/recover reads without assembling, and `--sample` retries a specified isolate. No original assemblies or preferred catalogue entries are changed. Do not commit raw reads or temporary databases.
+[Batch workflow](../../scripts/batch_rescue_unicycler.py) uses the exact paired Illumina filenames found in the original project Hybracter manifests. It checks that the local manifest matches; if both local mates are available it uses them, otherwise recovers both mates of a specified SRA run to a separate external cache. It does not substitute a different facility sample. The software environments are `trycycler_env` (SRA Toolkit and SeqKit) and `unicycler_env` (Unicycler); use 12 threads serially with normal mode. If the 2064 files are missing, the workflow now recovers the verified paired NovaSeq X run SRR37629092 and records its accession, BioSample and BioProject. The original manifest is preserved; equivalence to the deleted FASTP-trimmed files is not established. Each sample gets a separate unicycler-short-only directory under this rescue folder, input statistics, checksums, assembly log and output statistics. Existing output directories are not overwritten. The batch continues after individual failures, with a timestamped TSV status report and nonzero exit code if any attempt fails. `--prepare-only` validates/recover reads without assembling, and `--sample` retries a specified isolate. No original assemblies or preferred catalogue entries are changed. Do not commit raw reads or temporary databases.
 
-Status: workflow created; server execution and assembly results pending.
+## NCPPB 2064 archived reads
+
+NCBI SRA RunInfo retrieved by the investigator on 1 January 2027 identified the following records. The facility FASTQs have been deleted.
+
+| Run | Platform | Layout | Bases | BioProject | BioSample | Role |
+|---|---|---|---:|---|---|---|
+| [SRR37629092](https://www.ncbi.nlm.nih.gov/sra/SRR37629092) | Illumina NovaSeq X | Paired | 2641487117 | PRJNA1437458 | SAMN56511367 | Short-read-only assembly input |
+| [SRR37789909](https://www.ncbi.nlm.nih.gov/sra/SRR37789909) | ONT PromethION | Single | 2356582893 | PRJNA1437458 | SAMN56511367 | Later structural validation |
+| [SRR2051463](https://www.ncbi.nlm.nih.gov/sra/SRR2051463) | Illumina MiSeq | Paired | 683873075 | PRJNA264816 | SAMN03142816 | Historical (2015) comparison; not pooled with recent reads |
+
+The ONT record carries a misleading Illumina library name in RunInfo; the platform, layout and BioSample fields distinguish it. The two recent runs share the same BioSample; the historical run has a different BioSample and legacy taxonomic label. The run metadata establish isolate association but do not prove exact preprocessing equivalence or sequence concordance. No genome submission accession is inferred from these read records.
+
+Status: initial batch launched; 2064 skipped because the facility pair was missing. Verified SRA fallback added for a separate retry. Assembly results pending.
