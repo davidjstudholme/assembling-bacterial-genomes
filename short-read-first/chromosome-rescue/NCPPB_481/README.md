@@ -113,7 +113,25 @@ Four original reference spans sum to 22,584 bp (4,150 + 7,776 + 10,267 + 391); t
 
 ## Final sequence accuracy screen (1 January 2027)
 
-Submitter ran bcftools/htslib 1.21, `mpileup -q 30 -Q 20 --ff 0xF04 -d 1000 -a FORMAT/DP,FORMAT/AD` against the two-replicon candidate, using the Illumina mapping BAM; `bcftools call --ploidy 1 -mv`. Three SNPs were called genome-wide and no indels, MNPs or multiallelic sites. None is in the reconstructed region and 500 bp flanks (3940638–3952164, inclusive). The three [transcribed candidate calls](illumina_variant_screen.tsv) have filtered depth 1, 2 and 1, respectively. No high-depth variant evidence justifies correcting these bases. Recommend retaining the candidate sequence unchanged; the low-depth positions are not independently validated by this screen. No new polishing was performed. DnaA orientation and final CheckM2 pending.
+Submitter ran bcftools/htslib 1.21, `mpileup -q 30 -Q 20 --ff 0xF04 -d 1000 -a FORMAT/DP,FORMAT/AD` against the two-replicon candidate, using the Illumina mapping BAM; `bcftools call --ploidy 1 -mv`. Three SNPs were called genome-wide and no indels, MNPs or multiallelic sites. None is in the reconstructed region and 500 bp flanks (3940638–3952164, inclusive). The three [transcribed candidate calls](illumina_variant_screen.tsv) have filtered depth 1, 2 and 1, respectively. No high-depth variant evidence justifies correcting these bases. Recommend retaining the candidate sequence unchanged; the low-depth positions are not independently validated by this screen. No new polishing was performed.
+
+## DnaA orientation and CheckM2 (1 January 2027)
+
+Dnaapler v1.4.0 in dnaapler-ncppb2436 (MMseqs2 20.ae60e, Pyrodigal 3.7.1) identified dnaA at input coordinate 1671317 on the reverse strand (as reported by tool). Best hit sp~Q3BZT1~DNAA_XANC5: 442/442 amino acids covered; 441 identical (99.77%). The chromosome was reverse-complemented and rotated; direct string-equivalence test confirmed no sequence-content change modulo reverse complement and rotation. Original plasmid00001 sequence retained. The resulting local FASTA `NCPPB_481_candidate_dnaA.fasta` contains 2 contigs, 4,972,765 bp, no gaps, 64.95% GC; file SHA256 `4aa63370f820802df2c6c18a9c14d24b9d9035748314e9ade2d69966d3ac22f6`.
+
+CheckM2 1.1.0 in checkm2-validated, 8 threads, both assemblies processed together:
+
+| Metric | Original | DnaA-oriented candidate |
+|---|---:|---:|
+| Completeness (%) | 100.0 | 100.0 |
+| Contamination (%) | 0.18 | 0.18 |
+| Coding density | 0.860 | 0.861 |
+| Predicted CDSs | 4181 | 4183 |
+| Contig count | 4 | 2 |
+| Contig N50 (bp) | 4941137 | 4951664 |
+| Total bp | 4972896 | 4972765 |
+
+The predicted CDS count difference is an automated gene-call observation, not evidence of gain of biological genes. The reconstructed region has direct continuous spanning-read support, complete depth coverage, and no Illumina variant calls. Retain the sequence unchanged. Three low-depth variants elsewhere remain uncertain; evidence does not independently exclude separate copies of the fragments/plasmid topology alternatives. Local candidate and QC results are confirmed by submitter output; archival of actual FASTAs and local evidence, explicit approval and submission handover remain outstanding.
 
 ## Next steps
 
@@ -126,7 +144,8 @@ Submitter ran bcftools/htslib 1.21, `mpileup -q 30 -Q 20 --ff 0xF04 -d 1000 -a F
 - [ ] Count individual junction-supporting reads and screen for discordance/alternative arrangements.
 - [ ] Investigate the internal inverted repeat and possible rearrangements if alignment or mapping support conflicts.
 - [x] Screen candidate with Illumina haploid variant calling; no convincing candidate corrections, no variants in reconstructed region.
-- [ ] Verify low-depth sites and junction-support counts; orient chromosome to dnaA, compare CheckM2, archive original and trial/curated sequence with supporting evidence. Document whether closure is proven or inferred.
+- [x] Orient chromosome to dnaA and verify exact sequence equivalence; compare CheckM2.
+- [ ] Archive original and trial/curated sequence with supporting evidence; inspect low-depth sites and individual junction counts if further confirmation desired; preserve limitations and obtain approval before changing assembly preference.
 - [ ] Coordinate with NCBI through the existing submission; no duplicate submission or unverified accession changes.
 
 No assembly preference, taxonomy, original assembly, or submission status has been changed.
