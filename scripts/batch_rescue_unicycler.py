@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Prepare and assemble the five unresolved chromosome-rescue candidates.
 
-Uses the exact Illumina pairs recorded in Hybracter manifests. Missing SRA pairs
-are recovered into an external cache; facility data are never substituted.
+Uses the Illumina pairs recorded in Hybracter manifests where available. Missing
+SRA pairs are recovered into an external cache. For NCPPB_2064 only, the archived
+NovaSeq X run is an explicit fallback; equivalence to facility FASTP processing
+has not been established.
 Runs serially, preserving existing outputs. No repository push or NCBI submission.
 """
 import argparse
@@ -140,6 +142,15 @@ def main():
                     source = "facility_override"
                 elif all(valid(x) for x in original_pair):
                     pair, source = original_pair, "original_local_pair"
+                elif isolate == "NCPPB_2064":
+                    # NCBI SRA RunInfo verified 2027-01-01: paired NovaSeq X,
+                    # NCPPB_2064, SAMN56511367, PRJNA1437458, University of Exeter.
+                    # Keep the original manifest unchanged and use genuine SRA filenames.
+                    run = "SRR37629092"
+                    pair = recover_pair(run, run+"_1.fastq.gz", run+"_2.fastq.gz",
+                                        cache, a.read_env, a.threads)
+                    source = ("SRA:"+run+";BioSample=SAMN56511367;"
+                              "BioProject=PRJNA1437458;facility_FASTP_equivalence_unverified")
                 elif sra:
                     pair, source = recover_pair(sra,r1,r2,cache,a.read_env,a.threads), "SRA:"+sra
                 else:
