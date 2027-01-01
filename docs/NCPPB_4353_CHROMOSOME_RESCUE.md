@@ -203,3 +203,16 @@ Prokka annotation of selected A_v3 finished successfully at 00:42:14 (2.20 min) 
 ### dnaA-oriented representative generated (1 January 2027)
 
 User successfully reverse-complemented and rotated the selected A_v3 chromosome by 130732 bp, starting at the annotated dnaA start. Output `short-read-first/chromosome-rescue/NCPPB_4353/NCPPB_4353_candidate_A_v3_dnaA.fasta`. Verified exact reversible transformation = True, dnaA 1338 bp beginning ATG ending TAA, chromosome 4,744,645 bp, unchanged plasmid 40,955 bp, total 4,785,600 bp, 2 replicons, zero sequence gaps, GC 68.17%. SHA-256 `847c831811e199161416d87dc38498b035e95bc0b05f80de130de4ed129989b9` (also saved locally as `reoriented_consensus.sha256`). This is the selected QC candidate, not yet an NCBI submission. Next final read mapping, circular junction checks and CheckM2, then reconcile existing SUB16735238 before submission action. Source: user terminal transcript.
+
+### Final competitive read mapping (1 January 2027)
+
+Temporarily rotated A_v3 dnaA-oriented chromosome by 100000 bp and plasmid by 20000 bp for internal placement of original FASTA end/start junctions, now after bases 4644645 and 20955 respectively. Reference `final_qc/rotated.fasta`; competitive ONT minimap2 map-ont --secondary=no and paired fastp Illumina BWA mem 0.7.18-r1243-dirty; BAM sorted/indexed. User reported samtools coverage -q 20 -Q 20:
+
+| Dataset | Replicon | Read alignments reported | Covered bases | Breadth % | Mean depth | Mean base Q | Mean MAPQ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ONT | chromosome | 167784 | 4744645 | 100 | 263.925 | 45.1 | 60 |
+| ONT | plasmid | 7559 | 40955 | 100 | 1916.49 | 44.6 | 60 |
+| Illumina | chromosome | 11176157 | 4666079 | 98.3441 | 327.382 | 40.4 | 59.6 |
+| Illumina | plasmid | 198590 | 40955 | 100 | 672.543 | 40.5 | 59.9 |
+
+All 4,785,600 bp have qualifying ONT coverage. 78,566 chromosome positions lack qualifying short-read coverage at MAPQ/baseQ20; distinguish multi-mapping or base-quality filtering from absent physical short-read coverage with relaxed thresholds. ONT coverage alone is not a demonstration of every junction or base-level correctness. Next count distinct continuous high-quality ONT reads spanning the internalized circular ends, and run CheckM2 in the detected checkm2-validated environment. No assembly or submission modification. Source: user terminal transcript.
