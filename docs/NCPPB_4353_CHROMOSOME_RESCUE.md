@@ -135,3 +135,22 @@ User executed asserted unique-junction placement and descending-coordinate patch
 Insertions before stated base; deletions at stated base. `candidate_A_v1.fasta` and `candidate_B_v1.fasta` preserve v0 separate. Minimap2 2.24-r1122 `-x asm5 -c --secondary=no` B query vs A target, equal coordinates in both chromosomes; exact match lengths for all three chromosome alignments: [2505424,4744653) plus 2,239,229 bp; [0,2239096) plus 2,239,096 bp; [2232472,2512183) minus 279,711 bp (0-based half-open). The overlapping alignments reflect inverted-repeat ambiguity; test direct exact equality of B and the segment-reversed A at the full minus alignment, not necessarily uniquely identifiable biological inversion boundaries. Plasmid full-length exact 40,955 bp match.
 
 Representative A v1 independently Illumina-polished by BWA 0.7.18-r1243-dirty `mem -t 8 -a` for each fastp mate separately; Polypolish 0.6.0 filter and polish defaults (fraction_invalid 0.2, fraction_valid 0.5, max_errors 10, min_depth 5), 25,464,852 high-quality end-to-end alignments retained. Chromosome mean depth 342.7x, 38 zero-depth positions (99.9992% breadth), **9 positions changed** (algorithm estimate not number of true errors), final length 4,744,646 bp (net -7). Plasmid depth 662.5x, 2 zero-depth positions (99.9951%), no changes, 40,955 bp. Total v2 4,785,601 bp, 0 gaps, GC 68.17%. Output `illumina_polishing/candidate_A_v2_polypolish.fasta`; 3min24s polish time. Pypolca 0.3.1 available but not run. Next identify exact sequence changes via full-alignment cs, locate them relative to confirmed repeat/junction alleles, and review position-specific evidence before accepting v2 or using Pypolca. No NCBI changes. Source: user-uploaded terminal output 31 December 2026.
+
+
+## 1 January 2027: exact inversion identity established; Polypolish changes outside repeat regions
+
+User directly verified `B == A[:2232472] + reverse_complement(A[2232472:2512183]) + A[2512183:]` for the manually curated v1 chromosomes (0-based half-open interval 279,711 bp). Test returned **True**. Thus a single exact segment inversion suffices to transform the entire A_v1 chromosome into B_v1, with no other nucleotide differences. The inversion span includes repeat sequence and is one valid representation, not proof of exact recombination breakpoint coordinates. Together with read support for both complementary junction sets it provides strong evidence for inversion-compatible chromosome configurations in this library; no whole-molecule phase or independent biological replication assumed.
+
+User aligned A_v2 Polypolish vs A_v1 via minimap2 2.24-r1122 `-x asm5 -c --cs=short --secondary=no -t 4`. Parser checked whole-contig forward spans and complete cs tokenization/target span. Seven net indel events affecting nine bases, all outside protected repeat +/-~1 kb regions (v1 zero-based windows 2231472–2240248 and 2504406–2513183; screen not proof of uniqueness):
+
+| v1 position, 1-based | Ref | Alt |
+|---:|---|---|
+| 332262 | G | - |
+| 554167 | - | G |
+| 1699579 | G | - |
+| 2194322 | GG | - |
+| 2580701 | C | - |
+| 3225961 | C | - |
+| 3814666 | GG | - |
+
+Eight bases deleted in six events, one base inserted in one event (net -7 bp); zero substitutions and no plasmid changes. Insertion before cited base. The nine affected-base count reconciles the Polypolish stage report; these are proposed changes, not independently demonstrated corrections or confirmed homopolymer contexts. Proceed to Pypolca careful mode using A_v2 and same fastp pairs, then audit net A_v1-to-final differences and examine ONT/Illumina support at changed positions, including repeat-copy-specific evidence if any new changes occur there. No original assembly/submission changes.
