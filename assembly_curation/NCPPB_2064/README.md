@@ -1,6 +1,6 @@
 # NCPPB 2064 — approved reconstructed genome
 
-**Approved by David Studholme on 2 January 2027 as preferred analysis assembly.** Exact server FASTA observed in investigator's terminal results; archival and registry integration pending verified server transfer.
+**Approved by David Studholme on 2 January 2027 as preferred analysis assembly.** Exact server FASTA observed in investigator's terminal results; FASTA archived and approved analysis registry verified.
 
 - BioProject PRJNA1437458; BioSample SAMN56511367 (recent sequencing runs).
 - Expected final file: `NCPPB_2064_candidate_dnaA.fasta`.

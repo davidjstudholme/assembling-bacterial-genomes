@@ -1,0 +1,4 @@
+#rname	startpos	endpos	numreads	covbases	coverage	meandepth	meanbaseq	meanmapq
+chromosome00001	1	5293503	358439	5293503	100	418.863	42.5	59
+plasmid00001	1	77757	9624	77757	100	733.804	41.8	56.6
+plasmid00002	1	27985	5895	27985	100	1234.03	42.2	59.7

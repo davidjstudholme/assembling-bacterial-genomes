@@ -1,0 +1,3 @@
+Site	Dataset	Marker_pairs	Ref_median	Alt_median	Alt_fraction
+tandem_SNP	NovaSeq_2026	31	307	300	0.494
+tandem_SNP	MiSeq_2015	31	66	95	0.590

@@ -46,4 +46,4 @@ Server batch reports: `unicycler_batch_20270101-200900.tsv` (original batch) and
 
 ## NCPPB 2064 approved — 2 January 2027
 
-NCPPB 2064 reconstruction passed final read mapping, dnaA orientation and CheckM2; submitter approved 5,399,245 bp in three replicons. archive/registry pending verified server transfer (not yet selected by generated analysis registry). See [case evidence](NCPPB_2064/README.md) and [curation](../../assembly_curation/NCPPB_2064/README.md). Next active rescue: NCPPB 2352; four isolates remain unresolved. NCBI prior submission/accession unresolved; contact GenBank before any upload.
+NCPPB 2064 reconstruction passed final read mapping, dnaA orientation and CheckM2; submitter approved 5,399,245 bp in three replicons. FASTA archived and approved analysis registry verified (not yet selected by generated analysis registry). See [case evidence](NCPPB_2064/README.md) and [curation](../../assembly_curation/NCPPB_2064/README.md). Next active rescue: NCPPB 2352; four isolates remain unresolved. NCBI prior submission/accession unresolved; contact GenBank before any upload.

@@ -1,0 +1,35 @@
+2027-01-02 11:14:50.773 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:74 - You are using dnaapler version 1.4.0
+2027-01-02 11:14:50.773 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:75 - Repository homepage is https://github.com/gbouras13/dnaapler
+2027-01-02 11:14:50.773 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:76 - Written by George Bouras: george.bouras@adelaide.edu.au
+2027-01-02 11:14:50.774 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:77 - Your input file is short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta
+2027-01-02 11:14:50.774 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:78 - Your output directory  is short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4
+2027-01-02 11:14:50.774 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:79 - You have specified 8 threads to use with MMseqs2
+2027-01-02 11:14:50.774 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:80 - You have specified dnaA gene(s) to reorient your sequence
+2027-01-02 11:14:50.774 +00:00 | INFO     | dnaapler.utils.util:check_mmseqs2_version:122 - Checking MMseqs2 installation.
+2027-01-02 11:14:50.788 +00:00 | INFO     | dnaapler.utils.util:check_mmseqs2_version:142 - MMseqs2 version found is 20.ae60e
+2027-01-02 11:14:50.788 +00:00 | INFO     | dnaapler.utils.util:check_mmseqs2_version:156 - MMseqs2 version is ok.
+2027-01-02 11:14:50.788 +00:00 | INFO     | dnaapler.utils.util:check_pyrodigal_version:95 - Checking pyrodigal installation.
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:check_pyrodigal_version:106 - Pyrodigal version is v3.7.1
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:check_pyrodigal_version:107 - Pyrodigal version is ok.
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --input short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --output short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --threads 8
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --force False
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --prefix NCPPB_2064
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --evalue 1e-10
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --autocomplete none
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.util:begin_dnaapler:85 - Parameter: --seed_value 13
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler:chromosome:187 - You have chosen none method to reorient your sequence if the MMseqs2 based method fails.
+2027-01-02 11:14:50.789 +00:00 | INFO     | dnaapler.utils.validation:validate_input:130 - Checking that the input file short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta is in FASTA or GFA format and has only 1 entry.
+2027-01-02 11:14:50.829 +00:00 | INFO     | dnaapler.utils.validation:check_file_format:105 - short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta is in FASTA format.
+2027-01-02 11:14:50.880 +00:00 | INFO     | dnaapler.utils.validation:validate_input:135 - short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta has only one entry.
+2027-01-02 11:14:50.881 +00:00 | INFO     | dnaapler.utils.validation:check_evalue:228 - You have specified an evalue of 1e-10.
+2027-01-02 11:14:50.881 +00:00 | INFO     | dnaapler.utils.external_tools:run:52 - Started running mmseqs easy-search short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta /data/djs217/miniconda3/envs/dnaapler-ncppb2436/lib/python3.13/site-packages/dnaapler/db/dnaA_db short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4/NCPPB_2064_MMseqs2_output.txt short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4/tmp_MMseqs2_output --search-type 2 --threads 8 -e 1e-10 --format-output query,qlen,target,tlen,alnlen,qstart,qend,tstart,tend,fident,nident,gapopen,mismatch,evalue,bits,qaln,taln ...
+2027-01-02 11:15:00.041 +00:00 | INFO     | dnaapler.utils.external_tools:run:54 - Done running mmseqs easy-search short-read-first/chromosome-rescue/NCPPB_2064/trial_junction/candidate_v4_chromosome.fasta /data/djs217/miniconda3/envs/dnaapler-ncppb2436/lib/python3.13/site-packages/dnaapler/db/dnaA_db short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4/NCPPB_2064_MMseqs2_output.txt short-read-first/chromosome-rescue/NCPPB_2064/dnaapler_v4/tmp_MMseqs2_output --search-type 2 --threads 8 -e 1e-10 --format-output query,qlen,target,tlen,alnlen,qstart,qend,tstart,tend,fident,nident,gapopen,mismatch,evalue,bits,qaln,taln
+2027-01-02 11:15:00.053 +00:00 | INFO     | dnaapler.utils.processing:reorient_sequence:262 - dnaA gene identified. It starts at coordinate 1463897 on the reverse strand in your input file.
+2027-01-02 11:15:00.053 +00:00 | INFO     | dnaapler.utils.processing:reorient_sequence:265 - The best hit with a valid start codon in the database is sp~Q8PRG2~DNAA_XANAC, which has length of 442 AAs.
+2027-01-02 11:15:00.054 +00:00 | INFO     | dnaapler.utils.processing:reorient_sequence:268 - 442 AAs were covered by the best hit, with an overall coverage of 100.0%.
+2027-01-02 11:15:00.054 +00:00 | INFO     | dnaapler.utils.processing:reorient_sequence:271 - 441 AAs were identical, with an overall identity of 99.77%.
+2027-01-02 11:15:00.054 +00:00 | INFO     | dnaapler.utils.processing:reorient_sequence:274 - Re-orienting.
+2027-01-02 11:15:00.129 +00:00 | INFO     | dnaapler.utils.util:end_dnaapler:173 - dnaapler has finished
+2027-01-02 11:15:00.129 +00:00 | INFO     | dnaapler.utils.util:end_dnaapler:174 - Elapsed time: 9.37 seconds
