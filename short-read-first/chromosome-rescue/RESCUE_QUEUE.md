@@ -43,3 +43,7 @@ Investigator's server output confirms all five short-read-only FASTAs are presen
 | NCPPB 3758 | 190 | 4863376 | 124558 | 528921 | 65.05 | 2027-01-02 06:27 |
 
 Server batch reports: `unicycler_batch_20270101-200900.tsv` (original batch) and `unicycler_batch_20270101-202043.tsv` (2064 retry), in this rescue directory. FASTAs are local server outputs at `<isolate>/unicycler-short-only/assembly.fasta`; this documentation update does not archive them or change preferred assemblies. Individual chromosome rescue and validation remain pending.
+
+## NCPPB 2064 approved — 2 January 2027
+
+NCPPB 2064 reconstruction passed final read mapping, dnaA orientation and CheckM2; submitter approved 5,399,245 bp in three replicons. archive/registry pending verified server transfer (not yet selected by generated analysis registry). See [case evidence](NCPPB_2064/README.md) and [curation](../../assembly_curation/NCPPB_2064/README.md). Next active rescue: NCPPB 2352; four isolates remain unresolved. NCBI prior submission/accession unresolved; contact GenBank before any upload.
