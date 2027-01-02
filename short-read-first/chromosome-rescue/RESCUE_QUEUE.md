@@ -28,4 +28,18 @@ NCBI SRA RunInfo retrieved by the investigator on 1 January 2027 identified the 
 
 The ONT record carries a misleading Illumina library name in RunInfo; the platform, layout and BioSample fields distinguish it. The two recent runs share the same BioSample; the historical run has a different BioSample and legacy taxonomic label. The run metadata establish isolate association but do not prove exact preprocessing equivalence or sequence concordance. No genome submission accession is inferred from these read records.
 
-Status: initial batch launched; 2064 skipped because the facility pair was missing. Verified SRA fallback added for a separate retry. Assembly results pending.
+Status: initial batch launched 1 January; 2064 skipped because the facility pair was missing, then successfully assembled in a separate retry using the verified SRA fallback.
+
+## Overnight assembly checkpoint — 2 January 2027
+
+Investigator's server output confirms all five short-read-only FASTAs are present and both background jobs have ended. The original batch's reported failure for NCPPB 2064 was resolved by the separate retry. Statistics below are SeqKit statistics on unfiltered Unicycler FASTAs (not rescued chromosome sizes).
+
+| Isolate | Contigs | Total bp | N50 bp | Longest contig bp | GC (%) | FASTA modification time (server) |
+|---|---:|---:|---:|---:|---:|---|
+| NCPPB 2064 | 199 | 5227447 | 135176 | 521588 | 64.57 | 2027-01-01 21:04 |
+| NCPPB 2352 | 102 | 5132286 | 265938 | 438950 | 64.80 | 2027-01-01 22:14 |
+| NCPPB 488 | 247 | 5006403 | 78957 | 212429 | 64.80 | 2027-01-01 23:52 |
+| NCPPB 3086 | 192 | 5006165 | 103100 | 299048 | 64.70 | 2027-01-02 03:59 |
+| NCPPB 3758 | 190 | 4863376 | 124558 | 528921 | 65.05 | 2027-01-02 06:27 |
+
+Server batch reports: `unicycler_batch_20270101-200900.tsv` (original batch) and `unicycler_batch_20270101-202043.tsv` (2064 retry), in this rescue directory. FASTAs are local server outputs at `<isolate>/unicycler-short-only/assembly.fasta`; this documentation update does not archive them or change preferred assemblies. Individual chromosome rescue and validation remain pending.
